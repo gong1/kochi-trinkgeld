@@ -753,7 +753,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v224';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v225';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1502,7 +1502,7 @@ zh: {
   dist_title:'周分配表', dist_complete:'已完成 ✓ 所有人都已签收', dist_open:'还有 {n} 人没完成发放 / 签收', dist_print:'打印 / 存为 PDF', dist_paid:'已发放',
   dist_self_hint:'自己的份额由老板勾选发放', dist_paper:'上传纸质收据', dist_paper_q:'说明（例如：已离职，已在纸上签收）', dist_view:'查看签名', dist_view_paper:'查看收据照片',
   dist_before:'这一周在签收功能上线前锁定，不需要签收。', dist_lbl_get:'实发', dist_lbl_pay:'交给小费管理员', dist_recv:'应得', dist_short:'扣款', dist_adj:'调整',
-  dist_cin:'上周零头', dist_cout:'结转下周', dist_by:'发放：{n} · {t}', dist_pay_hint:'「交给小费管理员」= 本人承担的短款超过本周应得，要把差额交回小费池。',
+  dist_cin:'上周零头', dist_cout:'结转下周', dist_topup:'店里补零头', dist_topup_sum:'店里承担的零头（已停用的人按整欧元结清）', lock_mm:'这周有 {n} 个信封点出的金额和员工申报的不一样，不能锁定：\n{x}\n\n请在「今天 → 核对」里按点出的金额改这张 Bon，或者重新点，然后再锁定。', dist_by:'发放：{n} · {t}', dist_pay_hint:'「交给小费管理员」= 本人承担的短款超过本周应得，要把差额交回小费池。',
   dist_paper_done:'纸质收据已保存', dist_admin_pay:'改为由我（老板）发放', rc_open_title:'发放 / 签收还没完成（{n}）', rc_open_hint:'所有周。勾「已发放」后，本人登录时会收到签收提醒。',
   xfer_lbl:'转入现金 / 转出', xfer_in:'{n} 转入现金 +{a}', xfer_out:'转出到 {n} −{a}', xfer_hint:'不是餐费收款，已算进交店里的金额；信封里的现金包括这笔钱。',
   tip_total_lbl:'小费合计', handover_hint:'按日期从早到晚。小费池 = 信封合计 − 交店里（放入 Kasse）；交店里是负数时，从 Kasse 取出补进小费池。',
@@ -2274,7 +2274,7 @@ de: {
   dist_title:'Wöchentliche Trinkgeldverteilung', dist_complete:'Abgeschlossen ✓ Alle haben quittiert', dist_open:'Noch {n} Auszahlungen / Quittungen offen', dist_print:'Drucken / als PDF speichern', dist_paid:'Ausgezahlt',
   dist_self_hint:'Eigener Anteil: Auszahlung markiert der Chef', dist_paper:'Papierquittung hochladen', dist_paper_q:'Hinweis (z. B. ausgeschieden, auf Papier quittiert)', dist_view:'Unterschrift ansehen', dist_view_paper:'Quittungsfoto ansehen',
   dist_before:'Diese Woche wurde vor Einführung der Quittungen abgeschlossen – keine Quittung nötig.', dist_lbl_get:'Auszahlung', dist_lbl_pay:'An Tip-Manager', dist_recv:'Anteil', dist_short:'Abzug', dist_adj:'Korr.',
-  dist_cin:'Vortrag', dist_cout:'Rest', dist_by:'Ausgezahlt: {n} · {t}', dist_pay_hint:'„An Tip-Manager“ = selbst getragener Fehlbetrag ist höher als der Anteil dieser Woche; die Differenz geht zurück in den Trinkgeldtopf.',
+  dist_cin:'Vortrag', dist_cout:'Rest', dist_topup:'Rundung (Restaurant)', dist_topup_sum:'Rundung trägt das Restaurant (Deaktivierte auf volle Euro abgerechnet)', lock_mm:'In dieser Woche weicht bei {n} Umschlag/Umschlägen der gezählte Betrag vom angegebenen ab – Abschluss nicht möglich:\n{x}\n\nBitte unter „Heute → Abgleich“ den Bon auf den gezählten Betrag ändern oder neu zählen, dann abschließen.', dist_by:'Ausgezahlt: {n} · {t}', dist_pay_hint:'„An Tip-Manager“ = selbst getragener Fehlbetrag ist höher als der Anteil dieser Woche; die Differenz geht zurück in den Trinkgeldtopf.',
   dist_paper_done:'Papierquittung gespeichert', dist_admin_pay:'Als Chef auszahlen', rc_open_title:'Auszahlung / Quittung offen ({n})', rc_open_hint:'Alle Wochen. Nach „Ausgezahlt“ erhält die Person beim Login eine Erinnerung zum Quittieren.',
   xfer_lbl:'Umbuchung Bargeld', xfer_in:'Bargeld von {n} +{a}', xfer_out:'an {n} −{a}', xfer_hint:'Kein Umsatz aus Speisen/Getränken, ist im Betrag an den Laden enthalten; das Bargeld im Umschlag enthält diesen Betrag.',
   tip_total_lbl:'Trinkgeld gesamt', handover_hint:'Vom ältesten zum neuesten Tag. Trinkgeldtopf = Umschläge − an den Laden (in die Kasse); ist der Betrag an den Laden negativ, wird er aus der Kasse in den Topf gelegt.',
@@ -2548,7 +2548,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=57'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=58'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2834,6 +2834,8 @@ const ERR_ZH = {
   OPEN_DISPUTES: '这周还有员工提出的疑问没有处理，不能周结。请先在「审批」里处理完。',
   WEEK_NOT_OVER: '这周还没结束：周一早上 5 点以后才能锁定（周日晚班的 Bon 可能还在交）。',
   EARLIER_WEEK_OPEN: '前面还有没锁定的周。周结要按顺序：请先切到更早的那一周完成周结。',
+  ENVELOPE_MISMATCH: '这周有信封点出的金额和员工申报的不一样，不能周结（钱会对不上）。请在「今天 → 核对」里找到标红的信封：确实是点出的金额就点「按点出的金额修改这张 Bon」，点错了就「重新点」，然后再锁定。',
+  LATER_WEEK_LOCKED: '后面的周已经锁定了，这一周不能再锁定、也不能再记调整（周结要按顺序，否则零头会算两次）。要更正，请在还没锁定的周里记调整。',
   INVALID_PIN: 'PIN 必须是 6 位数字。为了安全，不能用 888888、6 个相同的数字、123456 或 654321。',
   MUST_CHANGE_PIN: '你还在用初始 PIN。请先设置你自己的 6 位 PIN，才能继续使用。',
   SHORTAGE: '钱包里的现金比应交的少。请重新点一遍钱，找找有没有漏掉的；确实少了的话，勾选确认后再提交，差额默认从你的小费里扣。',
@@ -3181,6 +3183,8 @@ const ERR_DE = {
   OPEN_DISPUTES: 'Diese Woche gibt es noch offene Rückfragen von Mitarbeitern. Bitte zuerst unter „Freigaben“ klären.',
   WEEK_NOT_OVER: 'Die Woche ist noch nicht vorbei – Abschluss erst ab Montag 5:00 möglich (Bons der Sonntag-Spätschicht kommen evtl. noch).',
   EARLIER_WEEK_OPEN: 'Eine frühere Woche ist noch nicht abgeschlossen. Bitte der Reihe nach vorgehen und zuerst die frühere Woche abschließen.',
+  ENVELOPE_MISMATCH: 'In dieser Woche weicht bei mindestens einem Umschlag der gezählte Betrag vom angegebenen ab – Abschluss nicht möglich (das Geld würde nicht stimmen). Bitte unter „Heute → Abgleich“ den rot markierten Umschlag öffnen: Stimmt der gezählte Betrag, „Bon auf gezählten Betrag ändern“ tippen, sonst „Neu zählen“. Danach abschließen.',
+  LATER_WEEK_LOCKED: 'Eine spätere Woche ist schon abgeschlossen. Diese Woche kann nicht mehr abgeschlossen und keine Korrektur mehr eingetragen werden (Abschluss nur der Reihe nach, sonst würden Reste doppelt gezählt). Korrekturen bitte in einer noch offenen Woche eintragen.',
   INVALID_PIN: 'Die PIN muss aus 6 Ziffern bestehen. Aus Sicherheitsgründen nicht erlaubt: 888888, sechs gleiche Ziffern, 123456, 654321.',
   MUST_CHANGE_PIN: 'Du nutzt noch die Start-PIN. Bitte zuerst eine eigene 6-stellige PIN festlegen.',
   SHORTAGE: 'Im Portemonnaie ist weniger Bargeld als abzugeben. Bitte nochmal zählen und nachsehen. Fehlt wirklich Geld, bestätigen und absenden – der Fehlbetrag wird standardmäßig von deinem Trinkgeld abgezogen.',
@@ -12104,6 +12108,7 @@ function sigExport(){
   return out.toDataURL('image/png');
 }
 // 周结页：周分配表（已锁定的周）
+const topupSum = d => (d.lines || []).reduce((a, l) => a + (+l.store_topup_cents || 0), 0);   // v225（数据库 v156）：已停用的人往上取整，店里承担的几分
 function distHTML(dist){
   const me = state.me, lines = dist.lines;
   const open = lines.filter(l => !['none', 'signed', 'paper'].includes(l.receipt.status)).length;
@@ -12116,7 +12121,7 @@ function distHTML(dist){
     const roles = (l.roles || []).map(x => `<span class="tag">${esc(t('role_' + x))}</span>`).join('');
     const nums = kvHTML([[t('dist_recv'), eur(l.received_cents)], l.shortage_cents ? [t('dist_short'), '−' + eur(l.shortage_cents)] : null,
       l.adj_cents ? [t('dist_adj'), (l.adj_cents > 0 ? '+' : '−') + eur(Math.abs(l.adj_cents))] : null, l.carry_in_cents ? [t('dist_cin'), '+' + eur(l.carry_in_cents)] : null,
-      [t('dist_cout'), eur(l.carry_out_cents)]]);
+      [t('dist_cout'), eur(l.carry_out_cents)], l.store_topup_cents ? [t('dist_topup'), eur(l.store_topup_cents)] : null]);   // v225（数据库 v156）
     if (r.receipt_id) acts.push(`<button class="link" data-act="rc-view" data-id="${r.receipt_id}">${esc(t(r.status === 'paper' ? 'dist_view_paper' : 'dist_view'))}</button>`);
     if (vw){} else if (me.is_admin && r.status === 'need_admin') acts.push(`<button class="link" data-act="rc-admin-pay" data-staff="${l.staff_id}">${esc(t('dist_admin_pay'))}</button>`);
     if (me.is_admin && !vw && ['todo', 'disputed'].includes(r.status)) acts.push(`<button class="link" data-act="rc-paper" data-staff="${l.staff_id}" data-name="${esc(l.name)}" data-disputed="${r.status === 'disputed' ? '1' : ''}">${esc(t('dist_paper'))}</button>`);
@@ -12132,6 +12137,7 @@ function distHTML(dist){
   };
   return `<div class="hero"><div class="muted small">${esc(t('locked'))} · KW ${dist.kw}</div>
       <div class="small num">${esc(t('float'))}: <strong>${eur(dist.float_cents)}</strong></div>
+      ${topupSum(dist) ? `<div class="small num">${esc(t('dist_topup_sum'))}: <strong>${eur(topupSum(dist))}</strong></div>` : ''}
       <div style="margin-top:8px">${!dist.required ? `<span class="small muted">${esc(t('dist_before'))}</span>`
         : open ? `<span class="tag pend" style="margin:0">${esc(t('dist_open', { n: open }))}</span>` : `<span class="tag ok" style="margin:0">${esc(t('dist_complete'))}</span>`}</div>
       <button class="btn ghost" style="margin-top:12px" data-act="dist-print">${esc(t('dist_print'))}</button></div>${state.viewAs ? `<div class="infobox">${esc(t('view_only_week'))}</div>` : ''}
@@ -12401,7 +12407,7 @@ function distPrintHTML(d, bare){
       <td>${(l.is_kitchen ? ['kitchen'] : l.roles || []).map(r => esc(I18N.de['role_' + r]) + ' / ' + esc(I18N.zh['role_' + r])).join('<br>')}</td>
       <td class="r">${e2(l.received_cents)}</td><td class="r">${l.shortage_cents ? '−' + e2(l.shortage_cents) : ''}</td>
       <td class="r">${l.adj_cents ? (l.adj_cents > 0 ? '+' : '−') + e2(Math.abs(l.adj_cents)) : ''}</td><td class="r">${l.carry_in_cents ? e2(l.carry_in_cents) : ''}</td>
-      <td class="r"><b>${l.payout_euros < 0 ? '−' : ''}${e2(Math.abs(l.payout_euros) * 100)}</b></td><td class="r">${e2(l.carry_out_cents)}</td>
+      <td class="r"><b>${l.payout_euros < 0 ? '−' : ''}${e2(Math.abs(l.payout_euros) * 100)}</b>${l.store_topup_cents ? `<br><small>${esc(I18N.de.dist_topup)} / ${esc(I18N.zh.dist_topup)}: ${e2(l.store_topup_cents)}</small>` : ''}</td><td class="r">${e2(l.carry_out_cents)}</td>
       <td>${l.done ? esc(l.done_by || '?') + '<br>' + dt(l.done_at) : '–'}</td>
       <td>${stat(l)}</td>
       <td>${l.image ? `<img src="${esc(l.image)}" alt="">` : ''}</td></tr>
@@ -12411,7 +12417,7 @@ function distPrintHTML(d, bare){
 <div class="sub">GLL International GmbH · Kochi Restaurant Flingern &amp; Bismarck · ${dd(d.week_start)} – ${dd(addDays(d.week_start, 6))}<br>
 Abgeschlossen am / 周结锁定：${dt(d.locked_at)} · ${esc(d.locked_by || '')} ·
 Status: ${!d.required ? esc(I18N.de.dist_before) + ' / ' + esc(I18N.zh.dist_before) : open ? `Offen / 未完成: ${open}` : 'Abgeschlossen – alle quittiert / 已完成，全部签收'}<br>
-Beim Tip-Manager verwahrte Reste / 小费管理员保管的零头：${e2(d.float_cents)}</div>
+Beim Tip-Manager verwahrte Reste / 小费管理员保管的零头：${e2(d.float_cents)}${topupSum(d) ? `<br>${esc(I18N.de.dist_topup_sum)} / ${esc(I18N.zh.dist_topup_sum)}：${e2(topupSum(d))}` : ''}</div>
 <table><tr><th>Name<br><small>姓名</small></th><th>Rolle<br><small>岗位</small></th><th>${b('dist_recv')}</th><th>${b('dist_short')}</th><th>${b('dist_adj')}</th><th>${b('dist_cin')}</th>
 <th>Auszahlung (−: Abgabe)<br><small>实发（−：交给小费管理员）</small></th><th>${b('dist_cout')}</th><th>Ausgezahlt von · am<br><small>发放人 · 时间</small></th><th>Quittung<br><small>签收</small></th><th>Unterschrift<br><small>签名</small></th></tr>
 ${rows}</table>`;
@@ -16478,6 +16484,9 @@ document.addEventListener('click', async ev => {
     case 'lock':
       try { const rv = await rpc('admin_review_list', tok()) || [];
         if (rv.some(r => mondayOf(r.date) === state.week)) { toast(t('review_first'), true); break; } } catch(e){}
+      try { const ov = await rpc('week_overview', { ...tok(), p_week_start: state.week });   // v225（数据库 v156）：点出 ≠ 申报的信封先说清是哪几张
+        const mm = (ov.entries || []).filter(e => e.is_bon && e.counted_cents != null && e.counted_cents !== e.wallet_cents);
+        if (mm.length){ alert(t('lock_mm', { n: mm.length, x: mm.map(e => '· ' + dayLabel(e.date) + ' ' + e.store + ' · ' + (e.server || '?') + ' · ' + t('cnt_mm', { a: eur(e.counted_cents), b: eur(e.wallet_cents), d: eurSigned(e.counted_cents - e.wallet_cents) })).join('\n') })); break; } } catch(e){}
       { const c = state.schedCheck, n = c ? [...c.missing, ...c.unpicked].filter(x => mondayOf(x.date) === state.week).length : 0;
         if (n && !confirm(t('chk_lock_warn', { n }))) break; }
       if (!confirm(t('lock_confirm'))) break;
