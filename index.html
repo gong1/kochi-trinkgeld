@@ -117,6 +117,7 @@ body.en #main::after{content:"Tasks, notices and SOPs are translated by AI. Germ
 .item .acts{display:flex;gap:16px;margin-top:4px}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .tag.late{background:var(--copper-soft);color:var(--copper)}
+.field.otai .input,.field.otai .seg{outline:1.5px dashed var(--copper);outline-offset:2px}   /* v229：AI 读发票填的栏，老板改了就去掉 */
 .tag.k{background:var(--copper-soft);color:var(--copper)}
 .tag.m{background:var(--celadon-soft);color:var(--celadon-deep)}
 .tag.off{background:#EEE;color:#888}
@@ -753,7 +754,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v227';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v229';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1493,8 +1494,10 @@ zh: {
   ad_name:'姓名', ad_valid_from:'生效日期', ad_kitchen:'厨房 %', ad_runner:'Runner %', ad_bar:'吧台 %', ad_date:'日期', ad_store:'门店', ad_slot:'班次', ad_where:'位置', ad_month:'月份', ad_open_count:'未完成', ad_server:'服务员', ad_runners:'Runner', ad_bars:'吧台', ad_from:'谁付', ad_to:'付给谁',
   rc_banner:'KW {w} 小费 {x}，请签收', rc_banner_pay:'KW {w} 你交给小费管理员 {x}，请签字确认', rc_banner_resign:'（结算有变动，需要重新签收）', rc_go:'去签收',
   rc_title:'KW {w} 小费签收', rc_amount_get:'收到现金', rc_amount_pay:'交出现金', rc_detail:'这一周的明细', rc_received:'分到的小费', rc_shortage:'本人承担的短款',
-  ot_title:'🧾 店外小费', ot_hint:'不经过收银机、公司已经银行转账给员工的小费（例如团体用 Rechnung 付、不在 Lightspeed 里）。在 Lightspeed 里开的 Rechnung 的小费照旧走当晚的 Bon，不在这里记。', ot_new:'＋ 店外小费',
-  ot_form_t:'记一笔店外小费', ot_form_edit:'改这笔店外小费', ot_form_hint:'钱已经由公司银行转给了员工。App 按吃饭那天的比例算每人应得多少；银行多收的人，那周的小费里扣，补给厨房和同事（随周结的现金发）。',
+  ot_kind:'钱怎么到了员工手里', ot_kind_bank:'银行转给了员工', ot_kind_done:'已经分好了', ot_kind_hint_bank:'公司银行转给了员工。App 在周结里把同事的份额补给他们（从多收的人那周的小费里扣）。', ot_kind_hint_done:'员工已经自己按比例分好了。只算进每个人的小费统计，谁的周结都不变，不用填银行。', ot_ai_t:'发票（AI 帮你填）', ot_ai_hint:'拍发票或选 PDF，AI 读出发票号、日期、门店、小费，帮你填好；也可以加一张银行到账 / 转账的截图。没有发票也可以直接填下面。', ot_ai_pick:'📄 拍发票 / 选 PDF', ot_ai_more:'＋ 再加一页或银行截图', ot_ai_busy:'AI 正在读发票……大约 10–30 秒。', ot_file:'文件', ot_ai_read:'AI 读到的', ot_ai_from_inv:'按发票日期，请核对', ot_ai_total:'发票合计', ot_ai_tip_inv:'发票上的小费那一行', ot_ai_tip_over:'客人多转的钱', ot_ai_out:'公司转给了', ot_cust_s:'客户', ot_ai_filled:'已经帮你填好（虚线框）：{x}。请对一下发票再看分配。', ot_ai_diff:'{k}：AI 读到「{a}」，表单里是「{b}」（没改，请核对）', ot_aiw_receipt:'这像是收银机打的单（Kassenbeleg）：在 Lightspeed 里的小费已经走过当晚的 Bon，不要在这里再记。', ot_aiw_vat:'小费那一行带了增值税（或算在 Netto 里）：这多半是服务费，不是小费。请和税务师确认再记。', ot_aiw_service:'发票上有服务费：事先谈好的服务费不是小费，不能这样分。', ot_aiw_no_tip:'发票上没找到小费。如果客人多转了钱，请加一张银行到账的截图；或者自己填金额。', ot_aiw_overpay_no_hint:'客人多转的钱没写是小费：可能是多付、两张发票一起付或者手续费。先问一下客人再记。', ot_aiw_tip_differs:'发票上的小费和客人多转的钱不一样，请核对填哪个。', ot_aiw_no_date:'没读出吃饭那天，请自己选。', ot_aiw_date_from_invoice:'吃饭那天是按发票日期填的，发票常常晚几天开，请核对。', ot_aiw_no_store:'看不出是哪家店，请自己选。', ot_aiw_unsure:'AI 有地方看不太清，请仔细核对每一栏。', ot_aiw_name:'银行截图上的「{n}」没对上员工，请在「公司银行已经转给了谁」里自己选。', ot_w_same_file:'同一个文件已经附在别的店外小费上：{x}。确定不是同一笔？', ot_prev_done:'钱已经分好了：这些份额只算进大家的小费统计（记在第 {w} 周），谁的周结都不变。', ot_prev_notify:'保存后，这笔里的人会收到提醒，在账本里点「没问题」或「有疑问」。', ot_saved_n:'已保存，记进第 {w} 周；已提醒 {n} 个人确认', ot_done_tag:'已分好 · 只统计', ot_done_s:'钱已经分好了，只做统计（周结不变）', ot_done_print:'员工已分好，只做统计', ot_conf_s:'确认', ot_conf_wait:'还没看', ot_mine_done:'钱已经分好了，这笔只算进你的小费统计，周结不变。', ot_ok:'没问题', ot_ok_done:'✓ 已确认', ot_ok_sent:'已确认，谢谢', ot_ok_ask:'请看一下金额和同事分到的对不对：对就点「没问题」，不对点「有疑问」写清楚（例如：我实际多给了同事 5 €）。',   // v229
+  ot_ok_ask_locked:'请看一下金额和同事分到的对不对：对就点「没问题」。这周已经锁定，不对请直接找老板说。', ot_aiw_overpay_deposit:'发票上扣了定金：请核对银行截图里有没有把定金那一笔也算进去，多转的钱才是小费。', ot_ai_matched:'按名字对上的：{x}。请核对是不是这个人。',   // v229
+  ot_title:'🧾 店外小费', ot_hint:'不经过收银机的小费（例如团体用 Rechnung 付、不在 Lightspeed 里）：公司已经银行转给了员工，或者员工已经自己按比例分好了。在 Lightspeed 里开的 Rechnung 的小费照旧走当晚的 Bon，不在这里记。', ot_new:'＋ 店外小费',
+  ot_form_t:'记一笔店外小费', ot_form_edit:'改这笔店外小费', ot_form_hint:'App 按吃饭那天的比例算每人应得多少。银行转给了员工的：银行多收的人那周的小费里扣，补给厨房和同事（随周结的现金发）。钱已经分好了的：只算进大家的小费统计，周结不变。保存后 App 会提醒这笔里的人在账本里确认。',
   ot_date:'吃饭那天', ot_slot:'哪一班', ot_amt:'小费金额', ot_ref:'发票号或付款参考号', ot_cust:'客户（可以不填，只有老板看得到）', ot_paid:'钱到公司账户的日子', ot_note:'备注（可以不填，员工看不到）',
   ot_servers:'服务这桌的服务员（可以几个，第一个是主服务员）', ot_runners:'Runner', ot_bars:'吧台', ot_main:'主', ot_left:'已离职', ot_nobody:'那一班没有排人，请从下面选', ot_add_other:'＋ 其他人…',
   ot_bank_t:'公司银行已经转给了谁、多少', ot_bank_who:'转给谁', ot_bank_add:'＋ 再加一个人', ot_bank_sum:'合计 {a} / 小费 {b}',
@@ -2283,8 +2286,10 @@ de: {
   ad_name:'Name', ad_valid_from:'Gültig ab', ad_kitchen:'Küche %', ad_runner:'Runner %', ad_bar:'Bar %', ad_date:'Datum', ad_store:'Filiale', ad_slot:'Schicht', ad_where:'Ort', ad_month:'Monat', ad_open_count:'Offen', ad_server:'Service', ad_runners:'Runner', ad_bars:'Bar', ad_from:'Von', ad_to:'An',
   rc_banner:'Trinkgeld KW {w}: {x} – bitte quittieren', rc_banner_pay:'KW {w}: {x} an den Tip-Manager abgegeben – bitte bestätigen', rc_banner_resign:' (Abrechnung geändert – bitte neu quittieren)', rc_go:'Quittieren',
   rc_title:'Trinkgeld-Quittung KW {w}', rc_amount_get:'Bar erhalten', rc_amount_pay:'Bar abgegeben', rc_detail:'Aufstellung dieser Woche', rc_received:'Trinkgeldanteile', rc_shortage:'Selbst getragener Fehlbetrag',
-  ot_title:'🧾 Trinkgeld außer Kasse', ot_hint:'Trinkgeld, das nicht über die Kasse lief und von der Firma bereits per Überweisung an Mitarbeiter ging (z. B. Gruppe per Rechnung, nicht in Lightspeed). Trinkgeld auf einer Lightspeed-Rechnung läuft wie gewohnt über den Bon des Abends und wird hier nicht erfasst.', ot_new:'＋ Trinkgeld außer Kasse',
-  ot_form_t:'Trinkgeld außer Kasse erfassen', ot_form_edit:'Trinkgeld außer Kasse ändern', ot_form_hint:'Das Geld wurde bereits per Überweisung an Mitarbeiter gezahlt. Die App rechnet die Anteile nach der Quote des Tages; wer per Überweisung mehr bekam, dem wird die Differenz in der Woche abgezogen und an Küche und Kolleg:innen ausgezahlt (bar mit der Wochenabrechnung).',
+  ot_kind:'Wie kam das Geld zu den Mitarbeitern', ot_kind_bank:'Per Überweisung', ot_kind_done:'Schon aufgeteilt', ot_kind_hint_bank:'Die Firma hat es per Überweisung an Mitarbeiter gezahlt. Die App verrechnet die Anteile der Kolleg:innen in der Wochenabrechnung (Abzug bei dem, der zu viel bekam).', ot_kind_hint_done:'Das Team hat es schon selbst nach Quote aufgeteilt. Zählt nur für die Trinkgeld-Statistik jeder Person; keine Abrechnung ändert sich, keine Überweisung angeben.', ot_ai_t:'Rechnung (KI füllt aus)', ot_ai_hint:'Rechnung fotografieren oder PDF wählen: Die KI liest Rechnungsnummer, Datum, Filiale und Trinkgeld und füllt das Formular aus; zusätzlich geht ein Screenshot vom Zahlungseingang / der Überweisung. Ohne Rechnung einfach unten ausfüllen.', ot_ai_pick:'📄 Rechnung fotografieren / PDF', ot_ai_more:'＋ Weitere Seite oder Bank-Screenshot', ot_ai_busy:'Die KI liest die Rechnung … ca. 10–30 Sekunden.', ot_file:'Datei', ot_ai_read:'Von der KI gelesen', ot_ai_from_inv:'nach Rechnungsdatum, bitte prüfen', ot_ai_total:'Rechnungsbetrag', ot_ai_tip_inv:'Trinkgeldzeile der Rechnung', ot_ai_tip_over:'vom Gast mehr überwiesen', ot_ai_out:'Überwiesen an', ot_cust_s:'Kunde', ot_ai_filled:'Schon ausgefüllt (gestrichelt): {x}. Bitte mit der Rechnung vergleichen, dann Verteilung ansehen.', ot_ai_diff:'{k}: KI liest „{a}“, im Formular steht „{b}“ (nicht geändert, bitte prüfen)', ot_aiw_receipt:'Das sieht aus wie ein Kassenbeleg: Trinkgeld in Lightspeed lief schon über den Bon des Abends – hier nicht nochmal erfassen.', ot_aiw_vat:'Die Trinkgeldzeile hat Mehrwertsteuer (oder steht im Netto): Das ist wahrscheinlich eine Servicepauschale, kein Trinkgeld. Bitte vorher mit der Steuerberatung klären.', ot_aiw_service:'Auf der Rechnung steht eine Servicepauschale: Ein vorher vereinbarter Service-Zuschlag ist kein Trinkgeld und wird nicht so verteilt.', ot_aiw_no_tip:'Auf der Rechnung steht kein Trinkgeld. Wenn der Gast mehr überwiesen hat, bitte einen Screenshot vom Zahlungseingang hinzufügen – oder den Betrag selbst eintragen.', ot_aiw_overpay_no_hint:'Beim Mehrbetrag steht nicht, dass es Trinkgeld ist: Es kann eine Überzahlung, zwei Rechnungen zusammen oder eine Gebühr sein. Bitte erst beim Gast nachfragen.', ot_aiw_tip_differs:'Trinkgeld auf der Rechnung und Mehrbetrag der Überweisung sind verschieden – bitte prüfen, welcher stimmt.', ot_aiw_no_date:'Tag des Essens nicht erkannt – bitte selbst wählen.', ot_aiw_date_from_invoice:'Der Tag des Essens stammt aus dem Rechnungsdatum; Rechnungen kommen oft ein paar Tage später – bitte prüfen.', ot_aiw_no_store:'Filiale nicht erkennbar – bitte selbst wählen.', ot_aiw_unsure:'Die KI konnte nicht alles sicher lesen – bitte jedes Feld genau prüfen.', ot_aiw_name:'„{n}“ vom Bank-Screenshot passt zu keiner Person – bitte unter „Wer hat per Überweisung wie viel bekommen“ selbst wählen.', ot_w_same_file:'Dieselbe Datei hängt schon an einem anderen Eintrag: {x}. Sicher, dass es nicht dieselbe Zahlung ist?', ot_prev_done:'Schon aufgeteilt: Die Anteile zählen nur für die Trinkgeld-Statistik (in KW {w}); keine Abrechnung ändert sich.', ot_prev_notify:'Nach dem Speichern bekommen alle Beteiligten eine Nachricht und tippen im Konto auf „Stimmt“ oder „Frage melden“.', ot_saved_n:'Gespeichert, in KW {w} verrechnet; {n} Personen um Bestätigung gebeten', ot_done_tag:'aufgeteilt · Statistik', ot_done_s:'Schon aufgeteilt, nur Statistik (Abrechnung unverändert)', ot_done_print:'Vom Team bereits aufgeteilt – nur Statistik', ot_conf_s:'Bestätigung', ot_conf_wait:'noch nicht gesehen', ot_mine_done:'Das Geld wurde schon aufgeteilt; der Eintrag zählt nur für deine Trinkgeld-Statistik, die Abrechnung ändert sich nicht.', ot_ok:'Stimmt', ot_ok_done:'✓ bestätigt', ot_ok_sent:'Bestätigt, danke', ot_ok_ask:'Bitte Betrag und Anteile der Kolleg:innen prüfen: passt alles, „Stimmt“ tippen; sonst „Frage melden“ und kurz schreiben, was nicht stimmt (z. B. „ich habe den Kolleg:innen 5 € mehr gegeben“).',   // v229
+  ot_ok_ask_locked:'Bitte Betrag und Anteile der Kolleg:innen prüfen: Passt alles, „Stimmt“ tippen. Die Woche ist schon abgeschlossen – wenn etwas nicht stimmt, bitte direkt beim Chef melden.', ot_aiw_overpay_deposit:'Auf der Rechnung ist eine Anzahlung abgezogen: Bitte prüfen, ob die Anzahlung im Bank-Screenshot mitgezählt wurde – nur der Mehrbetrag ist Trinkgeld.', ot_ai_matched:'Nach Namen zugeordnet: {x}. Bitte prüfen, ob es die richtige Person ist.',   // v229
+  ot_title:'🧾 Trinkgeld außer Kasse', ot_hint:'Trinkgeld, das nicht über die Kasse lief (z. B. Gruppe per Rechnung, nicht in Lightspeed): Die Firma hat es per Überweisung an Mitarbeiter gezahlt, oder das Team hat es schon selbst nach Quote aufgeteilt. Trinkgeld auf einer Lightspeed-Rechnung läuft wie gewohnt über den Bon des Abends und wird hier nicht erfasst.', ot_new:'＋ Trinkgeld außer Kasse',
+  ot_form_t:'Trinkgeld außer Kasse erfassen', ot_form_edit:'Trinkgeld außer Kasse ändern', ot_form_hint:'Die App rechnet die Anteile nach der Quote vom Tag des Essens. Per Überweisung gezahlt: Wer zu viel bekam, gibt den Anteil der Kolleg:innen über die Wochenabrechnung ab (Küche und Kolleg:innen bekommen ihn bar). Schon aufgeteilt: zählt nur für die Trinkgeld-Statistik, die Abrechnung ändert sich nicht. Nach dem Speichern bittet die App alle Beteiligten, im Konto zu bestätigen.',
   ot_date:'Tag des Essens', ot_slot:'Schicht', ot_amt:'Trinkgeldbetrag', ot_ref:'Rechnungs- oder Zahlungsreferenz', ot_cust:'Kunde (optional, nur für den Chef sichtbar)', ot_paid:'Zahlungseingang auf dem Firmenkonto', ot_note:'Notiz (optional, für Mitarbeiter nicht sichtbar)',
   ot_servers:'Service am Tisch (mehrere möglich, die erste Person ist Hauptservice)', ot_runners:'Runner', ot_bars:'Bar', ot_main:'Haupt', ot_left:'ausgeschieden', ot_nobody:'Keine Schicht geplant – bitte unten auswählen', ot_add_other:'＋ Andere Person …',
   ot_bank_t:'Wer hat per Überweisung wie viel bekommen', ot_bank_who:'An wen', ot_bank_add:'＋ Weitere Person', ot_bank_sum:'Summe {a} / Trinkgeld {b}',
@@ -2584,7 +2589,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=60'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=62'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2876,6 +2881,14 @@ const ERR_ZH = {
   OT_REF: '请填发票号或付款参考号（最多 80 个字），以后查得到是哪一笔。',   // v227
   OT_TEXT_LONG: '客户或备注太长了（客户最多 120 个字，备注最多 500 个字）。请写短一点。',   // v227
   OT_PAID_ON: '到账日不对：填钱到公司账户的那天，不能是将来。',   // v227
+  OT_KIND: '请选钱怎么到了员工手里：银行转给了员工，还是已经分好了。',   // v229
+  OT_FILE_BAD: '这个文件不能用（可能已经被删了或者不是 AI 读过的）。请删掉它，重新拍或重新选。',   // v229
+  OT_FILE_TYPE: '只能用照片或 PDF。请拍发票，或者选发票的 PDF。',   // v229
+  OT_FILE_BIG: 'PDF 太大了（最多 8 MB）。请拍照，或者只选有用的那几页。',   // v229
+  OT_FILES_BIG: '所有文件加起来最多 20 MB。请删掉一个文件，或者只选有用的那几页。',   // v229
+  OT_FILES_MANY: '一笔最多附 4 个文件。请先删掉一个。',   // v229
+  OT_UPLOAD_FAILED: '文件没传上去（网络问题）。请再试一次。',   // v229
+  OT_AI_FAILED: 'AI 这次没读出来（文件已经存上了）。请自己填下面的栏；也可以过一会儿删掉文件再拍一次。',   // v229
   OT_VOLUNTARY: '请确认：这是客人自愿给员工的小费，不是事先谈好的服务费。服务费不是小费，不能这样分。',   // v227
   OT_PERSON_TWICE: '同一个人选了两次。请去掉重复的。',   // v227
   OT_SERVER: '至少选一个服务这桌的服务员。',   // v227
@@ -3246,6 +3259,14 @@ const ERR_DE = {
   OT_REF: 'Bitte Rechnungs- oder Zahlungsreferenz eingeben (max. 80 Zeichen), damit die Zahlung später auffindbar ist.',   // v227
   OT_TEXT_LONG: 'Kunde oder Notiz zu lang (Kunde max. 120, Notiz max. 500 Zeichen). Bitte kürzen.',   // v227
   OT_PAID_ON: 'Eingangsdatum ungültig: den Tag eintragen, an dem das Geld auf dem Firmenkonto einging – nicht in der Zukunft.',   // v227
+  OT_KIND: 'Bitte wählen, wie das Geld zu den Mitarbeitern kam: per Überweisung oder schon aufgeteilt.',   // v229
+  OT_FILE_BAD: 'Diese Datei geht nicht (vielleicht gelöscht oder nicht von der KI gelesen). Bitte entfernen und neu fotografieren oder wählen.',   // v229
+  OT_FILE_TYPE: 'Nur Fotos oder PDF. Bitte die Rechnung fotografieren oder das PDF wählen.',   // v229
+  OT_FILE_BIG: 'Das PDF ist zu groß (höchstens 8 MB). Bitte fotografieren oder nur die nötigen Seiten wählen.',   // v229
+  OT_FILES_BIG: 'Alle Dateien zusammen höchstens 20 MB. Bitte eine Datei entfernen oder nur die nötigen Seiten wählen.',   // v229
+  OT_FILES_MANY: 'Höchstens 4 Dateien pro Eintrag. Bitte zuerst eine entfernen.',   // v229
+  OT_UPLOAD_FAILED: 'Datei nicht hochgeladen (Netzwerk). Bitte noch einmal versuchen.',   // v229
+  OT_AI_FAILED: 'Die KI konnte diesmal nichts lesen (die Datei ist gespeichert). Bitte die Felder unten selbst ausfüllen – oder später die Datei entfernen und neu fotografieren.',   // v229
   OT_VOLUNTARY: 'Bitte bestätigen: freiwilliges Trinkgeld des Gastes für das Team, keine vorher vereinbarte Servicepauschale. Eine Servicepauschale ist kein Trinkgeld und wird nicht so verteilt.',   // v227
   OT_PERSON_TWICE: 'Eine Person ist doppelt ausgewählt. Bitte die doppelte entfernen.',   // v227
   OT_SERVER: 'Bitte mindestens eine Servicekraft wählen, die den Tisch bedient hat.',   // v227
@@ -12133,7 +12154,7 @@ async function viewReceipt(){
   const days = d ? d.received.map(r => li(`${dayLabel(r.date)} · ${r.store} · ${t('role_' + r.role)}${r.from && r.role !== 'server' ? ' · ' + r.from : ''}`, eur(r.amount_cents))).join('') : '';
   const adj = d ? d.adjustments.map(a => li(`${t('rc_adj')}: ${a.from} → ${a.to} · ${a.reason}`, (a.to === state.me.name ? '+' : '−') + eur(a.amount_cents))).join('') : '';
   const sgn = c => (c < 0 ? '−' : '+') + eur(Math.abs(c));   // v227：店外小费（分到的 + ，银行已收到的 −）
-  const ots = l.outside_cents == null ? '' : (d ? (d.outside || []).map(x => li(`${dayLabel(x.event_date)} · ${x.store} · ${t('ot_tag')}${(x.my_roles || []).length ? ' · ' + x.my_roles.map(r => t('role_' + r)).join('+') : ''}`, '+' + eur(x.my_share || 0))
+  const ots = l.outside_cents == null ? '' : (d ? (d.outside || []).filter(x => x.kind !== 'done').map(x => li(`${dayLabel(x.event_date)} · ${x.store} · ${t('ot_tag')}${(x.my_roles || []).length ? ' · ' + x.my_roles.map(r => t('role_' + r)).join('+') : ''}`, '+' + eur(x.my_share || 0))
       + (x.my_bank ? li(t('ot_bank_line'), '−' + eur(x.my_bank)) : '')).join('') : '') + li(t('rc_outside'), sgn(l.outside_cents));
   let form = '';
   if (st === 'todo' && state.viewAs) form = `<div class="infobox">${esc(t('view_only_rc'))} ${rsLabel(l.receipt)}</div>`;   // v206：查看模式只看，不显示签名和 PIN
@@ -12531,11 +12552,11 @@ ${rows}</table>${otPrintHTML(d.outside, dd)}`;
 function otPrintHTML(list, dd){
   const L = list || []; if (!L.length) return '';
   const role = r => `${esc(I18N.de['role_' + r])} / ${esc(I18N.zh['role_' + r])}`, slot = v => `${esc(I18N.de['slot_' + v])} / ${esc(I18N.zh['slot_' + v])}`;
-  return `<div class="sub" style="margin-top:14px"><b>Trinkgeld außerhalb der Kasse (per Überweisung an Mitarbeiter) · 店外小费（公司银行转给员工）</b></div>
+  return `<div class="sub" style="margin-top:14px"><b>Trinkgeld außerhalb der Kasse · 店外小费</b></div>
 <table><tr><th>Datum<br><small>吃饭那天</small></th><th>Restaurant<br><small>门店</small></th><th>Beleg · Eingang<br><small>发票号 · 到账</small></th><th>Betrag<br><small>金额</small></th>
 <th>Verteilung<br><small>分配</small></th><th>Per Überweisung erhalten<br><small>银行已转</small></th></tr>
 ${L.map(x => `<tr><td>${dd(x.event_date)}<br><small>${slot(x.slot)}</small></td><td>${esc(x.store)}</td><td>${esc(x.ref || '')}${x.paid_on ? '<br><small>' + dd(x.paid_on) + '</small>' : ''}</td><td class="r">${eur(x.amount_cents)}</td>
-<td>${(x.people || []).map(p => `${esc(p.name)} · ${role(p.role)}: ${eur(p.cents)}`).join('<br>')}</td><td>${(x.bank || []).map(b => `${esc(b.name)}: ${eur(b.cents)}`).join('<br>')}</td></tr>`).join('')}</table>`;
+<td>${(x.people || []).map(p => `${esc(p.name)} · ${role(p.role)}: ${eur(p.cents)}`).join('<br>')}</td><td>${x.kind === 'done' ? `${esc(I18N.de.ot_done_print)}<br><small>${esc(I18N.zh.ot_done_print)}</small>` : (x.bank || []).map(b => `${esc(b.name)}: ${eur(b.cents)}`).join('<br>')}</td></tr>`).join('')}</table>`;   // v229：只做统计的
 }
 // ============ 月度存档（v20）============
 function monthLabel(m, lang){ const [y, mo] = String(m).split('-').map(Number);
@@ -12617,17 +12638,19 @@ function arcAsk(m){
 // 每人「分到的 − 银行收到的」记进这一周的小费：银行多收的人那周少拿，厨房和同事的份额随周结的现金发。
 // 在 Lightspeed 里开的 Rechnung 的小费照旧走当晚的 Bon，不在这里记。
 const OT_ROLES = ['servers', 'runners', 'bars'];
-function otBlank(){ return { id: null, version: null, store: curStore() || STORES[0], date: '', slot: 'dinner', amt: '', ref: '', customer: '', note: '', paid: bizToday(), vol: false,
-  servers: [], runners: [], bars: [], bank: [{ staff: '', amt: '' }], ctx: null, ctxKey: '', ctxErr: null, touched: false, prev: null }; }
+function otBlank(){ return { id: null, version: null, kind: 'bank', store: curStore() || STORES[0], date: '', slot: 'dinner', amt: '', ref: '', customer: '', note: '', paid: bizToday(),
+  servers: [], runners: [], bars: [], bank: [{ staff: '', amt: '' }], ctx: null, ctxKey: '', ctxErr: null, touched: false, prev: null,
+  files: [], ai: null, aiBusy: false, aiErr: null, ed: {}, aiFilled: [], aiDiff: [], aiBankOut: null, aiUnmatched: [] }; }   // v229：kind（bank / done）、AI 读发票
 function otFromItem(x){ const P = x.people || [], ids = r => P.filter(p => p.role === r).map(p => p.staff_id);
   return { ...otBlank(), id: x.id, version: x.version, store: x.store, date: x.event_date, slot: x.slot, amt: money(x.amount_cents), ref: x.ref || '', customer: x.customer || '',
-    note: x.note || '', paid: x.paid_on || bizToday(), vol: !!x.voluntary, servers: ids('server'), runners: ids('runner'), bars: ids('bar'),
-    bank: (x.bank || []).length ? x.bank.map(b => ({ staff: b.staff_id, amt: money(b.cents) })) : [{ staff: '', amt: '' }], touched: true }; }
+    note: x.note || '', paid: x.paid_on || bizToday(), servers: ids('server'), runners: ids('runner'), bars: ids('bar'), kind: x.kind || 'bank',
+    bank: (x.bank || []).length ? x.bank.map(b => ({ staff: b.staff_id, amt: money(b.cents) })) : [{ staff: '', amt: '' }], touched: true,
+    files: (x.files || []).map(f => ({ path: f.path, name: f.name, mime: f.mime, bytes: f.bytes })), bankAuto: !(x.bank || []).length,   // 存过的银行行，AI 不换
+    ed: { store: 1, date: 1, slot: 1, amt: 1, ref: 1, customer: 1, paid: 1 } }; }   // v229：改的时候 AI 不改已经填的，只列出不一样的
 // 输入框里的值存回 state.otForm（重画以前都先存）
 function otKeep(){ const F = state.otForm; if (!F) return; const v = id => { const el = document.getElementById(id); return el ? el.value : null; };
   const set = (k, id) => { const x = v(id); if (x !== null) F[k] = x; };
   set('date', 'ot-date'); set('amt', 'ot-amt'); set('ref', 'ot-ref'); set('customer', 'ot-cust'); set('note', 'ot-note'); set('paid', 'ot-paid');
-  const vol = document.getElementById('ot-vol'); if (vol) F.vol = vol.checked;
   F.bank.forEach((b, i) => { const s = v('ot-bs-' + i), a = v('ot-ba-' + i); if (s !== null) b.staff = s; if (a !== null) b.amt = a; }); }
 function otName(id){ const S = ((state.otForm || {}).ctx || {}).staff || []; const s = S.find(x => x.id === id); return s ? s.name : staffName(id); }
 // 那一班的人（排班 + 那一班交的 Bon）
@@ -12659,6 +12682,7 @@ async function otCtxLoad(){
   catch(e){ if (state.otForm === F && F.ctxKey === key){ otKeep(); F.ctxErr = errText(e); otRedraw(); } return; }
   if (state.otForm !== F || F.ctxKey !== key) return;
   otKeep(); F.ctx = r; F.prev = null; if (!F.touched) otPreselect(F);   // 先存下等的时候填的字，再预选；人可能变了，分配要重新看
+  if (F.aiBankOut) otAiBank(F);   // v229：AI 从银行截图读到的「转给了谁」，人名单到了再对
   otRedraw();
 }
 function otRedraw(){ if (state.tab === 'week' && state.otForm) keepScroll(viewOtForm); }   // 调用的地方先 otKeep()，这里不再读输入框（不然会把刚改的人改回去）
@@ -12687,8 +12711,8 @@ function otBankHTML(F){
 function otData(F){
   const amt = parseEur(F.amt);
   const bank = F.bank.filter(b => b.staff || String(b.amt).trim()).map(b => ({ staff_id: b.staff, amount_cents: String(b.amt).trim() ? parseEur(b.amt) : (F.bank.length === 1 ? amt : NaN) }));
-  return { store: F.store, event_date: F.date, slot: F.slot, amount_cents: amt, ref: F.ref.trim(), customer: F.customer.trim(), note: F.note.trim(), paid_on: F.paid, voluntary: !!F.vol,
-    servers: F.servers, runners: F.runners, bars: F.bars, bank, version: F.version };
+  return { kind: F.kind, store: F.store, event_date: F.date, slot: F.slot, amount_cents: amt, ref: F.ref.trim(), customer: F.customer.trim(), note: F.note.trim(), paid_on: F.paid,
+    servers: F.servers, runners: F.runners, bars: F.bars, bank: F.kind === 'done' ? [] : bank, files: F.files.map(f => f.path), version: F.version };   // v229：不再要「自愿」勾；只做统计的没有银行
 }
 // 页面上先查一遍（数据库也会查），错的写在那一栏下面
 function otCheck(F, D){
@@ -12698,17 +12722,18 @@ function otCheck(F, D){
   if (!D.paid_on || D.paid_on > bizToday()) return ['ot-paid-f', t('err_OT_PAID_ON')];
   if (!D.servers.length) return ['ot-srv-f', t('err_OT_SERVER')];
   if (D.servers.some(id => D.runners.includes(id) || D.bars.includes(id))) return ['ot-srv-f', t('err_OT_ROLE_CLASH')];
+  if (D.kind === 'done') return null;   // v229：钱已经分好了，不用填银行
   if (!D.bank.length || D.bank.some(b => !b.staff_id)) return ['ot-bank-f', t('err_OT_BANK_SUM')];
   if (D.bank.some(b => !(b.amount_cents > 0))) return ['ot-bank-f', t('err_OT_BANK_AMOUNT')];
   if (new Set(D.bank.map(b => b.staff_id)).size !== D.bank.length) return ['ot-bank-f', t('err_OT_PERSON_TWICE')];
   if (D.bank.reduce((a, b) => a + b.amount_cents, 0) !== D.amount_cents) return ['ot-bank-f', t('err_OT_BANK_SUM')];
-  if (!D.voluntary) return ['ot-vol-f', t('err_OT_VOLUNTARY')];
   return null;
 }
 const OT_ERR_FIELD = { OT_DATE: 'ot-date-f', OT_AMOUNT: 'ot-amt-f', OT_REF: 'ot-ref-f', OT_DUP: 'ot-ref-f', OT_PAID_ON: 'ot-paid-f', OT_SERVER: 'ot-srv-f', OT_ROLE_CLASH: 'ot-srv-f',
-  OT_PERSON: 'ot-srv-f', OT_PERSON_TWICE: 'ot-srv-f', OT_BANK_SUM: 'ot-bank-f', OT_BANK_AMOUNT: 'ot-bank-f', OT_BANK_PERSON: 'ot-bank-f', OT_VOLUNTARY: 'ot-vol-f', OT_NO_RATE: 'ot-date-f', OT_TEXT_LONG: 'ot-note-f' };
+  OT_PERSON: 'ot-srv-f', OT_PERSON_TWICE: 'ot-srv-f', OT_BANK_SUM: 'ot-bank-f', OT_BANK_AMOUNT: 'ot-bank-f', OT_BANK_PERSON: 'ot-bank-f', OT_NO_RATE: 'ot-date-f', OT_TEXT_LONG: 'ot-note-f', OT_FILE_BAD: 'ot-files-f' };
 async function otSend(el, confirm){
   const F = state.otForm; if (!F || el.disabled) return; otKeep();
+  if (F.aiBusy) return toast(t('ot_ai_busy'), true);   // v229：AI 还在读发票
   const D = otData(F), bad = otCheck(F, D), box = $('#ot-box');
   fieldErrClear(box || document.body);
   if (bad) return fieldErr($('#' + bad[0]), bad[1]);
@@ -12720,7 +12745,8 @@ async function otSend(el, confirm){
     if (state.otForm !== F) return;
     if (!confirm){ el.disabled = false; otKeep(); if (JSON.stringify(otData(F)) !== snap) return;   // 等的时候又改了：这份分配作废
       F.prev = r; F.prevSnap = snap; keepScroll(viewOtForm); setTimeout(() => { const p = $('#ot-prev'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
-    state.otForm = null; state.week = r.book_week; toast(t('ot_saved', { w: isoWeek(r.book_week) })); render(); window.scrollTo(0, 0);
+    const ids = r.message_ids || []; ids.forEach(id => callPush('message', { message_id: id }));   // v229：提醒这笔里的人确认
+    state.otForm = null; state.week = r.book_week; toast(t(ids.length ? 'ot_saved_n' : 'ot_saved', { w: isoWeek(r.book_week), n: ids.length })); render(); window.scrollTo(0, 0);
   } catch(e){ el.disabled = false; const m = String(e && e.message || ''); F.prev = null; otPrevDrop();
     const f = OT_ERR_FIELD[m]; if (f && $('#' + f)) fieldErr($('#' + f), errText(e)); else fieldErr(box, errText(e)); }
 }
@@ -12732,20 +12758,122 @@ function otPrevHTML(F){
   const W = P.warnings || [], wtext = w => w.code === 'ls_tip' ? t('ot_ls', { x: (w.list || []).map(otLsRow).join('；') })
     : w.code === 'old' ? t('ot_w_old', { n: w.days }) : w.code === 'later_week' ? t('ot_w_later', { w: isoWeek(w.week) })
     : w.code === 'same_day' ? t('ot_w_same', { x: (w.list || []).map(o => o.ref + ' ' + eur(o.amount_cents)).join('、') })
-    : w.code === 'unpicked' ? t('ot_w_unpicked', { n: (w.names || []).join('、') }) : w.code === 'leaver' ? t('ot_w_leaver', { n: (w.names || []).join('、') }) : w.code;
+    : w.code === 'unpicked' ? t('ot_w_unpicked', { n: (w.names || []).join('、') }) : w.code === 'leaver' ? t('ot_w_leaver', { n: (w.names || []).join('、') })
+    : w.code === 'same_file' ? t('ot_w_same_file', { x: (w.list || []).map(o => `${o.ref} (${dm(o.date)} ${o.store})`).join('、') }) : w.code;   // v229
   const D = P.deltas || [];
   return `<div class="sheet" id="ot-prev" style="margin-top:14px;scroll-margin-top:80px">
     <div class="grp-t">${esc(t('ot_prev_t', { d: dayLabel(F.date), k: +R.kitchen, r: +R.runner, b: +R.bar }))}</div>
     <div class="sum num">${(P.shares || []).map(s => li(nm(s) + ' · ' + t('role_' + s.role), eur(s.cents))).join('')}${li(t('ot_amt'), eur(parseEur(F.amt)), 'big')}</div>
+    ${P.kind === 'done' ? `<div class="infobox" style="margin-top:10px">${esc(t('ot_prev_done', { w: isoWeek(P.book_week) }))}</div>` : `
     <div class="grp-t" style="margin-top:10px">${esc(t('ot_prev_bank'))}</div>
     <div class="sum num">${(P.bank || []).map(b => li(nm(b), eur(b.amount_cents))).join('')}</div>
     <div class="grp-t" style="margin-top:10px">${esc(t('ot_prev_delta', { w: isoWeek(P.book_week) }))}</div>
     ${D.length ? `<div class="sum num">${D.map(d => li(nm(d), (d.cents > 0 ? '+' : '−') + eur(Math.abs(d.cents)))
         + (d.cents < 0 ? `<div class="small muted" style="margin:-2px 0 6px">${esc(t('ot_prev_minus', { x: eur(-d.cents) }))}</div>` : '')).join('')}</div>`
-      : `<div class="small muted">${esc(t('ot_prev_none'))}</div>`}
+      : `<div class="small muted">${esc(t('ot_prev_none'))}</div>`}`}
+    <div class="small muted" style="margin-top:8px">${esc(t('ot_prev_notify'))}</div>
     ${W.map(w => `<div class="warnbox" style="margin-top:10px">${esc(wtext(w))}</div>`).join('')}
     <button class="btn" type="button" data-act="ot-save" style="margin-top:12px">${esc(t('ot_save'))}</button>
   </div>`;
+}
+// v229：AI 读发票（bon v23 ot_read）：老板拍发票 / 选 PDF（还可以加银行截图，最多 4 个）→ 存起来，AI 读出草稿 → 只填老板还没填的栏，
+// 不一样的列出来；提醒（小费带了增值税、服务费、没找到小费、多付了没写是小费……）不挡，老板核对后照旧「看分配 → 保存」。
+const OT_AI_KEYS = { store: 'store', date: 'ot_date', slot: 'ot_slot', amt: 'ot_amt', ref: 'ot_ref', customer: 'ot_cust_s', paid: 'ot_paid', bank: 'ot_bank_s' };
+function otAiOn(F, k){ return (F.aiFilled || []).includes(k) ? ' otai' : ''; }
+function otSize(b){ return b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function otAiHTML(F){
+  const A = F.ai, n = F.files.length;
+  const files = F.files.map((f, i) => `<div class="li"><span><button class="link" type="button" data-act="ot-file-open" data-path="${esc(f.path)}">📎 ${esc(f.name || t('ot_file'))}</button></span>
+      <span class="small muted num">${esc(otSize(f.bytes || 0))} <button class="link danger" type="button" data-act="ot-file-del" data-i="${i}" aria-label="${esc(t('del'))}"${F.aiBusy ? ' disabled' : ''}>✕</button></span></div>`).join('');
+  return `<div class="field" id="ot-files-f"><label>${esc(t('ot_ai_t'))}</label>
+    ${files ? `<div class="sum">${files}</div>` : `<div class="small muted" style="margin-bottom:4px">${esc(t('ot_ai_hint'))}</div>`}
+    ${n < 4 && !F.aiBusy ? `<label class="btn ghost" style="margin:6px 0;display:flex;align-items:center;justify-content:center">${esc(t(n ? 'ot_ai_more' : 'ot_ai_pick'))}<input type="file" accept="image/*,application/pdf" multiple hidden data-otfile></label>` : ''}
+    ${F.aiBusy ? `<div class="infobox" style="margin-top:6px">✨ ${esc(t('ot_ai_busy'))}</div>` : ''}
+    ${F.aiErr ? `<div class="errbox" style="margin-top:6px">${esc(F.aiErr)}</div>` : ''}
+    ${A && !F.aiBusy ? otAiResHTML(F, A) : ''}</div>`;
+}
+function otAiResHTML(F, A){
+  const li = (a, b) => b ? `<div class="li" style="gap:10px"><span class="muted">${esc(a)}</span><span style="text-align:right">${esc(b)}</span></div>` : '';
+  const de = state.lang === 'de', note = de ? (A.note_de || A.note_zh) : (A.note_zh || A.note_de);
+  const W = (A.warnings || []).filter(w => I18N.zh['ot_aiw_' + w]);
+  const filled = (F.aiFilled || []).map(k => t(OT_AI_KEYS[k] || k)).join('、');
+  return `<div class="sheet" style="margin-top:8px;padding:10px 12px">
+      <div class="grp-t">✨ ${esc(t('ot_ai_read'))}</div>
+      <div class="sum num">${li(t('ot_ref'), A.ref)}${li(t('ot_date'), A.event_date ? dayLabel(A.event_date) + (A.event_date_from === 'invoice_date' ? ' · ' + t('ot_ai_from_inv') : '') : '')}
+        ${li(t('store'), A.store ? A.store + (A.store_from ? ' · ' + A.store_from : '') : '')}${li(t('ot_slot'), A.slot ? t('slot_' + A.slot) + (A.time ? ' · ' + A.time : '') : '')}
+        ${li(t('ot_ai_total'), A.total_cents ? eur(A.total_cents) : '')}${li(t('ot_amt'), A.tip_cents ? eur(A.tip_cents) + ' · ' + t(A.tip_from === 'overpay' ? 'ot_ai_tip_over' : 'ot_ai_tip_inv') : '')}
+        ${li(t('ot_paid'), A.paid_on ? dayLabel(A.paid_on) : '')}${li(t('ot_cust_s'), A.customer)}
+        ${li(t('ot_ai_out'), (A.bank_out || []).map(b => `${b.name || '?'} ${eur(b.amount_cents)}`).join('、'))}</div>
+      ${filled ? `<div class="small" style="margin-top:6px">${esc(t('ot_ai_filled', { x: filled }))}</div>` : ''}
+      ${(F.aiDiff || []).map(d => `<div class="small negc" style="margin-top:4px">${esc(t('ot_ai_diff', { k: t(OT_AI_KEYS[d[0]] || d[0]), a: d[1], b: d[2] }))}</div>`).join('')}
+      ${(F.aiMatched || []).length ? `<div class="small" style="margin-top:4px">${esc(t('ot_ai_matched', { x: F.aiMatched.join('、') }))}</div>` : ''}
+      ${(F.aiUnmatched || []).length ? `<div class="warnbox" style="margin-top:6px">${esc(t('ot_aiw_name', { n: F.aiUnmatched.join('、') }))}</div>` : ''}
+      ${W.map(w => `<div class="warnbox" style="margin-top:6px">${esc(t('ot_aiw_' + w))}</div>`).join('')}
+      ${note ? `<div class="small muted" style="margin-top:6px">${esc(note)}</div>` : ''}
+    </div>`;
+}
+function otFileB64(f){ return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).slice(String(r.result).indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(f); }); }
+async function otAiFiles(list){
+  const F = state.otForm; if (!F || F.aiBusy || state.viewAs) return;
+  const files = [...(list || [])]; if (!files.length) return;
+  otKeep(); F.aiErr = null;
+  if (F.files.length + files.length > 4){ F.aiErr = t('err_OT_FILES_MANY'); return otRedraw(); }
+  const out = [];
+  try {
+    for (const f of files){
+      if (f.type === 'application/pdf'){ if (f.size > 8 * 1048576) throw new Error('OT_FILE_BIG'); out.push({ name: f.name, type: f.type, data: await otFileB64(f) }); }
+      else if (!f.type || /^image\//.test(f.type)){ let u; try { u = await compressImage(f, 1800, 0.85); } catch(e){ throw new Error('OT_FILE_TYPE'); }
+        out.push({ name: f.name, type: 'image/jpeg', data: u.slice(u.indexOf(',') + 1) }); }
+      else throw new Error('OT_FILE_TYPE');
+    }
+  } catch(e){ F.aiErr = errText(e); return otRedraw(); }
+  if (F.files.reduce((a, f) => a + (f.bytes || 0), 0) + out.reduce((a, f) => a + Math.floor(f.data.length * 3 / 4), 0) > 20 * 1048576){ F.aiErr = t('err_OT_FILES_BIG'); return otRedraw(); }
+  F.prev = null; F.aiBusy = true; otRedraw();   // 读的时候不能看分配、保存（新文件还没算进去）
+  let r;
+  try { r = await callFn({ action: 'ot_read', files: out, paths: F.files.map(f => ({ path: f.path, name: f.name })) }); }
+  catch(e){ if (state.otForm === F){ otKeep(); F.aiBusy = false; F.aiErr = errText(e); otRedraw(); } return; }
+  if (state.otForm !== F) return;
+  otKeep(); F.aiBusy = false;
+  F.files = (r.files || []).map(f => ({ path: f.path, name: f.name, mime: f.mime, bytes: f.bytes }));
+  if (r.ai) otAiApply(F, r.ai); else F.aiErr = t('err_OT_AI_FAILED');
+  F.prev = null; otRedraw();
+}
+// 只填老板还没填过的栏；老板填过、和 AI 读的不一样的列出来（不改）
+function otAiApply(F, A){
+  const ed = F.ed || {}, filled = [], diff = [], lo = addDays(bizToday(), -365), hi = bizToday();
+  const put = (k, v, show) => { if (v == null || v === '') return; const cur = String(F[k] == null ? '' : F[k]);
+    if (cur === String(v) || (k === 'amt' && parseEur(cur) === parseEur(String(v)))) return;
+    if (!ed[k]) { F[k] = v; filled.push(k); } else diff.push([k, show(v), cur ? show(cur) : '—']); };
+  if (A.store && STORES.includes(A.store)) put('store', A.store, v => v);
+  if (A.event_date && A.event_date >= lo && A.event_date <= hi) put('date', A.event_date, v => dayLabel(v));
+  if (A.slot) put('slot', A.slot, v => t('slot_' + v));
+  if (A.tip_cents > 0 && A.tip_cents <= 500000) put('amt', money(A.tip_cents), v => v + ' €');
+  if (A.ref) put('ref', String(A.ref).slice(0, 80), v => v);
+  if (A.customer) put('customer', String(A.customer).slice(0, 120), v => v);
+  if (A.paid_on && A.paid_on <= hi && (!F.date || A.paid_on >= F.date)) put('paid', A.paid_on, v => dayLabel(v));
+  F.ai = A; F.aiFilled = [...new Set([...(F.aiFilled || []), ...filled])]; F.aiDiff = diff;
+  F.aiBankOut = (A.bank_out || []).length ? A.bank_out : null; F.aiUnmatched = [];
+  if (F.aiBankOut && F.ctx && F.ctxKey === F.store + '|' + F.date + '|' + F.slot) otAiBank(F);
+}
+// 银行截图上公司转给了谁：名字对上一个员工（名字的每个词都在截图的名字里）才填；老板自己动过银行那一行就不动
+function otAiBank(F){
+  const S = (F.ctx || {}).staff || [], rows = [], miss = [], seen = new Set(); F.aiMatched = [];
+  const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim().split(' ').filter(Boolean);
+  for (const b of F.aiBankOut || []){
+    const key = [b.name, b.amount_cents, b.date].join('|'); if (seen.has(key)) continue; seen.add(key);   // 同一笔出现在两份文件里
+    const bt = norm(b.name), hits = S.filter(s => { const st = norm(s.name); return st.length && st.every(w => bt.includes(w)); });
+    if (hits.length !== 1){ miss.push(b.name || '?'); continue; }
+    const r0 = rows.find(r => r.staff === hits[0].id);   // 同一个人转了几笔：加起来
+    if (r0) r0.c += b.amount_cents; else { rows.push({ staff: hits[0].id, c: b.amount_cents }); F.aiMatched.push(`${b.name || '?'} → ${hits[0].name}`); }
+  }
+  F.aiUnmatched = miss; F.aiBankOut = null;
+  if (F.kind === 'bank' && F.bankAuto !== false && rows.length){ F.bank = rows.map(r => ({ staff: r.staff, amt: money(r.c) })); F.bankAuto = false; F.aiFilled = [...new Set([...(F.aiFilled || []), 'bank'])]; }
+  else F.aiMatched = [];
+}
+async function otFileOpen(path){
+  const w = window.open('about:blank', '_blank');   // 先开窗口（手机浏览器只让点按钮的那一下开新窗口），拿到链接再跳过去
+  try { const r = await callFn({ action: 'ot_file', path }); if (w) w.location.href = r.url; else window.location.assign(r.url); }
+  catch(e){ if (w) w.close(); toast(errText(e), true); }
 }
 function otLsRow(x){ return t('ot_ls_row', { t: x.at ? String(x.at).slice(11, 16) : '', a: eur(x.total_cents), b: eur(x.tip_cents), n: x.staff || '' }); }
 function viewOtForm(){
@@ -12761,26 +12889,27 @@ function viewOtForm(){
        <div class="field" id="ot-srv-f"><label>${esc(t('ot_servers'))}</label>${otChipsHTML(F, 'servers')}</div>
        <div class="field"><label>${esc(t('ot_runners'))}</label>${otChipsHTML(F, 'runners')}</div>
        <div class="field"><label>${esc(t('ot_bars'))}</label>${otChipsHTML(F, 'bars')}</div>
-       <div class="field" id="ot-bank-f"><label>${esc(t('ot_bank_t'))}</label>${otBankHTML(F)}</div>`;
+       ${F.kind === 'done' ? '' : `<div class="field${otAiOn(F, 'bank')}" id="ot-bank-f"><label>${esc(t('ot_bank_t'))}</label>${otBankHTML(F)}</div>`}`;
   $('#main').innerHTML = `<button class="link" type="button" data-act="ot-cancel" style="margin:2px 0 10px">‹ ${esc(t('cancel'))}</button>
     <h2 style="margin-top:0">${esc(t(F.id ? 'ot_form_edit' : 'ot_form_t'))}</h2>
     <div class="small muted" style="margin:-4px 0 12px">${esc(t('ot_form_hint'))}</div>
     <div class="sheet" id="ot-box">
-      <div class="field"><label>${esc(t('store'))}</label>${seg('store', STORES, s => s)}</div>
+      ${otAiHTML(F)}
+      <div class="field"><label>${esc(t('ot_kind'))}</label>${seg('kind', ['bank', 'done'], v => t('ot_kind_' + v))}<div class="small muted" style="margin-top:4px">${esc(t('ot_kind_hint_' + F.kind))}</div></div>
+      <div class="field${otAiOn(F, 'store')}"><label>${esc(t('store'))}</label>${seg('store', STORES, s => s)}</div>
       <div class="row">
-        <div class="field" id="ot-date-f"><label for="ot-date">${esc(t('ot_date'))}</label><input class="input" type="date" id="ot-date" value="${esc(F.date)}" max="${bizToday()}" min="${addDays(bizToday(), -365)}"></div>
-        <div class="field"><label>${esc(t('ot_slot'))}</label>${seg('slot', ['lunch', 'dinner'], v => t('slot_' + v))}</div>
+        <div class="field${otAiOn(F, 'date')}" id="ot-date-f"><label for="ot-date">${esc(t('ot_date'))}</label><input class="input" type="date" id="ot-date" value="${esc(F.date)}" max="${bizToday()}" min="${addDays(bizToday(), -365)}"></div>
+        <div class="field${otAiOn(F, 'slot')}"><label>${esc(t('ot_slot'))}</label>${seg('slot', ['lunch', 'dinner'], v => t('slot_' + v))}</div>
       </div>
       <div class="row">
-        <div class="field" id="ot-amt-f"><label for="ot-amt">${esc(t('ot_amt'))}</label><div class="money"><input class="input num" id="ot-amt" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(F.amt)}"></div></div>
-        <div class="field" id="ot-paid-f"><label for="ot-paid">${esc(t('ot_paid'))}</label><input class="input" type="date" id="ot-paid" value="${esc(F.paid)}" max="${bizToday()}"></div>
+        <div class="field${otAiOn(F, 'amt')}" id="ot-amt-f"><label for="ot-amt">${esc(t('ot_amt'))}</label><div class="money"><input class="input num" id="ot-amt" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(F.amt)}"></div></div>
+        <div class="field${otAiOn(F, 'paid')}" id="ot-paid-f"><label for="ot-paid">${esc(t('ot_paid'))}</label><input class="input" type="date" id="ot-paid" value="${esc(F.paid)}" max="${bizToday()}"></div>
       </div>
-      <div class="field" id="ot-ref-f"><label for="ot-ref">${esc(t('ot_ref'))}</label><input class="input" id="ot-ref" maxlength="80" autocomplete="off" value="${esc(F.ref)}"></div>
-      <div class="field"><label for="ot-cust">${esc(t('ot_cust'))}</label><input class="input" id="ot-cust" maxlength="120" autocomplete="off" value="${esc(F.customer)}"></div>
+      <div class="field${otAiOn(F, 'ref')}" id="ot-ref-f"><label for="ot-ref">${esc(t('ot_ref'))}</label><input class="input" id="ot-ref" maxlength="80" autocomplete="off" value="${esc(F.ref)}"></div>
+      <div class="field${otAiOn(F, 'customer')}"><label for="ot-cust">${esc(t('ot_cust'))}</label><input class="input" id="ot-cust" maxlength="120" autocomplete="off" value="${esc(F.customer)}"></div>
       ${ppl}
       <div class="field" id="ot-note-f"><label for="ot-note">${esc(t('ot_note'))}</label><input class="input" id="ot-note" maxlength="500" autocomplete="off" value="${esc(F.note)}"></div>
-      <div class="field" id="ot-vol-f"><label class="check" style="align-items:flex-start"><input type="checkbox" id="ot-vol" ${F.vol ? 'checked' : ''}><span>${esc(t('ot_vol'))}</span></label></div>
-      <button class="btn${F.prev ? ' ghost' : ''}" type="button" data-act="ot-preview" ${C || !F.date ? '' : 'disabled'}>${esc(t(F.prev ? 'ot_preview_again' : 'ot_preview'))}</button>
+      <button class="btn${F.prev ? ' ghost' : ''}" type="button" data-act="ot-preview" ${(C || !F.date) && !F.aiBusy ? '' : 'disabled'}>${esc(t(F.prev ? 'ot_preview_again' : 'ot_preview'))}</button>
     </div>
     ${otPrevHTML(F)}`;
 }
@@ -12788,15 +12917,22 @@ function viewOtForm(){
 function otCardHTML(x){
   const can = state.me.is_admin && !state.viewAs && !x.locked && !x.voided;
   const ppl = (x.people || []).map(p => `${p.name} (${t('role_' + p.role)}) ${eur(p.cents)}`).join(' · ');
-  const bank = (x.bank || []).map(b => `${b.name} ${eur(b.cents)}`).join(' · ');
+  const bank = (x.bank || []).map(b => `${b.name} ${eur(b.cents)}`).join(' · '), done = x.kind === 'done';
   const del = (x.deltas || []).map(d => `${d.name} ${d.cents > 0 ? '+' : '−'}${eur(Math.abs(d.cents))}`).join(' · ');
+  // v229：谁确认了（✓）、谁有疑问（❓）、谁还没看（不含厨房账号、已离职的）
+  const C = new Set((x.confirms || []).map(c => c.staff_id)), Q = new Set((x.asks || []).map(c => c.staff_id)), seen = new Set();
+  const who = [...(x.people || []), ...(x.bank || [])].filter(p => !p.is_kitchen && p.active !== false && !seen.has(p.staff_id) && seen.add(p.staff_id));
+  const conf = who.map(p => `${p.name} ${Q.has(p.staff_id) ? '❓' : C.has(p.staff_id) ? '✓' : t('ot_conf_wait')}`).join(' · ');
+  const files = (x.files || []).map(f => `<button class="link" type="button" data-act="ot-file-open" data-path="${esc(f.path)}">📎 ${esc(f.name || t('ot_file'))}</button>`).join(' ');
   return `<div class="item"${x.voided ? ' style="opacity:.6"' : ''}>
-    <div class="top"><div><strong>${esc(dayLabel(x.event_date))}</strong> <span class="muted">${esc(t('slot_' + x.slot))}</span>${storeTag(x.store)}${x.voided ? `<span class="tag off">${esc(t('ot_voided'))}</span>` : ''}${x.open_disputes ? `<span class="tag bad">${esc(t('ot_q_open', { n: x.open_disputes }))}</span>` : ''}</div>
+    <div class="top"><div><strong>${esc(dayLabel(x.event_date))}</strong> <span class="muted">${esc(t('slot_' + x.slot))}</span>${storeTag(x.store)}${done ? `<span class="tag">${esc(t('ot_done_tag'))}</span>` : ''}${x.voided ? `<span class="tag off">${esc(t('ot_voided'))}</span>` : ''}${x.open_disputes ? `<span class="tag bad">${esc(t('ot_q_open', { n: x.open_disputes }))}</span>` : ''}</div>
       <div class="amt num">${eur(x.amount_cents)}</div></div>
     <div class="meta">${esc([x.ref, x.customer, x.paid_on ? t('ot_paid_on_s', { d: dm(x.paid_on) }) : ''].filter(Boolean).join(' · '))}</div>
     <div class="meta">${esc(t('ot_split_s'))}: ${esc(ppl)}</div>
-    <div class="meta">${esc(t('ot_bank_s'))}: ${esc(bank)}</div>
+    ${done ? `<div class="meta">${esc(t('ot_done_s'))}</div>` : `<div class="meta">${esc(t('ot_bank_s'))}: ${esc(bank)}</div>`}
     ${del && !x.voided ? `<div class="meta">${esc(t('ot_delta_s'))}: <span class="num">${esc(del)}</span></div>` : ''}
+    ${who.length && !x.voided ? `<div class="meta">${esc(t('ot_conf_s'))}: ${esc(conf)}</div>` : ''}
+    ${files ? `<div class="meta">${files}</div>` : ''}
     ${x.note ? `<div class="meta">${esc(x.note)}</div>` : ''}
     <div class="meta small muted">${x.voided ? esc(t('ot_void_by', { n: x.voided_by || '?', t: fmtDateTime(x.voided_at), r: x.void_reason || '' }))
       : esc(t('ot_by', { n: x.created_by || '?', t: fmtDateTime(x.created_at) })) + (x.updated_at ? ' · ' + esc(t('ot_upd', { n: x.updated_by || '?', t: fmtDateTime(x.updated_at) })) : '')}</div>
@@ -12814,16 +12950,19 @@ function otWeekHTML(list, locked){
 function otMineHTML(list, locked){
   if (!(list || []).length) return '';
   return `<h3>${esc(t('ot_title'))}</h3><div class="list">${list.map(x => {
-    const roles = (x.my_roles || []).map(r => t('role_' + r)).join(' + '), d = (x.my_share || 0) - (x.my_bank || 0);
-    const bankLine = x.my_bank ? t(d < 0 ? 'ot_mine_bank_minus' : d > 0 ? 'ot_mine_bank' : 'ot_mine_bank_eq', { b: eur(x.my_bank), d: eur(Math.abs(d)) })
+    const roles = (x.my_roles || []).map(r => t('role_' + r)).join(' + '), d = (x.my_share || 0) - (x.my_bank || 0), done = x.kind === 'done';
+    const bankLine = done ? t('ot_mine_done')   // v229：钱已经分好了，只做统计
+      : x.my_bank ? t(d < 0 ? 'ot_mine_bank_minus' : d > 0 ? 'ot_mine_bank' : 'ot_mine_bank_eq', { b: eur(x.my_bank), d: eur(Math.abs(d)) })
       : (x.bank || []).length ? t('ot_mine_bank_other', { n: x.bank.map(b => b.name).join('、') }) : '';
-    return `<div class="item"><div class="top"><div><strong>${esc(dayLabel(x.event_date))}</strong> <span class="muted">${esc(t('slot_' + x.slot))}</span>${storeTag(x.store)}<span class="tag">${esc(t('ot_tag'))}</span></div>
-      <div class="amt num pos">+${eur(x.my_share || 0)}</div></div>
+    return `<div class="item"><div class="top"><div><strong>${esc(dayLabel(x.event_date))}</strong> <span class="muted">${esc(t('slot_' + x.slot))}</span>${storeTag(x.store)}<span class="tag">${esc(t(done ? 'ot_done_tag' : 'ot_tag'))}</span></div>
+      <div class="amt num${done ? '' : ' pos'}">${done ? '' : '+'}${eur(x.my_share || 0)}</div></div>
       <div class="meta">${esc((roles ? roles + ' · ' : '') + t('ot_mine_total', { x: eur(x.amount_cents) }))}</div>
       ${bankLine ? `<div class="meta">${esc(bankLine)}</div>` : ''}
       <details class="fold"><summary class="small">${esc(t('ot_mine_split'))}</summary><div class="inner small">${esc((x.people || []).map(p => `${p.name} (${t('role_' + p.role)}) ${eur(p.cents)}`).join(' · '))}</div></details>
       ${x.my_dispute ? `<div class="meta"><span class="tag pend">${esc(t('ot_q_sent'))}</span></div>`
-        : !locked && !state.viewAs ? `<div class="acts"><button class="link" type="button" data-act="ot-dispute" data-id="${x.id}">${esc(t('question'))}</button></div>` : ''}
+        : x.my_confirmed ? `<div class="meta"><span class="tag ok">${esc(t('ot_ok_done'))}</span></div>` : ''}
+      ${!x.my_dispute && !x.my_confirmed && !state.viewAs ? `<div class="small muted" style="margin-top:6px">${esc(t(locked ? 'ot_ok_ask_locked' : 'ot_ok_ask'))}</div>` : ''}
+      ${!x.my_dispute && !state.viewAs && (!x.my_confirmed || !locked) ? `<div class="acts">${!x.my_confirmed ? `<button class="link" type="button" data-act="ot-confirm" data-id="${x.id}" data-v="${x.version}">${esc(t('ot_ok'))}</button>` : ''}${!locked ? `<button class="link" type="button" data-act="ot-dispute" data-id="${x.id}">${esc(t('question'))}</button>` : ''}</div>` : ''}
     </div>`; }).join('')}</div>`;
 }
 function otToggle(F, k, id){ const L = F[k], i = L.indexOf(id);
@@ -15297,7 +15436,7 @@ function openPinDialog(){
 }
 
 // v206：查看模式下点了只会被数据库挡住的动作（今天 / 录入 / 账本 / 周结 / 签收）；页面上大多已经不显示，这里兜底
-const VIEW_BLOCK = new Set(['ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
+const VIEW_BLOCK = new Set(['ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send']);
 // v206（网页 2/4）：核对、排班、物品的写入动作（plan-5 / inv-3）；页面上查看模式已经不显示这些按钮，这里兜底
 ['rep-save', 'rep-void', 'rep-new', 'rep-fix', 'rpp-start', 'recon-note', 'recon-complete', 'hrep-email-rep', 'hrep-start',
@@ -16817,7 +16956,14 @@ document.addEventListener('click', async ev => {
     case 'week-next': if (addDays(state.week, 7) <= bizToday()) { state.weekNav = true; state.week = addDays(state.week, 7); render(); } break;
     case 'ot-new': if (state.me.is_admin && !state.viewAs){ state.otForm = otBlank(); render(); window.scrollTo(0, 0); } break;   // v227：店外小费
     case 'ot-cancel': state.otForm = null; render(); break;
-    case 'ot-store': case 'ot-slot': { const F = state.otForm; if (!F) break; otKeep(); F[act === 'ot-store' ? 'store' : 'slot'] = el.dataset.v; F.prev = null; otRedraw(); break; }
+    case 'ot-store': case 'ot-slot': { const F = state.otForm; if (!F) break; otKeep(); const k = act === 'ot-store' ? 'store' : 'slot'; F[k] = el.dataset.v; F.ed[k] = 1; F.aiFilled = F.aiFilled.filter(x => x !== k); F.prev = null; otRedraw(); break; }
+    case 'ot-kind': { const F = state.otForm; if (!F) break; otKeep(); F.kind = el.dataset.v === 'done' ? 'done' : 'bank'; F.prev = null; otRedraw(); break; }   // v229
+    case 'ot-file-del': { const F = state.otForm; if (!F || F.aiBusy) break; otKeep(); F.files.splice(+el.dataset.i, 1); if (!F.files.length){ F.ai = null; F.aiDiff = []; F.aiUnmatched = []; } F.prev = null; otRedraw(); break; }
+    case 'ot-file-open': otFileOpen(el.dataset.path); break;
+    case 'ot-confirm': { el.disabled = true;   // v229：员工点「没问题」
+      try { await rpc('confirm_outside_tip', { ...tok(), p_id: el.dataset.id, p_version: +el.dataset.v }); toast(t('ot_ok_sent')); soft(loadTasks(), null); if (state.tab === 'ledger') keepScroll(viewLedger); }
+      catch(e){ el.disabled = false; toast(errText(e), true); if (String(e && e.message) === 'OT_STALE' && state.tab === 'ledger') keepScroll(viewLedger); }
+      break; }
     case 'ot-chip': { const F = state.otForm; if (!F) break; otKeep(); otToggle(F, el.dataset.k, el.dataset.id); otRedraw(); break; }
     case 'ot-bank-add': { const F = state.otForm; if (!F) break; otKeep(); F.bank.push({ staff: '', amt: '' }); F.prev = null; otRedraw(); break; }
     case 'ot-bank-del': { const F = state.otForm; if (!F) break; otKeep(); F.bank.splice(+el.dataset.i, 1); if (!F.bank.length) F.bank.push({ staff: '', amt: '' }); F.prev = null; otRedraw(); break; }
@@ -16827,7 +16973,7 @@ document.addEventListener('click', async ev => {
     case 'ot-edit': { const x = (state.otList || []).find(o => o.id === el.dataset.id); if (!x || !state.me.is_admin || state.viewAs) break; state.otForm = otFromItem(x); render(); window.scrollTo(0, 0); break; }
     case 'ot-void': { const id = el.dataset.id, v = +el.dataset.v;
       rsOpen({ title: t('ot_void_t'), hint: t('ot_void_hint'), btn: t('ot_void_btn'), need: true, danger: true,
-        send: async c => { await rpc('admin_outside_void', { ...tok(), p_id: id, p_version: v, p_reason: c }); toast(t('ot_voided_ok')); if (state.tab === 'week') keepScroll(viewWeek); } });
+        send: async c => { const r = await rpc('admin_outside_void', { ...tok(), p_id: id, p_version: v, p_reason: c }); ((r && r.message_ids) || []).forEach(m => callPush('message', { message_id: m })); toast(t('ot_voided_ok')); if (state.tab === 'week') keepScroll(viewWeek); } });
       break; }
     case 'ot-dispute': { const id = el.dataset.id;
       rsOpen({ title: t('question'), hint: t('ot_q_hint'), btn: t('rs_send_q'), need: true,
@@ -18217,10 +18363,13 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 document.addEventListener('input', ev => {   // v227：店外小费表单：改了就要重新看分配（先拿掉下面的分配）；银行合计跟着变
   const F = state.otForm, id = (ev.target && ev.target.id) || ''; if (!F || !id.startsWith('ot-')) return;
   otKeep(); const sm = $('#ot-bank-sum'); if (sm) sm.textContent = otBankSumText(F);
-  if (/^ot-b[sa]-/.test(id)) F.bankAuto = false;   // 老板自己改了银行那一行
+  if (/^ot-b[sa]-/.test(id)){ F.bankAuto = false; F.aiFilled = F.aiFilled.filter(x => x !== 'bank'); }   // 老板自己改了银行那一行
+  const ek = { 'ot-date': 'date', 'ot-amt': 'amt', 'ot-ref': 'ref', 'ot-cust': 'customer', 'ot-paid': 'paid' }[id];   // v229：老板自己填过的栏，AI 不再改
+  if (ek){ F.ed[ek] = 1; F.aiFilled = F.aiFilled.filter(x => x !== ek); const fe = ev.target.closest('.field'); if (fe) fe.classList.remove('otai'); }
   F.prev = null; otPrevDrop();
 });
 document.addEventListener('change', async ev => {
+  if (state.otForm && ev.target.dataset && ev.target.dataset.otfile !== undefined){ const fl = [...(ev.target.files || [])]; ev.target.value = ''; otAiFiles(fl); return; }   // v229：AI 读发票
   if (state.otForm && ev.target.id && (ev.target.id === 'ot-date' || ev.target.id.startsWith('ot-add-'))){   // v227：店外小费：换了日子重新读那一班；从「其他人」加一个
     const F = state.otForm, k = ev.target.id.slice(7), v = ev.target.value; otKeep(); F.prev = null;
     if (ev.target.id !== 'ot-date' && v && OT_ROLES.includes(k) && !F[k].includes(v)) otToggle(F, k, v);
