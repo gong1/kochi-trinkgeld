@@ -754,7 +754,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v229';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v230';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2567,6 +2567,8 @@ Object.assign(I18N.de, {
 Object.assign(I18N.zh, {"lf_more": "🧳 捡到东西（失物）", "admin_lost": "失物", "act_mod_lost": "失物", "act_lost_create": "失物：登记", "act_lost_update": "失物：修改", "act_lost_return": "失物：已领走", "act_lost_dispose": "失物：处理掉", "act_lost_undo": "失物：撤销", "act_lost_place_set": "失物：存放位置", "lf_title": "失物招领", "lf_new": "登记捡到的东西", "lf_again": "再登记一件", "lf_store_n": "{s}（{n}）", "lf_st_kept": "还在", "lf_st_returned": "已领走", "lf_st_disposed": "已处理", "lf_tab_kept": "还在的失物", "lf_tab_old": "超过 30 天", "lf_tab_done": "已领走 / 已处理", "lf_q_ph": "搜：颜色、牌子、桌号、备注……", "lf_empty": "这家店现在没有失物。", "lf_empty_q": "没找到「{q}」。换个说法试试（例如只写颜色或种类）。", "lf_load_fail": "失物列表没打开。", "lf_place_is": "放在：{p}", "lf_place_none": "老板还没定失物放在哪里。", "lf_place_edit": "改存放位置", "lf_place_zh": "存放位置（中文）", "lf_place_de": "存放位置（德文）", "lf_place_saved": "存放位置已保存", "lf_photo": "拍照 / 选照片（必填）", "lf_photo_again": "重拍", "lf_uploading": "正在上传照片……", "lf_wait_up": "照片还在上传，请等几秒再保存。", "lf_ai_busy": "✨ AI 正在看照片，帮你写是什么东西……", "lf_ai_done": "✨ AI 填好了，请看一眼，不对就改。", "lf_ai_fail": "AI 没认出来，请自己写是什么东西。", "lf_desc_zh": "是什么东西（中文）", "lf_desc_de": "是什么东西（德文）", "lf_desc_hint": "写一种语言就行：颜色、牌子、种类，例如「黑色 Samsung 手机」。", "lf_table_lbl": "桌号（知道的话）", "lf_table": "桌 {t}", "lf_resv": "📷 预订信息的照片（可选）", "lf_resv_hint": "有预订的话，拍一下预订页面（名字、电话、时间），客人来问时好对上。", "lf_resv_view": "预订信息的照片", "lf_note": "备注（可选：在哪里捡到的；客人名字、电话不要写这里）", "lf_ai_check": "✨ AI 填好了，但它不太确定，请仔细看一眼再保存。", "lf_auto": "时间、门店和你的名字自动记下。", "lf_save": "保存", "lf_cancel_q": "照片已经拍了，还没保存。确定不登记了？", "lf_saved": "已登记 ✓", "lf_put_to": "请马上放到：{p}", "lf_put_none": "老板还没定放哪里：请交给当班负责人保管。", "lf_back": "← 失物列表", "lf_by": "{n} 登记", "lf_age": "{d} 天", "lf_ret": "已领走", "lf_ret_to_lbl": "谁领走的（名字或电话）", "lf_ret_note": "备注（可选）", "lf_ret_hint": "先请客人说出东西的样子（颜色、牌子、里面有什么），对上了再给。", "lf_ret_ok": "已记下：已领走", "lf_ret_line": "已领走 · {t} · 经手：{n}", "lf_ret_to": "领走的人：{x}", "lf_edit": "修改", "lf_edit_ok": "已保存", "lf_disp": "处理掉（老板）", "lf_disp_donated": "捐掉", "lf_disp_fundbuero": "交给失物招领处（Fundbüro）", "lf_disp_thrown": "扔掉", "lf_disp_other": "其他", "lf_disp_reason": "原因", "lf_disp_q": "确定把这件东西标成「已处理」？以后还能撤销。", "lf_disp_ok": "已记下：已处理", "lf_disp_line": "已处理（{h}）· {t} · {n}", "lf_undo": "撤销（放回「还在」）", "lf_undo_q": "为什么撤销？（例如「点错了，东西还在」）", "lf_undo_ok": "已放回「还在的失物」", "tr_lf": "失物 {n} 件超过 30 天还没人领", "inv_a_code_bad": "代码要 3 个字母或数字，第一个是字母，例如 TKR。", "inv_a_code_taken": "{s} 已经有代码 {c} 的房间了（停用的也算）。请换一个代码。", "inv_a_bad_other": "门店或归属没选对。请点上面的门店和「归属」再保存；还不行请截图发给老板。"});
 Object.assign(I18N.de, {"lf_more": "🧳 Fundsachen", "admin_lost": "Fundsachen", "act_mod_lost": "Fundsachen", "act_lost_create": "Fundsache eingetragen", "act_lost_update": "Fundsache geändert", "act_lost_return": "Fundsache abgeholt", "act_lost_dispose": "Fundsache entsorgt", "act_lost_undo": "Fundsache rückgängig", "act_lost_place_set": "Fundsachen: Ort", "lf_title": "Fundsachen", "lf_new": "Fundsache eintragen", "lf_again": "Noch eine eintragen", "lf_store_n": "{s} ({n})", "lf_st_kept": "noch da", "lf_st_returned": "abgeholt", "lf_st_disposed": "entsorgt", "lf_tab_kept": "Noch da", "lf_tab_old": "Über 30 Tage", "lf_tab_done": "Abgeholt / entsorgt", "lf_q_ph": "Suchen: Farbe, Marke, Tisch, Notiz …", "lf_empty": "In dieser Filiale ist gerade nichts abgegeben.", "lf_empty_q": "Nichts zu „{q}“ gefunden. Anders suchen (z. B. nur Farbe oder Art).", "lf_load_fail": "Fundsachen konnten nicht geladen werden.", "lf_place_is": "Aufbewahrt: {p}", "lf_place_none": "Der Chef hat noch keinen Aufbewahrungsort festgelegt.", "lf_place_edit": "Ort ändern", "lf_place_zh": "Ort (Chinesisch)", "lf_place_de": "Ort (Deutsch)", "lf_place_saved": "Ort gespeichert", "lf_photo": "Foto aufnehmen / wählen (Pflicht)", "lf_photo_again": "Neues Foto", "lf_uploading": "Foto wird hochgeladen …", "lf_wait_up": "Foto wird noch hochgeladen – bitte kurz warten.", "lf_ai_busy": "✨ KI schaut aufs Foto und beschreibt den Gegenstand …", "lf_ai_done": "✨ Von der KI ausgefüllt – bitte prüfen und ggf. ändern.", "lf_ai_fail": "Die KI hat es nicht erkannt – bitte selbst beschreiben.", "lf_desc_zh": "Was ist es? (Chinesisch)", "lf_desc_de": "Was ist es? (Deutsch)", "lf_desc_hint": "Eine Sprache reicht: Farbe, Marke, Art, z. B. „schwarzes Samsung-Handy“.", "lf_table_lbl": "Tisch (falls bekannt)", "lf_table": "Tisch {t}", "lf_resv": "📷 Foto der Reservierung (optional)", "lf_resv_hint": "Bei Reservierung: Reservierungsbildschirm fotografieren (Name, Telefon, Uhrzeit) – so lässt sich der Gast später zuordnen.", "lf_resv_view": "Foto der Reservierung", "lf_note": "Notiz (optional: wo gefunden; keine Gastnamen oder Telefonnummern hier)", "lf_ai_check": "✨ Von der KI ausgefüllt, aber sie ist unsicher – bitte genau prüfen.", "lf_auto": "Uhrzeit, Filiale und dein Name werden automatisch gespeichert.", "lf_save": "Speichern", "lf_cancel_q": "Foto ist schon gemacht, aber noch nicht gespeichert. Wirklich abbrechen?", "lf_saved": "Eingetragen ✓", "lf_put_to": "Bitte sofort hierhin legen: {p}", "lf_put_none": "Noch kein Ort festgelegt: bitte der Schichtleitung geben.", "lf_back": "← Fundsachen", "lf_by": "eingetragen von {n}", "lf_age": "{d} Tage", "lf_ret": "Abgeholt", "lf_ret_to_lbl": "Wer hat es abgeholt? (Name oder Telefon)", "lf_ret_note": "Notiz (optional)", "lf_ret_hint": "Erst beschreiben lassen (Farbe, Marke, Inhalt) – nur bei Übereinstimmung herausgeben.", "lf_ret_ok": "Gespeichert: abgeholt", "lf_ret_line": "Abgeholt · {t} · durch {n}", "lf_ret_to": "Abgeholt von: {x}", "lf_edit": "Bearbeiten", "lf_edit_ok": "Gespeichert", "lf_disp": "Entsorgen (Chef)", "lf_disp_donated": "Gespendet", "lf_disp_fundbuero": "Ans Fundbüro gegeben", "lf_disp_thrown": "Weggeworfen", "lf_disp_other": "Sonstiges", "lf_disp_reason": "Grund", "lf_disp_q": "Diesen Gegenstand als „entsorgt“ markieren? Lässt sich rückgängig machen.", "lf_disp_ok": "Gespeichert: entsorgt", "lf_disp_line": "Entsorgt ({h}) · {t} · {n}", "lf_undo": "Rückgängig (wieder „noch da“)", "lf_undo_q": "Warum rückgängig? (z. B. „falsch getippt, liegt noch da“)", "lf_undo_ok": "Wieder als „noch da“ markiert", "tr_lf": "{n} Fundsachen seit über 30 Tagen nicht abgeholt", "inv_a_code_bad": "Das Kürzel muss genau 3 Buchstaben oder Ziffern haben, das erste ein Buchstabe, z. B. TKR.", "inv_a_code_taken": "In {s} gibt es schon einen Raum mit dem Kürzel {c} (auch deaktivierte zählen). Bitte ein anderes Kürzel wählen.", "inv_a_bad_other": "Filiale oder Zuständigkeit ungültig. Bitte oben Filiale und „Zuständig“ antippen und erneut speichern; sonst Screenshot an den Chef."});
 
+Object.assign(I18N.zh, { gs_unlink:"取消配对", gs_unlink_q:"取消这张照片和这张单的配对？之后系统重新自动配。", gs_unlinked:"取消配对了", gs_title:"🎟 今天收的 Gutschein", gs_title_d:"🎟 收的 Gutschein · {d}", gs_hint:"客人用了 Gutschein 就拍：满减券一张券拍一张；赠品券同一桌的几张可以一起拍，填张数。不挡交 Bon，但收了券一定要拍。100 € 纸券拍完和今天的报告一起放进信封。", gs_load_fail:"Gutschein 读不出来：", gs_add:"📷 ＋ 拍一张 Gutschein", gs_add_more:"📷 ＋ 再拍一张", gs_none:"这天还没登记 Gutschein。", gs_ro_view:"查看模式：只能看，不能登记。", gs_ro_locked:"这一周已经锁定了，不能再登记或改。有问题请找老板。", gs_ro_notmine:"只有这天交 Bon 的人能登记这天的 Gutschein（还没交 Bon 的：今天或昨天在这家店有班也可以）。", gs_uploading:"正在上传照片…", gs_ai_busy:"AI 正在看券…", gs_ai_done:"AI 填好了，请看一眼对不对", gs_ai_fail:"AI 这次没看出来：请自己选是哪种券（照片已经传好了）", gs_f_type:"哪种券", gs_pick:"请选…", gs_grp_money:"满减券（满 100 €）", gs_grp_gift:"赠品券", gs_f_qty:"几张", gs_f_table:"桌号（选填）", gs_f_table_ph:"例：B5", gs_f_medium:"纸券还是电子券", gs_med_paper:"纸券", gs_med_digital:"电子券（手机上）", gs_w_unsigned:"圈里还没签名：请先签名再拍", gs_retake:"📷 重拍", gs_save_anyway:"先保存", gs_w_date:"券上写的日期是 {d}，不是这一天：请看一眼是不是这天收的券。", gs_w_env:"这张 100 € 券请和今天的报告一起放进信封", gs_save:"保存", gs_cancel_q:"这张照片还没保存，不要了吗？", gs_saved:"存好了", gs_saved_env:"存好了：这张 100 € 券请和今天的报告一起放进信封", gs_saved_nobon:"交 Bon 以后会自动连上这张 Bon。", gs_saved_dup:"这张照片以前好像已经传过：老板会看一眼。", gs_wait_up:"照片还在上传，请等一下", gs_need_type:"请选是哪种券", gs_need_medium:"请选纸券还是电子券", gs_edit:"改", gs_void:"作废", gs_void_q:"这张照片作废（例如拍错了、重复了）？作废的不算，记录保留。", gs_voided:"已作废", gs_void_ok:"已作废", gs_changed:"改好了", gs_nochange:"没有改动", gs_purged_tag:"照片已删（超过 2 年）", gs_tag_unsigned:"⚠ 没签名", gs_tag_date:"⚠ 日期不对", gs_tag_env:"📩 放信封", gs_tag_digital:"电子券", gs_tag_paper:"纸券", gs_table:"桌 {t}", gs_qty:"×{n}", gs_open:"🎟 Gutschein", gs_back:"← 返回", gs_ask_title:"🎟 Gutschein 待确认（{n}）", gs_ask_missing:"{d}：{at} {tb} 的单用了 {x}，App 里还没有这张券的照片。", gs_ask_gift:"{d}：收银机里有 {x}，比 App 里的照片多 {n} 张。", gs_ask_until:"请在 {t} 前回答", gs_ans_up:"📷 补交照片", gs_ans_all:"都交了", gs_ans_not:"不是券（按错了折扣）", gs_ans_note_q:"想补充一句吗？（选填，最多 300 字；不写直接点确定）", gs_ans_ok:"记下了，谢谢", gs_home_lbl:"🎟 Gutschein", gs_home_line:"收到 {a} · 对上 {b} · 问题 {c}", gs_home_wait:"收到 {a} · 等 Lightspeed 报告", gs_home_wk_ok:"周核 ✓", gs_home_wk_bad:"周核：待复核 {n}", gs_dig_tag:"{n} 条要查", gs_week_btn:"🎟 本周 Gutschein / 折扣", gs_day_h:"🎟 Gutschein", gs_day_recheck:"重新核对", gs_day_rechecked:"重新核对好了", gs_day_wait_rc:"还没有这天的 Lightspeed 收据（Quittungen，第二天早上自动导入）：先列出收到的照片，到了以后自动核对。", gs_day_sum:"收到 {a} 张 · 用券的单 {b} · 对上 {c} · 问题 {d}", gs_day_gifts_wait:"赠品要等 Produktbericht", gs_day_wk:"周核（DSFinV-K）：{t}", gs_day_wk_none:"周核要等 DSFinV-K（每周导入）", gs_day_none:"这天没有用券的单，也没有照片。", gs_g_prob:"问题（{n}）", gs_g_wait:"等着（{n}）", gs_g_ok:"对上（{n}）", gs_g_info:"其他折扣（推测）（{n}）", gs_g_disc:"这天的折扣（DSFinV-K）", gs_photos_other:"这天的其他照片（{n}）", gs_n_times:"{n} 次", gs_i_amt:"券 {x}", gs_i_base:"用券前 {x}", gs_i_disc:"折扣 {x}", gs_i_cashier:"收钱：{n}", gs_i_gift:"卖了 {a} · 照片 {b}", gs_i_guess:"推测：{x}", gs_pick_hint:"认不出是谁收的钱，这几张都可能是：请选对的那张", gs_pick_btn:"选这张", gs_hint_rids:"同一个人收钱、可能是这张的单：{x}", gs_linked:"连上了", gs_wk_ok:"周核 ✓", gs_wk_wait:"待周核", gs_wk_bad:"周核：待复核", gs_ok_btn:"没问题", gs_ok_q:"为什么没问题？写一句说明（选填）：", gs_ok_saved:"标了没问题", gs_ok_done:"✓ 老板标了没问题{n}", gs_reopen:"撤销", gs_reopened:"撤销了", gs_dig:"问过的人都说交了：要查一下", gs_asked:"问了 {n} 人：{x}", gs_asked_wait:"还没回答", gs_a_resubmit:"说会补交", gs_a_all_given:"说都交了", gs_a_not_voucher:"说不是券", gs_by:"{n} 传的", gs_env_q:"信封里应有 {n} 张 100 € 券", gs_env_yes:"有", gs_env_no:"没有", gs_env_ok:"✓ 有", gs_env_missing:"✗ 没有", gs_env_saved:"记下了", gs_wk_title:"🎟 Gutschein / 折扣 · 第 {w} 周", gs_wk_back:"← 核对", gs_wk_vouchers:"满减券", gs_wk_v_line:"{n} 张 · {x}", gs_wk_v_daily:"其中 {n} 张是每天的推测（还没有 DSFinV-K）", gs_wk_gifts:"赠品券（卖了 · 照片）", gs_wk_probs:"没处理的问题（{n}）", gs_wk_rights:"⚠ 没有权限按的折扣（{n}）", gs_wk_rights_line:"{d} · {g} {x} · {n} 按的", gs_wk_disc:"折扣总览（DSFinV-K，{n} 天）", gs_wk_disc_none:"这周还没有 DSFinV-K（每周导入）。", gs_wk_disc_line:"{n} 次 · {x}", gs_wk_by_person:"按人", gs_wk_none:"这周没有 Gutschein。", gs_k_ok:"对上", gs_k_missing_photo:"有券没照片", gs_k_missing_bill:"有照片没找到单", gs_k_amount_mismatch:"金额对不上（照片和单不是同一种券）", gs_k_pick:"几张照片都可能：请选", gs_k_threshold_low:"不满 100 €", gs_k_duplicate_photo:"照片重复", gs_k_date_mismatch:"券上的日期不对", gs_k_unsigned:"没签名", gs_k_gift_missing_photo:"赠品券少照片", gs_k_gift_extra_photo:"赠品券照片比卖的多", gs_k_promo_after_end:"推广结束以后还在卖", gs_k_envelope:"信封里的 100 € 券：还没点", gs_k_envelope_missing:"信封里没有 100 € 券", gs_k_waiting:"等报告", gs_k_info:"其他折扣", gs_k_review_multi:"一张单两张券（待复核）", gs_k_review_amount:"券的金额算不出来（待复核）", gs_k_weekly_voucher:"周核才发现的券", gs_k_type_differs:"周核：券的种类不一样", gs_k_not_voucher:"不是券（DSFinV-K）", gs_k_rights:"没有权限按的折扣", gs_fl_threshold_low:"不满 100", gs_fl_guess:"推测（券 + 折扣）", gs_fl_near:"差几分", gs_fl_cashier_unknown:"认不出收钱的人", gs_fl_linked:"老板连的", gs_fl_duplicate_photo:"照片重复", gs_fl_date_mismatch:"日期不对", gs_fl_unsigned:"没签名", gs_k_threshold_split:"分单：这一份不到 100 €（整桌够）", gs_fl_threshold_split:"这一份不到 100", gs_fl_split:"分单", gs_fl_ambiguous:"券的种类不确定", gs_fl_alt:"金额也像别的券 + 折扣", gs_fl_dsf:"DSFinV-K 确认", gs_fl_dsf_review:"DSFinV-K：待复核", gs_fl_no_ai:"没有 AI 结果（签名 / 日期没看）", gs_cands:"可能是：{x}", gs_type_unknown:"种类不确定的券", gs_wk_waiting:"收到 {n} 张照片，等 Lightspeed 报告", gs_i_share:"这一份 {x}" });   // v230：Gutschein
+Object.assign(I18N.de, { gs_unlink:"Zuordnung aufheben", gs_unlink_q:"Zuordnung von Foto und Rechnung aufheben? Danach ordnet das System wieder automatisch zu.", gs_unlinked:"Zuordnung aufgehoben", gs_title:"🎟 Heute erhaltene Gutscheine", gs_title_d:"🎟 Erhaltene Gutscheine · {d}", gs_hint:"Hat ein Gast einen Gutschein eingelöst: Rabattgutschein – ein Foto pro Gutschein; Geschenkgutscheine eines Tisches dürfen zusammen aufs Foto (Anzahl eintragen). Die Bon-Abgabe wird dadurch nicht blockiert, aber jeder eingelöste Gutschein muss fotografiert werden. 100-€-Papiergutscheine nach dem Foto mit dem Tagesbericht in den Umschlag.", gs_load_fail:"Gutscheine konnten nicht geladen werden:", gs_add:"📷 ＋ Gutschein fotografieren", gs_add_more:"📷 ＋ Noch einen fotografieren", gs_none:"Für diesen Tag noch keine Gutscheine erfasst.", gs_ro_view:"Ansichtsmodus: nur ansehen, nichts erfassen.", gs_ro_locked:"Diese Woche ist abgeschlossen – Gutscheine können nicht mehr erfasst oder geändert werden. Bei Fragen bitte an den Chef.", gs_ro_notmine:"Nur wer an diesem Tag die Bon abgegeben hat, kann Gutscheine erfassen (ohne Bon: mit Schicht heute oder gestern in diesem Restaurant).", gs_uploading:"Foto wird hochgeladen …", gs_ai_busy:"Die KI liest den Gutschein …", gs_ai_done:"Von der KI ausgefüllt – bitte kurz prüfen", gs_ai_fail:"Die KI konnte es nicht lesen – bitte die Art selbst wählen (das Foto ist hochgeladen)", gs_f_type:"Art des Gutscheins", gs_pick:"Bitte wählen …", gs_grp_money:"Rabattgutscheine (ab 100 €)", gs_grp_gift:"Geschenkgutscheine", gs_f_qty:"Anzahl", gs_f_table:"Tisch (optional)", gs_f_table_ph:"z. B. B5", gs_f_medium:"Papier oder digital", gs_med_paper:"Papier", gs_med_digital:"Digital (Handy)", gs_w_unsigned:"Im Kreis fehlt noch die Unterschrift: bitte erst unterschreiben, dann fotografieren", gs_retake:"📷 Neu fotografieren", gs_save_anyway:"Trotzdem speichern", gs_w_date:"Auf dem Gutschein steht {d}, nicht dieser Tag: bitte prüfen, ob er an diesem Tag eingelöst wurde.", gs_w_env:"Diesen 100-€-Gutschein bitte mit dem heutigen Bericht in den Umschlag legen", gs_save:"Speichern", gs_cancel_q:"Dieses Foto ist noch nicht gespeichert – verwerfen?", gs_saved:"Gespeichert", gs_saved_env:"Gespeichert – den 100-€-Gutschein bitte mit dem Tagesbericht in den Umschlag", gs_saved_nobon:"Nach der Bon-Abgabe wird er automatisch der Bon zugeordnet.", gs_saved_dup:"Dieses Foto scheint schon einmal hochgeladen worden zu sein – der Chef schaut es sich an.", gs_wait_up:"Das Foto wird noch hochgeladen, bitte kurz warten", gs_need_type:"Bitte die Art des Gutscheins wählen", gs_need_medium:"Bitte Papier oder digital wählen", gs_edit:"Ändern", gs_void:"Ungültig machen", gs_void_q:"Dieses Foto ungültig machen (z. B. falsch oder doppelt)? Ungültige zählen nicht, der Eintrag bleibt erhalten.", gs_voided:"ungültig", gs_void_ok:"Ungültig gemacht", gs_changed:"Geändert", gs_nochange:"Keine Änderung", gs_purged_tag:"Foto gelöscht (älter als 2 Jahre)", gs_tag_unsigned:"⚠ nicht unterschrieben", gs_tag_date:"⚠ anderes Datum", gs_tag_env:"📩 in den Umschlag", gs_tag_digital:"digital", gs_tag_paper:"Papier", gs_table:"Tisch {t}", gs_qty:"×{n}", gs_open:"🎟 Gutscheine", gs_back:"← Zurück", gs_ask_title:"🎟 Gutschein – bitte prüfen ({n})", gs_ask_missing:"{d}: Rechnung {at} {tb} mit {x} – in der App gibt es noch kein Foto des Gutscheins.", gs_ask_gift:"{d}: In der Kasse ist {x} gebucht – {n} mehr als Fotos in der App.", gs_ask_until:"Bitte bis {t} antworten", gs_ans_up:"📷 Foto nachreichen", gs_ans_all:"Alle abgegeben", gs_ans_not:"Kein Gutschein (falscher Rabatt gedrückt)", gs_ans_note_q:"Möchtest du etwas dazuschreiben? (optional, max. 300 Zeichen – leer lassen und OK)", gs_ans_ok:"Notiert, danke", gs_home_lbl:"🎟 Gutscheine", gs_home_line:"{a} erhalten · {b} passt · {c} Problem(e)", gs_home_wait:"{a} erhalten · wartet auf Lightspeed-Bericht", gs_home_wk_ok:"Wochenprüfung ✓", gs_home_wk_bad:"Wochenprüfung: {n} offen", gs_dig_tag:"{n} nachprüfen", gs_week_btn:"🎟 Gutscheine / Rabatte der Woche", gs_day_h:"🎟 Gutscheine", gs_day_recheck:"Neu prüfen", gs_day_rechecked:"Neu geprüft", gs_day_wait_rc:"Noch keine Lightspeed-Quittungen für diesen Tag (kommen am nächsten Morgen automatisch): erst die Fotos, die Prüfung folgt automatisch.", gs_day_sum:"{a} Fotos · {b} Rechnungen mit Gutschein · {c} passen · {d} Problem(e)", gs_day_gifts_wait:"Geschenkgutscheine warten auf den Produktbericht", gs_day_wk:"Wochenprüfung (DSFinV-K): {t}", gs_day_wk_none:"Wochenprüfung wartet auf DSFinV-K (wöchentlicher Import)", gs_day_none:"An diesem Tag keine Rechnungen mit Gutschein und keine Fotos.", gs_g_prob:"Probleme ({n})", gs_g_wait:"Offen ({n})", gs_g_ok:"Passt ({n})", gs_g_info:"Andere Rabatte (vermutet) ({n})", gs_g_disc:"Rabatte an diesem Tag (DSFinV-K)", gs_photos_other:"Weitere Fotos an diesem Tag ({n})", gs_n_times:"{n}×", gs_i_amt:"Gutschein {x}", gs_i_base:"vor Gutschein {x}", gs_i_disc:"Rabatt {x}", gs_i_cashier:"Kasse: {n}", gs_i_gift:"verkauft {a} · Fotos {b}", gs_i_guess:"vermutet: {x}", gs_pick_hint:"Kassierer nicht erkannt – jedes dieser Fotos kommt in Frage: bitte das richtige wählen", gs_pick_btn:"Dieses wählen", gs_hint_rids:"Mögliche Rechnungen derselben Person: {x}", gs_linked:"Zugeordnet", gs_wk_ok:"Woche ✓", gs_wk_wait:"Woche offen", gs_wk_bad:"Woche: prüfen", gs_ok_btn:"In Ordnung", gs_ok_q:"Warum in Ordnung? Kurze Notiz (optional):", gs_ok_saved:"Als in Ordnung markiert", gs_ok_done:"✓ vom Chef als in Ordnung markiert{n}", gs_reopen:"Zurücknehmen", gs_reopened:"Zurückgenommen", gs_dig:"Alle Gefragten sagen „alles abgegeben“ – bitte nachprüfen", gs_asked:"{n} gefragt: {x}", gs_asked_wait:"noch keine Antwort", gs_a_resubmit:"reicht nach", gs_a_all_given:"alles abgegeben", gs_a_not_voucher:"kein Gutschein", gs_by:"von {n}", gs_env_q:"Im Umschlag sollten {n} × 100-€-Gutschein sein", gs_env_yes:"Ja, drin", gs_env_no:"Fehlt", gs_env_ok:"✓ drin", gs_env_missing:"✗ fehlt", gs_env_saved:"Notiert", gs_wk_title:"🎟 Gutscheine / Rabatte · KW {w}", gs_wk_back:"← Abgleich", gs_wk_vouchers:"Rabattgutscheine", gs_wk_v_line:"{n} × · {x}", gs_wk_v_daily:"davon {n} nur aus der täglichen Prüfung (noch ohne DSFinV-K)", gs_wk_gifts:"Geschenkgutscheine (verkauft · Fotos)", gs_wk_probs:"Offene Probleme ({n})", gs_wk_rights:"⚠ Rabatt ohne Berechtigung ({n})", gs_wk_rights_line:"{d} · {g} {x} · von {n}", gs_wk_disc:"Rabatte (DSFinV-K, {n} Tage)", gs_wk_disc_none:"Für diese Woche noch keine DSFinV-K-Daten (wöchentlicher Import).", gs_wk_disc_line:"{n}× · {x}", gs_wk_by_person:"Nach Person", gs_wk_none:"Diese Woche keine Gutscheine.", gs_k_ok:"passt", gs_k_missing_photo:"Gutschein ohne Foto", gs_k_missing_bill:"Foto ohne passende Rechnung", gs_k_amount_mismatch:"Betrag passt nicht (Foto und Rechnung andere Art)", gs_k_pick:"Mehrere Fotos möglich – bitte wählen", gs_k_threshold_low:"unter 100 €", gs_k_duplicate_photo:"Foto doppelt", gs_k_date_mismatch:"Datum auf dem Gutschein passt nicht", gs_k_unsigned:"nicht unterschrieben", gs_k_gift_missing_photo:"Geschenkgutschein ohne Foto", gs_k_gift_extra_photo:"mehr Fotos als verkauft", gs_k_promo_after_end:"Aktion nach dem Ende verkauft", gs_k_envelope:"100-€-Gutscheine im Umschlag: noch nicht geprüft", gs_k_envelope_missing:"100-€-Gutschein fehlt im Umschlag", gs_k_waiting:"wartet auf Bericht", gs_k_info:"anderer Rabatt", gs_k_review_multi:"zwei Gutscheine auf einer Rechnung (prüfen)", gs_k_review_amount:"Gutscheinbetrag unklar (prüfen)", gs_k_weekly_voucher:"Gutschein erst in DSFinV-K gefunden", gs_k_type_differs:"Wochenprüfung: andere Gutscheinart", gs_k_not_voucher:"kein Gutschein (DSFinV-K)", gs_k_rights:"Rabatt ohne Berechtigung", gs_fl_threshold_low:"unter 100", gs_fl_guess:"vermutet (Gutschein + Rabatt)", gs_fl_near:"ein paar Cent daneben", gs_fl_cashier_unknown:"Kassierer unbekannt", gs_fl_linked:"vom Chef zugeordnet", gs_fl_duplicate_photo:"Foto doppelt", gs_fl_date_mismatch:"Datum", gs_fl_unsigned:"nicht unterschrieben", gs_k_threshold_split:"Geteilte Rechnung: dieser Teil unter 100 € (ganzer Tisch darüber)", gs_fl_threshold_split:"Teil unter 100", gs_fl_split:"geteilte Rechnung", gs_fl_ambiguous:"Gutscheinart unklar", gs_fl_alt:"Betrag passt auch zu anderem Gutschein + Rabatt", gs_fl_dsf:"DSFinV-K bestätigt", gs_fl_dsf_review:"DSFinV-K: prüfen", gs_fl_no_ai:"kein KI-Ergebnis (Unterschrift/Datum nicht geprüft)", gs_cands:"möglich: {x}", gs_type_unknown:"Gutschein (Art unklar)", gs_wk_waiting:"{n} Fotos erhalten – wartet auf Lightspeed-Bericht", gs_i_share:"dieser Teil {x}" });   // v230：Gutschein
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2589,7 +2591,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=62'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=63'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2748,6 +2750,33 @@ function toast(msg, isErr){
 }
 // 报错提示：每条都写清原因和下一步怎么做
 const ERR_ZH = {
+  GS_NOT_READY: "Gutschein 还没开通（服务器还没升级）。请先把券和 Bon 放在一起，告诉老板。",   // v230
+  GS_PHOTO_BAD: "照片读不出来或太大（最多 5 MB）。请重拍一张。",   // v230
+  GS_UPLOAD_FAILED: "照片没传上去（网络或服务器）。请看一下网络，再点一次「📷」；还不行就截图给老板。",   // v230
+  GS_AI_FAILED: "AI 这次没看出来：请自己选是哪种券，照样可以保存。",   // v230
+  GS_PURGE_FAILED: "旧照片没删成（服务器）。下个月会自动再试，不用做什么。",   // v230
+  GS_INPUT: "提交的内容不完整。请刷新页面再试一次；还不行就截图给老板。",   // v230
+  GS_DAY: "这一天不能登记 Gutschein（不能是以后的日子，也不能太久以前）。请看一下日期。",   // v230
+  GS_STAFF: "找不到这个员工（或是厨房账号）。请选前场的员工。",   // v230
+  GS_NOT_BON_OWNER: "只有这天交 Bon 的人能登记这天的 Gutschein。是别人收的钱，请让他自己拍；有问题找老板。",   // v230
+  GS_LOCKED: "这一周已经锁定（周结），不能再登记或改 Gutschein。有问题请直接找老板。",   // v230
+  GS_TYPE: "这一天不能登记这种券（已经停用了或还没开始）。请选别的种类；不确定就问老板。",   // v230
+  GS_QTY: "张数不对：满减券一张拍一次（1 张），赠品券 1–10 张。",   // v230
+  GS_MEDIUM: "请选纸券还是电子券。",   // v230
+  GS_TABLE: "桌号最多 40 个字。请写短一点（例：B5）。",   // v230
+  GS_PHOTO_USED: "这张照片已经存过了。请重新拍一张。",   // v230
+  GS_NOT_OWN: "只能改自己登记的 Gutschein。别人的请让他自己改，或找老板。",   // v230
+  GS_VOIDED: "这张已经作废了，不能再改。需要的话重新拍一张。",   // v230
+  GS_PURGED: "这张照片超过 2 年，已经删了（记录还在）。",   // v230
+  GS_NOT_ASKED: "这个问题不是问你的，或者已经没有了。请刷新一下。",   // v230
+  GS_ANSWER: "回答不对。请刷新页面再点一次。",   // v230
+  GS_NOTE_LONG: "补充最多 300 个字。请写短一点。",   // v230
+  GS_ASK_EXPIRED: "48 小时已过，不能在 App 里回答了。请直接找老板。",   // v230
+  GS_ANSWERED: "你已经回答过了（只能回答一次）。要改的话请找老板。",   // v230
+  GS_ITEM: "找不到这一条了（可能刚重新核对过）。请刷新一下。",   // v230
+  GS_RANGE: "日期范围不对（最多 62 天）。请刷新一下。",   // v230
+  GS_PHOTO_MISSING: "照片还没传完（服务器上找不到这张照片）。请再拍一次；还不行就截图给老板。",   // v230
+  GS_UPLOAD_LIMIT: "24 小时里拍的 Gutschein 照片太多了（最多 60 张）。请先把拍好的存好；有问题找老板。",   // v230
   INV_RC_COUNT: "第 {n} 行还没数：数到几个就填几个（一个都没到填 0）。",   // v224
   INV_RC_PUT: "第 {n} 行还没放好：放到位置以后点「放好了」。",   // v224
   INV_DLV_FIRST: "收货任务不能直接打勾：点「📦 去收货」，数完、放好、点「收完」，任务会自己打勾。",   // v224
@@ -3126,6 +3155,33 @@ const ERR_ZH = {
   LOST_NOT_READY: "失物招领还没开通（服务器还没升级好）。请先用纸条记下，交给当班负责人，并告诉老板。",
 };
 const ERR_DE = {
+  GS_NOT_READY: "Gutscheine sind noch nicht freigeschaltet (Server noch nicht aktualisiert). Bitte den Gutschein vorerst zur Bon legen und dem Chef Bescheid sagen.",   // v230
+  GS_PHOTO_BAD: "Foto nicht lesbar oder zu groß (max. 5 MB). Bitte neu fotografieren.",   // v230
+  GS_UPLOAD_FAILED: "Foto konnte nicht hochgeladen werden (Netz oder Server). Bitte Netz prüfen und nochmal „📷“ tippen; sonst Screenshot an den Chef.",   // v230
+  GS_AI_FAILED: "Die KI konnte es nicht lesen – bitte die Art selbst wählen, speichern geht trotzdem.",   // v230
+  GS_PURGE_FAILED: "Alte Fotos konnten nicht gelöscht werden (Server). Nächsten Monat wird es automatisch erneut versucht – nichts zu tun.",   // v230
+  GS_INPUT: "Die Angaben sind unvollständig. Bitte Seite neu laden und nochmal versuchen; sonst Screenshot an den Chef.",   // v230
+  GS_DAY: "Für diesen Tag können keine Gutscheine erfasst werden (nicht in der Zukunft, nicht zu lange her). Bitte das Datum prüfen.",   // v230
+  GS_STAFF: "Mitarbeiter nicht gefunden (oder Küchenkonto). Bitte eine Person aus dem Service wählen.",   // v230
+  GS_NOT_BON_OWNER: "Nur wer an dem Tag die Bon abgegeben hat, kann die Gutscheine erfassen. Hat jemand anderes kassiert, bitte diese Person fotografieren lassen; bei Fragen an den Chef.",   // v230
+  GS_LOCKED: "Diese Woche ist abgeschlossen – Gutscheine können nicht mehr erfasst oder geändert werden. Bitte direkt an den Chef.",   // v230
+  GS_TYPE: "Diese Gutscheinart kann für diesen Tag nicht erfasst werden (abgeschafft oder noch nicht gültig). Bitte eine andere Art wählen; im Zweifel den Chef fragen.",   // v230
+  GS_QTY: "Anzahl falsch: Rabattgutscheine einzeln (1), Geschenkgutscheine 1–10.",   // v230
+  GS_MEDIUM: "Bitte Papier oder digital wählen.",   // v230
+  GS_TABLE: "Tisch höchstens 40 Zeichen. Bitte kürzer (z. B. B5).",   // v230
+  GS_PHOTO_USED: "Dieses Foto ist schon gespeichert. Bitte neu fotografieren.",   // v230
+  GS_NOT_OWN: "Nur eigene Gutscheine können geändert werden. Bei anderen bitte die Person selbst oder den Chef fragen.",   // v230
+  GS_VOIDED: "Dieses Foto ist schon ungültig und kann nicht mehr geändert werden. Wenn nötig neu fotografieren.",   // v230
+  GS_PURGED: "Dieses Foto ist älter als 2 Jahre und wurde gelöscht (der Eintrag bleibt).",   // v230
+  GS_NOT_ASKED: "Diese Frage ist nicht (mehr) an dich gerichtet. Bitte neu laden.",   // v230
+  GS_ANSWER: "Ungültige Antwort. Bitte Seite neu laden und nochmal tippen.",   // v230
+  GS_NOTE_LONG: "Die Notiz darf höchstens 300 Zeichen haben. Bitte kürzer.",   // v230
+  GS_ASK_EXPIRED: "Die 48 Stunden sind vorbei – Antwort in der App nicht mehr möglich. Bitte direkt an den Chef.",   // v230
+  GS_ANSWERED: "Du hast schon geantwortet (nur einmal möglich). Für eine Änderung bitte an den Chef.",   // v230
+  GS_ITEM: "Dieser Eintrag ist nicht mehr da (vielleicht gerade neu geprüft). Bitte neu laden.",   // v230
+  GS_RANGE: "Ungültiger Zeitraum (max. 62 Tage). Bitte neu laden.",   // v230
+  GS_PHOTO_MISSING: "Das Foto ist noch nicht fertig hochgeladen (auf dem Server nicht gefunden). Bitte nochmal fotografieren; sonst Screenshot an den Chef.",   // v230
+  GS_UPLOAD_LIMIT: "Zu viele Gutschein-Fotos in 24 Stunden (max. 60). Bitte zuerst die vorhandenen speichern; bei Fragen an den Chef.",   // v230
   INV_RC_COUNT: "Zeile {n} ist noch nicht gezählt: Anzahl eintragen (nichts gekommen = 0).",   // v224
   INV_RC_PUT: "Zeile {n} ist noch nicht eingeräumt: an den Platz räumen und „Eingeräumt“ tippen.",   // v224
   INV_DLV_FIRST: "Die Annahme-Aufgabe lässt sich nicht direkt abhaken: „📦 Ware annehmen“ tippen, zählen, einräumen, „Fertig“ – dann wird sie automatisch abgehakt.",   // v224
@@ -3535,6 +3591,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
   + 'sched_notices sched_pending_changes sched_tip_check sched_week settle_payers settlement sop_gaps sop_item sop_tree task_catalog task_named_list task_roles week_adjustments week_envelopes week_extras week_overview week_receipts').split(' '));
 ['lost_list', 'admin_lost_old'].forEach(f => RPC_RO.add(f));   // v215：失物招领（数据库 v149，stable）
 ['inv_recipe_home', 'inv_recipe_find'].forEach(f => RPC_RO.add(f));   // v220：配方页（数据库 v153，stable）
+['gs_my', 'gs_my_asks', 'gs_overview', 'gs_day', 'gs_week'].forEach(f => RPC_RO.add(f));   // v230：Gutschein（数据库 v161，stable）
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
 const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search'.split(' '));
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
@@ -3983,25 +4040,27 @@ async function viewToday(){
   if (state.taskOpen) return renderTaskRun();      // v71：正在做收店任务
   if (state.onbOpen) return renderOnbForm();       // v107：正在填新人带教
   if (state.recon) return viewReconDay();          // v42：核对页（门店 × 日期）
+  if (state.gsWeek && state.me.is_admin) return viewGsWeek();   // v230：本周 Gutschein / 折扣
   if (state.envAll && state.me.is_admin) return viewEnvAll();   // v114：两家店一起点信封
   if (state.me.is_admin) return viewReconHome();   // v42：老板首页 = 每日核对
   // v68：有上次的内容就先显示，同时向服务器要新的（一起要，不再一个接一个）；内容变了再重画
   const shown = !!state.tasks;
   if (shown || state.expNew || state.tfEdit || state.lockOpen || state.ocOpen) renderToday(); else $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;   // v206：整页的表单不等任务数据（people-6）
-  const before = JSON.stringify([state.tasks, state.envPend, state.weekTodo, state.areaToday, state.invTodo, state.closing, state.led, state.onb, state.named, state.cdMine, state.missRes, state.missRev]);   // v194：新的行为记录也要重画
+  const before = JSON.stringify([state.tasks, state.envPend, state.weekTodo, state.areaToday, state.invTodo, state.closing, state.led, state.onb, state.named, state.cdMine, state.missRes, state.missRev, state.gsAsks]);   // v230：问我的 Gutschein   // v194：新的行为记录也要重画
   const fresh = state.tasksAt && Date.now() - state.tasksAt < 5000;   // 刚启动时已经要过
   const who = state.token;   // v206：等的时候换了人（共用设备自动退出、换人登录）：回来的数据不写进新的人
   const [, env, , at] = await Promise.all([fresh ? null : loadTasks({ join: true }),   // v191：路上有一份就等它
     state.me.is_tip_manager ? soft(rpc('envelopes_pending_list', { ...tok(), p_before: null }), null) : null, loadWeekTodo(),
     isSup() ? soft(rpc('area_today', { ...tok(), p_day: state.areaDay || bizToday() }), null) : null,   // v83：区域主管的总览
     isSup() || invIsKeeper() ? invTodoLoad() : null,   // v94：物品待办；v143：库管
-    !state.me.is_admin && (taskRight(state.me) || isSup()) ? soft(rpc('miss_reviews', { ...tok(), p_days: 14 }), null).then(x => { if (x) state.missRev = x; }) : null]);   // v196：负责人要判的申诉
+    !state.me.is_admin && (taskRight(state.me) || isSup()) ? soft(rpc('miss_reviews', { ...tok(), p_days: 14 }), null).then(x => { if (x) state.missRev = x; }) : null,   // v196：负责人要判的申诉
+    gsAsksLoad()]);   // v230：问我的 Gutschein
   if (state.token !== who || !state.me) return;
   state.envPend = env || null; state.areaToday = at || null;
   if (state.tab !== 'today' || state.recon || !state.me) return;   // 等的时候已经切到别的页
   if (state.onbOpen) return;   // v107：等的时候打开了填写页
   if (state.tfEdit || state.taskOpen || state.expNew || state.ocOpen || state.lockOpen){ refreshTodayBadge(); return; }   // v206（tasks-4 / 5）：正在写新任务、做任务（写交回结果）时不整页重画（以前写到一半的字被冲掉）
-  if (!shown || JSON.stringify([state.tasks, state.envPend, state.weekTodo, state.areaToday, state.invTodo, state.closing, state.led, state.onb, state.named, state.cdMine, state.missRes, state.missRev]) !== before) renderToday();
+  if (!shown || JSON.stringify([state.tasks, state.envPend, state.weekTodo, state.areaToday, state.invTodo, state.closing, state.led, state.onb, state.named, state.cdMine, state.missRes, state.missRev, state.gsAsks]) !== before) renderToday();
   refreshTodayBadge();
 }
 // 待处理的疑问（周结页；v89 起老板的「今天」也显示，老板 2026-10-15）：「处理」写怎么处理的
@@ -4102,7 +4161,7 @@ function renderToday(){
   const nOther = rest.filter(x => x.status !== 'later').length, hasList = !!(cl.length || upCl.length);   // v206：小费管理员的提醒在上面的「待处理」卡里
   const doneO = done.filter(x => !isCl(x));
   // v205：漏做 / 老板发现没做 / 不属实 / 申诉结果合成一张「要处理（N）」卡；负责人 / 主管的任务合成一块「我区域今天」（myAreaHTML，里面有「＋ 新任务」）
-  $('#main').innerHTML = cdCardsHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts
+  $('#main').innerHTML = cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts
     + msgs.map(taskCardHTML).join('') + (state.closing === null ? tdFailHTML() : tdlHTML(cl, upCl)) + ocMineHTML()
     + (rest.length ? `<h3>${esc(nOther ? t(hasList ? 'td_other' : 'td_mine', { n: nOther }) : t(hasList ? 'td_other0' : 'td_mine_ok'))}</h3>` + rest.map(taskCardHTML).join('')
       : hasList || msgs.length || tm.length ? '' : `<h3>${esc(t('td_mine_ok'))}</h3><div class="list"><div class="empty">${esc(t('td_alldone'))}</div></div>`)
@@ -4999,6 +5058,7 @@ function rcCardHTML(r){
       ${LOCK_ON ? line('rk_lock', rcLockText(r) + (done && r.lock && +r.lock.done_count < +r.lock.total ? t('rk_lock_done') : ''), !done && r.lock && +r.lock.done_count < +r.lock.total) : ''}
       <div class="li"><span class="muted">${esc(t('rk_bon'))}</span><span class="${miss.length ? 'negc' : ''}">${esc(t('rk_bon_line', { a: nb - miss.length - waived.length, b: nb }))}${waived.length ? ` · <span class="muted">${esc(t('rk_bon_waived', { m: waived.map(m => m.name).join('、') }))}</span>` : ''}${miss.length
         ? ' · ' + esc(t('rk_bon_miss', { m: '' })) + miss.map(m => esc(m.name) + gmBtn(m.staff_id, m.name, 'bon:' + r.store + ':' + r.day, bonCtx(m), true) + pxBtn(m.staff_id, m.name, r.day, r.store) + baLink(m.staff_id, r.day)).join('、') : ''}</span></div>
+      ${gsHomeLineHTML(r)}
       ${tks.length ? `<div class="li tkl"><span class="muted">${esc(t('rk_tasks'))}</span><span>${tks.map(x => `<div class="${tkRed(x) ? 'negc' : ''}">${esc(tkAdminLine(x))}</div>`).join('')}</span></div>` : ''}
     </div></div>`;
 }
@@ -5150,6 +5210,7 @@ async function viewEnvAll(){
   const html = STORES.map(st => { const n = pend.filter(x => x.store === st).reduce((a, x) => a + (+x.n || 0), 0);
     return n ? `<h3>${storeTag(st)} ${esc(t('hrep_env_store', { n }))}</h3>` + envelopeBlockHTML(entries.filter(e => e.store === st), env, true) : ''; }).join('');
   $('#main').innerHTML = back + `<h2 style="margin:6px 0 4px">${esc(t('hrep_env_title'))}</h2>` + envMissingHTML(env.groups, new Set(pend.map(x => x.day))) + (html || `<div class="list"><div class="empty">${esc(t('hrep_env_none'))}</div></div>`);
+  gsEnvFill();   // v230：信封里应有的 100 € 券
 }
 // 点了一个信封以后：在核对页按那一页；在「两家店一起点」按这个信封的店和日子，能全部对上就自动核对完成
 const cntCtx = id => state.recon || (state.envAll && state.entryCache[id] ? { store: state.entryCache[id].store, day: state.entryCache[id].date } : null);
@@ -5167,7 +5228,8 @@ async function viewReconHome(){
       soft(rpc('miss_reviews', { ...tok(), p_days: 14 }), null).then(x => { if (x) state.missRev = x; }),   // v196：待判定的漏做申诉
       soft(rpc('admin_week_report', tok()), null).then(x => { state.weekRep = x; }),   // v204：上周漏做排行（数据库 v141）
       soft(rpc('admin_lost_old', tok()), null).then(x => { state.lostOld = x; }),   // v215：失物超过 30 天
-      soft(rpc('admin_miss_alerts', tok()), null).then(x => { if (x) state.missAlerts = x; })]);   // v204：屡次漏做
+      soft(rpc('admin_miss_alerts', tok()), null).then(x => { if (x) state.missAlerts = x; }),   // v204：屡次漏做
+      soft(rpc('gs_overview', { ...tok(), p_from: addDays(bizToday(), -20), p_to: bizToday() }), null).then(x => { if (x) state.gsOv = x; })]);   // v230：Gutschein 每家店每天的摘要（只提醒，不算核对的问题）
     // 上面几行：v149：昨天漏做、抽查不属实   // v144：收废油的检查晚了要标红   // v135：邮件自动导入的情况   // v114：两家店还没点的信封（「点信封（N）」）   // v83：两边主管   // v68：一起要；v71：收店任务；v89：待处理的疑问
     S = H.S; o = H.o; state.reconTasks = H.tasks;
   }
@@ -5184,6 +5246,7 @@ async function viewReconHome(){
       <button data-act="recon-home-day" data-d="1" aria-label="${esc(t('rk_next'))}" ${o.day >= o.today ? 'disabled' : ''}>›</button></div>
     ${o.day !== o.today ? `<div style="text-align:center;margin:-6px 0 12px"><button class="link" data-act="recon-home-today">${esc(t('rk_go_today'))}</button></div>` : ''}`
     + reconStripHTML(S, o.day)
+    + `<div style="text-align:center;margin:-4px 0 12px"><button class="link" type="button" data-act="gsw-open">${esc(t('gs_week_btn'))}</button></div>`   // v230
     + weekTodoHTML()
     + disputesHTML(state.disputesOpen)   // v89
     + stores.map(rcCardHTML).join('')
@@ -5313,11 +5376,13 @@ async function viewReconDay(){
     <div id="rk-env-step" style="scroll-margin-top:70px"></div>${step(edit ? 2 : 1, t(edit ? 'rk_s_env' : 'rk_step1'), envDone)}${envSum}<div class="rk-env">${envHTML}</div>${repReady}
     ${edit ? step(3, t('rk_step3'), resDone && r.completed_at && !r.changed_after) + resHTML : ''}
     ${tkHTML}
+    ${state.me.is_admin && !state.viewAs ? `<div id="gs-day" style="margin-top:14px"><h3>${esc(t('gs_day_h'))}</h3><div class="loading">${esc(t('loading'))}</div></div>` : ''}
     <details class="fold" style="margin-top:18px"><summary>${esc(t('rk_bons', { n: r.entries.length }))}</summary><div class="inner"><div class="list">
       ${r.entries.slice().sort((a, b) => String(b.start || '').localeCompare(String(a.start || ''))).map(e => `<div class="item"><div class="top"><div><strong>${esc(e.name)}</strong>${e.transfers ? ' <span class="tag pend">⇄</span>' : ''}${e.auto_fix ? ` <span class="tag pend" title="${esc(t('rk_autofix_hint'))}">${esc(t('rk_autofix'))}</span>` : ''}
         ${whenWhere({ date: R.day, store: R.store, bon_start: e.start, bon_end: e.end })}</div></div>
         ${kvHTML([[t('rk_schluss'), eurSigned(e.schluss_cents)], [t('rk_card'), eur(e.card_cents)], [t('rk_pay'), e.payments_cents == null ? '–' : eur(e.payments_cents)]])}</div>`).join('')}
     </div></div></details>`;
+  if (state.me.is_admin && !state.viewAs){ gsDayLoad(R.store, R.day); gsEnvFill(); }   // v230：Gutschein 一块、信封卡片上的 100 € 券
   // v58：从「还没点完的信封」进来，直接跳到点信封那一步
   if (state.reconFocus){ const f = document.getElementById(state.reconFocus); state.reconFocus = null; if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
 }
@@ -7261,6 +7326,409 @@ async function lfDlgDo(fn, msg){
   lfKeep(); fieldErrClear($('#photoDlg')); D.busy = true; lfItemDraw();
   try { const r = await fn(D); if (S.dlg !== D) return; lfAfter(r, msg); }
   catch(e){ if (S.dlg === D) lfDlgErr(e); else toast(errText(e), true); }
+}
+
+// ============ v230：Gutschein 核对（数据库 v161 / tasks v45，老板 2026-11-29「三步一起做」）============
+// 员工：交 Bon 的人在 Bon 页（交完、改 Bon、「我的录入」里那张 Bon 的「🎟 Gutschein」）拍收到的券：拍 → 压缩 → 传进存储桶 vouchers → AI 看一眼填好 → 存（gs_photo_add）。
+//   不挡交 Bon，但收了券一定要拍。10 € 券是电子券：不用签名、默认「电子券」，永远不提醒没签名。100 € 纸券提醒放进信封。
+// 「今天」：问我的券（gs_my_asks）：补交 / 都交了 / 不是券。
+// 老板：核对首页每张店卡一行（gs_overview，和其他请求一起要）、店 × 日页的「🎟 Gutschein」一块（gs_day）、信封卡片上「信封里应有 N 张 100 € 券」、本周 Gutschein / 折扣（gs_week）。
+//   券的问题只提醒，不进 rcProblem / 自动核对完成 / 锁周。
+const GS_URLS = {};   // 照片路径 → { url, at }（文件服务给的 1 小时链接，50 分钟内重用）
+const GS_TFB = { g925: ['赠品券 · Hauswein', 'Gutschein Hauswein', 'Gift voucher: house wine'], g928: ['赠品券 · A5', 'Gutschein A5', 'Gift voucher: A5'],
+  g929: ['赠品券 · Bulgogi', 'Gutschein Bulgogi', 'Gift voucher: Bulgogi'], g930: ['赠品券 · Hähnchen', 'Gutschein Hähnchen', 'Gift voucher: chicken'],
+  g931: ['赠品券 · Charsiu', 'Gutschein Charsiu', 'Gift voucher: Char siu'], g932: ['赠品券 · GuoBaoRou', 'Gutschein GuoBaoRou', 'Gift voucher: Guo Bao Rou'],
+  p2142: ['Edemama 推广', 'Edemama – Mr.Düsseldorf', 'Edamame promo'] };
+// 券的种类（数据库给的名字记在 state.gsTypes 里；还没拿到时按代码写个名字）
+function gsTypesKeep(list){ const m = state.gsTypes = state.gsTypes || {}; (list || []).forEach(x => { if (x && x.code) m[x.code] = x; }); }
+function gsType(code){ return ((state.gsTypes || {})[code]) || null; }
+function gsTypeLabel(code){
+  if (code === 'unknown') return t('gs_type_unknown');   // 每周页：种类还不确定的券（「券 + 百分比」几种都对得上）
+  const x = gsType(code);
+  if (x) return (state.en && x.label_en) || (state.lang === 'de' ? x.label_de || x.label_zh : x.label_zh || x.label_de) || code;
+  const m = /^m(\d+)$/.exec(code || '');
+  if (m) return state.en ? '€' + m[1] + ' voucher' : state.lang === 'de' ? 'Gutschein ' + m[1] + ' €' : m[1] + ' € 券';
+  const f = GS_TFB[code]; return f ? f[state.en ? 2 : state.lang === 'de' ? 1 : 0] : (code || '?');
+}
+const gsTbl = v => /tisch|table/i.test(String(v || '')) ? String(v) : t('gs_table', { t: v });   // 收银机的桌名常带「Tisch」：不再写成「桌 Tisch B6」
+const gsIsMoney = code => /^m\d+$/.test(code || '');
+// 照片：页面上所有还没有链接的，一次向文件服务要（每次最多 80 张）
+async function gsLoadPhotos(){
+  const els = [...document.querySelectorAll('img[data-gsph]')], now = Date.now();
+  const fresh = p => GS_URLS[p] && now - GS_URLS[p].at < 50 * 60e3;
+  const need = [...new Set(els.map(e => e.dataset.gsph).filter(p => p && !fresh(p)))];
+  for (let i = 0; i < need.length; i += 80){
+    try { const r = await callTasks({ action: 'voucher_urls', paths: need.slice(i, i + 80) }); Object.entries(r.urls || {}).forEach(([p, u]) => { if (u) GS_URLS[p] = { url: u, at: now }; }); }
+    catch(e){ break; }
+  }
+  document.querySelectorAll('img[data-gsph]').forEach(e => { const u = GS_URLS[e.dataset.gsph]; if (u && e.getAttribute('src') !== u.url) e.src = u.url; });
+}
+async function gsPhotoBig(path){
+  if (!path) return;
+  if (!GS_URLS[path] || Date.now() - GS_URLS[path].at > 50 * 60e3){
+    try { const r = await callTasks({ action: 'voucher_urls', paths: [path] }); if (r.urls && r.urls[path]) GS_URLS[path] = { url: r.urls[path], at: Date.now() }; } catch(e){ toast(errText(e), true); return; }
+  }
+  const u = GS_URLS[path]; if (!u){ toast(t('err_GS_PURGED'), true); return; }
+  const dlg = $('#photoDlg'); dlg.innerHTML = `<img src="${esc(u.url)}" alt="" style="width:100%;border-radius:8px;margin-bottom:12px"><button class="btn" data-act="photo-close">${esc(t('close'))}</button>`; if (!dlg.open) dlg.showModal();
+}
+const gsThumb = (p, cls) => p && p.thumb ? `<img class="lf-ph${cls ? ' ' + cls : ''}" data-gsph="${esc(p.thumb)}" data-act="gs-big" data-full="${esc(p.photo || p.thumb)}" alt="" role="button" tabindex="0">`
+  : `<div class="lf-ph${cls ? ' ' + cls : ''}" aria-hidden="true" style="display:flex;align-items:center;justify-content:center">🎟</div>`;
+// 一张照片自己的提醒（看 AI 读的；10 € 电子券不提醒没签名）
+function gsPhotoWarn(p, day){
+  const ai = p.ai || {}, T = gsType(p.type_code), w = [];
+  if (p.medium === 'paper' && ai.signed === 'no' && p.type_code !== 'm10' && !(T && T.needs_sign === false)) w.push('unsigned');
+  if (ai.hand_date && ai.hand_date !== day && ai.hand_date !== addDays(day, 1)) w.push('date');
+  if (p.medium === 'paper' && (T ? T.to_envelope : p.type_code === 'm100')) w.push('env');
+  return w;
+}
+function gsWarnTags(w){ return w.map(k => `<span class="tag ${k === 'env' ? 'pend' : 'bad'}" style="margin-left:0;margin-right:4px">${esc(t('gs_tag_' + k))}</span>`).join(''); }
+
+// ---------- 员工：Bon 页上的一块 ----------
+function gsS(store, day){ const k = store + '|' + day; if (!state.gs || state.gs.key !== k) state.gs = { key: k, store, day, data: null, err: null, form: null, edit: null, saved: null, loading: false, askId: null }; return state.gs; }
+function gsBoxHTML(store, day){
+  if (!store || !day || !state.me || state.me.is_kitchen) return '';
+  const G = gsS(store, day);
+  if (!G.data && !G.loading && !G.err) setTimeout(() => gsLoad(G), 0); else if (G.data) setTimeout(gsLoadPhotos, 0);
+  return `<div id="gs-box" class="sheet" style="margin-top:14px">${gsInnerHTML(G)}</div>`;
+}
+async function gsLoad(G){
+  G.loading = true;
+  try { const d = await rpc('gs_my', { ...tok(), p_store: G.store, p_day: G.day }); if (state.gs !== G) return; G.data = d; G.err = null; gsTypesKeep(d && d.types); }
+  catch(e){ if (state.gs !== G) return; G.err = e; }
+  G.loading = false; gsDraw();
+}
+function gsDraw(){
+  const el = $('#gs-box'), G = state.gs; if (!el || !G) return;
+  const a = document.activeElement, aid = a && el.contains(a) ? a.id : null, ss = aid && a.selectionStart;
+  el.innerHTML = gsInnerHTML(G); gsLoadPhotos();
+  if (aid){ const e = document.getElementById(aid); if (e){ try { e.focus({ preventScroll: true }); if (ss != null && e.setSelectionRange) e.setSelectionRange(ss, ss); } catch(er){} } }
+}
+const gsUpTypes = G => ((G.data || {}).types || []).filter(x => x.kind === 'money' || x.kind === 'gift');
+function gsTypeSelect(id, cur, G){
+  const L = gsUpTypes(G), opt = x => `<option value="${esc(x.code)}" ${x.code === cur ? 'selected' : ''}>${esc(gsTypeLabel(x.code))}</option>`;
+  return `<select class="input" id="${id}"><option value="">${esc(t('gs_pick'))}</option>
+    <optgroup label="${esc(t('gs_grp_money'))}">${L.filter(x => x.kind === 'money').map(opt).join('')}</optgroup>
+    <optgroup label="${esc(t('gs_grp_gift'))}">${L.filter(x => x.kind === 'gift').map(opt).join('')}</optgroup></select>`;
+}
+const gsQtySelect = (id, cur) => `<select class="input" id="${id}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option value="${n}" ${+cur === n ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+// 表单上的提醒：没签名（纸券、AI 说没签、不是 10 € 券）、日期不对、100 € 纸券放信封
+function gsFormWarn(F, day){
+  if (!F || !F.type) return [];
+  return gsPhotoWarn({ type_code: F.type, medium: F.medium, ai: F.ai }, day);
+}
+function gsInnerHTML(G){
+  const D = G.data, today = G.day === bizToday();
+  const head = `<h3 style="margin-top:0">${esc(today ? t('gs_title') : t('gs_title_d', { d: dayLabel(G.day) }))} ${storeTag(G.store)}</h3>`;
+  if (!D) return head + (G.err ? retryHTML(t('gs_load_fail') + ' ' + errText(G.err), true).replace('data-act="re-render"', 'data-act="gs-retry"') : `<div class="loading">${esc(t('loading'))}</div>`);
+  const ro = !!(state.viewAs || D.view_only), canAdd = !!D.can_add && !ro, canChg = !!D.can_change && !ro;
+  const photos = (D.photos || []).slice().sort((a, b) => (a.voided - b.voided) || String(a.created_at).localeCompare(String(b.created_at)));
+  const row = p => {
+    if (G.edit && G.edit.id === p.id && canChg && !p.voided){ const E = G.edit;
+      return `<div class="item" id="gs-e-${esc(p.id)}"><div class="lf-row" style="cursor:default">${gsThumb(p)}<div class="lf-tx">
+        <div class="field" id="gs-e-type-f"><label for="gs-e-type">${esc(t('gs_f_type'))}</label>${gsTypeSelect('gs-e-type', E.type, G)}</div>
+        ${gsIsMoney(E.type) || !E.type ? '' : `<div class="field"><label for="gs-e-qty">${esc(t('gs_f_qty'))}</label>${gsQtySelect('gs-e-qty', E.qty)}</div>`}
+        <div class="field"><label for="gs-e-table">${esc(t('gs_f_table'))}</label><input class="input" id="gs-e-table" maxlength="40" value="${esc(E.table || '')}" placeholder="${esc(t('gs_f_table_ph'))}"></div>
+        <div class="row"><button class="btn ghost" type="button" data-act="gs-edit-off">${esc(t('cancel'))}</button><button class="btn" type="button" data-act="gs-edit-save" ${E.busy ? 'disabled' : ''}>${esc(t('save'))}</button></div></div></div></div>`; }
+    const w = p.voided ? [] : gsPhotoWarn(p, G.day);
+    return `<div class="item"${p.voided ? ' style="opacity:.55"' : ''}><div class="lf-row" style="cursor:default">${gsThumb(p)}<div class="lf-tx">
+      <strong>${esc(gsTypeLabel(p.type_code))}</strong>${p.qty > 1 ? ' <span class="num">' + esc(t('gs_qty', { n: p.qty })) + '</span>' : ''}
+      <div class="meta">${p.table_name ? esc(gsTbl(p.table_name)) + ' · ' : ''}${esc(t(p.medium === 'digital' ? 'gs_tag_digital' : 'gs_tag_paper'))} · <span class="num">${esc(fmtDateTime(p.created_at))}</span></div>
+      <div>${p.voided ? `<span class="tag off" style="margin-left:0">${esc(t('gs_voided'))}</span>` : gsWarnTags(w)}${p.purged ? `<span class="tag off">${esc(t('gs_purged_tag'))}</span>` : ''}</div>
+      ${canChg && !p.voided && !p.purged ? `<div class="acts"><button class="link" type="button" data-act="gs-edit" data-id="${esc(p.id)}">${esc(t('gs_edit'))}</button><button class="link danger" type="button" data-act="gs-void" data-id="${esc(p.id)}">${esc(t('gs_void'))}</button></div>` : ''}
+    </div></div></div>`;
+  };
+  let html = head + `<div class="small muted" style="margin:-4px 0 8px">${esc(t('gs_hint'))}</div>`;
+  if (G.saved) html += `<div class="infobox" style="text-align:left;margin-top:0">${G.saved.map(x => `<div>${esc(x)}</div>`).join('')}</div>`;
+  html += photos.length ? `<div class="list">${photos.map(row).join('')}</div>` : (G.form ? '' : `<div class="small muted" style="margin:4px 0 8px">${esc(t('gs_none'))}</div>`);
+  const F = G.form;
+  if (F && canAdd){
+    const st = F.up ? t('gs_uploading') : F.aiState === 'busy' ? t('gs_ai_busy') : F.aiState === 'done' ? t('gs_ai_done') : F.aiState === 'fail' ? t('gs_ai_fail') : '';
+    const w = gsFormWarn(F, G.day), unsigned = w.includes('unsigned') && !F.up, busy = F.busy || F.up;
+    const reshoot = label => `<label class="btn ghost" style="${busy ? 'opacity:.4;pointer-events:none;' : ''}display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0">${esc(label)}<input type="file" accept="image/*" data-gsphoto="1" hidden ${busy ? 'disabled' : ''}></label>`;
+    html += `<div class="sheet" id="gs-form" style="margin-top:10px;background:var(--copper-soft);border-color:transparent">
+      ${F.prev ? `<img src="${esc(F.prev)}" alt="" class="lf-prev">` : ''}${st ? `<div class="small" style="margin:2px 0 8px">${esc(st)}</div>` : ''}
+      <div class="field" id="gs-f-type-f"><label for="gs-f-type">${esc(t('gs_f_type'))}</label>${gsTypeSelect('gs-f-type', F.type, G)}</div>
+      ${F.type && !gsIsMoney(F.type) ? `<div class="field"><label for="gs-f-qty">${esc(t('gs_f_qty'))}</label>${gsQtySelect('gs-f-qty', F.qty)}</div>` : ''}
+      <div class="field" id="gs-f-med-f"><label>${esc(t('gs_f_medium'))}</label><div class="seg sm">${['paper', 'digital'].map(k => `<button type="button" data-act="gs-medium" data-k="${k}" class="${F.medium === k ? 'on' : ''}">${esc(t('gs_med_' + k))}</button>`).join('')}</div></div>
+      <div class="field"><label for="gs-f-table">${esc(t('gs_f_table'))}</label><input class="input" id="gs-f-table" maxlength="40" autocomplete="off" value="${esc(F.table || '')}" placeholder="${esc(t('gs_f_table_ph'))}"></div>
+      ${w.includes('date') ? `<div class="warnbox" style="text-align:left">${esc(t('gs_w_date', { d: dayLabel(F.ai.hand_date) }))}</div>` : ''}
+      ${w.includes('env') ? `<div class="infobox" style="text-align:left">📩 ${esc(t('gs_w_env'))}</div>` : ''}
+      ${unsigned ? `<div class="warnbox" style="text-align:left"><strong>${esc(t('gs_w_unsigned'))}</strong>${reshoot(t('gs_retake'))}<button class="btn ghost" type="button" data-act="gs-save" data-force="1" ${busy ? 'disabled' : ''}>${esc(t('gs_save_anyway'))}</button></div>`
+        : `<button class="btn" type="button" data-act="gs-save" ${busy ? 'disabled' : ''}>${esc(F.busy ? t('staff_saving') : t('gs_save'))}</button>${reshoot(t('gs_retake'))}`}
+      <button class="btn ghost" type="button" data-act="gs-cancel" style="margin-top:6px">${esc(t('cancel'))}</button></div>`;
+  } else if (canAdd){
+    html += `<label class="btn ${photos.length ? 'ghost' : ''}" style="display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0">${esc(photos.length ? t('gs_add_more') : t('gs_add'))}<input type="file" accept="image/*" data-gsphoto="1" hidden></label>`;
+  } else {
+    html += `<div class="small muted" style="margin-top:6px">${esc(t(ro ? 'gs_ro_view' : D.can_change === false ? 'gs_ro_locked' : 'gs_ro_notmine'))}</div>`;
+  }
+  return html;
+}
+// 上传：要两个上传链接（大图 + 小图），传进存储桶 vouchers
+async function gsUpload(prep){
+  const r = await callTasks({ action: 'voucher_upload_urls', count: 1 });
+  if (!r || !r.photo || !r.thumb) throw new Error('GS_UPLOAD_FAILED');
+  for (const [x, blob] of [[r.photo, prep.big], [r.thumb, prep.small]]){
+    const { error } = await sb.storage.from('vouchers').uploadToSignedUrl(x.path, x.token, blob, { contentType: 'image/jpeg' });
+    if (error) throw new Error('GS_UPLOAD_FAILED');
+  }
+  return { photo: r.photo.path, thumb: r.thumb.path };
+}
+// AI 看券：出错时文件服务也给照片的 sha256（还能手动选种类存）
+async function gsAiRead(path, day){
+  try {
+    const { data, error } = await sb.functions.invoke('tasks', { body: { action: 'voucher_ai_read', path, day, token: state.token } });
+    if (error){ let j = null; try { j = await error.context.json(); } catch(e){} return { ai: null, sha256: (j && j.sha256) || null, err: (j && j.error) || 'GS_AI_FAILED' }; }
+    if (data && data.error) return { ai: null, sha256: data.sha256 || null, err: data.error };
+    return { ai: (data && data.ai) || null, sha256: (data && data.sha256) || null };
+  } catch(e){ return { ai: null, sha256: null, err: 'GS_AI_FAILED' }; }
+}
+function gsKeep(){   // 表单里打的字先记下（重画前）
+  const G = state.gs; if (!G) return;
+  const tb = $('#gs-f-table'); if (G.form && tb){ G.form.table = tb.value; }
+  const et = $('#gs-e-table'); if (G.edit && et){ G.edit.table = et.value; }
+}
+function gsMedDefault(F){ if (F.medEd) return; F.medium = F.type === 'm10' ? 'digital' : F.ai && F.ai.medium === 'digital' ? 'digital' : 'paper'; }
+async function gsPhotoChosen(file){
+  const G = state.gs; if (!G || !G.data || !G.data.can_add || state.viewAs) return;
+  gsKeep();
+  const old = G.form; if (old && (old.up || old.busy)) return;
+  let prep; try { prep = await invPrep(file); } catch(e){ toast(t('err_GS_PHOTO_BAD'), true); return; }
+  if (state.gs !== G) return;
+  const F = G.form = { prev: prep.preview, up: true, photo: null, thumb: null, sha: null, ai: null, aiState: null, type: old ? old.type : '', typeEd: !!(old && old.typeEd),
+    qty: old ? old.qty : 1, medium: old ? old.medium : '', medEd: !!(old && old.medEd), table: old ? old.table : '', busy: false };
+  G.saved = null; gsDraw();
+  const fe = $('#gs-form'); if (fe) fe.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  let up;
+  try { up = await gsUpload(prep); }
+  catch(e){ if (G.form !== F) return; G.form = old && old.photo ? old : null; gsDraw(); toast(errText(e), true); return; }
+  if (G.form !== F) return;
+  F.up = false; F.photo = up.photo; F.thumb = up.thumb; F.aiState = 'busy'; gsDraw();
+  const r = await gsAiRead(up.photo, G.day);
+  if (G.form !== F || F.photo !== up.photo) return;
+  gsKeep(); F.sha = r.sha256 || null;
+  if (r.ai){ F.ai = r.ai; F.aiState = 'done';
+    if (!F.typeEd && r.ai.type_code && gsUpTypes(G).some(x => x.code === r.ai.type_code)) F.type = r.ai.type_code;   // 员工自己选过的不改
+  } else F.aiState = 'fail';
+  gsMedDefault(F); gsDraw();
+}
+async function gsSave(force){
+  const G = state.gs, F = G && G.form; if (!F || F.busy || state.viewAs) return;
+  gsKeep(); fieldErrClear($('#gs-box'));
+  if (F.up || !F.photo) return toast(t('gs_wait_up'), true);
+  if (!F.type) return fieldErr('#gs-f-type-f', t('gs_need_type'));
+  if (!F.medium) return fieldErr('#gs-f-med-f', t('gs_need_medium'));
+  if (gsFormWarn(F, G.day).includes('unsigned') && !force) return;
+  F.busy = true; gsDraw();
+  try {
+    const r = await rpc('gs_photo_add', { ...tok(), p: { store: G.store, day: G.day, type_code: F.type, qty: gsIsMoney(F.type) ? 1 : +F.qty || 1, medium: F.medium,
+      table_name: String(F.table || '').trim() || null, photo: F.photo, thumb: F.thumb, sha256: F.sha, ai: F.ai } });
+    if (state.gs !== G) return;
+    const W = (r && r.warnings) || [], msg = [t('gs_saved')];
+    if (W.includes('to_envelope')) msg[0] = t('gs_saved_env');
+    if (W.includes('no_bon_yet')) msg.push(t('gs_saved_nobon'));
+    if (W.includes('duplicate_photo')) msg.push(t('gs_saved_dup'));
+    G.form = null; G.saved = msg; toast(msg[0]);
+    if (G.askId){ const id = G.askId; G.askId = null; soft(rpc('gs_answer', { ...tok(), p_ask_id: id, p_answer: 'resubmit', p_note: null }), null).then(() => { state.gsAsks = (state.gsAsks || []).filter(a => a.id !== id); }); }   // 从「待确认」点「补交」进来的：存好照片 = 补交了
+    await gsLoad(G);
+  } catch(e){
+    if (state.gs !== G) return;
+    F.busy = false; const m = String(e && e.message || '');
+    if (m === 'GS_PHOTO_USED' || m === 'GS_PHOTO_BAD' || m === 'GS_PHOTO_MISSING'){ G.form = null; }   // 这张照片不能再用：重拍
+    gsDraw();
+    if (m === 'GS_TYPE') fieldErr('#gs-f-type-f', errText(e)); else toast(errText(e), true);
+  }
+}
+async function gsChange(id, p, okMsg){
+  const G = state.gs; if (!G || state.viewAs) return;
+  try { const r = await rpc('gs_photo_change', { ...tok(), p_id: id, p }); if (state.gs !== G) return; G.edit = null; toast(r && r.changes ? okMsg : t('gs_nochange')); await gsLoad(G); }
+  catch(e){ if (state.gs !== G) return; if (G.edit) G.edit.busy = false; gsDraw(); toast(errText(e), true); }
+}
+// 交 Bon 页里单独打开某一天的券（「我的录入」、「今天」的问题点进来）
+function viewGsPage(){
+  const P = state.gsOpen;
+  $('#main').innerHTML = `<button class="link" data-act="gs-close" style="margin:2px 0 8px">${esc(t('gs_back'))}</button>` + gsBoxHTML(P.store, P.day);
+}
+
+// ---------- 员工「今天」：问我的券 ----------
+function gsAsksHTML(){
+  const A = state.gsAsks || []; if (!A.length || !state.me || state.me.is_admin) return '';
+  const lbl = a => (state.en && a.label_en) || (state.lang === 'de' ? a.label_de || a.label_zh : a.label_zh || a.label_de) || gsTypeLabel(a.type);
+  return `<div class="trc bad" id="gs-asks"><div class="trc-h">${esc(t('gs_ask_title', { n: A.length }))}</div>${A.map(a => {
+    const where = dayLabel(a.day) + ' · ' + a.store, x = lbl(a) + (a.amount_cents ? ' (' + eur(a.amount_cents) + ')' : '');
+    const txt = a.kind === 'gift_missing_photo' ? t('gs_ask_gift', { d: where, x, n: a.diff || 1 })
+      : t('gs_ask_missing', { d: where, at: a.at || '', tb: a.table ? gsTbl(a.table) : '', x });
+    return `<div class="trc-b" style="padding:10px 12px;border-top:1px solid var(--line)"><div>${esc(txt)}</div>
+      ${a.until ? `<div class="small muted" style="margin-top:2px">${esc(t('gs_ask_until', { t: fmtDateTime(a.until) }))}</div>` : ''}
+      <div class="acts" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn sm" style="width:auto" type="button" data-act="gs-ask-up" data-id="${esc(a.id)}" data-store="${esc(a.store)}" data-day="${esc(a.day)}">${esc(t('gs_ans_up'))}</button>
+        <button class="btn ghost sm" style="width:auto" type="button" data-act="gs-ans" data-id="${esc(a.id)}" data-a="all_given">${esc(t('gs_ans_all'))}</button>
+        ${a.kind === 'missing_photo' ? `<button class="btn ghost sm" style="width:auto" type="button" data-act="gs-ans" data-id="${esc(a.id)}" data-a="not_voucher">${esc(t('gs_ans_not'))}</button>` : ''}</div></div>`; }).join('')}</div>`;
+}
+async function gsAsksLoad(){
+  const m = state.me; if (!m || m.is_admin || m.is_kitchen){ state.gsAsks = []; return; }
+  const who = state.token, r = await soft(rpc('gs_my_asks', tok()), null);
+  if (state.token === who && r) state.gsAsks = r;
+}
+
+// ---------- 老板：核对首页一行 ----------
+function gsOvRow(store, day){ return (state.gsOv || []).find(x => x.store === store && x.day === day) || null; }
+function gsHomeLineHTML(r){
+  if (!state.me || !state.me.is_admin || state.viewAs) return '';
+  const g = gsOvRow(r.store, r.day); if (!g || !g.daily) return '';
+  const d = g.daily, w = g.weekly;
+  if (!(+d.received || +d.bills || +d.problems || +d.info)) return '';
+  let txt = !d.receipts ? t('gs_home_wait', { a: +d.received || 0 }) : t('gs_home_line', { a: +d.received || 0, b: +d.ok || 0, c: +d.problems || 0 });
+  if (w) txt += ' · ' + (+w.problems ? t('gs_home_wk_bad', { n: +w.problems }) : t('gs_home_wk_ok'));
+  const bad = +d.problems > 0 || (w && +w.problems > 0);
+  return `<div class="li"><span class="muted">${esc(t('gs_home_lbl'))}</span><span class="${bad ? 'warnc' : ''}">${bad ? '⚠ ' : ''}${esc(txt)}${+d.dig ? ` <span class="tag bad">${esc(t('gs_dig_tag', { n: +d.dig }))}</span>` : ''}</span></div>`;
+}
+
+// ---------- 老板：店 × 日页的「🎟 Gutschein」 ----------
+const GS_DAYC = {};   // '登录|店|日' → { d, at }（信封那一行也用，30 秒内重用；换了人不用别人的）
+async function gsDayGet(store, day, fresh){
+  const k = state.token + '|' + store + '|' + day, c = GS_DAYC[k];
+  if (!fresh && c && Date.now() - c.at < 30000) return c.d;
+  const d = await rpc('gs_day', { ...tok(), p_store: store, p_day: day });
+  GS_DAYC[k] = { d, at: Date.now() }; gsTypesKeep(d && d.types);
+  return d;
+}
+async function gsDayLoad(store, day, fresh){
+  const el = $('#gs-day'); if (!el || !state.me || !state.me.is_admin || state.viewAs) return;
+  let d;
+  try { d = await gsDayGet(store, day, fresh); }
+  catch(e){ const x = $('#gs-day'); if (x && state.recon && state.recon.store === store && state.recon.day === day) x.innerHTML = `<h3>${esc(t('gs_day_h'))}</h3>` + retryHTML(t('gs_load_fail') + ' ' + errText(e), true).replace('data-act="re-render"', 'data-act="gs-day-retry"'); return; }
+  const x = $('#gs-day'); if (!x || !state.recon || state.recon.store !== store || state.recon.day !== day) return;
+  x.innerHTML = gsDayHTML(d); gsLoadPhotos();
+}
+const GS_PROB_ORDER = ['missing_photo', 'missing_bill', 'amount_mismatch', 'threshold_low', 'threshold_split', 'pick', 'duplicate_photo', 'date_mismatch', 'unsigned', 'gift_missing_photo', 'gift_extra_photo',
+  'promo_after_end', 'envelope_missing', 'rights', 'review_multi', 'review_amount', 'weekly_voucher', 'type_differs'];
+function gsWeekBadge(x, D){
+  if (!/^b:/.test(x.key || '')) return '';
+  if (!D.weekly) return x.class === 'voucher' || x.class === 'voucher_plus_pct' || x.photo_ids && x.photo_ids.length ? `<span class="tag off">${esc(t('gs_wk_wait'))}</span>` : '';
+  const w = x.weekly || (x.source === 'weekly' ? x : null); if (!w) return '';
+  return w.status === 'problem' ? `<span class="tag bad">${esc(t('gs_wk_bad'))}</span>` : w.status === 'ok' ? `<span class="tag ok">${esc(t('gs_wk_ok'))}</span>` : '';
+}
+function gsItemHTML(x, D, P){
+  const kind = x.kind;
+  const bits = [x.at, x.table ? gsTbl(x.table) : '', x.type ? gsTypeLabel(x.type) : x.gv || '',
+    x.amount_cents != null ? t('gs_i_amt', { x: eur(x.amount_cents) }) : '', x.base_cents != null && /^b:/.test(x.key) ? t('gs_i_base', { x: eur(x.base_cents) }) : '',
+    x.kind === 'info' && x.disc_cents != null ? t('gs_i_disc', { x: eur(x.disc_cents) }) : '',
+    (x.weekly && x.weekly.share_base_cents != null) || x.share_base_cents != null ? t('gs_i_share', { x: eur(x.share_base_cents != null ? x.share_base_cents : x.weekly.share_base_cents) }) : '',
+    // 只有照片的（p:…）：名字是传照片的人，不是收钱的人
+    /^p:/.test(x.key || '') ? (x.uploader_name || x.cashier_name ? t('gs_by', { n: x.uploader_name || x.cashier_name }) : '') : x.cashier_name ? t('gs_i_cashier', { n: x.cashier_name }) : ''].filter(Boolean);
+  const flags = (x.flags || []).filter(f => f !== x.kind).map(f => `<span class="tag ${['guess', 'near', 'linked', 'dsf', 'split', 'alt'].includes(f) ? 'off' : 'pend'}" style="margin-left:0;margin-right:4px">${esc(t('gs_fl_' + f))}</span>`).join('');
+  const photos = (x.photo_ids || []).map(id => P[id]).filter(Boolean);
+  let extra = '';
+  if (x.kind === 'info') extra += `<div class="small muted">${esc(t('gs_i_guess', { x: x.label || x.class || '' }))}${x.guess_type ? ' · ' + esc(gsTypeLabel(x.guess_type)) + '?' : ''}</div>`;
+  if (/^b:/.test(x.key || '') && (x.cands || []).length > 1 && (!x.type || (x.flags || []).includes('alt'))) extra += `<div class="small muted">${esc(t('gs_cands', { x: x.cands.map(gsTypeLabel).join(' / ') }))}</div>`;   // 种类不确定：可能是哪几种
+  if (x.sold != null) extra += `<div class="small">${esc(t('gs_i_gift', { a: +x.sold, b: +x.photos || 0 }))}</div>`;
+  if (x.weekly && x.weekly.status === 'problem' && x.weekly.kind !== x.kind) extra += `<div class="small warnc">${esc(t('gs_k_' + x.weekly.kind))}${x.weekly.base_cents != null ? ' · ' + esc(t('gs_i_base', { x: eur(x.weekly.base_cents) })) : ''}</div>`;
+  if (x.kind === 'pick' && (x.pick_ids || []).length) extra += `<div class="small muted" style="margin-top:6px">${esc(t('gs_pick_hint'))}</div><div class="chips" style="gap:8px;margin-top:4px">${x.pick_ids.map(id => P[id]).filter(Boolean).map(p => `<div style="text-align:center">${gsThumb(p)}<div class="small">${esc(p.staff_name || '?')}${p.table_name ? ' · ' + esc(p.table_name) : ''}</div><button class="btn ghost sm" style="width:auto;margin-top:4px" type="button" data-act="gs-pick" data-key="${esc(x.key)}" data-photo="${esc(p.id)}">${esc(t('gs_pick_btn'))}</button></div>`).join('')}</div>`;
+  if (x.kind === 'missing_bill' && (x.hint_rids || []).length) extra += `<div class="small muted">${esc(t('gs_hint_rids', { x: x.hint_rids.join(', ') }))}</div>`;
+  if (/^e:/.test(x.key || '')) extra += `<div class="small">${esc(t('gs_env_q', { n: +x.expected || 0 }))}</div>`;
+  const asks = (x.asks || []).map(a => `${a.staff_name || '?'}: ${a.answer ? t('gs_a_' + a.answer) + (a.note ? ' – „' + a.note + '“' : '') : t('gs_asked_wait')}`);
+  if (asks.length) extra += `<div class="small" style="margin-top:4px">${esc(t('gs_asked', { n: asks.length, x: asks.join(' · ') }))}</div>`;
+  if (x.dig) extra += `<div class="small negc" style="margin-top:4px"><strong>${esc(t('gs_dig'))}</strong></div>`;
+  if (x.resolved) extra += `<div class="small pos" style="margin-top:4px">${esc(t('gs_ok_done', { n: x.resolved_note ? '：' + x.resolved_note : '' }))}</div>`;
+  const prob = x.status === 'problem' && !x.resolved, env = /^e:/.test(x.key || '') && x.staff_id;
+  const acts = [prob ? `<button class="link" type="button" data-act="gs-ok" data-key="${esc(x.key)}">${esc(t('gs_ok_btn'))}</button>` : '',
+    x.resolved ? `<button class="link" type="button" data-act="gs-reopen" data-key="${esc(x.key)}">${esc(t('gs_reopen'))}</button>` : '',
+    (x.flags || []).includes('linked') && (x.photo_ids || []).length ? `<button class="link" type="button" data-act="gs-unlink" data-key="${esc(x.key)}" data-photo="${esc(x.photo_ids[0])}">${esc(t('gs_unlink'))}</button>` : '',   // 老板配错了：取消配对
+    env ? `<button class="link" type="button" data-act="gs-env" data-key="${esc(x.key)}" data-store="${esc(D.store)}" data-day="${esc(D.day)}" data-yes="1">${esc(t('gs_env_yes'))}</button><button class="link danger" type="button" data-act="gs-env" data-key="${esc(x.key)}" data-store="${esc(D.store)}" data-day="${esc(D.day)}" data-yes="0">${esc(t('gs_env_no'))}</button>` : ''].filter(Boolean).join('');
+  return `<div class="item"><div class="top"><div><strong class="${prob ? 'negc' : ''}">${esc(t('gs_k_' + kind))}</strong> ${gsWeekBadge(x, D)}
+      <div class="meta num">${esc(bits.join(' · '))}</div><div>${flags}</div></div></div>
+    ${photos.length ? `<div class="chips" style="gap:6px;margin-top:6px">${photos.map(p => gsThumb(p)).join('')}</div>` : ''}${extra}
+    ${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+}
+function gsDayHTML(D){
+  const items = D.items || [], P = {}; (D.photos || []).forEach(p => { P[p.id] = p; });
+  const s = (D.daily && D.daily.summary) || null, w = D.weekly;
+  const prob = items.filter(x => x.status === 'problem' && !x.resolved).sort((a, b) => (GS_PROB_ORDER.indexOf(a.kind) + 99) % 99 - (GS_PROB_ORDER.indexOf(b.kind) + 99) % 99);
+  const wait = items.filter(x => x.status === 'waiting'), ok = items.filter(x => x.status === 'ok' || x.resolved && x.status === 'problem'), info = items.filter(x => x.status === 'info');
+  const usedIds = new Set(items.flatMap(x => (x.photo_ids || []).concat(x.pick_ids || [])));
+  const loose = (D.photos || []).filter(p => !usedIds.has(p.id));
+  let html = `<h3 style="display:flex;align-items:center;gap:8px">${esc(t('gs_day_h'))}<button class="link" type="button" style="margin-left:auto;font-weight:400" data-act="gs-recheck" data-store="${esc(D.store)}" data-day="${esc(D.day)}">${esc(t('gs_day_recheck'))}</button></h3>`;
+  if (!items.length && !(D.photos || []).length) return html + `<div class="small muted">${esc(t('gs_day_none'))}</div>`;
+  if (!s || !s.receipts) html += `<div class="small muted" style="margin-bottom:6px">${esc(t('gs_day_wait_rc'))}</div>`;
+  else html += `<div class="small" style="margin-bottom:4px">${esc(t('gs_day_sum', { a: +s.received || 0, b: +s.bills || 0, c: +s.ok || 0, d: prob.length }))}${s.gifts === 'waiting' ? ' · ' + esc(t('gs_day_gifts_wait')) : ''}</div>`;
+  html += `<div class="small muted" style="margin-bottom:8px">${esc(w ? t('gs_day_wk', { t: fmtDateTime(w.at) }) : t('gs_day_wk_none'))}</div>`;
+  const grp = (k, L, open) => L.length ? `<details class="fold"${open ? ' open' : ''}><summary>${esc(t(k, { n: L.length }))}</summary><div class="inner"><div class="list">${L.map(x => gsItemHTML(x, D, P)).join('')}</div></div></details>` : '';
+  html += grp('gs_g_prob', prob, true) + grp('gs_g_wait', wait, true) + grp('gs_g_ok', ok, false) + grp('gs_g_info', info, false);
+  if (loose.length) html += `<details class="fold"><summary>${esc(t('gs_photos_other', { n: loose.length }))}</summary><div class="inner"><div class="list">${loose.map(p => `<div class="item"><div class="lf-row" style="cursor:default">${gsThumb(p)}<div class="lf-tx"><strong>${esc(gsTypeLabel(p.type_code))}</strong>${p.qty > 1 ? ' ' + esc(t('gs_qty', { n: p.qty })) : ''}<div class="meta">${esc(t('gs_by', { n: p.staff_name || '?' }))}${p.table_name ? ' · ' + esc(gsTbl(p.table_name)) : ''}</div>${p.voided ? `<span class="tag off" style="margin-left:0">${esc(t('gs_voided'))}</span>` : gsWarnTags(gsPhotoWarn(p, D.day))}</div></div></div>`).join('')}</div></div></details>`;
+  const disc = D.discounts || [];
+  if (disc.length) html += `<details class="fold"><summary>${esc(t('gs_g_disc'))}</summary><div class="inner"><div class="list">${disc.map(g => `<div class="item"><div class="top"><div><strong>${esc(g.gv)}</strong>${g.money ? ' 🎟' : ''}<div class="meta">${esc((g.people || []).map(p => p.name + ' ' + p.n + '× ' + eur(p.cents)).join(' · '))}</div></div><div class="amt num">${esc(eur(g.cents))}<span class="lbl">${esc(t('gs_n_times', { n: g.n }))}</span></div></div></div>`).join('')}</div></div></details>`;
+  return html;
+}
+async function gsMark(store, day, p, okMsg){
+  try { await rpc('gs_mark', { ...tok(), p: { store, day, ...p } }); toast(okMsg); }
+  catch(e){ toast(errText(e), true); return false; }
+  delete GS_DAYC[state.token + '|' + store + '|' + day];
+  if (state.recon && state.recon.store === store && state.recon.day === day) gsDayLoad(store, day, true);
+  gsEnvFill(true);
+  return true;
+}
+
+// ---------- 老板：信封卡片上「信封里应有 N 张 100 € 券」 ----------
+// 卡片里先放一个空位（data-gsenv="店|日|员工"），画好以后按这一天的照片和老板的标记填上（照片按员工、只算没作废的 100 € 纸券）
+function gsEnvSlot(store, day, sid){ return state.me && state.me.is_admin && !state.viewAs && sid ? `<div class="gs-env" data-gsenv="${esc(store + '|' + day + '|' + sid)}"></div>` : ''; }
+async function gsEnvFill(fresh){
+  if (!state.me || !state.me.is_admin || state.viewAs) return;
+  const els = [...document.querySelectorAll('[data-gsenv]')]; if (!els.length) return;
+  const groups = [...new Set(els.map(e => e.dataset.gsenv.split('|').slice(0, 2).join('|')))];
+  const days = groups.map(g => g.split('|')[1]).sort();
+  const to = days[days.length - 1], from = days[0] < addDays(to, -62) ? addDays(to, -62) : days[0];   // 一次最多 62 天：取最近的；更早的每天单独看
+  const ov = await soft(rpc('gs_overview', { ...tok(), p_from: from, p_to: to }), null);
+  const has = new Set((ov || []).filter(x => x.daily && +x.daily.received > 0).map(x => x.store + '|' + x.day));
+  for (const g of groups){
+    if (ov && g.split('|')[1] >= from && !has.has(g)) continue;
+    const [store, day] = g.split('|');
+    const D = await soft(gsDayGet(store, day, fresh), null); if (!D) continue;
+    const env = {};
+    (D.photos || []).forEach(p => { const T = (D.types || []).find(x => x.code === p.type_code);
+      if (!p.voided && p.medium === 'paper' && T && T.to_envelope) env[p.staff_id] = (env[p.staff_id] || 0) + (+p.qty || 1); });
+    const mk = {}; (D.marks || []).filter(m => m.kind === 'envelope').forEach(m => { mk[m.item_key] = m; });   // 按 id 排好，后面的是最新的
+    document.querySelectorAll(`[data-gsenv^="${CSS.escape(g + '|')}"]`).forEach(el => {
+      const sid = el.dataset.gsenv.split('|')[2], n = env[sid]; if (!n){ el.innerHTML = ''; return; }
+      const m = mk['e:' + sid], yes = m && m.data && m.data.yes, key = 'e:' + sid;
+      const b = (y, l, cls) => `<button class="btn ${cls} sm" style="width:auto" type="button" data-act="gs-env" data-key="${esc(key)}" data-store="${esc(store)}" data-day="${esc(day)}" data-yes="${y}">${esc(t(l))}</button>`;
+      el.innerHTML = `<div class="${m ? (yes ? 'infobox' : 'errbox') : 'warnbox'}" style="text-align:left;margin:8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="flex:1;min-width:160px">🎟 ${esc(t('gs_env_q', { n }))}${m ? ' · <strong>' + esc(t(yes ? 'gs_env_ok' : 'gs_env_missing')) + '</strong>' : ''}</span>
+        ${m ? b(yes ? 0 : 1, yes ? 'gs_env_no' : 'gs_env_yes', 'ghost') : b(1, 'gs_env_yes', '') + b(0, 'gs_env_no', 'ghost')}</div>`;
+    });
+  }
+}
+
+// ---------- 老板：本周 Gutschein / 折扣 ----------
+async function viewGsWeek(){
+  const wk = state.gsWeek, nav = `<button class="link" data-act="gsw-close" style="margin:2px 0 8px">${esc(t('gs_wk_back'))}</button>
+    <div class="weeknav"><button data-act="gsw-nav" data-d="-7" aria-label="‹">‹</button><div class="wl">${esc(t('gs_wk_title', { w: isoWeek(wk) }))}<small>${esc(dm(wk))} – ${esc(dm(addDays(wk, 6)))}</small></div>
+      <button data-act="gsw-nav" data-d="7" aria-label="›" ${wk >= curWeek() ? 'disabled' : ''}>›</button></div>`;
+  $('#main').innerHTML = nav + `<div class="loading">${esc(t('loading'))}</div>`;
+  let d; try { d = await rpc('gs_week', { ...tok(), p_week_start: wk }); }
+  catch(e){ if (state.gsWeek === wk && state.tab === 'today') $('#main').innerHTML = nav + `<div class="list">${retryHTML(t('gs_load_fail') + ' ' + errText(e))}</div>`; return; }
+  if (state.gsWeek !== wk || state.tab !== 'today') return;
+  const stores = (d.stores || []).slice().sort((a, b) => STORES.indexOf(a.store) - STORES.indexOf(b.store));
+  const sec = S => {
+    const V = Object.entries(S.vouchers || {}).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+    const G = Object.entries(S.gifts || {}), PR = S.problems || [], RI = S.rights || [], DI = S.discounts || [];
+    let h = `<h3>${storeTag(S.store)}</h3>`;
+    const PW = +S.photos_waiting || 0;   // 收到了照片、还在等 Lightspeed 报告
+    if (!V.length && !G.length && !PR.length && !RI.length && !DI.length) return h + `<div class="small muted">${esc(PW ? t('gs_wk_waiting', { n: PW }) : t('gs_wk_none'))}</div>`;
+    if (PW) h += `<div class="small muted" style="margin-bottom:6px">${esc(t('gs_wk_waiting', { n: PW }))}</div>`;
+    if (V.length){ const nd = V.reduce((a, [, v]) => a + (+v.n_daily || 0), 0);
+      h += `<div class="sheet"><div class="small muted" style="margin-bottom:4px">${esc(t('gs_wk_vouchers'))}</div><div class="sum num">${V.map(([c, v]) => `<div class="li"><span>${esc(gsTypeLabel(c))}</span><span>${esc(t('gs_wk_v_line', { n: v.n, x: eur(v.cents) }))}</span></div>`).join('')}
+        <div class="li big"><span>${esc(t('rk_col_sum'))}</span><span>${esc(t('gs_wk_v_line', { n: V.reduce((a, [, v]) => a + (+v.n || 0), 0), x: eur(V.reduce((a, [, v]) => a + (+v.cents || 0), 0)) }))}</span></div></div>
+        ${nd ? `<div class="small muted" style="margin-top:4px">${esc(t('gs_wk_v_daily', { n: nd }))}</div>` : ''}</div>`; }
+    if (G.length) h += `<div class="sheet"><div class="small muted" style="margin-bottom:4px">${esc(t('gs_wk_gifts'))}</div><div class="sum num">${G.map(([c, v]) => `<div class="li"><span>${esc(gsTypeLabel(c))}</span><span class="${+v.sold !== +v.photos ? 'warnc' : ''}">${esc(+v.sold + ' · ' + (+v.photos || 0))}</span></div>`).join('')}</div></div>`;
+    if (RI.length) h += `<h3 class="negc" style="font-size:15px">${esc(t('gs_wk_rights', { n: RI.length }))}</h3><div class="list">${RI.map(x => `<div class="item" data-act="recon-open" data-store="${esc(S.store)}" data-day="${esc(x.day)}" style="cursor:pointer"><div class="negc">${esc(t('gs_wk_rights_line', { d: dayLabel(x.day), g: x.gv || '', x: x.amount_cents != null ? eur(x.amount_cents) : '', n: x.cashier_name || '?' }))}</div>${x.table || x.at ? `<div class="meta">${esc([x.at, x.table ? gsTbl(x.table) : ''].filter(Boolean).join(' · '))}</div>` : ''}</div>`).join('')}</div>`;
+    const PR2 = PR.filter(x => x.kind !== 'rights');
+    if (PR2.length) h += `<h3 class="warnc" style="font-size:15px">${esc(t('gs_wk_probs', { n: PR2.length }))}</h3><div class="list">${PR2.map(x => `<div class="item" data-act="recon-open" data-store="${esc(S.store)}" data-day="${esc(x.day)}" style="cursor:pointer"><div><strong>${esc(t('gs_k_' + x.kind))}</strong> <span class="muted small">${esc(dayLabel(x.day))}${x.run === 'weekly' ? ' · DSFinV-K' : ''}</span></div>
+      <div class="meta num">${esc([x.at, x.table ? gsTbl(x.table) : '', x.type ? gsTypeLabel(x.type) : '', x.amount_cents != null ? eur(x.amount_cents) : '', x.cashier_name || ''].filter(Boolean).join(' · '))}</div></div>`).join('')}</div>`;
+    h += `<div class="small muted" style="margin:10px 0 4px">${esc(t('gs_wk_disc', { n: +S.discount_days || 0 }))}</div>`;
+    h += DI.length ? `<div class="list">${DI.map(g => `<details class="fold"><summary>${esc(g.gv)}${g.money ? ' 🎟' : ''} <span class="muted num">${esc(t('gs_wk_disc_line', { n: g.n, x: eur(g.cents) }))}</span></summary><div class="inner"><div class="small muted">${esc(t('gs_wk_by_person'))}</div><div class="sum num">${(g.people || []).map(p => `<div class="li small"><span>${esc(p.name || '?')}${p.staff_id ? '' : ' ?'}</span><span>${esc(t('gs_wk_disc_line', { n: p.n, x: eur(p.cents) }))}</span></div>`).join('')}</div></div></details>`).join('')}</div>`
+      : `<div class="small muted">${esc(t('gs_wk_disc_none'))}</div>`;
+    return h;
+  };
+  $('#main').innerHTML = nav + stores.map(sec).join('');
 }
 
 // ============ 物品（v91，数据库 v63 / 文件服务 tasks v8，老板 2026-10-17 决定）============
@@ -11468,7 +11936,8 @@ function viewBonEdit(){
     ${!f.direct ? `<div class="field"><label for="f-reason">${esc(t('edit_reason'))}</label><input class="input" id="f-reason" value="${esc(f.reason)}">
       <div class="small muted" style="margin-top:5px">${esc(t('edit_reason_hint'))}</div></div>` : ''}
     <div class="sheet" id="bon-sum">${bonSummary(f.schluss, f.card, f.wallet, f.runners, f.bars)}</div>
-    <button class="btn" data-act="bon-edit-save">${esc(f.direct ? t('update') : t('submit_request'))}</button>`;
+    <button class="btn" data-act="bon-edit-save">${esc(f.direct ? t('update') : t('submit_request'))}</button>
+    ${(x => x && (!x.server || x.server === state.me.name) ? gsBoxHTML(f.store, f.date) : '')(state.entryCache[f.entryId])}`;   // v230：自己的 Bon：这一天收的 Gutschein
 }
 function refreshBonSum(){
   const el = $('#bon-sum'); if (!el) return;
@@ -11575,7 +12044,7 @@ async function submitBon0(){
   try {
     await rpc('submit_bon_entry_x', { ...tok(), p_read_id: b.read.read_id, p_card_cents: card, p_schluss_cents: schluss,
       p_wallet_cents: w, p_runner_ids: f.runners, p_bar_ids: f.bars, p_shortage_ack: !!b.ack, p_extras: extrasPayload() });
-    state.done = { wallet: w, date: f.date, review: st === 'review', cash: d.cash_share };
+    state.done = { wallet: w, date: f.date, review: st === 'review', cash: d.cash_share, store: !boss && d && d.store || null };   // v230：store = 下面拍 Gutschein 用（老板替别人交的不显示：券要记在交 Bon 的人名下）
     state.bon = blankBon(); state.form = blankForm(); await Promise.all([loadMyBon(), loadTasks()]); render(); window.scrollTo(0, 0);   // v71：也刷新收店任务
   } catch(e){
     if (boss && BON_BOSS_RETRY.includes(String(e && e.message))) return await bonBossSave(false);   // v153：老板自己的 Bon 被挡住：列出问题，确认后继续
@@ -11636,6 +12105,7 @@ function viewDone(){
     ${d.review ? `<div class="warnbox" style="text-align:left">${esc(t('done_review'))}</div>` : ''}
     ${d.cash != null && d.cash > 0.10 ? `<div class="infobox" style="text-align:left">${esc(t('cash_hint', { p: Math.round(d.cash * 100) }))}</div>` : ''}
     <p class="muted small">${esc(t('done_steps'))}</p>
+    ${d.store && !state.viewAs ? `<div style="text-align:left">${gsBoxHTML(d.store, d.date)}</div>` : ''}
     ${(state.annPending || []).length && !state.viewAs ? `<div class="infobox" style="text-align:left">${esc(t('an_done_box', { n: state.annPending.length }))}
       <button class="btn" style="margin-top:10px" data-act="an-open" data-id="${state.annPending[0].id}">${esc(t('an_done_go'))}</button></div>` : ''}
     ${(() => { const left = ekLeft().concat(clLeft());   // v71：走之前还有收店任务；v206：只列今天收店时要做的（和交 Bon 前的提醒一样），名字走英文层
@@ -11647,6 +12117,7 @@ function viewDone(){
   </div>`;
 }
 async function viewEntry(){
+  if (state.gsOpen) return viewGsPage();   // v230：某一天的 Gutschein
   if (state.done) return viewDone();
   const f0 = state.form, m0 = state.me;
   if (f0.entryId && f0.isBon) return viewBonEdit();
@@ -11687,7 +12158,7 @@ async function loadMine(){
     await loadXfer(d.my_entries.filter(e => e.is_bon).map(e => e.entry_id));
     if (state.token !== who) return;
     const el = $('#mine'); if (!el) return;
-    el.innerHTML = d.my_entries.length ? `<div class="list">${d.my_entries.slice().sort(newestFirst).map(e => entryItem(e)).join('')}</div>` : `<div class="list"><div class="empty">${esc(t('empty'))}</div></div>`;
+    el.innerHTML = d.my_entries.length ? `<div class="list">${d.my_entries.slice().sort(newestFirst).map(e => entryItem(e, { gs: true })).join('')}</div>` : `<div class="list"><div class="empty">${esc(t('empty'))}</div></div>`;
     if (rpcQ.w === +key.split('|').pop()) Object.assign(MINE, { key, at: Date.now(), html: el.innerHTML });
   } catch(e){ const el = $('#mine'); if (el && state.token === who) el.innerHTML = `<div class="empty">${esc(errText(e))} <button class="link" type="button" data-act="mine-retry">${esc(t('retry_btn'))}</button></div>`; }
 }
@@ -11752,6 +12223,7 @@ function entryItem(e, opts){
     acts.push(`<button class="link danger" data-act="entry-del" data-id="${e.entry_id}">${esc(t('del'))}</button>`);
   }
   if (e.has_photo) acts.push(`<button class="link" data-act="photos" data-id="${e.entry_id}">${esc(t('photos'))}</button>`);
+  if (opts.gs && e.is_bon && !m.is_kitchen) acts.push(`<button class="link" type="button" data-act="gs-open" data-store="${esc(e.store)}" data-day="${esc(e.date)}">${esc(t('gs_open'))}</button>`);   // v230：这一天收的 Gutschein
   if (m.is_admin && e.shortage_cents && !opts.locked && !opts.readonly)
     acts.push(`<button class="link" data-act="bearer" data-id="${e.entry_id}" data-b="${e.shortage_bearer === 'store' ? 'staff' : 'store'}">${esc(t(e.shortage_bearer === 'store' ? 'bearer_staff' : 'bearer_store'))}</button>`);
   const showCount = !opts.readonly && opts.count && e.is_bon && !opts.locked && (m.is_admin || m.is_tip_manager) && e.counted_cents !== e.wallet_cents;
@@ -11857,7 +12329,7 @@ function envelopeCard(e, i, store){
       <div class="amt num">${eur(e.wallet_cents)}<span class="lbl">${esc(t('env_declared'))}</span></div></div>
     ${whenWhere({ date: e.date, store: e.store, bon_start: e.bon_start || (i && i.bon_start), bon_end: e.bon_end || (i && i.bon_end) })}${cntLine(e)}${detail}
     ${xferOf(e.entry_id) ? `<div class="meta num">${esc(xferText(xferOf(e.entry_id)))}</div>` : ''}
-    ${acts}
+    ${acts}${gsEnvSlot(e.store || store, e.date, sid)}
     ${e.wallet_cents === 0 && e.counted_cents == null ? `<div class="small" style="margin-top:8px">${esc(t('env_zero'))}</div>` : ''}
     ${e.counted_cents != null ? `<div class="errbox" style="margin-top:8px"><strong>${esc(t('cnt_mm', { a: eur(e.counted_cents), b: eur(e.wallet_cents), d: eurSigned(e.counted_cents - e.wallet_cents) }))}</strong>
         <div class="small" style="margin-top:4px">${esc(t('cnt_mm_hint'))}</div></div>
@@ -15448,6 +15920,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));   // v206（网页 3/4）：饮料 / 订�
 ['kc-zero', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['ex-confirm', 'ex-cancel', 'ex-save', 'doc-send', 'doc-again', 'onb-send', 'lib-confirm', 'sop-new', 'sop-edit', 'sop-fix', 'sop-gap-write', 'sop-gap-done', 'sop-gap-wrong', 'an-ack'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 3/4）：垫付、证件、带教、资料、SOP
 ['lf-new', 'lf-save', 'lf-ret', 'lf-ret-save', 'lf-edit', 'lf-edit-save', 'lf-disp', 'lf-disp-save', 'lf-undo', 'lf-place-edit', 'lf-place-save'].forEach(a => VIEW_BLOCK.add(a));   // v215：失物招领的写入
+['gs-save', 'gs-void', 'gs-edit', 'gs-edit-save', 'gs-ans', 'gs-ok', 'gs-reopen', 'gs-pick', 'gs-unlink', 'gs-env', 'gs-recheck'].forEach(a => VIEW_BLOCK.add(a));   // v230：Gutschein 的写入
 // ============ 事件 ============
 document.addEventListener('click', async ev => {
   if (ev.target.id === 'tkDlg'){ ev.target.close(); return; }   // v205：点底部操作菜单外面 = 关掉
@@ -15544,6 +16017,7 @@ document.addEventListener('click', async ev => {
     case 'tab': if (state.recon) repKeep();   // v206（recon-6）：离开核对页，手动输入到一半的报告先记着
       if (el.dataset.tab === 'inv') Object.assign(invS(), { view: 'home', form: null, uform: null, sform: null, pickItem: null, lab: null, q: '', res: null, nav: [] });   // v91；v182：搜索的词不留
       state.tfEdit = null;   // v118；v119
+      state.gsOpen = null; state.gsWeek = null;   // v230
       if (el.dataset.tab === 'today' && state.tab !== 'today') state.reconDay = null;   // v57
       if (el.dataset.tab === 'admin' && state.tab !== 'admin'){ state.adminPick = true; if (!ADMIN_MORE.includes(state.adminSub)) state.adminSub = 'requests'; }   // v61
       if (el.dataset.tab === 'week' && state.tab !== 'week' && (state.me.is_admin || state.me.is_tip_manager)){   // v56；v206：不等 5 个请求，先打开（以前点了要等它们都回来才有反应，被连点 10–20 次）
@@ -18346,6 +18820,47 @@ document.addEventListener('click', async ev => {
       try { await rpc('lost_place_set', { ...tok(), p_store: S.store, p_zh: S.placeZh || null, p_de: S.placeDe || null }); S.placeEdit = false; toast(t('lf_place_saved')); lfLoad(); }
       catch(e){ el.disabled = false; if (e.message === 'LOST_PLACE_EMPTY') fieldErr('#lf-place-box', errText(e)); else toast(errText(e), true); }
       break; }
+    // v230：Gutschein
+    case 'gs-retry': { const G = state.gs; if (G){ G.err = null; gsDraw(); gsLoad(G); } break; }
+    case 'gs-big': gsPhotoBig(el.dataset.full); break;
+    case 'gs-open': case 'gs-ask-up': { const st = el.dataset.store, dy = el.dataset.day; if (!storeOk(st) || !/^\d{4}-\d{2}-\d{2}$/.test(dy || '')) break;
+      const G = gsS(st, dy); if (act === 'gs-ask-up') G.askId = el.dataset.id || null;
+      state.done = null; state.gsOpen = { store: st, day: dy }; state.tab = 'entry'; render(); window.scrollTo(0, 0); break; }
+    case 'gs-close': state.gsOpen = null; render(); window.scrollTo(0, 0); break;
+    case 'gs-medium': { const F = state.gs && state.gs.form; if (!F || F.busy) break; gsKeep(); F.medium = el.dataset.k; F.medEd = true; gsDraw(); break; }
+    case 'gs-cancel': { const G = state.gs, F = G && G.form; if (!F) break; if (F.photo && !confirm(t('gs_cancel_q'))) break; G.form = null; gsDraw(); break; }
+    case 'gs-save': gsSave(!!el.dataset.force); break;
+    case 'gs-edit': { const G = state.gs, p = G && G.data && (G.data.photos || []).find(x => x.id === el.dataset.id); if (!p) break; gsKeep(); G.edit = { id: p.id, type: p.type_code, qty: p.qty || 1, table: p.table_name || '', busy: false }; gsDraw(); break; }
+    case 'gs-edit-off': { const G = state.gs; if (G){ G.edit = null; gsDraw(); } break; }
+    case 'gs-edit-save': { const G = state.gs, E = G && G.edit, p = E && (G.data.photos || []).find(x => x.id === E.id); if (!p || E.busy) break; gsKeep(); fieldErrClear($('#gs-box'));
+      if (!E.type){ fieldErr('#gs-e-type-f', t('gs_need_type')); break; }
+      const ch = {}; if (E.type !== p.type_code) ch.type_code = E.type;
+      if (String(E.table || '').trim() !== (p.table_name || '')) ch.table_name = String(E.table || '').trim() || null;
+      if (!gsIsMoney(E.type) && +E.qty !== +p.qty) ch.qty = +E.qty;
+      if (!Object.keys(ch).length){ G.edit = null; gsDraw(); toast(t('gs_nochange')); break; }
+      E.busy = true; gsDraw(); await gsChange(p.id, ch, t('gs_changed')); break; }
+    case 'gs-void': { if (!state.gs || !confirm(t('gs_void_q'))) break; el.disabled = true; await gsChange(el.dataset.id, { void: true }, t('gs_void_ok')); break; }
+    case 'gs-ans': { const id = el.dataset.id, a = el.dataset.a; const note = prompt(t('gs_ans_note_q')); if (note === null) break;
+      if (note.trim().length > 300){ toast(t('err_GS_NOTE_LONG'), true); break; }
+      el.disabled = true;
+      try { await rpc('gs_answer', { ...tok(), p_ask_id: id, p_answer: a, p_note: note.trim() || null }); state.gsAsks = (state.gsAsks || []).filter(x => x.id !== id); toast(t('gs_ans_ok')); keepScroll(render); }
+      catch(e){ el.disabled = false; toast(errText(e), true); if (['GS_ANSWERED', 'GS_ASK_EXPIRED', 'GS_NOT_ASKED'].includes(e.message)){ state.gsAsks = (state.gsAsks || []).filter(x => x.id !== id); keepScroll(render); } }
+      break; }
+    case 'gs-ok': case 'gs-reopen': case 'gs-pick': case 'gs-unlink': { const R = state.recon; if (!R) break;
+      let p = { item_key: el.dataset.key, kind: act === 'gs-ok' ? 'ok' : act === 'gs-reopen' ? 'reopen' : 'link' };
+      if (act === 'gs-ok'){ const note = prompt(t('gs_ok_q')); if (note === null) break; p.note = note.trim() || null; }
+      if (act === 'gs-pick' || act === 'gs-unlink') p.photo_id = el.dataset.photo;
+      if (act === 'gs-unlink'){ if (!confirm(t('gs_unlink_q'))) break; p.on = false; }
+      el.disabled = true; await gsMark(R.store, R.day, p, t(act === 'gs-pick' ? 'gs_linked' : act === 'gs-unlink' ? 'gs_unlinked' : act === 'gs-ok' ? 'gs_ok_saved' : 'gs_reopened')); break; }
+    case 'gs-env': el.disabled = true; await gsMark(el.dataset.store, el.dataset.day, { item_key: el.dataset.key, kind: 'envelope', yes: el.dataset.yes === '1' }, t('gs_env_saved')); break;
+    case 'gs-recheck': { el.disabled = true;
+      try { await rpc('gs_recheck', { ...tok(), p_store: el.dataset.store, p_day: el.dataset.day }); toast(t('gs_day_rechecked')); }
+      catch(e){ toast(errText(e), true); el.disabled = false; break; }
+      gsDayLoad(el.dataset.store, el.dataset.day, true); break; }
+    case 'gs-day-retry': if (state.recon) gsDayLoad(state.recon.store, state.recon.day, true); break;
+    case 'gsw-open': state.gsWeek = curWeek(); render(); window.scrollTo(0, 0); break;
+    case 'gsw-close': state.gsWeek = null; render(); window.scrollTo(0, 0); break;
+    case 'gsw-nav': { if (!state.gsWeek) break; const w = addDays(state.gsWeek, +el.dataset.d || 0); state.gsWeek = w > curWeek() ? curWeek() : w; render(); break; }
     case 'ls-confirm': case 'ls-unbind':   // v206（admin-11 / admin-14）：解绑先问；防连点；留在原地
       if (act === 'ls-unbind' && !confirm(t('ls_unbind_q', { n: el.dataset.name || el.dataset.store }))) break;
       el.disabled = true;
@@ -18404,6 +18919,13 @@ document.addEventListener('change', async ev => {
         e.text0 = e.text; e.zh0 = e.zh; e.de0 = e.de; } }   // v205：之后改了「做什么」，保存时重新写中德文
     tfRedraw(); return; }
   if (ev.target.id === 'e-date'){ bonEditDate(ev.target.value); return; }   // v112：老板改 Bon 日期
+  if (ev.target.dataset && ev.target.dataset.gsphoto && ev.target.files && ev.target.files[0]){ const f = ev.target.files[0]; ev.target.value = ''; gsPhotoChosen(f); return; }   // v230：Gutschein 的照片
+  if (state.gs && ['gs-f-type', 'gs-f-qty', 'gs-e-type', 'gs-e-qty'].includes(ev.target.id)){ const G = state.gs; gsKeep();   // v230：改了券的种类 / 张数
+    if (G.form && ev.target.id === 'gs-f-type'){ G.form.type = ev.target.value; G.form.typeEd = true; gsMedDefault(G.form); }
+    if (G.form && ev.target.id === 'gs-f-qty') G.form.qty = +ev.target.value || 1;
+    if (G.edit && ev.target.id === 'gs-e-type') G.edit.type = ev.target.value;
+    if (G.edit && ev.target.id === 'gs-e-qty') G.edit.qty = +ev.target.value || 1;
+    gsDraw(); return; }
   if (ev.target.dataset && ev.target.dataset.lfphoto && ev.target.files && ev.target.files[0]){ const f = ev.target.files[0], k = ev.target.dataset.lfphoto; ev.target.value = ''; lfPhotoChosen(k, f); return; }   // v215：失物的照片
   if (ev.target.dataset && ev.target.dataset.sopphoto && ev.target.files && ev.target.files[0]){ const f = ev.target.files[0]; ev.target.value = ''; sopPhotoChosen(f); return; }   // v111：SOP 照片
   if (ev.target.dataset && ev.target.dataset.invphoto && ev.target.files && ev.target.files[0]){   // v91：物品 / 储位照片
