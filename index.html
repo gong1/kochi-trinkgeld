@@ -667,6 +667,10 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .ct-in .input{width:64px;flex:0 0 64px;padding:0 8px;text-align:center}
 .ct-f{flex:none;width:38px;height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-weight:700;font-size:16px;padding:0;color:var(--ink)}
 .ct-f.box{width:44px;font-size:13px;font-weight:600;white-space:nowrap}
+.ct-in .input.ct-k{width:50px;flex:0 0 50px}
+.ct-in .input.ct-b{width:54px;flex:0 0 54px}
+.ct-u{flex:none;font-size:14px}
+.ct-t{flex-basis:100%;font-size:13px;color:var(--muted, #6b7280)}
 .ct-ok{flex:none;font-size:15px;color:var(--celadon-deep);font-weight:700}
 .ct-ok.bad{flex:1 1 100%;font-weight:400}
 .ct-place.ct-done .ct-tick{display:inline}
@@ -758,7 +762,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v232';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v233';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -832,6 +836,8 @@ zh: {
   onb_src_extra:'老板加的一天', onb_src_answer:'排班已改', onb_m_away:'没有带教人在同一个班（只有新同事自评）',
   onb_side_self:'新同事', onb_side_mentor:'带教人', onb_st_later:'下班前填（{t} 起）', onb_st_now:'今天还没填', onb_st_overdue:'还没填（今天结束前）', onb_st_missed:'没填', onb_by_boss:'老板补记 · {t}', onb_by:'{n} · {t}',
   onb_fill:'补记', onb_fill_ph:'把 WhatsApp 等收到的回答贴进来', onb_fill_hint:'贴进来的原话会存下来，AI 一起看。',
+  onb_remind:'🔔 提醒', onb_remind_q:'给 {n} 发一条提醒（App 里的消息 + 手机通知），请他在 App 里把这一天写上？', onb_remind_done:'已提醒 {n}。他看了消息，这里会显示「已读」。', onb_reminded:'已提醒 {t} · {r}', onb_remind_again:'🔔 再提醒', onb_st_overdue_by:'还没填（最晚 {t} 营业结束前）',
+  onb_remind_txt_m:'请在 App 里写一下 {d} 带 {n} 的情况（最晚 {t} 营业结束前）。谢谢！', onb_remind_txt_self:'请在 App 里写一下 {d} 你学得怎么样（最晚 {t} 营业结束前）。谢谢！',
   onb_ai_h:'AI 看的，仅供参考', onb_ai_run:'✨ AI 总结', onb_ai_again:'✨ 再看一次', onb_ai_stale:'有新的回答', onb_ai_busy:'AI 正在看……', onb_ai_fail:'AI 没看成，稍后点「✨ AI 总结」再试。', onb_ai_gaps:'说法对不上的地方', onb_ai_watch:'要注意', onb_ai_next:'下个班建议重点', onb_tr:'译：',
   onb_msg_self:'💬 给新同事说一句', onb_msg_mentor:'💬 给带教人说一句', onb_msg_zh:'中文', onb_msg_de:'德文', onb_msg_hint:'只写一种语言也行；点「✨ AI 写」按你写的写成中德文。', onb_msg_ai:'✨ AI 写', onb_msg_send:'发送', onb_msg_sent:'已发给 {n}',
   onb_msg_ctx:'不是等员工在 App 里做事：老板想就新同事 {n} 在 {d} 的带教说一句话（只说老板写的意思）。',
@@ -1098,7 +1104,7 @@ zh: {
   drk_un_h:'还没配的收银商品 {n} 个', drk_un_hint:'收银机上饮料类的商品，最近 30 天卖过、还没配。整瓶卖的点「配到饮料」；按杯卖的、用几种原料的点「配配方」；店里调的（Schorle、Eistee……）先标「不管库存」。', drk_un_30:'30 天：{s}', drk_link:'配到饮料', drk_ignore:'不管库存', drk_ignored_h:'不管库存的 {n} 个', drk_unignore:'改回「还没配」', drk_ignored_done:'已标「不管库存」', drk_back_un:'已改回「还没配」',
   drk_d_pos_h:'收银机商品', drk_d_factor:'卖 1 个 = {f} {u}', drk_d_unlink:'去掉', drk_d_unlink_q:'把「{a}」从这件饮料去掉吗？它会回到「还没配」。', drk_d_days_h:'每天卖了几个（最近 28 天）', drk_d_nodays:'最近 28 天还没有销售数据。', drk_d_item:'打开物品页（改名字、照片、放在哪）', drk_d_off:'这件饮料不再盘点和订货', drk_d_off_q:'「{n}」不再管库存吗？它的收银商品回到「还没配」，物品本身留着。', drk_d_off_done:'已不再管库存', drk_d_sum:'合计',
   drk_l_h:'「{a}」配到哪样饮料？', drk_l_factor:'卖 1 个 =', drk_l_factor_u:'个基本单位（瓶 / 罐）', drk_l_drinks:'饮料清单里的', drk_l_search:'物品里找', drk_l_q_ph:'找物品：名字、别名……', drk_l_new:'新建饮料', drk_l_new_btn:'新建并配上', drk_l_done:'「{a}」已配到 {n}', drk_l_none:'物品里没找到「{q}」，可以在下面新建。',
-  drk_u_Flasche:'瓶', drk_u_Dose:'罐', drk_u_Kiste:'箱', drk_u_Karton:'箱', drk_u_Tray:'托', drk_u_Fass:'桶', drk_u_Packung:'包', drk_u_Stück:'个',   // v137
+  drk_u_Flasche:'瓶', drk_u_Dose:'罐', drk_u_Kiste:'箱', drk_u_Karton:'箱', drk_u_Tray:'托', drk_u_Fass:'桶', drk_u_Packung:'包', drk_u_Pack:'包', drk_u_Stück:'个',   // v137
   // v142（数据库 v101 / 文件服务 tasks v24，老板 2026-11-05）：饮料收货（拍送货单 → AI 读 → 前场主管 / 老板确认入库）、两家店之间调拨
   // v180：订货更顺（C 包）
   ord_no_store:'{s} 的订货只有这家店的库管、前场主管和老板能看。请点上面换一家店。', ord_resume_d:'继续 {d} 没确认的订货单（{n} 行）', aih_short_n:'{n} 条会断货', ord_o_made:'{d} · {n} 出的建议',
@@ -1175,6 +1181,21 @@ zh: {
   stk_rc_saved_new:'已登记，等主管确认（{n} 瓶）', stk_rc_saved:'已保存', stk_rc_done:'已入库：{n} 瓶', stk_rc_cancelled:'已撤销', stk_rc_fix:'第 {n} 行还没配饮料或没有数量（黄色的）。请先改好，或者选「不进库存」。',
   stk_tr_h:'记一笔调拨', stk_tr_hint:'从一家店拿饮料到另一家店：拿的人记一笔，两家店的库存一起改。', stk_tr_dir:'从哪家店到哪家店', stk_tr_add:'＋ 再加一种', stk_tr_note:'备注（可以不写）', stk_tr_note_ph:'例如：Bismarck 晚上不够了',
   stk_tr_save:'保存调拨', stk_tr_saved:'调拨已记下，两家店的库存都改了', stk_tr_need_item:'有一行还没选饮料。请选好，或者点 ✕ 去掉这一行。',
+  // v233（数据库 v162）：一箱几件（箱 + 瓶）
+  crt_u_Kiste:'{n} 箱', crt_u_Kiste_n:'{n} 箱', crt_u_Karton:'{n} 箱', crt_u_Karton_n:'{n} 箱', crt_u_Tray:'{n} 托', crt_u_Tray_n:'{n} 托', crt_u_Pack:'{n} 包', crt_u_Pack_n:'{n} 包', crt_paren:'（{x}）',
+  crt_pk_Kiste:'箱 Kiste', crt_pk_Karton:'纸箱 Karton', crt_pk_Tray:'托 Tray', crt_pk_Pack:'包 Pack', crt_unit_none:'（没有）',
+  crt_q_h:'{n}：一箱几{u}？', crt_q_hint:'填好以后调货、报损、盘点、目标库存都可以按箱填，库存还是按{u}算。', crt_pack_lbl:'包装', crt_qty_lbl:'一个包装几{u}', crt_save:'保存', crt_none_btn:'没有整箱（只按{u}买）',
+  crt_none_done:'记下了：{n} 没有整箱，不再算进「还没填」。', crt_n_crates:'几箱', crt_mode_box:'按箱填', crt_mode_btl:'按瓶填',
+  crt_todo_missing:'📦 {n} 种货品还没填一箱几件', crt_todo_conf:'📦 {n} 种货品的一箱几件和送货单 / 供应商对不上', crt_tile:'一箱几件', crt_list_link:'📦 一箱几件（还没填的、对不上的）',
+  crt_h:'📦 一箱几件', crt_hint:'每种货品填一次「一箱几瓶 / 几个」：以后调拨、报损、盘点、目标库存都可以按箱填，各处显示「2 箱 + 3 瓶」。库存永远按瓶算。老板、主管、库管能填还空着的；已经填了的只有老板能改。只按瓶买、没有整箱的（烈酒、单瓶的酒）点「没有整箱」。',
+  crt_missing_h:'还没填（{n}）', crt_missing_none:'都填好了 ✓', crt_sug:'建议：1 {p} = {q} {u}', crt_sug_unsure:'下面的证据对不上，请看一下再填',
+  crt_use:'✓ 用 {q}', crt_fill:'填…', crt_none_short:'没有整箱', crt_ev_receipt:'送货单 {d}：「{x}」1 {p} = {q}（{k} 次）', crt_ev_supplier:'供应商商品：「{x}」1 {p} = {q}', crt_ev_name:'名字里写着：一箱 {q}',
+  crt_conf_h:'对不上（{n}）', crt_conf_cur:'现在设置：1 {p} = {q} {u}', crt_conf_boss:'请老板看一下：改成对的，或者「保持现在的」。', crt_change_to:'改成 {q}', crt_keep:'保持现在的', crt_kept:'好的，这个不一样的数以后不再提示',
+  crt_single_h:'没有整箱（{n}）', crt_saved_list:'记下了：{n}，1 {p} = {q} {u}', crt_note_diff:'⚠ 送货单上 1 {p} = {a}，饮料设置里是 {b}。请看一下哪个对（这张单按送货单上的算）。', crt_pick_none:'还没填一箱几瓶',
+  crt_change_q:'把 {n} 改成 1 {p} = {q} {u}？以前存的数不变，以后按箱填的都按新的算。', crt_only_boss:'一箱几件已经填了，只有老板能改。', drk_i_pack:'一箱几瓶', rcx_ordered2:'订了 {o} · 到了 {g}',
+  so_h_ev_move2:'入库 {q}（{t}）', so_h_ev_tr2:'从另一家店调来 {q}（{t}）',
+  stk_tr_packs2:'{x}（{b} 瓶）', crt_b_Dose:'{n} 罐', crt_b_Stueck:'{n} 个',
+  stk_pack_set:'📦 一箱几瓶？', stk_pack_short:'📦几瓶？', stk_pack_q:'{n}：一箱是几{u}？\n填好以后调货、报损、盘点都可以按箱填（库存还是按{u}算）。', stk_pack_bad:'没存：请填 2 到 500 之间的整数（一箱几瓶）。', stk_pack_saved:'记下了：{n} 一箱 {q} 瓶。现在可以按箱填。', stk_pack_had:'这件饮料已经有箱规格了（{x}），页面刷新了。', stk_pack_ask:'这件饮料还没填「一箱几瓶」，只有老板、主管和库管能填。请找库管填好；现在先按瓶填。',
   stk_tr_packs:'{n} {u}（{b} 瓶）', stk_tr_units:'{n} 瓶', stk_pack:'箱', stk_unit:'瓶', stk_undo:'撤销', stk_tr_undo_q:'撤销这次调拨？两家店的数量会改回来。', stk_tr_undone:'调拨已撤销',
   // v143（数据库 v104 / 文件服务 tasks v25，老板 2026-11-06）：库管；AI 拍一层认饮料；库存、盘点、报损
   kp_title:'库管（物品 / 饮料）', kp_front:'前厅库管', kp_kitchen:'后厨库管', kp_hint:'库管能在自己的店加房间、货架、抽屉，录物品、放位置；前厅库管还能确认送货单、盘点饮料。排班、小费的权限不变。', kp_tag:'库管',
@@ -1192,7 +1213,7 @@ zh: {
   ct_frac_t:'开了的那一瓶', ct_add_other:'＋ 加别的饮料（这家店平时没有的）', ct_add_pick:'— 选饮料 —', lv_col_value:'值', lv_total:'合计', lv_value_gap:'{n} 种没有进价，没算进去', lv_res_value:'差的钱', lv_res_value_sum:'差的钱合计 {v}',   // v168
   drk_u_Kasten:'箱', ord_btn:'🛒 订货', ord_title:'🛒 订货', ord_hint:'订货日这里出订货建议：要补多少 = 目标库存 × 这批的倍数 −（现在应有 + 已经订了还没送到的 − 到送货那天还会卖掉的）；还没盘点过的店 = 一周的销量 × 倍数 − 还没送到的。库存撑不到下一次送货的，至少订一份。改好数量点「确认订货单」，再照着清单去供应商那边下单。App 不会自己下单。金额按最近的进价估（不含税）。', ord_days:'订货日 {o} · 送货日 {d}', ord_next:'下次送货 {d}', ord_today:'今天是订货日', ord_no_count:'这家店还没盘点过：建议只按一周的销量，不扣现有库存。先做一次盘点会更准。', ord_no_target:'{n} 种酒还没设目标库存，不会出现在建议里。', ord_targets_btn:'🎯 目标库存', ord_start:'出订货建议', ord_resume:'继续没确认的订货单（{n} 行）', ord_recent:'最近的订货单', ord_st_confirmed:'已确认', ord_st_cancelled:'已撤销', ord_st_open:'还没确认', ord_row:'{d} 送货 · {s}', ord_by:'{n} · {t}', ord_days_edit:'改订货日、送货日', ord_day_order:'订货日', ord_day_delivery:'送货日', ord_day_none:'不提醒', ord_days_save:'保存', ord_days_saved:'保存了', ord_unlinked_h:'供应商的商品里还没配饮料的（{n}）', ord_unlinked_hint:'配上 App 里的饮料以后才会出现在订货建议里。App 里没有的先在「🍹 饮料 → 📈 销量和清单」新建。', ord_link_pick:'— 配到哪件饮料 —', ord_linked:'配好了', ord_o_title:'订货单 · {s} · {p}', ord_o_delivery:'送货日 {d}', ord_calc:'目标 {t} · 应有 {s} · 到货前还会卖 {u} → 要补 {n}', ord_calc_nc:'每周卖 {w}（还没盘点，按一周的销量）', ord_calc_nt:'还没设目标库存', ord_sug:'建议 {n}', ord_art:'编号 {a}', ord_rest:'其余 {n} 种（这次不用订）', ord_confirm:'✓ 确认订货单', ord_confirm_q:'确认这张订货单？{n} 种。确认以后请照着清单去 {p} 下单。', ord_confirmed:'订货单确认了。请照着清单下单。', ord_cancel:'撤销这张订货单', ord_cancel_q:'撤销这张订货单的原因（如果已经在供应商那边下了单，要自己去那边改）：', ord_cancelled:'订货单撤销了', ord_saved:'已保存', ord_list_h:'下单清单（照着在供应商那边下单）', ord_copy:'复制清单', ord_copied:'清单已复制', ord_portal:'打开 {p} 的下单页面', ord_cmp_h:'到货对订单', ord_cmp_none:'确认以后还没有入库的送货单。送货那天拍 Lieferschein 确认入库，这里就会对比。', ord_cmp_ok:'送到 {g}，和订的一样 ✓', ord_cmp_less:'订 {o}，送到 {g}，少 {d}', ord_cmp_more:'订 {o}，送到 {g}，多 {d}', ord_cmp_extra:'没订但送来了：{l}', ord_t_title:'🎯 目标库存 · {p}', ord_t_hint:'目标库存 = 送完货以后这家店应该有几瓶。建议值 = 平均每周销量 × 1,5（最近 4 周里从第一份到最后一份销售报告之间的天数平均；中间缺报告的天按 0 算）。改了自动保存；清空 = 不设（不出现在订货建议里）。', ord_t_week:'每周卖 {w}', ord_t_sug:'建议 {n}', ord_t_stock:'现在应有 {n}', ord_t_fill:'空着的都按建议填', ord_t_filled:'填了 {n} 种', ord_t_nothere:'这家店平时没有', ord_due:'今天要订 {p}（{s}，{d} 送货）',   // v169
   aih_r_h:'💡 建议改配方（{n}）', aih_r_hint:'按最近两次盘点算出来的：整瓶卖的当作准的，剩下的差算在按杯卖的上面。点「采纳」才改，以后的库存按新配方扣。', aih_r_line:'一杯建议从 {o} {u} 改成 {n} {u}', aih_r_why_less:'{a} 到 {b}：{name} 按杯卖了 {g} 杯，盘点少了 {d} 瓶，说明实际倒得比配方多。', aih_r_why_more:'{a} 到 {b}：{name} 按杯卖了 {g} 杯，盘点多了 {d} 瓶，说明实际倒得比配方少。', aih_r_ok:'采纳：改成 {n} {u}', aih_r_done:'配方改好了：{a}', aih_no:'忽略', aih_seen:'知道了', aih_dismissed:'这一条不再提醒', aih_t_h:'💡 建议（{n}）', aih_t_target:'目标库存 {t}，按现在的销量建议 {s}（每周卖 {w}）', aih_t_short:'照现在的卖法，{d} 送货前会卖完（应有 {k}，每周卖 {w}）。这次多订一点，或者提前订。', aih_t_over:'库存够卖 {n} 周（应有 {k}，每周卖 {w}）。这次可以不订，或者把目标库存调低。', aih_t_ok:'采纳：目标改成 {n}', aih_t_done:'目标库存改好了', aih_span:'这家店只有 {n} 天的销量数据，每周销量是按这几天折算的；满 14 天才会出「调目标库存」的建议。',   // v170
-  ct_h:'盘点 · {s}', ct_hint:'按顺序走：每个位置数一下每种饮料有几瓶（整箱的点「+📦」，多点了点「−📦」）。没开的数整瓶；开了的那一瓶估一下，点 ¼、½ 或 ¾。填完自动保存，可以分几次做。最后点「完成盘点」。', ct_place_none:'这家店还没有放了饮料的位置：先请库管把饮料放到位置上，或者都填在「别的地方」。',
+  ct_h:'盘点 · {s}', ct_hint:'按顺序走：每个位置数一下每种饮料有多少：填了一箱几瓶的，左边填几箱、右边填散的几瓶；没填的点「📦几瓶？」，或者直接填瓶数。没开的数整瓶；开了的那一瓶估一下，点 ¼、½ 或 ¾。填完自动保存，可以分几次做。最后点「完成盘点」。', ct_place_none:'这家店还没有放了饮料的位置：先请库管把饮料放到位置上，或者都填在「别的地方」。',
   ct_others:'别的地方（没有固定位置的、放在别处的）', ct_others_hint:'这里的数和上面的加在一起。', ct_add_box:'+1 箱', ct_bottles:'瓶', ct_saved:'已保存', ct_fail:'✗ 没存上 · 点这里重试', ct_unsaved:'还有 {n} 个数没存上（那一行有红色的「没存上」）。请到有信号的地方点一下重试，都存上了再完成盘点。', ct_finish:'✓ 完成盘点', ct_finish_q:'完成盘点？{n} 种饮料一个数都没填，按 0 算。完成以后不能再改。', ct_finish_q0:'完成盘点？完成以后不能再改。',
   ct_done:'盘点完成：{n} 种饮料', ct_cancel:'放弃这次盘点', ct_cancel_q:'放弃这次盘点？已填的数不算。请写一句原因：', ct_cancelled:'这次盘点已放弃', ct_bad_qty:'数量要是 0 或更大的数。',
   hrep_take:'📷 拍全天报告', hrep_env:'💵 点信封（{n}）', hrep_env0:'💵 信封都点完了', hrep_hint:'不用选店和日子：拍完 AI 从报告上认出是哪家店、哪天。先拍上半部分，再拍下半部分（报告短的一张也行）。', hrep_reading:'全天报告识别中…', hrep_saved:'报告已保存', hrep_done:'已自动核对完成', hrep_check:'报告要你看一眼', hrep_look:'去看', hrep_unknown:'认不出是哪家店或哪天：请把报告顶部（店名、日期）拍清楚再拍一次', hrep_retake:'重拍', hrep_close:'关掉', hrep_saved_toast:'{s} · {d} 的全天报告已保存', hrep_check_toast:'{s} · {d} 的全天报告要你看一眼（在「今天」页）', hrep_env_title:'点信封 · 两家店', hrep_env_store:'{n} 个信封', hrep_env_none:'两家店的信封都点完了。',   // v114
@@ -1624,6 +1645,8 @@ de: {
   onb_src_extra:'vom Chef hinzugefügt', onb_src_answer:'Dienstplan geändert', onb_m_away:'Keine Ansprechperson in derselben Schicht (nur Selbsteinschätzung)',
   onb_side_self:'Neue Person', onb_side_mentor:'Ansprechperson', onb_st_later:'vor Feierabend (ab {t})', onb_st_now:'heute noch offen', onb_st_overdue:'noch offen (bis heute)', onb_st_missed:'nicht ausgefüllt', onb_by_boss:'vom Chef nachgetragen · {t}', onb_by:'{n} · {t}',
   onb_fill:'Nachtragen', onb_fill_ph:'Antwort aus WhatsApp o. Ä. hier einfügen', onb_fill_hint:'Der Text wird so gespeichert und von der KI mitgelesen.',
+  onb_remind:'🔔 Erinnern', onb_remind_q:'Erinnerung an {n} senden (Nachricht in der App + Handy-Mitteilung), damit diese Person den Tag in der App einträgt?', onb_remind_done:'{n} erinnert. Sobald die Nachricht gelesen ist, steht hier „gelesen“.', onb_reminded:'erinnert {t} · {r}', onb_remind_again:'🔔 Nochmal erinnern', onb_st_overdue_by:'noch offen (spätestens bis Betriebsschluss am {t})',
+  onb_remind_txt_m:'Bitte schreib in der App kurz, wie es am {d} mit {n} lief (spätestens bis Betriebsschluss am {t}). Danke!', onb_remind_txt_self:'Bitte schreib in der App kurz, wie dein Tag am {d} war (spätestens bis Betriebsschluss am {t}). Danke!',
   onb_ai_h:'Von der KI, ohne Gewähr', onb_ai_run:'✨ KI-Zusammenfassung', onb_ai_again:'✨ Neu ansehen', onb_ai_stale:'neue Antworten', onb_ai_busy:'KI liest …', onb_ai_fail:'Die KI hat es nicht geschafft – später „✨ KI-Zusammenfassung“ erneut tippen.', onb_ai_gaps:'Widersprüche', onb_ai_watch:'Im Blick behalten', onb_ai_next:'Schwerpunkt nächste Schicht', onb_tr:'Übersetzung: ',
   onb_msg_self:'💬 Nachricht an die neue Person', onb_msg_mentor:'💬 Nachricht an die Ansprechperson', onb_msg_zh:'Chinesisch', onb_msg_de:'Deutsch', onb_msg_hint:'Eine Sprache reicht; „✨ KI schreiben“ macht daraus Chinesisch und Deutsch.', onb_msg_ai:'✨ KI schreiben', onb_msg_send:'Senden', onb_msg_sent:'An {n} gesendet',
   onb_msg_ctx:'Nichts ist in der App offen: Der Chef möchte etwas zur Einarbeitung von {n} am {d} sagen (nur das, was der Chef schreibt).',
@@ -1890,7 +1913,7 @@ de: {
   drk_un_h:'{n} Kassenartikel noch nicht zugeordnet', drk_un_hint:'Getränke-Kassenartikel, die in den letzten 30 Tagen verkauft wurden und noch nicht zugeordnet sind. Flaschenweise verkaufte: „Zuordnen“. Glasweise verkaufte oder solche mit mehreren Zutaten: „Rezept“. Selbstgemischtes (Schorle, Eistee …) vorerst als „Kein Bestand“ markieren.', drk_un_30:'30 Tage: {s}', drk_link:'Zuordnen', drk_ignore:'Kein Bestand', drk_ignored_h:'{n} ohne Bestandsführung', drk_unignore:'Zurück zu „Noch nicht zugeordnet“', drk_ignored_done:'Als „Kein Bestand“ markiert', drk_back_un:'Wieder „Noch nicht zugeordnet“',
   drk_d_pos_h:'Kassenartikel', drk_d_factor:'1 verkauft = {f} {u}', drk_d_unlink:'Entfernen', drk_d_unlink_q:'„{a}“ von diesem Getränk entfernen? Er kommt zurück zu „Noch nicht zugeordnet“.', drk_d_days_h:'Verkauft pro Tag (letzte 28 Tage)', drk_d_nodays:'Noch keine Verkaufsdaten in den letzten 28 Tagen.', drk_d_item:'Artikelseite öffnen (Name, Foto, Platz)', drk_d_off:'Dieses Getränk nicht mehr zählen und bestellen', drk_d_off_q:'Für „{n}“ keinen Bestand mehr führen? Die Kassenartikel gehen zurück zu „Noch nicht zugeordnet“, der Artikel selbst bleibt.', drk_d_off_done:'Bestand wird nicht mehr geführt', drk_d_sum:'Summe',
   drk_l_h:'„{a}“ welchem Getränk zuordnen?', drk_l_factor:'1 verkauft =', drk_l_factor_u:'Grundeinheiten (Flasche / Dose)', drk_l_drinks:'Aus der Getränkeliste', drk_l_search:'In den Artikeln suchen', drk_l_q_ph:'Artikel suchen: Name, Alias …', drk_l_new:'Neues Getränk', drk_l_new_btn:'Anlegen und zuordnen', drk_l_done:'„{a}“ zugeordnet: {n}', drk_l_none:'„{q}“ nicht gefunden – unten neu anlegen.',
-  drk_u_Flasche:'Flasche', drk_u_Dose:'Dose', drk_u_Kiste:'Kiste', drk_u_Karton:'Karton', drk_u_Tray:'Tray', drk_u_Fass:'Fass', drk_u_Packung:'Packung', drk_u_Stück:'Stück',   // v137
+  drk_u_Flasche:'Flasche', drk_u_Dose:'Dose', drk_u_Kiste:'Kiste', drk_u_Karton:'Karton', drk_u_Tray:'Tray', drk_u_Fass:'Fass', drk_u_Packung:'Packung', drk_u_Pack:'Pack', drk_u_Stück:'Stück',   // v137
   // v142 (DB v101 / tasks v24)
   // v180
   ord_no_store:'Bestellungen für {s} sehen nur Lagerverantwortliche dieser Filiale, die Service-Leitung und der Chef. Bitte oben die andere Filiale wählen.', ord_resume_d:'Weiter mit dem offenen Vorschlag vom {d} ({n} Zeilen)', aih_short_n:'{n} gehen aus', ord_o_made:'{d} · Vorschlag von {n}',
@@ -1967,6 +1990,21 @@ de: {
   stk_rc_saved_new:'Erfasst – wartet auf Bestätigung ({n} Fl.)', stk_rc_saved:'Gespeichert', stk_rc_done:'Eingebucht: {n} Fl.', stk_rc_cancelled:'Storniert', stk_rc_fix:'Zeile {n}: Getränk oder Menge fehlt (gelb). Bitte korrigieren oder „Nicht in den Bestand“ wählen.',
   stk_tr_h:'Umlagerung eintragen', stk_tr_hint:'Getränke von einer Filiale in die andere: Wer sie mitnimmt, trägt es ein – der Bestand beider Filialen ändert sich zusammen.', stk_tr_dir:'Von welcher Filiale wohin', stk_tr_add:'＋ Weiteres Getränk', stk_tr_note:'Notiz (optional)', stk_tr_note_ph:'z. B. Bismarck hat abends nicht genug',
   stk_tr_save:'Umlagerung speichern', stk_tr_saved:'Umlagerung eingetragen – Bestand beider Filialen geändert', stk_tr_need_item:'In einer Zeile fehlt das Getränk. Bitte wählen oder die Zeile mit ✕ entfernen.',
+  // v233 (DB v162): Stück pro Kiste (Kisten + Flaschen)
+  crt_u_Kiste:'{n} Kiste', crt_u_Kiste_n:'{n} Kisten', crt_u_Karton:'{n} Karton', crt_u_Karton_n:'{n} Kartons', crt_u_Tray:'{n} Tray', crt_u_Tray_n:'{n} Trays', crt_u_Pack:'{n} Pack', crt_u_Pack_n:'{n} Packs', crt_paren:' ({x})',
+  crt_pk_Kiste:'Kiste', crt_pk_Karton:'Karton', crt_pk_Tray:'Tray', crt_pk_Pack:'Pack', crt_unit_none:'(keine)',
+  crt_q_h:'{n}: Wie viele Stück ({u}) pro Kiste?', crt_q_hint:'Danach geht bei Umlagerung, Verlust, Inventur und Sollbestand die Eingabe in Kisten; der Bestand wird weiter einzeln ({u}) gezählt.', crt_pack_lbl:'Verpackung', crt_qty_lbl:'Stück ({u}) pro Verpackung', crt_save:'Speichern', crt_none_btn:'Keine Kiste (nur einzeln gekauft)',
+  crt_none_done:'Gespeichert: {n} hat keine Kiste und zählt nicht mehr als „offen“.', crt_n_crates:'Kisten', crt_mode_box:'in Kisten', crt_mode_btl:'in Flaschen',
+  crt_todo_missing:'📦 {n} Artikel ohne „Stück pro Kiste“', crt_todo_conf:'📦 {n} Artikel: „Stück pro Kiste“ passt nicht zu Lieferschein / Lieferant', crt_tile:'Stück pro Kiste', crt_list_link:'📦 Stück pro Kiste (offen, passt nicht)',
+  crt_h:'📦 Stück pro Kiste', crt_hint:'Für jeden Artikel einmal eintragen, wie viele Flaschen / Stück in einer Kiste sind: Danach kann man bei Umlagerung, Verlust, Inventur und Sollbestand in Kisten eintragen, und überall steht „2 Kisten + 3 Fl.“. Der Bestand wird immer einzeln gezählt. Chef, Leitung und Lagerverantwortliche können leere Felder ausfüllen; Eingetragenes ändert nur der Chef. Was nur einzeln gekauft wird (Spirituosen, einzelne Weinflaschen): „Keine Kiste“ tippen.',
+  crt_missing_h:'Noch offen ({n})', crt_missing_none:'Alles eingetragen ✓', crt_sug:'Vorschlag: 1 {p} = {q} {u}', crt_sug_unsure:'Die Angaben unten passen nicht zusammen – bitte prüfen und dann eintragen',
+  crt_use:'✓ {q} übernehmen', crt_fill:'Eintragen …', crt_none_short:'Keine Kiste', crt_ev_receipt:'Lieferschein {d}: „{x}“ 1 {p} = {q} ({k}×)', crt_ev_supplier:'Lieferantenartikel: „{x}“ 1 {p} = {q}', crt_ev_name:'Im Namen: {q} pro Kiste',
+  crt_conf_h:'Passt nicht ({n})', crt_conf_cur:'Eingetragen: 1 {p} = {q} {u}', crt_conf_boss:'Bitte den Chef ansehen lassen: richtigstellen oder „So lassen“.', crt_change_to:'Auf {q} ändern', crt_keep:'So lassen', crt_kept:'OK – diese Abweichung wird nicht mehr gemeldet',
+  crt_single_h:'Keine Kiste ({n})', crt_saved_list:'Gespeichert: {n}, 1 {p} = {q} {u}', crt_note_diff:'⚠ Auf dem Lieferschein 1 {p} = {a}, beim Getränk eingetragen: {b}. Bitte prüfen, was stimmt (dieser Lieferschein wird nach dem Lieferschein gerechnet).', crt_pick_none:'Stück pro Kiste fehlt',
+  crt_change_q:'{n} auf 1 {p} = {q} {u} ändern? Bisherige Mengen bleiben, neue Eingaben in Kisten rechnen mit dem neuen Wert.', crt_only_boss:'„Stück pro Kiste“ ist schon eingetragen; ändern kann es nur der Chef.', drk_i_pack:'Stück pro Kiste', rcx_ordered2:'Bestellt {o} · geliefert {g}',
+  so_h_ev_move2:'{q} eingebucht ({t})', so_h_ev_tr2:'{q} aus dem anderen Restaurant ({t})',
+  stk_tr_packs2:'{x} ({b} Fl.)', crt_b_Dose:'{n} Dosen', crt_b_Stueck:'{n} Stück',
+  stk_pack_set:'📦 Wie viele pro Kiste?', stk_pack_short:'📦 Kiste?', stk_pack_q:'{n}: Wie viele Stück ({u}) sind in einer Kiste?\nDanach kann man bei Umlagerung, Verlust und Inventur in Kisten eintragen (der Bestand wird weiter einzeln gezählt).', stk_pack_bad:'Nicht gespeichert: bitte eine ganze Zahl von 2 bis 500 eingeben (Flaschen pro Kiste).', stk_pack_saved:'Gespeichert: {n}, {q} Flaschen pro Kiste. Jetzt geht die Eingabe in Kisten.', stk_pack_had:'Für dieses Getränk ist die Kiste schon eingetragen ({x}) – Seite aktualisiert.', stk_pack_ask:'Für dieses Getränk ist „Flaschen pro Kiste“ noch nicht eingetragen – das können nur Chef, Leitung und Lagerverantwortliche. Bitte dort Bescheid geben; jetzt erst einmal in Flaschen eintragen.',
   stk_tr_packs:'{n} {u} ({b} Fl.)', stk_tr_units:'{n} Fl.', stk_pack:'Kiste', stk_unit:'Flasche', stk_undo:'Stornieren', stk_tr_undo_q:'Diese Umlagerung stornieren? Die Mengen beider Filialen werden zurückgesetzt.', stk_tr_undone:'Umlagerung storniert',
   // v143 (DB v104 / tasks v25)
   kp_title:'Lagerverantwortung (Artikel / Getränke)', kp_front:'Lager Service', kp_kitchen:'Lager Küche', kp_hint:'Lagerverantwortliche können in ihrer Filiale Räume, Regale und Schubladen anlegen, Artikel erfassen und einräumen; Lager Service bestätigt außerdem Lieferscheine und zählt die Getränke. Dienstplan- und Trinkgeldrechte ändern sich nicht.', kp_tag:'Lager',
@@ -1984,7 +2022,7 @@ de: {
   ct_frac_t:'Angebrochene Flasche', ct_add_other:'＋ Anderes Getränk hinzufügen (sonst nicht in dieser Filiale)', ct_add_pick:'— Getränk wählen —', lv_col_value:'Wert', lv_total:'Summe', lv_value_gap:'{n} ohne Einkaufspreis, nicht mitgerechnet', lv_res_value:'Differenz €', lv_res_value_sum:'Differenz gesamt {v}',   // v168
   drk_u_Kasten:'Kasten', ord_btn:'🛒 Bestellen', ord_title:'🛒 Bestellen', ord_hint:'Am Bestelltag gibt es hier einen Vorschlag: Bedarf = Sollbestand × Faktor dieser Lieferung − (jetziger Bestand + bestellt, noch nicht geliefert − Verkauf bis zum Liefertag); ohne Inventur = Wochenverkauf × Faktor − noch nicht geliefert. Reicht der Bestand nicht bis zur nächsten Lieferung, mindestens eine Einheit. Mengen anpassen, „Bestellung bestätigen“ tippen und dann nach der Liste beim Lieferanten bestellen. Die App bestellt nicht selbst. Der Betrag ist mit dem letzten Einkaufspreis geschätzt (netto).', ord_days:'Bestelltag {o} · Liefertag {d}', ord_next:'nächste Lieferung {d}', ord_today:'Heute ist Bestelltag', ord_no_count:'In dieser Filiale gab es noch keine Inventur: Der Vorschlag richtet sich nur nach dem Wochenverkauf, ohne den vorhandenen Bestand. Mit einer Inventur wird er genauer.', ord_no_target:'{n} Getränke haben noch keinen Sollbestand und erscheinen nicht im Vorschlag.', ord_targets_btn:'🎯 Sollbestand', ord_start:'Bestellvorschlag erstellen', ord_resume:'Offene Bestellung fortsetzen ({n} Zeilen)', ord_recent:'Letzte Bestellungen', ord_st_confirmed:'bestätigt', ord_st_cancelled:'storniert', ord_st_open:'offen', ord_row:'Lieferung {d} · {s}', ord_by:'{n} · {t}', ord_days_edit:'Bestelltag, Liefertag ändern', ord_day_order:'Bestelltag', ord_day_delivery:'Liefertag', ord_day_none:'keine Erinnerung', ord_days_save:'Speichern', ord_days_saved:'Gespeichert', ord_unlinked_h:'Lieferantenartikel ohne Getränk ({n})', ord_unlinked_hint:'Erst nach der Zuordnung zu einem Getränk der App erscheinen sie im Bestellvorschlag. Fehlt das Getränk, bitte zuerst unter „🍹 Getränke → 📈 Verkauf & Liste“ anlegen.', ord_link_pick:'— Getränk zuordnen —', ord_linked:'Zugeordnet', ord_o_title:'Bestellung · {s} · {p}', ord_o_delivery:'Liefertag {d}', ord_calc:'Soll {t} · Bestand {s} · Verkauf bis Lieferung {u} → Bedarf {n}', ord_calc_nc:'pro Woche {w} (noch keine Inventur, nach Wochenverkauf)', ord_calc_nt:'noch kein Sollbestand', ord_sug:'Vorschlag {n}', ord_art:'Art.-Nr. {a}', ord_rest:'Übrige {n} (diesmal nichts nötig)', ord_confirm:'✓ Bestellung bestätigen', ord_confirm_q:'Diese Bestellung bestätigen? {n} Artikel. Danach bitte nach der Liste bei {p} bestellen.', ord_confirmed:'Bestellung bestätigt. Bitte nach der Liste bestellen.', ord_cancel:'Bestellung stornieren', ord_cancel_q:'Grund für die Stornierung (wurde beim Lieferanten schon bestellt, bitte dort selbst ändern):', ord_cancelled:'Bestellung storniert', ord_saved:'gespeichert', ord_list_h:'Bestellliste (danach beim Lieferanten bestellen)', ord_copy:'Liste kopieren', ord_copied:'Liste kopiert', ord_portal:'Bestellseite von {p} öffnen', ord_cmp_h:'Lieferung und Bestellung', ord_cmp_none:'Seit der Bestätigung wurde noch kein Lieferschein eingebucht. Am Liefertag den Lieferschein fotografieren und einbuchen, dann wird hier verglichen.', ord_cmp_ok:'{g} geliefert, wie bestellt ✓', ord_cmp_less:'bestellt {o}, geliefert {g}, es fehlen {d}', ord_cmp_more:'bestellt {o}, geliefert {g}, {d} zu viel', ord_cmp_extra:'Nicht bestellt, aber geliefert: {l}', ord_t_title:'🎯 Sollbestand · {p}', ord_t_hint:'Sollbestand = so viele Flaschen sollen nach der Lieferung da sein. Vorschlag = durchschnittlicher Wochenverkauf × 1,5 (Durchschnitt über die Tage vom ersten bis zum letzten Verkaufsbericht der letzten 4 Wochen; Tage ohne Bericht zählen als 0). Änderungen werden sofort gespeichert; leer = kein Sollbestand (erscheint nicht im Bestellvorschlag).', ord_t_week:'pro Woche {w}', ord_t_sug:'Vorschlag {n}', ord_t_stock:'Bestand jetzt {n}', ord_t_fill:'Leere mit Vorschlag füllen', ord_t_filled:'{n} ausgefüllt', ord_t_nothere:'sonst nicht in dieser Filiale', ord_due:'Heute bei {p} bestellen ({s}, Lieferung {d})',   // v169
   aih_r_h:'💡 Vorschlag: Rezept ändern ({n})', aih_r_hint:'Aus den letzten beiden Inventuren berechnet: Flaschenverkäufe gelten als genau, die restliche Differenz wird dem Glasverkauf zugerechnet. Erst „Übernehmen“ ändert das Rezept; danach wird der Bestand nach dem neuen Rezept abgezogen.', aih_r_line:'Pro Glas statt {o} {u} besser {n} {u}', aih_r_why_less:'{a} bis {b}: {name} – {g} Gläser verkauft, bei der Inventur fehlten {d} Flaschen. Es wird also mehr eingeschenkt als im Rezept.', aih_r_why_more:'{a} bis {b}: {name} – {g} Gläser verkauft, bei der Inventur waren {d} Flaschen mehr da. Es wird also weniger eingeschenkt als im Rezept.', aih_r_ok:'Übernehmen: {n} {u}', aih_r_done:'Rezept geändert: {a}', aih_no:'Ignorieren', aih_seen:'Verstanden', aih_dismissed:'Dieser Hinweis kommt nicht mehr', aih_t_h:'💡 Vorschläge ({n})', aih_t_target:'Sollbestand {t}, nach dem aktuellen Verkauf besser {s} (pro Woche {w})', aih_t_short:'Beim jetzigen Verkauf ist es vor der Lieferung am {d} ausverkauft (Bestand {k}, pro Woche {w}). Diesmal mehr bestellen oder früher bestellen.', aih_t_over:'Der Bestand reicht für {n} Wochen (Bestand {k}, pro Woche {w}). Diesmal nichts bestellen oder den Sollbestand senken.', aih_t_ok:'Übernehmen: Sollbestand {n}', aih_t_done:'Sollbestand geändert', aih_span:'Für diese Filiale gibt es erst {n} Tage Verkaufsdaten; der Wochenverkauf ist daraus hochgerechnet. Vorschläge zum Sollbestand gibt es ab 14 Tagen.',   // v170
-  ct_h:'Inventur · {s}', ct_hint:'Der Reihe nach: an jedem Platz zählen, wie viele Flaschen je Getränk da sind (volle Kiste: „+📦“, zu viel getippt: „−📦“). Volle Flaschen ganz zählen; die angebrochene schätzen und ¼, ½ oder ¾ antippen. Alles wird sofort gespeichert, du kannst unterbrechen. Am Ende „Inventur abschließen“.', ct_place_none:'In dieser Filiale hat noch kein Platz Getränke: zuerst die Getränke einräumen lassen oder alles unter „Andere Stellen“ eintragen.',
+  ct_h:'Inventur · {s}', ct_hint:'Der Reihe nach: an jedem Platz zählen, wie viel je Getränk da ist: ist „Stück pro Kiste“ eingetragen, links die Kisten und rechts die einzelnen Flaschen; sonst „📦 Kiste?“ tippen oder einfach Flaschen eintragen. Volle Flaschen ganz zählen; die angebrochene schätzen und ¼, ½ oder ¾ antippen. Alles wird sofort gespeichert, du kannst unterbrechen. Am Ende „Inventur abschließen“.', ct_place_none:'In dieser Filiale hat noch kein Platz Getränke: zuerst die Getränke einräumen lassen oder alles unter „Andere Stellen“ eintragen.',
   ct_others:'Andere Stellen (ohne festen Platz oder woanders)', ct_others_hint:'Diese Zahlen werden zu denen oben addiert.', ct_add_box:'+1 Kiste', ct_bottles:'Fl.', ct_saved:'Gespeichert', ct_fail:'✗ Nicht gespeichert · hier tippen', ct_unsaved:'{n} Zahlen sind noch nicht gespeichert (rote Markierung „Nicht gespeichert“ in der Zeile). Bitte bei besserem Empfang darauf tippen und erst danach die Inventur abschließen.', ct_finish:'✓ Inventur abschließen', ct_finish_q:'Inventur abschließen? Bei {n} Getränken ist nichts eingetragen – zählt als 0. Danach nicht mehr änderbar.', ct_finish_q0:'Inventur abschließen? Danach nicht mehr änderbar.',
   ct_done:'Inventur abgeschlossen: {n} Getränke', ct_cancel:'Diese Inventur verwerfen', ct_cancel_q:'Diese Inventur verwerfen? Die eingetragenen Zahlen zählen nicht. Bitte kurz den Grund schreiben:', ct_cancelled:'Inventur verworfen', ct_bad_qty:'Die Menge muss 0 oder größer sein.',
   hrep_take:'📷 Tagesbericht fotografieren', hrep_env:'💵 Umschläge zählen ({n})', hrep_env0:'💵 Alle Umschläge gezählt', hrep_hint:'Filiale und Tag musst du nicht wählen: Die KI erkennt sie auf dem Bericht. Erst den oberen, dann den unteren Teil fotografieren (bei kurzem Bericht reicht ein Foto).', hrep_reading:'Tagesbericht wird gelesen …', hrep_saved:'Bericht gespeichert', hrep_done:'automatisch abgeschlossen', hrep_check:'Bericht bitte prüfen', hrep_look:'Ansehen', hrep_unknown:'Filiale oder Tag nicht erkennbar: Bitte den oberen Teil (Name, Datum) scharf fotografieren und nochmal versuchen', hrep_retake:'Neu fotografieren', hrep_close:'Schließen', hrep_saved_toast:'Tagesbericht {s} · {d} gespeichert', hrep_check_toast:'Tagesbericht {s} · {d} bitte prüfen (Seite „Heute“)', hrep_env_title:'Umschläge zählen · beide Filialen', hrep_env_store:'{n} Umschläge', hrep_env_none:'In beiden Filialen sind alle Umschläge gezählt.',   // v114
@@ -2600,7 +2638,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=65'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=66'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2794,6 +2832,9 @@ const ERR_ZH = {
   INV_DLV_ARRIVED: "有人说货已经到了，只有库管、主管或老板能改成「没送来」。请先看看办公室 / 门口。",   // v224
   INV_DLV_LIMIT: "24 小时里点「货到了」太多次了（最多 10 次）。有问题请找老板。",   // v224
   INV_SUP_TAKEN: "已经有这个供应商了。",   // v224
+  INV_PACK_BAD: '没存：一箱几件要填 2 到 500 之间的整数，包装选 箱 / 纸箱 / 托 / 包。请改好再存。',   // v233（数据库 v162）
+  INV_PACK_SET: '这件货已经填了一箱几件，只有老板能改或清空。如果填错了，请告诉老板。',
+  INV_PACK_KEG: '鲜啤桶按桶 / 升算，不用填一箱几件。',
   INV_CONTENT_SET: '这件饮料已经填了每瓶多少，只有老板能改。如果填错了，请告诉老板。',   // v220
   ADJ_SAME: '「从谁」和「给谁」不能是同一个人。',   // v206
   ADJ_PICK: '请选好「从谁」和「给谁」。',   // v206
@@ -3233,6 +3274,9 @@ const ERR_DE = {
   INV_DLV_ARRIVED: "Jemand hat gemeldet, dass die Ware da ist – nur Lagerverantwortliche, Leitung oder Chef können „nicht geliefert“ melden. Bitte zuerst im Büro / am Eingang nachsehen.",   // v224
   INV_DLV_LIMIT: "Zu oft „Ware ist da“ in 24 Stunden (höchstens 10). Bitte beim Chef melden.",   // v224
   INV_SUP_TAKEN: "Diesen Lieferanten gibt es schon.",   // v224
+  INV_PACK_BAD: 'Nicht gespeichert: „Stück pro Kiste“ muss eine ganze Zahl von 2 bis 500 sein, Verpackung Kiste / Karton / Tray / Pack. Bitte korrigieren und erneut speichern.',   // v233 (DB v162)
+  INV_PACK_SET: 'Für diesen Artikel ist „Stück pro Kiste“ schon eingetragen; ändern oder löschen kann es nur der Chef. Falls es falsch ist, bitte dem Chef Bescheid geben.',
+  INV_PACK_KEG: 'Fassbier wird nach Fass / Liter gezählt – „Stück pro Kiste“ gibt es dafür nicht.',
   INV_CONTENT_SET: 'Für dieses Getränk ist der Flascheninhalt schon eingetragen; ändern kann ihn nur der Chef. Falls er falsch ist, bitte dem Chef Bescheid geben.',   // v220
   ADJ_SAME: '„Von“ und „An“ dürfen nicht dieselbe Person sein.',   // v206
   ADJ_PICK: 'Bitte „Von“ und „An“ auswählen.',   // v206
@@ -4846,7 +4890,8 @@ function onbBlockHTML(r, side, s, first){
   if (!s) return '';
   const e = s.entry, F = state.onbForm || {}, key = side === 'self' ? 'self' : s.staff_id, filling = F.fill && F.fill.day === r.day && F.fill.key === key;
   const st = e ? (e.by_boss ? t('onb_by_boss', { t: fmtDateTime(e.at) }) : t('onb_by', { n: e.author || '', t: fmtDateTime(e.at) }))
-    : s.status === 'later' ? t('onb_st_later', { t: String(s.opens || '').slice(11, 16) }) : t('onb_st_' + s.status);
+    : s.status === 'later' ? t('onb_st_later', { t: String(s.opens || '').slice(11, 16) })
+    : s.status === 'overdue' && onbCloseDay(s.closes) ? t('onb_st_overdue_by', { t: onbCloseDay(s.closes) }) : t('onb_st_' + s.status);   // v233：和提醒里写的截止日一样
   const head = side === 'self' ? esc(t('onb_side_self')) : esc(s.name) + (s.teaches ? ` <span class="muted small">${esc(state.lang === 'de' ? '(' + s.teaches + ')' : '（' + s.teaches + '）')}</span>` : '')
     + (s.src === 'self' || s.src === 'boss' ? `<span class="tag">${esc(t('onb_src_' + s.src))}</span>` : '');
   const fillBox = filling ? `<div style="margin-top:8px"><textarea class="input" id="onb-fill" rows="4" maxlength="4000" placeholder="${esc(t('onb_fill_ph'))}"></textarea>
@@ -4854,9 +4899,23 @@ function onbBlockHTML(r, side, s, first){
       <div class="row"><button class="btn ghost" data-act="onba-form-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="onba-fill-save">${esc(t('save'))}</button></div></div>` : '';
   const taught = side === 'self' && e && (e.taught || []).length ? `<div class="small" style="margin-top:4px">${esc(t('onb_taught', { m: e.taught.join(state.lang === 'de' ? ', ' : '、') }))}</div>` : '';
   return `<div class="onb-side"><div><strong>${head}</strong> <span class="small ${!e && ['missed', 'overdue'].includes(s.status) ? 'negc' : 'muted'}">· ${esc(st)}</span>
-      ${!e && !filling && ['missed', 'overdue'].includes(s.status) ? ` <button class="link" data-act="onba-fill" data-day="${r.day}" data-side="${side}" data-mentor="${side === 'self' ? '' : s.staff_id}">${esc(t('onb_fill'))}</button>` : ''}</div>
+      ${!e && !filling && ['missed', 'overdue'].includes(s.status) ? ` <button class="link" data-act="onba-fill" data-day="${r.day}" data-side="${side}" data-mentor="${side === 'self' ? '' : s.staff_id}">${esc(t('onb_fill'))}</button>` : ''}${onbRemindHTML(r, side, s)}</div>
     ${taught}${onbAnsHTML(side, e, onbTr(r, e, side, first))}${fillBox}</div>`;
 }
+// v233：还没填的人旁边「🔔 提醒」（老板 2026-11-29）；这一天已经给他发过话就写「已提醒 · 时间 · 已读/还没看」
+function onbRemindHTML(r, side, s){
+  const D = state.onbDet, P = D && D.plan;
+  if (!P || P.ended_at || s.entry || !['now', 'overdue'].includes(s.status)) return '';
+  const id = side === 'self' ? P.staff_id : s.staff_id; if (!id) return '';
+  const m = (r.msgs || []).filter(x => x.staff_id === id && onbIsRemind(x)).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];   // 只算「🔔 提醒」发的，「💬 说一句」不算
+  return (m ? ` <span class="small muted">· ${esc(t('onb_reminded', { t: fmtDateTime(m.at), r: t(m.read_at ? 'onb_read' : 'onb_unread') }))}</span>` : '')
+    + ` <button class="link" data-act="onba-remind" data-day="${r.day}" data-side="${side}" data-to="${id}" data-closes="${esc(s.closes || '')}" data-name="${esc(side === 'self' ? P.name : s.name)}">${esc(t(m ? 'onb_remind_again' : 'onb_remind'))}</button>`;   // 发过也能再提醒
+}
+// 截止时间（第二天凌晨 5 点）写成营业日 DD.MM.
+function onbCloseDay(c){ c = String(c || ''); if (c.length < 16) return ''; const x = c.slice(11, 16) <= '05:00' ? addDays(c.slice(0, 10), -1) : c.slice(0, 10); return x.slice(8, 10) + '.' + x.slice(5, 7) + '.'; }
+// 提醒消息 = 按 onb_remind_txt_* 模板写的中文
+function onbIsRemind(x){ const z = String(x.text_zh || '');
+  return ['onb_remind_txt_m', 'onb_remind_txt_self'].some(k => new RegExp('^' + I18N.zh[k].split(/\{\w+\}/).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 's').test(z)); }
 function onbAiHTML(r){
   if (!((r.self && r.self.entry) || (r.mentors || []).some(m => m.entry))) return '';
   const a = r.ai, busy = state.onbAiBusy === r.day, D = state.onbDet, nx = D.next;
@@ -7957,7 +8016,7 @@ function storeChanged(){ if (state.tab === 'inv' && invS().view === 'soldout'){ 
   else if (state.tab === 'inv' && invS().view === 'recipes'){ invS().rres = null; viewInvRcp(); }   // v220：配方页换店
   else if (state.tab === 'inv' && invS().view === 'dweek' && invS().week){ keepScroll(renderInvWeek); }   // v187：每周饮料小结
   else if (state.tab === 'admin' && state.adminSub === 'tasks' && $('#asub')){ tfSync(); keepScroll(toRedraw); }   // v186：收废油（先记下正在写的新任务，重画不会把它清掉）
-  else if (state.tab === 'inv' && invS().view === 'otargets' && invS().otg){ const a = document.activeElement; if (a && a.dataset && a.dataset.otg) a.blur(); viewInvOtargets(); }   // v186：目标库存换店（正在打的格子先存进原来那家店）
+  else if (state.tab === 'inv' && invS().view === 'otargets' && invS().otg){ const a = document.activeElement; if (a && a.dataset && (a.dataset.otg || a.dataset.otgk)) a.blur(); viewInvOtargets(); }   // v186：目标库存换店（正在打的格子先存进原来那家店）
   else if (state.tab === 'inv' && invS().view === 'dmenu' && invS().drinks){ invS().mFix = null; keepScroll(() => renderInvDmenu()); }   // v185：酒水单
   else if (state.tab === 'inv' && invS().view === 'drinks' && invS().drinks){ invS().drkSel = {}; keepScroll(() => renderInvDrinks()); }   // v184：销量和清单（还没配的按门店看）
   else if (state.tab === 'inv' && invS().view === 'loss' && invS().ls){ lsKeep(); keepScroll(renderInvLoss); }   // v181：报损
@@ -8025,6 +8084,7 @@ async function viewInv(){
   if (S.view === 'otargets') return viewInvOtargets();
   if (S.view === 'ordsi') return viewInvOrdSi();   // v188
   if (S.view === 'count') return viewInvCount();
+  if (S.view === 'pack') return viewInvPack();   // v233：一箱几件
   if (S.view === 'kitchen') return viewKc();   // v209：后厨的串
   if (S.view === 'soldout') return viewSo();   // v231：今天售罄
   if (S.view === 'unplaced') return renderInvUnplaced();
@@ -8377,7 +8437,7 @@ function drkTilesHTML(full){
   // v181：首页最多 4 个格子；没有「盘点 / 订货」的人（普通员工）空出来的位置放「报损」（员工喝的饮料每天都要记）
   if (!full){ if (W && a0.length < 3) a0.push(tile('ls-new', '🗑', t('dt_loss'))); a0.push(tile('inv-stock', '⋯', t('dt_more'), (T.rc_open || 0) + todo || '')); }
   const a = a0.join('');
-  const b = full ? [cs.length ? tile('lv-open', '📊', t('dt_levels')) : '', W ? tile('stk-tr-new', '🔁', t('dt_tr')) : '', W ? tile('ls-new', '🗑', t('dt_loss')) : '', cs.includes(st) ? tile('qp-open', '📍', t('qp_btn')) : '', rcpStores().length ? tile('rcp-home', '📖', t('dt_rcp')) : '', tile('so-go', '🚫', t('so_tile'), '', ` data-store="${st}" data-side="bar"`)].join('') : '';   // v231：今天售罄   // v220：配方   // v175：放位置
+  const b = full ? [cs.length ? tile('lv-open', '📊', t('dt_levels')) : '', W ? tile('stk-tr-new', '🔁', t('dt_tr')) : '', W ? tile('ls-new', '🗑', t('dt_loss')) : '', cs.includes(st) ? tile('qp-open', '📍', t('qp_btn')) : '', cs.length ? tile('crt-list', '📦', t('crt_tile'), (state.invTodo || {}).pack_missing || '') : '', rcpStores().length ? tile('rcp-home', '📖', t('dt_rcp')) : '', tile('so-go', '🚫', t('so_tile'), '', ` data-store="${st}" data-side="bar"`)].join('') : '';   // v231：今天售罄   // v220：配方   // v175：放位置
   const c = full && admin ? tile('drk-menu', '🍷', t('dt_menu')) + tile('inv-drinks', '📈', t('dt_sales'), todo || '') + (state.viewAs ? '' : tile('drk-week', '📝', t('dt_week'), wkUnread().length || '')) : '';   // v187
   return `${full ? '' : `<div class="tiles-h">${esc(t('dt_h'))} · ${esc(st)}</div>`}${a ? `<div class="tiles">${a}</div>` : ''}${b ? `<div class="tiles-h">${esc(t('dt_other_h'))}</div><div class="tiles">${b}</div>` : ''}${c ? `<div class="tiles-h">${esc(t('dt_boss_h'))}</div><div class="tiles">${c}</div>` : ''}`;
 }
@@ -8568,6 +8628,7 @@ async function invFormOpen(mode, preset){
     name_de: X ? X.name_de || '' : '', name_zh: X ? X.name_zh || '' : '', aliases: X ? (X.aliases || []).join(', ') : '',
     category_id: X ? X.category : '', damp: X ? !!X.damp : false, dampTouched: !!X,
     unit: X ? X.unit || '' : '', pack_unit: X ? X.pack_unit || '' : '', pack_qty: X && X.pack_qty ? String(+X.pack_qty).replace('.', ',') : '', note: X ? X.note || '' : '',
+    pack_qty0: X && X.pack_qty ? String(+X.pack_qty).replace('.', ',') : '', pack_unit0: X ? X.pack_unit || '' : '',   // v233：打开时的箱规格（改了才检查）
     track_stock: X ? !!X.track_stock : false, track_expiry: X ? !!X.track_expiry : false,
     store: null, area: null, unit_id: null, place: null, back: { view: S.view, id: S.id }, ...(preset || {}) };
   S.view = 'form'; state.tab = 'inv';
@@ -8722,7 +8783,8 @@ function renderInvForm(){
       <option value="">${esc(t('inv_f_cat_pick'))}</option>${cats.map(k => `<option value="${k.id}"${k.id === F.category_id ? ' selected' : ''}>${esc(invName(k))}</option>`).join('')}</select></div>
     ${chk('damp', t('inv_f_damp'))}
     <details class="fold"><summary>${esc(t('inv_f_more'))}</summary><div class="inner">
-      ${fld('unit', t('inv_f_unit'))}${fld('pack_unit', t('inv_f_pack'))}${fld('pack_qty', t('inv_f_qty'), 'inputmode="decimal"')}
+      ${fld('unit', t('inv_f_unit'))}${(() => { const lk = !(state.me && state.me.is_admin) && !!F.pack_qty0;   // v233：包装是选择；已经填了的只有老板能改（数据库 v162）
+        return `<div class="field"><label for="invf-pack_unit">${esc(t('inv_f_pack'))}</label>${crtSelHTML(`id="invf-pack_unit" data-invf="pack_unit"${lk ? ' disabled' : ''}`, F.pack_unit)}</div>${fld('pack_qty', t('inv_f_qty'), 'inputmode="numeric"' + (lk ? ' disabled' : ''))}${lk ? `<div class="small muted" style="margin:-6px 0 10px">${esc(t('crt_only_boss'))}</div>` : ''}`; })()}
       <div class="field"><label for="invf-note">${esc(t('inv_f_note'))}</label><textarea class="input" id="invf-note" data-invf="note" rows="2" style="height:auto;padding:10px 14px">${esc(F.note)}</textarea></div>
       ${chk('track_stock', t('inv_f_stock'))}${chk('track_expiry', t('inv_f_expiry'))}</div></details>`}
     ${F.mode === 'edit' ? '' : `<h3>${esc(t(F.mode === 'loc' || F.mode === 'inbox' ? 'inv_s3_loc' : 'inv_s3'))}</h3><div id="inv-picker">${invPickerHTML(F)}</div>${invAipHTML(F)}`}
@@ -8818,6 +8880,8 @@ async function invSave(force, note){
     if (!P.category_id) return toast(t('inv_need_cat'), true);
     if (F.photo && F.photo.busy) return toast(t('inv_photo_wait'), true);
   }
+  { const pq = String(F.pack_qty || '').trim();   // v233：箱规格改了才检查：整数 2–500（和数据库 v162 一样）
+    if ((F.mode === 'new' || F.mode === 'edit') && (pq !== (F.pack_qty0 || '') || (F.pack_unit || '') !== (F.pack_unit0 || '')) && pq !== '' && !crtQtyOk(pq)) return toast(t('stk_pack_bad'), true); }
   if (F.mode !== 'edit' && !F.place){
     const room = invPickRoom(F); if (!room) return toast(t('inv_need_place'), true);
     try { F.place = await rpc('inv_area_spot', { ...tok(), p_area: room.id }); } catch(e){ toast(errText(e), true); S.pick = await soft(rpc('inv_pick', tok()), S.pick); invRepaintPicker(); return; }
@@ -9260,6 +9324,8 @@ function invTodoLines(T){
   (T.order_due || []).forEach(d => out.push(`<div class="item" data-act="${stkCanWrite() ? 'ord-start' : 'ord-home'}" data-store="${esc(d.store)}" data-sup="${esc(d.supplier_id)}" style="cursor:pointer"><strong>🛒 ${esc(t('ord_due', { p: d.supplier, s: d.store, d: dayLabel(d.delivery_day) }))}</strong></div>`));   // v169
   if (T.inbox_open) out.push(`<div class="item" data-act="inv-ib-list" style="cursor:pointer"><strong>📦 ${esc(t('inv_ib_todo', { n: T.inbox_open }))}</strong>${T.inbox_late ? ` <span class="tag bad">${esc(t('inv_ib_late_n', { n: T.inbox_late }))}</span>` : ''}</div>`);
   (T.due || []).forEach(d => out.push(`<div class="item" data-act="inv-area" data-id="${d.area}" style="cursor:pointer">🔄 ${storeTag(d.store)} ${esc(t('inv_due_line', { a: invName(d), n: d.n }))}</div>`));
+  if (T.pack_conflicts) out.push(`<div class="item" data-act="crt-list" style="cursor:pointer">${esc(t('crt_todo_conf', { n: T.pack_conflicts }))}</div>`);   // v233（数据库 v162）：老板
+  if (T.pack_missing) out.push(`<div class="item" data-act="crt-list" style="cursor:pointer">${esc(t('crt_todo_missing', { n: T.pack_missing }))}</div>`);   // 老板 / 前厅库管
   if (T.misses) out.push(`<div class="item" data-act="inv-misses" style="cursor:pointer">🔍 ${esc(t('inv_miss_todo', { n: T.misses }))}</div>`);
   if (state.me && state.me.is_admin && !state.viewAs && state.tab === 'inv' && invS().drinks){ const n = drkUnFor(curStore()).length;   // v184：老板在物品首页直接看到，点了到「待处理」
     if (n) out.push(`<div class="item" data-act="drk-todo" style="cursor:pointer">🍹 ${esc(t('drk_todo_line', { s: curStore(), n }))}</div>`); }
@@ -9425,13 +9491,138 @@ function drkGuess(article){
   return best;
 }
 function drkUnit(u){ return u ? t('drk_u_' + u) !== 'drk_u_' + u ? t('drk_u_' + u) : u : ''; }
-function drkPack(x){
-  const parts = [];
-  if (x.pack_unit && x.pack_qty) parts.push(`1 ${drkUnit(x.pack_unit)} = ${String(+x.pack_qty).replace('.', ',')} ${drkUnit(x.unit)}`);
-  else if (x.unit) parts.push(drkUnit(x.unit));
-  return parts.join('');
+function drkPack(x){   // v233：「1 Kiste = 24 Fl.」（以前德文写成「= 24 Flasche」单数）
+  if (x.pack_unit && x.pack_qty){ const u = crtUnitOf(x.pack_unit); return `${u ? crtWord(1, u) : '1 ' + drkUnit(x.pack_unit)} = ${crtBaseTxt(x.pack_qty, x.unit)}`; }
+  return x.unit ? drkUnit(x.unit) : '';
 }
+// 几瓶 / 几罐 / 几个（复数对）；别的单位照旧写单位名
+function crtBaseTxt(n, u){ const k = +n !== 1 && { Flasche: 'stk_l_bottles', Dose: 'crt_b_Dose', 'Stück': 'crt_b_Stueck' }[u]; return k ? t(k, { n: drkNum(n) }) : drkNum(n) + (u ? ' ' + drkUnit(u) : ''); }
+// 调拨 / 报损按整箱记的一行：「2 Kartons (48 Fl.)」（和送货单卡片一样的复数）；认不出的旧单位照旧
+function crtPacksTxt(n, pu, b){ const u = crtUnitOf(pu) || (pu ? '' : 'Kiste');
+  return u ? t('stk_tr_packs2', { x: crtWord(n, u), b: drkNum(b) }) : t('stk_tr_packs', { n: drkNum(n), u: drkUnit(pu) || t('stk_pack'), b: drkNum(b) }); }
 function drkNum(n){ return String(Math.round((+n || 0) * 100) / 100).replace('.', ','); }
+
+// v233（数据库 v162，老板 2026-11-30「给货品加入一个一箱是几件的设置」）：箱 + 瓶。库存永远按瓶 / 个存，这里只换算输入和显示
+const CRT_U = ['Kiste', 'Karton', 'Tray', 'Pack'];
+function crtUnitOf(u){ const s = String(u || '').trim().toLowerCase().replace(/\.$/, '');
+  return /^(kiste|kisten|kasten|kästen|kaesten|kst|ki|kis|箱)$/.test(s) ? 'Kiste' : /^(karton|kartons|krt|ktn|kart|ct|carton|case)$/.test(s) ? 'Karton' : /^(tray|trays)$/.test(s) ? 'Tray' : /^(pack|packs|packung|pck|pk)$/.test(s) ? 'Pack' : ''; }
+function crtKeg(x){ return /fass|keg/i.test(String((x && x.unit) || '') + ' ' + String((x && x.pack_unit) || '')); }
+// 箱规格 { q: 一箱几个, u: Kiste / Karton / Tray / Pack }；没填、桶、≤ 1 = null
+function crtPk(x){ const q = x ? +x.pack_qty : 0; return q > 1 && !crtKeg(x) ? { q, u: crtUnitOf(x.pack_unit) || 'Kiste' } : null; }
+function crtWord(n, u){ const k = 'crt_u_' + (CRT_U.includes(u) ? u : 'Kiste'); return t(Math.abs(+n) === 1 ? k : k + '_n', { n: drkNum(n) }); }
+function crtPkLabel(u){ const c = crtUnitOf(u); return c ? t('crt_pk_' + c) : (u || ''); }
+// 瓶数 → 「2 箱 + 3 瓶」/ „2 Kisten + 3 Fl.“；负数「−1 箱 − 2 瓶」；不满一箱或没有箱规格 = 瓶。o.sign：正数也写 +（差）
+function drkBoxTxt(n, x, o){
+  if (n == null || n === '' || !isFinite(+n)) return '?';
+  const v = Math.round(+n * 1000) / 1000, p = crtPk(x), sg = v < 0 ? '−' : (o && o.sign && v > 0 ? '+' : ''), a = Math.abs(v);
+  if (!p || a < p.q) return sg + t('stk_l_bottles', { n: drkNum(a) });
+  const w = Math.floor(a / p.q + 1e-9), r = Math.round((a - w * p.q) * 1000) / 1000;
+  return sg + crtWord(w, p.u) + (r ? (v < 0 ? ' − ' : ' + ') + t('stk_l_bottles', { n: drkNum(r) }) : '');
+}
+// 平均数（每周卖）：≥ 一箱写「≈ 2,2 箱」，不满一箱写瓶
+function drkBoxApprox(n, x){ const p = crtPk(x), a = +n || 0; if (!p || Math.abs(a) < p.q) return t('stk_l_bottles', { n: drkNum(a) }); return '≈ ' + crtWord(Math.round(a / p.q * 10) / 10, p.u); }
+// 用得上箱的时候给「（2 箱 + 3 瓶）」，别的给空
+function drkBoxParen(n, x){ const p = crtPk(x); return p && Math.abs(+n || 0) >= p.q ? t('crt_paren', { x: drkBoxTxt(n, x) }) : ''; }
+// 表格里数字下面的一小行「2 箱 + 3 瓶」（不满一箱不写）
+function drkBoxSub(n, x, o){ const p = crtPk(x); if (!(p && n != null && Math.abs(+n || 0) >= p.q)) return '';
+  // 箱一行、瓶一行（「1 Kiste」<br>「+ 22 Fl.」），不加 nowrap、窄了还能在空格处换行：手机上表格不变宽（review 2026-11-30：360 px 时「差 / 值」那一栏被挤出屏幕）
+  return `<br><small class="muted" style="font-size:11px">${drkBoxTxt(n, x, o).split(/ (?=[+−] )/).map(s => esc(s.replace(/^([+−]) /, '$1\u00a0'))).join('<br>')}</small>`; }
+// 按 id 找箱规格：饮料首页 / 饮料清单里有的
+function crtFind(id){ if (!id) return null; const S = invS(); return [...((S.stock || {}).drinks || []), ...((S.drinks || {}).drinks || [])].find(d => d.id === id) || null; }
+// 送货单那一行自己的整箱（Kiste × 24），没有就用饮料的
+function rcPk(l){ const u = crtUnitOf(l && l.unit_note), p = l ? +l.per_unit : 0; return u && p > 1 ? { pack_qty: p, pack_unit: u } : crtPk(l) ? l : crtFind(l && l.item_id); }
+// 名字里写着「24x0,33」：猜一箱几个
+function crtNameGuess(x){ const m = String(((x && x.name_de) || '') + ' ' + ((x && x.name_zh) || '')).match(/(\d{1,3})\s*[x×]\s*\d/i); const q = m ? +m[1] : 0; return q >= 2 && q <= 500 ? q : null; }
+function crtQtyOk(v){ const s = String(v == null ? '' : v).trim(); return /^\d{1,3}$/.test(s) && +s >= 2 && +s <= 500; }
+// 包装单位选择（物品表单、新建饮料、老板的饮料资料卡）：值永远是德文的 Kiste / Karton / Tray / Pack；以前存的别的写法原样留着
+function crtSelHTML(attrs, cur){ const c = String(cur || ''), opts = ['', ...CRT_U]; if (c && !opts.includes(c)) opts.push(c);
+  return `<select class="input" ${attrs}>${opts.map(u => `<option value="${esc(u)}"${u === c ? ' selected' : ''}>${esc(u ? crtPkLabel(u) : t('crt_unit_none'))}</option>`).join('')}</select>`; }
+// 送货单那一行的「1 个几瓶」和饮料设置的不一样（Kiste 20 vs 24）：一句提示（tasks v47 的 AI 也会给 pack_diff）
+function crtDiffNote(l){
+  if (!l || l.kind !== 'item' || !l.item_id) return '';
+  const d = crtFind(l.item_id) || l, p = crtPk(d), cu = crtUnitOf(l.unit_note), pu = +l.per_unit;
+  const pd = l.pack_diff && +l.pack_diff.printed > 1 ? l.pack_diff : null;
+  if (!p || !(cu || pd) || !((pd ? +pd.printed : pu) > 1) || (pd ? +pd.printed : pu) === p.q) return '';
+  return t('crt_note_diff', { p: l.unit_note || crtPkLabel(p.u), a: drkNum(pd ? pd.printed : pu), b: drkPack(d) });
+}
+// 两个框（几箱 + 几瓶）或一个框（瓶）→ 瓶数。{ q: 数或 null（都空）, v: 写回框里的字, bad }
+function crtPairRead(ki, bi){
+  const bs = bi ? bi.value.trim() : '', ks = ki ? ki.value.trim() : '';
+  if (!ki){ const q = bs === '' ? null : stkNum(bs); return { q, v: bs, bad: bs !== '' && !(q != null && q >= 0) }; }
+  if (bs === '' && ks === '') return { q: null, v: '', bad: false };
+  const k = ks === '' ? 0 : stkNum(ks), b = bs === '' ? 0 : stkNum(bs), p = +ki.dataset.pq;
+  if (k == null || b == null || k < 0 || b < 0 || !(p > 1)) return { bad: true };
+  const q = Math.round((k * p + b) * 1000) / 1000; return { q, v: drkNum(q), bad: false };
+}
+function crtPairPut(ki, bi, q){
+  if (!ki){ if (bi) bi.value = q == null ? '' : drkNum(q); return; }
+  if (q == null){ ki.value = ''; if (bi) bi.value = ''; return; }
+  const p = +ki.dataset.pq, w = Math.floor(q / p + 1e-9); ki.value = String(w); if (bi) bi.value = drkNum(Math.round((q - w * p) * 1000) / 1000);
+}
+// 「一箱几瓶？」窗口（底部弹出）：包装 + 几个。保存 = inv_pack_set（数据库 v162：老板随时改；主管、库管只能填空的；员工 → 请找库管）
+function crtOpen(x, done, o){
+  const dlg = $('#rsDlg'); if (!dlg || !x) return; o = o || {};
+  const g = o.guess || (x.pack_qty ? +x.pack_qty : null) || crtNameGuess(x), u0 = crtUnitOf(o.unit || x.pack_unit) || 'Kiste', bu = drkUnit(x.unit) || t('ct_bottles');
+  state.crt = { id: x.id, name: invName(x), unit: u0, done };
+  dlg.innerHTML = `<div class="tks-t">${esc(t('crt_q_h', { n: invName(x), u: bu }))}</div><div class="tks-d">${esc(t('crt_q_hint', { u: bu }))}</div>
+    <div class="field" id="crt-f" style="margin-bottom:10px"><label>${esc(t('crt_pack_lbl'))}</label><div class="seg sm" id="crt-u" style="margin-bottom:10px">${CRT_U.map(u => `<button type="button" data-act="crt-unit" data-u="${u}" class="${u === u0 ? 'on' : ''}">${esc(crtPkLabel(u))}</button>`).join('')}</div>
+      <label for="crt-q">${esc(t('crt_qty_lbl', { u: bu }))}</label><input class="input" id="crt-q" inputmode="numeric" value="${esc(g || '')}" placeholder="24" style="width:110px;text-align:center"></div>
+    <button type="button" class="btn" data-act="crt-send" style="margin-bottom:8px">${esc(t('crt_save'))}</button>
+    ${o.noneBtn ? `<button type="button" class="btn ghost" data-act="crt-dlg-none" style="margin-bottom:8px">${esc(t('crt_none_btn', { u: bu }))}</button>` : ''}
+    <button type="button" class="btn ghost" data-act="rs-close">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal(); setTimeout(() => { const q = $('#crt-q'); if (q) q.focus(); }, 50);
+}
+async function crtSend(el, none){
+  const C = state.crt, dlg = $('#rsDlg'); if (!C || !el || el.disabled) return; fieldErrClear(dlg);
+  let q = null; if (!none){ const v = String(($('#crt-q') || {}).value || '').trim(); if (!crtQtyOk(v)) return fieldErr($('#crt-f'), t('stk_pack_bad')); q = +v; }
+  el.disabled = true; let r;
+  try { r = await rpc('inv_pack_set', { ...tok(), p_item: C.id, p_pack_unit: none ? 'none' : C.unit, p_pack_qty: q }); }
+  catch(e){ el.disabled = false; return fieldErr($('#crt-f'), String(e && e.message) === 'FORBIDDEN' ? t('stk_pack_ask') : errText(e)); }
+  state.crt = null; if (dlg.open) dlg.close(); if (C.done) C.done(r || {});
+}
+// 箱规格变了：后台重读饮料首页（别的页面的「箱」跟着变）、待办
+function crtChanged(){ const S = invS(); S.drinks = null; soft(rpc('inv_stock_home', tok()), null).then(d => { if (d) S.stock = d; }); invTodoLoad().then(refreshInvBadge); }
+// 清单页：还没填的、对不上的、没有整箱的（数据库 v162 inv_pack_list；查看模式能看不能改）
+async function viewInvPack(){
+  const S = invS();
+  if (!S.crtL) $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`; else renderInvPack();
+  let L; try { L = await rpc('inv_pack_list', tok()); } catch(e){ if (!invHere('pack')) return; if (!S.crtL) $('#main').innerHTML = `<button class="link" data-act="inv-stock">${esc(t('stk_back'))}</button>${retryHTML(errText(e))}`; else toast(errText(e), true); return; }
+  if (!invHere('pack')) return; S.crtL = L; keepScroll(renderInvPack);
+}
+function crtEvTxt(e){ const q = drkNum(e.qty), p = crtPkLabel(e.unit) || t('stk_pack');
+  if (e.src === 'receipt') return t('crt_ev_receipt', { d: e.at ? dayLabel(ymd(new Date(e.at))) : '', x: e.text || '', p, q, k: e.n || 1 });
+  if (e.src === 'supplier') return t('crt_ev_supplier', { x: e.text || '', p, q });
+  return t('crt_ev_name', { q }); }
+function crtListItem(id){ const L = invS().crtL || {}; return [...(L.missing || []), ...(L.single || []), ...(L.conflicts || [])].find(x => x.id === id) || null; }
+function renderInvPack(){
+  const S = invS(), L = S.crtL; if (!L) return;
+  const boss = !!L.boss && !state.viewAs, W = stkCanWrite(), M = L.missing || [], C = L.conflicts || [], N = L.single || [];
+  const ev = x => (x.evidence || []).length ? `<div class="small muted" style="margin-top:4px">${x.evidence.map(e => esc(crtEvTxt(e))).join('<br>')}</div>` : '';
+  const nm = x => `<strong>${esc(invName(x))}</strong>${invOther(x) ? `<div class="small muted">${esc(invOther(x))}</div>` : ''}`;
+  const miss = M.map(x => { const g = x.guess || {}, u = drkUnit(x.unit) || t('ct_bottles'), sure = !!(g.sure && g.qty);
+    return `<div class="item" id="crt-${x.id}"><div class="inv-row">${invImg(x.photo_t, 'sm')}<div class="inv-txt">${nm(x)}
+      ${sure ? `<div class="small" style="color:var(--celadon-deep);font-weight:600;margin-top:4px">${esc(t('crt_sug', { p: crtPkLabel(g.unit), q: drkNum(g.qty), u }))}</div>` : (x.evidence || []).length ? `<div class="small" style="color:var(--copper);margin-top:4px">${esc(t('crt_sug_unsure'))}</div>` : ''}${ev(x)}</div></div>
+      ${W ? `<div class="rc-quick">${sure ? `<button class="main" data-act="crt-use" data-id="${x.id}" data-q="${esc(g.qty)}" data-u="${esc(g.unit || '')}">${esc(t('crt_use', { q: drkNum(g.qty) }))}</button>` : ''}<button data-act="crt-fill" data-id="${x.id}">${esc(t('crt_fill'))}</button><button data-act="crt-nopack" data-id="${x.id}">${esc(t('crt_none_short'))}</button></div>` : ''}</div>`; }).join('');
+  const conf = C.map(x => { const alts = []; (x.evidence || []).forEach(e => { const q = +e.qty; if (q >= 2 && q <= 500 && q === Math.floor(q) && q !== +x.pack_qty && !alts.some(a => a.q === q)) alts.push({ q, u: crtUnitOf(e.unit) || crtUnitOf(x.pack_unit) || 'Kiste' }); });
+    return `<div class="item">${nm(x)}<div class="small" style="margin-top:4px">${esc(t('crt_conf_cur', { p: crtPkLabel(x.pack_unit), q: drkNum(x.pack_qty), u: t('ct_bottles') }))}</div>${ev(x)}
+      ${boss ? `<div class="rc-quick">${alts.map(a => `<button data-act="crt-chg" data-id="${x.id}" data-q="${a.q}" data-u="${esc(a.u)}">${esc(t('crt_change_to', { q: drkNum(a.q) }))}</button>`).join('')}<button data-act="crt-keep" data-id="${x.id}">${esc(t('crt_keep'))}</button></div>` : `<div class="small muted" style="margin-top:4px">${esc(t('crt_conf_boss'))}</div>`}</div>`; }).join('');
+  const single = N.map(x => `<div class="item"><div class="top"><div>${nm(x)}</div>${W ? `<button class="link" data-act="crt-fill" data-id="${x.id}">${esc(t('crt_fill'))}</button>` : ''}</div></div>`).join('');
+  $('#main').innerHTML = `<button class="link" data-act="inv-stock" style="margin:2px 0 6px">${esc(t('stk_back'))}</button><h2 style="margin-top:4px">${esc(t('crt_h'))}</h2>
+    <details class="fold" style="margin-bottom:10px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('crt_hint'))}</div></details>
+    ${C.length ? `<h3>${esc(t('crt_conf_h', { n: C.length }))}</h3><div class="list" style="margin-bottom:12px">${conf}</div>` : ''}
+    <h3>${esc(t('crt_missing_h', { n: M.length }))}</h3><div class="list" style="margin-bottom:12px">${miss || `<div class="empty">${esc(t('crt_missing_none'))}</div>`}</div>
+    ${N.length ? `<details class="fold"><summary>${esc(t('crt_single_h', { n: N.length }))}</summary><div class="inner"><div class="list">${single}</div></div></details>` : ''}`;
+  invLoadPhotos();
+}
+async function crtListSet(id, unit, q, none){
+  const x = crtListItem(id); if (!x) return;
+  try { const r = await rpc('inv_pack_set', { ...tok(), p_item: id, p_pack_unit: none ? 'none' : unit, p_pack_qty: none ? null : q }); crtListDone(x, r || {}, none); }
+  catch(e){ toast(String(e && e.message) === 'FORBIDDEN' ? t('stk_pack_ask') : errText(e), true); }
+}
+function crtListDone(x, r, none){
+  toast(none || r.none && !r.pack_qty ? t('crt_none_done', { n: invName(x) }) : t('crt_saved_list', { n: invName(x), p: crtPkLabel(r.pack_unit), q: drkNum(r.pack_qty), u: drkUnit(x.unit) || t('ct_bottles') }));
+  crtChanged(); if (invHere('pack')) viewInvPack();
+}
 function drkProb(ps){ return (ps || []).map(p => t('drk_p_' + p) !== 'drk_p_' + p ? t('drk_p_' + p) : p).join(state.lang === 'de' ? '; ' : '；'); }
 // 每家店最新有数据的一天；每件饮料：最新一天、7 天、28 天（按每家店自己的最新一天往前算）
 function drkStats(D){
@@ -9474,7 +9665,7 @@ function drkSuggHTML(D){
         <span>${esc(invName(m))}${m.drink ? ` <span class="tag m">${esc(t('drk_is_drink'))}</span>` : ''}${drkPack(m) ? ` <span class="muted">· ${esc(drkPack(m))}</span>` : ''}</span>
         <button class="link" data-act="drk-sugg-link" data-i="${i}" data-id="${m.id}">${esc(t('drk_use'))}</button></div>`).join('')}</div>` : '';
     const form = E ? `<div style="margin-top:8px">${[['name_de', 'drk_f_de'], ['name_zh', 'drk_f_zh'], ['unit', 'drk_f_unit'], ['pack_unit', 'drk_f_pack'], ['pack_qty', 'drk_f_qty', 'inputmode="decimal"']]
-        .map(([k, l, a]) => `<div class="field"><label for="drk-e-${k}">${esc(t(l))}</label><input class="input" id="drk-e-${k}" data-drke="${k}" value="${esc(E[k] == null ? '' : E[k])}" ${a || ''}></div>`).join('')}
+        .map(([k, l, a]) => `<div class="field"><label for="drk-e-${k}">${esc(t(l))}</label>${k === 'pack_unit' ? crtSelHTML(`id="drk-e-${k}" data-drke="${k}"`, E[k]) : `<input class="input" id="drk-e-${k}" data-drke="${k}" value="${esc(E[k] == null ? '' : E[k])}" ${a || ''}>`}</div>`).join('')}
         <div class="row" style="gap:8px"><button class="btn" data-act="drk-sugg-save" data-i="${i}">${esc(t('drk_f_save'))}</button><button class="btn ghost" data-act="drk-sugg-cancel">${esc(t('drk_f_cancel'))}</button></div></div>` : '';
     return `<div class="item"><strong>${esc(invName(g))}</strong>${invOther(g) ? ` <span class="small muted">${esc(invOther(g))}</span>` : ''}
       ${(g.uses || []).length ? uses : `<div class="meta">${esc(t('drk_pos', { a: (g.articles || []).map((a, k) => a + (g.factors && g.factors[k] != null && +g.factors[k] !== 1 ? ' ×' + drkNum(g.factors[k]) : '')).join(' · ') }))}</div>`}
@@ -9496,7 +9687,7 @@ function drkListHTML(D){
     <div class="sheet scroll" style="margin-bottom:12px"><table class="num"><tr><th></th>${STORES.map(st => `<th colspan="2">${storeTag(st)}</th>`).join('')}</tr>
     <tr><th></th>${STORES.map(() => `<th class="r small">${esc(t('drk_col_day'))}</th><th class="r small" style="white-space:nowrap">${esc(t('drk_col_7'))}</th>`).join('')}</tr>
     ${L.map(x => `<tr data-act="drk-open" data-id="${x.id}" style="cursor:pointer"><td style="text-align:left"><strong>${esc(invName(x))}</strong>${drkPack(x) ? `<br><small class="muted">${esc(drkPack(x))}</small>` : ''}</td>
-      ${STORES.map(st => `<td class="r">${drkNum(X.sum(x, st, 1))}</td><td class="r">${drkNum(X.sum(x, st, 7))}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      ${STORES.map(st => `<td class="r">${drkNum(X.sum(x, st, 1))}</td><td class="r">${drkNum(X.sum(x, st, 7))}${crtPk(x) && X.sum(x, st, 7) >= crtPk(x).q ? `<br><small class="muted" style="font-size:11px">${esc(drkBoxApprox(X.sum(x, st, 7), x))}</small>` : ''}</td>`).join('')}</tr>`).join('')}</table></div>`;   // v233：7 天 ≈ 几箱
 }
 function drkUnlinkedHTML(D){
   const S = invS(), st = curStore(), all = D.unlinked || [], U = all.map((u, i) => ({ u, i })).filter(v => drkUnIn(v.u, st) || !(+v.u.f > 0 || +v.u.b > 0));
@@ -9625,10 +9816,11 @@ function aihTargetHTML(store){
   const st = (T.stores || []).find(x => x.store === store), H = (T.hints || []).map((h, i) => ({ ...h, i })).filter(h => h.store === store), W = stkCanWrite();
   const span = st && st.span != null && st.span < 14 ? `<div class="small muted" style="margin-bottom:6px">${esc(t('aih_span', { n: st.span }))}</div>` : '';
   if (!H.length) return span;
-  const row = h => { const txt = h.kind === 'target' ? t('aih_t_target', { t: drkNum(h.target), s: drkNum(h.sug), w: drkNum(h.week) })
-      : h.kind === 'short' ? t('aih_t_short', { d: dayLabel(h.delivery_day), k: drkNum(h.stock), w: drkNum(h.week) }) : t('aih_t_over', { n: drkNum(h.weeks), k: drkNum(h.stock), w: drkNum(h.week) });
+  const row = h => { const p = crtFind(h.item), B = v => drkBoxTxt(v, p), A = v => drkBoxApprox(v, p);   // v233：箱 + 瓶（「不再提醒」的 key 照旧按瓶）
+    const txt = h.kind === 'target' ? t('aih_t_target', { t: B(h.target), s: B(h.sug), w: A(h.week) })
+      : h.kind === 'short' ? t('aih_t_short', { d: dayLabel(h.delivery_day), k: B(h.stock), w: A(h.week) }) : t('aih_t_over', { n: drkNum(h.weeks), k: B(h.stock), w: A(h.week) });
     return `<div class="item"><strong>${esc(invName(h))}</strong><div class="meta" style="${h.kind === 'short' ? 'color:var(--copper)' : ''}">${h.kind === 'short' ? '⚠ ' : ''}${esc(txt)}</div>
-      ${W ? `<div class="rc-quick">${h.kind === 'target' ? `<button data-act="aih-t-ok" data-key="${esc(h.key)}">${esc(t('aih_t_ok', { n: drkNum(h.sug) }))}</button>` : ''}<button data-act="aih-no" data-key="${esc(h.key)}">${esc(t(h.kind === 'target' ? 'aih_no' : 'aih_seen'))}</button></div>` : ''}</div>`; };
+      ${W ? `<div class="rc-quick">${h.kind === 'target' ? `<button data-act="aih-t-ok" data-key="${esc(h.key)}">${esc(t('aih_t_ok', { n: B(h.sug) }))}</button>` : ''}<button data-act="aih-no" data-key="${esc(h.key)}">${esc(t(h.kind === 'target' ? 'aih_no' : 'aih_seen'))}</button></div>` : ''}</div>`; };
   // v180：建议放在主按钮下面、默认收起（后到的建议不会把「出订货建议」顶走）；有会断货的在标题上写出来
   const nShort = H.filter(h => h.kind === 'short').length, open = !!(invS().aihOpen || {})[store];
   return span + `<details class="fold" data-aih="${esc(store)}"${open ? ' open' : ''} style="margin-bottom:10px"><summary>${esc(t('aih_t_h', { n: H.length }))}${nShort ? ` <span style="color:var(--copper)">· ⚠ ${esc(t('aih_short_n', { n: nShort }))}</span>` : ''}</summary><div class="inner"><div class="list">${H.map(row).join('')}</div></div></details>`;
@@ -9643,7 +9835,8 @@ async function viewInvOrders(){
   let D; try { D = await rpc('inv_order_home', tok()); } catch(e){ if (!invHere('orders')) return; if (S.ord) toast(errText(e), true); else $('#main').innerHTML = `<button class="link" data-act="inv-stock">${esc(t('stk_back'))}</button>${retryHTML(errText(e))}`; return; }
   if (state.tab !== 'inv' || S.view !== 'orders') return;
   S.ord = D; renderInvOrders();
-  soft(rpc('inv_target_hints', tok()), null).then(h => { S.tHints = h; if (h && state.tab === 'inv' && S.view === 'orders') keepScroll(() => renderInvOrders()); });   // v170：目标库存的建议
+  Promise.all([soft(rpc('inv_target_hints', tok()), null), S.stock ? null : soft(rpc('inv_stock_home', tok()), null).then(d => { if (d && !S.stock) S.stock = d; })])   // v233：顺带读饮料清单（提醒里写箱）
+    .then(([h]) => { S.tHints = h; if (h && state.tab === 'inv' && S.view === 'orders') keepScroll(() => renderInvOrders()); });   // v170：目标库存的建议
 }
 function ordOrderRow(o){
   const n = (o.lines || []).filter(l => +l.qty > 0).length;
@@ -9747,9 +9940,10 @@ function ordCalcText(l){
   if (l.dup) return t('ord_dup');
   if (l.target == null) return t('ord_calc_nt');
   const f = +l.boost || 1, r = +l.transit || 0;
-  if (l.stock == null) return t(f !== 1 ? 'ord_calc_ncb' : 'ord_calc_nc', { w: drkNum(l.week), f: drkNum(f) }) + (r > 0 ? ' · ' + t('ord_c_transit_nc', { r: drkNum(r) }) : '');
-  return [f !== 1 ? t('ord_c_tb', { t: drkNum(l.target), f: drkNum(f) }) : t('ord_c_t', { t: drkNum(l.target) }), t('ord_c_s', { s: drkNum(l.stock) }),
-    r > 0 ? t('ord_c_r', { r: drkNum(r) }) : '', t('ord_c_u', { u: drkNum(l.until) })].filter(Boolean).join(' · ') + ' → ' + t('ord_c_n', { n: drkNum(Math.max(0, +l.need || 0)) });
+  const p = ordPk(l), B = v => drkBoxTxt(v, p);   // v233：有箱规格就写「1 箱 + 6 瓶」
+  if (l.stock == null) return t(f !== 1 ? 'ord_calc_ncb' : 'ord_calc_nc', { w: drkBoxApprox(l.week, p), f: drkNum(f) }) + (r > 0 ? ' · ' + t('ord_c_transit_nc', { r: B(r) }) : '');
+  return [f !== 1 ? t('ord_c_tb', { t: B(l.target), f: drkNum(f) }) : t('ord_c_t', { t: B(l.target) }), t('ord_c_s', { s: B(l.stock) }),
+    r > 0 ? t('ord_c_r', { r: B(r) }) : '', t('ord_c_u', { u: B(l.until) })].filter(Boolean).join(' · ') + ' → ' + t('ord_c_n', { n: B(Math.max(0, +l.need || 0)) });
 }
 // v197：订货单上面：这批多订、倍数改过还没重新算、同一个送货日已经确认过一张
 function ordBoostBanner(o, ed){
@@ -9807,7 +10001,8 @@ function renderInvOrder(){
   }
   const lines = L.filter(l => +l.qty > 0), got = o.got || {}, portal = ordPortal(o), conf = o.status === 'confirmed', ticks = conf ? ordTicks(o) : new Set();
   const cmp = l => { const ord = +l.qty * +l.unit_qty, g = +got[l.item] || 0; if (!+o.receipts) return '';
-    return `<small style="${Math.abs(g - ord) < 0.01 ? 'color:var(--celadon-deep)' : 'color:var(--copper);font-weight:600'}">${esc(Math.abs(g - ord) < 0.01 ? t('ord_cmp_ok', { g: drkNum(g) }) : g < ord ? t('ord_cmp_less', { o: drkNum(ord), g: drkNum(g), d: drkNum(ord - g) }) : t('ord_cmp_more', { o: drkNum(ord), g: drkNum(g), d: drkNum(g - ord) }))}</small>`; };
+    const p = ordPk(l), B = v => drkBoxTxt(v, p);   // v233：「订 3 箱，到 2 箱 + 12 瓶，少 12 瓶」
+    return `<small style="${Math.abs(g - ord) < 0.01 ? 'color:var(--celadon-deep)' : 'color:var(--copper);font-weight:600'}">${esc(Math.abs(g - ord) < 0.01 ? t('ord_cmp_ok', { g: B(g) }) : g < ord ? t('ord_cmp_less', { o: B(ord), g: B(g), d: B(ord - g) }) : t('ord_cmp_more', { o: B(ord), g: B(g), d: B(g - ord) }))}</small>`; };
   // v180：确认以后最上面就是「复制清单」和「打开供应商的下单页面」；清单只列一遍，每行可以点一下标成「输好了」
   const row = l => conf ? `<button class="ord-tick${ticks.has(l.si) ? ' on' : ''}" data-act="ord-tick" data-si="${l.si}"><i>${ticks.has(l.si) ? '✓' : ''}</i><span class="ord-t"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}<small>${esc(l.sname)} · ${esc(t('ord_art', { a: l.art_no }))}</small>${cmp(l)}</span></button>`
     : `<div class="ord-row"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}<small>${esc(l.sname)} · ${esc(t('ord_art', { a: l.art_no }))}</small></div>`;
@@ -9815,7 +10010,7 @@ function renderInvOrder(){
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-act="ord-copy" style="height:48px;font-size:15px">${esc(t('ord_copy'))}</button>${portal ? `<a class="btn ghost" href="${esc(portal)}" target="_blank" rel="noopener" style="height:48px;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.2">${esc(t('ord_portal', { p: o.supplier }))}</a>` : ''}</div>
       <div class="small muted" id="ord-done" style="margin-bottom:6px">${esc(t('ord_done_n', { k: lines.filter(l => ticks.has(l.si)).length, n: lines.length }))}</div>${ordEurText(o) ? `<div class="small muted" style="margin-bottom:6px">${esc(ordEurText(o))}</div>` : ''}${ordBoostBanner(o, false)}` : ''}
     <div class="sheet" style="margin-bottom:10px">${lines.map(row).join('') || `<div class="empty">—</div>`}</div>
-    ${conf ? `<h3>${esc(t('ord_cmp_h'))}</h3>${+o.receipts ? ((o.extra || []).length ? `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('ord_cmp_extra', { l: o.extra.map(x => `${invName(x)} ${drkNum(x.qty)}`).join('、') }))}</div>` : '') : `<div class="small muted" style="margin-bottom:10px">${esc(t('ord_cmp_none'))}</div>`}
+    ${conf ? `<h3>${esc(t('ord_cmp_h'))}</h3>${+o.receipts ? ((o.extra || []).length ? `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('ord_cmp_extra', { l: o.extra.map(x => `${invName(x)} ${drkBoxTxt(x.qty, crtFind(x.item || x.item_id || x.id))}`).join('、') }))}</div>` : '') : `<div class="small muted" style="margin-bottom:10px">${esc(t('ord_cmp_none'))}</div>`}
       ${W ? `<button class="link danger" data-act="ord-cancel" style="margin-top:14px">${esc(t('ord_cancel'))}</button>` : ''}` : ''}`;
 }
 async function ordSaveQty(inp){
@@ -9841,28 +10036,40 @@ async function viewInvOtargets(){
   if (G.store !== curStore()){ G.store = curStore(); G.rows = null; }   // v186：和门店标签对齐（手选的店过了 4 小时、按定位换了店）
   if (!G.rows) $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;
   const st = G.store;   // 记下这次读的是哪家店；换了店以后晚到的旧回答不要（不然会把一家店的数显示在另一家店的标签下）
-  let R; try { R = await rpc('inv_order_targets', { ...tok(), p_store: st, p_supplier: G.supplier }); }
+  let R; try { [R] = await Promise.all([rpc('inv_order_targets', { ...tok(), p_store: st, p_supplier: G.supplier }), S.stock ? null : soft(rpc('inv_stock_home', tok()), null).then(d => { if (d && !S.stock) S.stock = d; })]); }   // v233：顺带读饮料清单（箱规格）
   catch(e){ if (state.tab !== 'inv' || S.view !== 'otargets' || S.otg !== G || G.store !== st) return;   // v186：没有这家店的权限（只管另一家店的库管）：说清楚，上面的门店标签可以换回去
     $('#main').innerHTML = `<button class="link" data-act="ord-home">← ${esc(t('ord_title'))}</button><div class="stabs-row"><h2>${esc(t('ord_t_title', { s: st, p: G.name || '' }))}</h2>${storeTabsHTML()}</div><div class="list"><div class="empty">${esc(/FORBIDDEN/.test(String(e && e.message)) ? t('ord_no_store', { s: st }) : errText(e))}</div></div>`; return; }
   if (state.tab !== 'inv' || S.view !== 'otargets' || S.otg !== G || G.store !== st) return;
   G.rows = R || []; renderInvOtargets();
 }
+// v233：订货 / 目标库存那一行的箱规格：饮料自己的；没有就用供应商的订货单位（Kasten × 20）
+function ordPk(x){ const d = crtFind(x && x.item); if (crtPk(d)) return d; const u = crtUnitOf(x && x.order_unit); return u && +x.unit_qty > 1 ? { pack_qty: +x.unit_qty, pack_unit: u } : null; }
+function otgTotTxt(q, p, box){ if (q == null || q === '' || !crtPk(p)) return ''; return box ? (+q >= crtPk(p).q ? '= ' + t('stk_l_bottles', { n: drkNum(q) }) : '') : (+q >= crtPk(p).q ? '= ' + drkBoxTxt(q, p) : ''); }
+function otgTot(item){ const G = invS().otg, x = G && (G.rows || []).find(r => r.item === item), s = document.getElementById('otg-t-' + item); if (!x || !s) return;
+  const P = crtPairRead(document.querySelector('[data-otgk="' + item + '"]'), document.querySelector('[data-otg="' + item + '"]')); s.textContent = P.bad ? '?' : otgTotTxt(P.q, ordPk(x), LS.get('otgBox', true) !== false); }
 function renderInvOtargets(){
   const S = invS(), G = S.otg; if (!G || !G.rows) return;
-  const W = stkCanWrite(), row = x => `<div style="margin:12px 0"><div><strong>${esc(invName(x))}</strong>${x.here ? '' : ` <span class="small muted">· ${esc(t('ord_t_nothere'))}</span>`}</div>
-      <div class="small muted">${esc([t('ord_t_week', { w: drkNum(x.week) }), x.sug != null ? t('ord_t_sug', { n: drkNum(x.sug) }) : '', x.stock != null ? t('ord_t_stock', { n: drkNum(x.stock) }) : '', ordUnit(x)].filter(Boolean).join(' · '))}</div>
-      <div class="row" style="gap:8px;align-items:center;margin-top:4px"><input class="input" style="width:90px;flex:0 0 90px" inputmode="decimal" data-otg="${x.item}" aria-label="${esc(invName(x))}" value="${x.target == null ? '' : esc(drkNum(x.target))}" ${W ? '' : 'disabled'}>
-        <span class="small" style="flex:0 0 auto">${esc(drkUnit(x.unit) || t('ct_bottles'))}</span>${W && x.sug != null && +x.sug !== +x.target ? `<button class="link" data-act="ord-t-use" data-item="${x.item}" data-v="${esc(drkNum(x.sug))}" style="flex:0 0 auto">${esc(t('ord_use_sug', { n: drkNum(x.sug) }))}</button>` : ''}<span class="small muted" id="otg-ok-${x.item}"></span></div></div>`;   // v180：建议值点一下就用
+  const W = stkCanWrite(), box = LS.get('otgBox', true) !== false, anyPk = G.rows.some(x => ordPk(x));   // v233：按箱填（几箱 + 几瓶）/ 按瓶填，这台手机记住；存的永远是瓶
+  const inp = (x, pk) => { const tg = x.target == null ? null : +x.target;
+    if (box && pk){ const w = tg == null ? '' : Math.floor(tg / pk.q + 1e-9), r = tg == null ? '' : Math.round((tg - w * pk.q) * 1000) / 1000;
+      return `<input class="input" style="width:56px;flex:0 0 56px;text-align:center" inputmode="decimal" placeholder="0" data-otgk="${x.item}" data-pq="${pk.q}" aria-label="${esc(invName(x) + ' · ' + t('crt_n_crates'))}" value="${tg == null ? '' : esc(String(w))}" ${W ? '' : 'disabled'}><span class="small" style="flex:0 0 auto">${esc(drkUnit(pk.u))} +</span>
+        <input class="input" style="width:56px;flex:0 0 56px;text-align:center" inputmode="decimal" placeholder="0" data-otg="${x.item}" aria-label="${esc(invName(x) + ' · ' + t('ct_bottles'))}" value="${tg == null ? '' : esc(drkNum(r))}" ${W ? '' : 'disabled'}><span class="small" style="flex:0 0 auto">${esc(t('ct_bottles'))}</span>`; }
+    return `<input class="input" style="width:90px;flex:0 0 90px" inputmode="decimal" data-otg="${x.item}" aria-label="${esc(invName(x))}" value="${tg == null ? '' : esc(drkNum(tg))}" ${W ? '' : 'disabled'}>
+        <span class="small" style="flex:0 0 auto">${esc(drkUnit(x.unit) || t('ct_bottles'))}</span>`; };
+  const row = x => { const p = ordPk(x), pk = crtPk(p); return `<div style="margin:12px 0"><div><strong>${esc(invName(x))}</strong>${x.here ? '' : ` <span class="small muted">· ${esc(t('ord_t_nothere'))}</span>`}</div>
+      <div class="small muted">${esc([t('ord_t_week', { w: drkBoxApprox(x.week, p) }), x.sug != null ? t('ord_t_sug', { n: drkBoxTxt(x.sug, p) }) : '', x.stock != null ? t('ord_t_stock', { n: drkBoxTxt(x.stock, p) }) : '', ordUnit(x)].filter(Boolean).join(' · '))}</div>
+      <div class="row" style="gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap">${inp(x, pk)}<span class="small muted" id="otg-t-${x.item}" style="flex:0 0 auto">${otgTotTxt(x.target, p, box)}</span>${W && x.sug != null && +x.sug !== +x.target ? `<button class="link" data-act="ord-t-use" data-item="${x.item}" data-v="${esc(drkNum(x.sug))}" style="flex:0 0 auto">${esc(t('ord_use_sug', { n: drkBoxTxt(x.sug, p) }))}</button>` : ''}<span class="small muted" id="otg-ok-${x.item}"></span></div></div>`; };   // v180：建议值点一下就用
   const here = G.rows.filter(x => x.here || x.target != null), other = G.rows.filter(x => !(x.here || x.target != null));
   $('#main').innerHTML = `<button class="link" data-act="ord-home" style="margin:2px 0 6px">← ${esc(t('ord_title'))}</button><div class="stabs-row"><h2>${esc(t('ord_t_title', { s: G.store, p: G.name || '' }))}</h2>${storeTabsHTML()}</div>
     <details class="fold" style="margin-bottom:10px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('ord_t_hint'))}</div></details>
+    ${anyPk ? `<div class="seg sm" style="margin-bottom:10px">${[['box', 'crt_mode_box'], ['btl', 'crt_mode_btl']].map(([k, l]) => `<button data-act="otg-mode" data-m="${k}" class="${(k === 'box') === box ? 'on' : ''}">${esc(t(l))}</button>`).join('')}</div>` : ''}
     ${W ? `<button class="btn ghost" data-act="ord-t-fill" style="margin-bottom:10px">${esc(t('ord_t_fill'))}</button>` : ''}
     <div class="sheet" style="margin-bottom:10px">${here.map(row).join('') || `<div class="empty">—</div>`}</div>
     ${other.length ? `<details class="fold"><summary>${esc(t('ord_t_nothere'))}（${other.length}）</summary><div class="inner">${other.map(row).join('')}</div></details>` : ''}`;
 }
 async function ordSaveTarget(inp){
   const S = invS(), G = S.otg; if (!G) return false;
-  const v = inp.value.trim(), q = v === '' ? null : stkNum(v); if (v !== '' && !(q != null && q >= 0)){ toast(t('err_INV_TARGET_BAD'), true); return false; }   // v206：打的不是数字（stkNum 给 null）以前会被当成「清空」存掉   // v206：没存成的一律 return false，存好了 return true（「用建议」按钮只在存好时才拿掉）
+  const P0 = crtPairRead(document.querySelector('[data-otgk="' + inp.dataset.otg + '"]'), inp), q = P0.q; if (P0.bad){ toast(t('err_INV_TARGET_BAD'), true); return false; }   // v233：几箱 + 几瓶 → 瓶   // v206：打的不是数字（stkNum 给 null）以前会被当成「清空」存掉   // v206：没存成的一律 return false，存好了 return true（「用建议」按钮只在存好时才拿掉）
   const st = G.store;
   try { await rpc('inv_target_save', { ...tok(), p_store: st, p_item: inp.dataset.otg, p_qty: q }); } catch(e){ toast(errText(e), true); return false; }
   S.ord = null; if (G.store !== st || invS().otg !== G) return false;   // v186：存的时候换了店：不改另一家店的那一行
@@ -9884,10 +10091,11 @@ function drkInfoHTML(x){
     <div class="field"><label for="drk-i-content">${esc(t('drk_i_content'))}</label><div class="row" style="gap:8px"><input class="input" id="drk-i-content" data-drki="content_qty" value="${esc(E.content_qty)}" inputmode="decimal" placeholder="750" style="flex:1;min-width:0"><select class="input" data-drki="content_unit" aria-label="${esc(t('drk_i_content'))}" style="width:90px">${['ml', 'g'].map(u => `<option value="${u}"${E.content_unit === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>
     <div class="field"><label for="drk-i-cost">${esc(t('drk_i_cost'))}</label><input class="input" id="drk-i-cost" data-drki="cost" value="${esc(E.cost)}" inputmode="decimal" placeholder="6,40"></div>
     <div class="field"><label for="drk-i-sup">${esc(t('drk_i_supplier'))}</label><input class="input" id="drk-i-sup" data-drki="supplier" value="${esc(E.supplier)}" maxlength="80"></div>
+    ${crtKeg(x) ? '' : `<div class="field"><label for="drk-i-pq">${esc(t('drk_i_pack'))}</label><div class="row" style="gap:8px">${crtSelHTML(`data-drki="pack_unit" aria-label="${esc(t('inv_f_pack'))}" style="flex:1;min-width:0"`, E.pack_unit)}<input class="input" id="drk-i-pq" data-drki="pack_qty" value="${esc(E.pack_qty || '')}" inputmode="numeric" placeholder="24" style="width:90px;flex:0 0 90px"></div></div>`}
     <div class="row" style="gap:8px"><button class="btn" data-act="drk-i-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="drk-i-cancel">${esc(t('drk_f_cancel'))}</button></div></div>`;
   const row = (l, v) => `<div class="row" style="justify-content:space-between;gap:8px;margin:2px 0"><span class="muted">${esc(l)}</span><span>${v ? esc(v) : `<span style="color:var(--copper)">${esc(t('drk_i_none'))}</span>`}</span></div>`;
   const cn = x.cost_new;
-  return `<div class="sheet" style="margin:8px 0">${row(t('drk_i_content'), drkContent(x))}${row(t('drk_i_cost'), x.cost_cents != null ? eur(x.cost_cents) : '')}${row(t('drk_i_supplier'), x.supplier || '')}
+  return `<div class="sheet" style="margin:8px 0">${row(t('drk_i_content'), drkContent(x))}${row(t('drk_i_cost'), x.cost_cents != null ? eur(x.cost_cents) : '')}${row(t('drk_i_supplier'), x.supplier || '')}${crtKeg(x) ? '' : row(t('drk_i_pack'), crtPk(x) ? drkPack(x) : '')}
     ${cn ? `<div class="small" style="color:var(--copper);margin-top:6px">⚠ ${esc(t('drk_i_cost_new', { n: eur(cn.cost_cents), o: x.cost_cents != null ? eur(x.cost_cents) : '—' }))} <button class="link" data-act="drk-i-cost-use">${esc(t('drk_i_cost_use', { n: eur(cn.cost_cents) }))}</button></div>` : ''}
     <button class="link" data-act="drk-i-edit" style="margin-top:6px">${esc(t('drk_i_edit'))}</button></div>`;
 }
@@ -9988,12 +10196,12 @@ function renderInvRecipe(){
 // v206（网页 3/4，drinks-13）：查看模式下饮料页、订货页上会写数据的按钮都拿掉（数据库会挡，但不该让人点了才知道）
 const DRK_W = ['aih-r-ok', 'aih-r-one', 'aih-t-ok', 'aih-no', 'drk-grp-ign', 'drk-guess', 'drk-i-cost-use', 'drk-i-edit', 'drk-i-save', 'drk-ignore', 'drk-link', 'drk-m-fix', 'drk-m-fix-save', 'drk-off', 'drk-rc-add', 'drk-rc-cq',
   'drk-rc-del', 'drk-rc-end', 'drk-rc-new', 'drk-rc-open', 'drk-rc-menu', 'drk-rc-save', 'drk-sel-ign', 'drk-sugg-all', 'drk-sugg-edit', 'drk-sugg-link', 'drk-sugg-new', 'drk-sugg-rej', 'drk-sugg-save', 'drk-unignore', 'drk-unlink',
-  'ord-boost-save', 'ord-cancel', 'ord-confirm', 'ord-days-save', 'sup-add', 'ord-recalc', 'ord-si-off', 'ord-si-pick', 'ord-start', 'ord-sug', 'ord-step', 'ord-t-fill', 'ord-t-use', 'lv-ai', 'ct-start'];
+  'ord-boost-save', 'ord-cancel', 'ord-confirm', 'ord-days-save', 'sup-add', 'ord-recalc', 'ord-si-off', 'ord-si-pick', 'ord-start', 'ord-sug', 'ord-step', 'ord-t-fill', 'ord-t-use', 'lv-ai', 'ct-start', 'crt-use', 'crt-fill', 'crt-nopack', 'crt-chg', 'crt-keep', 'crt-send', 'crt-dlg-none', 'stk-pack-set'];   // v233：一箱几件
 function drkViewStrip(){
   if (!state.viewAs) return; const m = $('#main'); if (!m) return;
-  m.querySelectorAll(DRK_W.map(a => `[data-act="${a}"]`).join(',') + ',[data-drksel],[data-ordlink],[data-otg]').forEach(n => { if (n.matches('input[data-otg]')) n.disabled = true; else n.remove(); });
+  m.querySelectorAll(DRK_W.map(a => `[data-act="${a}"]`).join(',') + ',[data-drksel],[data-ordlink],[data-otg],[data-otgk]').forEach(n => { if (n.matches('input[data-otg],input[data-otgk]')) n.disabled = true; else n.remove(); });
 }
-['renderInvDrinks', 'renderInvDrink', 'renderInvDmenu', 'renderInvRecipe', 'renderInvRcp', 'renderInvOrders', 'renderInvOrdSi', 'renderInvOrder', 'renderInvOtargets'].forEach(k => {
+['renderInvDrinks', 'renderInvDrink', 'renderInvDmenu', 'renderInvRecipe', 'renderInvRcp', 'renderInvOrders', 'renderInvOrdSi', 'renderInvOrder', 'renderInvOtargets', 'renderInvPack'].forEach(k => {
   const f = window[k]; if (typeof f !== 'function') return; window[k] = function(){ const r = f.apply(this, arguments); drkViewStrip(); return r; };
 });
 function rcpBack(){ const S = invS(), R = S.rcp || {}, to = R.from || 'drinks'; S.rcp = null; invGo(to, to === 'drink' ? R.backId : null); if (to !== 'drink') window.scrollTo(0, S.backY || 0); }   // v184：回到清单 / 酒水单上刚才的位置
@@ -10091,13 +10299,13 @@ function stkRcTitle(r){ return r.supplier || t('stk_rc_noname'); }
 function stkRcStatus(r){ return `<span class="tag ${r.status === 'open' ? 'pend' : r.status === 'done' ? 'ok' : 'off'}">${esc(t(r.status === 'open' ? 'stk_st_open' : r.status === 'done' ? 'stk_st_done' : 'stk_st_cancel'))}</span>`; }
 function stkRcCard(r){
   const items = (r.lines || []).filter(l => l.kind === 'item');
-  const what = items.slice(0, 3).map(l => `${invName(l) || l.text || '?'} ${drkNum(l.qty || 0)}`).join(' · ') + (items.length > 3 ? ' …' : '');
+  const what = items.slice(0, 3).map(l => `${invName(l) || l.text || '?'} ${drkBoxTxt(l.qty || 0, rcPk(l))}`).join(' · ') + (items.length > 3 ? ' …' : '');
   return `<div class="item" data-act="stk-rc-open" data-id="${r.id}" style="cursor:pointer"><div class="top"><div>${storeTag(r.store)} <strong>${esc(stkRcTitle(r))}</strong> ${stkRcStatus(r)}${r.status === 'open' && +r.dups > 0 ? ` <span class="tag off" style="color:var(--copper)">⚠ ${esc(t('stk_dup_tag'))}</span>` : ''}
     <div class="meta">${esc(t('stk_rc_meta', { d: r.doc_date ? dayLabel(r.doc_date) : fmtDateTime(r.created_at), n: drkNum(r.bottles), by: r.created_name || '' }))}</div>
     ${what ? `<div class="small muted">${esc(what)}</div>` : ''}${r.status === 'cancelled' ? `<div class="small muted">${esc(t('stk_cancelled_by', { n: r.cancelled_name || '', r: r.cancel_note || '' }))}</div>` : ''}</div>
     ${(r.photos || [])[0] ? invImg(r.photos[0].thumb) : ''}</div></div>`;
 }
-function stkTrLine(l){ return `${invName(l) || '?'} ${l.unit === 'pack' ? t('stk_tr_packs', { n: drkNum(l.qty_note), u: drkUnit(l.pack_unit) || t('stk_pack'), b: drkNum(l.qty) }) : t('stk_tr_units', { n: drkNum(l.qty) })}`; }
+function stkTrLine(l){ return `${invName(l) || '?'} ${l.unit === 'pack' ? crtPacksTxt(l.qty_note, l.pack_unit, l.qty) : t('stk_tr_units', { n: drkNum(l.qty) }) + drkBoxParen(l.qty, crtFind(l.item_id))}`; }   // v233：按瓶记、满一箱的加「（2 箱 + 2 瓶）」
 function stkTrCard(x, i){
   return `<div class="item"><div class="top"><div>${storeTag(x.from_store)} → ${storeTag(x.to_store)}${x.cancelled_at ? ` <span class="tag off">${esc(t('stk_st_cancel'))}</span>` : ''}
     <div>${esc((x.lines || []).map(stkTrLine).join(' · '))}</div>
@@ -10200,7 +10408,7 @@ function renderInvRc(){
     const dn = l.kind === 'item' ? (invName(stkDrink(l.item_id) || l) || l.text || '?') : (l.text || '?');
     // v178：配好的行收成一行字，点开才改；黄色的行（要改的、AI 不确定的）照旧展开
     if (ed && !bad && l.sure !== false && !l.open && (l.kind !== 'item' || l.item_id)) return `<div class="item" id="stk-l-${i}"><button class="rc-line" data-act="stk-rc-openline" data-i="${i}"><span class="rc-n"><strong>${i + 1}. ${esc(dn)}</strong>${kindTag}
-      <small>${esc(l.kind === 'item' ? t('stk_l_calc', { q: drkNum(stkNum(l.qty_note)), u: l.unit_note || '', p: drkNum(stkNum(l.per_unit)), n: drkNum(q) }) : (l.qty_note != null && l.qty_note !== '' ? drkNum(stkNum(l.qty_note)) + ' ' + (l.unit_note || '') : ''))}${price ? ' · ' + esc(price) : ''}</small></span><span class="muted">✎</span></button></div>`;
+      <small>${esc(l.kind === 'item' ? t('stk_l_calc', { q: drkNum(stkNum(l.qty_note)), u: l.unit_note || '', p: drkNum(stkNum(l.per_unit)), n: drkNum(q) }) : (l.qty_note != null && l.qty_note !== '' ? drkNum(stkNum(l.qty_note)) + ' ' + (l.unit_note || '') : ''))}${price ? ' · ' + esc(price) : ''}${crtDiffNote(l) ? '<br><span style="color:var(--copper)">' + esc(crtDiffNote(l)) + '</span>' : ''}</small></span><span class="muted">✎</span></button></div>`;
     if (!ed) return `<div class="item"><strong>${i + 1}. ${esc(l.kind === 'item' ? (invName(l) || l.text || '?') : (l.text || '?'))}</strong>${kindTag}
       ${l.kind === 'item' && l.text ? `<div class="small muted">${esc(t('stk_l_on_note', { x: l.text }))}</div>` : ''}
       <div class="meta">${esc(l.kind === 'item' ? t('stk_l_calc', { q: drkNum(l.qty_note), u: l.unit_note || '', p: drkNum(l.per_unit), n: drkNum(l.qty) }) : (l.qty_note != null ? drkNum(l.qty_note) + ' ' + (l.unit_note || '') : ''))}${price ? ' · ' + esc(price) : ''}</div>
@@ -10215,7 +10423,7 @@ function renderInvRc(){
         <input class="input" style="width:72px" inputmode="decimal" data-rcl="per_unit" data-i="${i}" value="${esc(l.per_unit == null ? '' : l.per_unit)}" aria-label="${esc(t('stk_l_qty_hint'))}">
         <span>= <strong id="stk-q-${i}">${q != null ? esc(t('stk_l_bottles', { n: drkNum(q) })) : '?'}</strong></span></div>` : (l.qty_note != null ? `<div class="small muted">${esc(drkNum(l.qty_note) + ' ' + (l.unit_note || ''))}</div>` : '')}
       ${bad ? `<div class="small" style="color:var(--copper)">${esc(t(!l.item_id ? 'stk_l_need_item' : 'stk_l_need_qty'))}</div>` : l.sure === false ? `<div class="small" style="color:var(--copper)">${esc(t('stk_l_unsure'))}</div>` : ''}
-      ${price ? `<div class="small muted">${esc(price)}</div>` : ''}</div>`;
+      ${price ? `<div class="small muted">${esc(price)}</div>` : ''}${crtDiffNote(l) ? `<div class="small" style="color:var(--copper)">${esc(crtDiffNote(l))}</div>` : ''}</div>`;
   };
   const who = R.isNew ? `<div class="small muted" style="margin-bottom:10px">${esc(t('stk_rc_hint'))}</div>`
     : `<div class="small muted" style="margin-bottom:8px">${esc(t('stk_rc_by', { n: R.created_name || '', t: fmtDateTime(R.created_at) }))}${R.done_at ? '<br>' + esc(t('stk_rc_done_by', { n: R.done_name || '', t: fmtDateTime(R.done_at) })) : ''}${R.cancelled_at ? '<br>' + esc(t('stk_cancelled_by', { n: R.cancelled_name || '', r: R.cancel_note || '' })) : ''}</div>`;
@@ -10354,10 +10562,19 @@ function rcxClaimText(R){
   const D = (R.diff && R.diff.length ? R.diff.map(x => ({ l: R.lines[x.k - 1] || x, doc: +x.doc, cnt: +x.cnt })) : rcxLines(R).map(x => ({ l: x.l, doc: rcxDoc(x.l), cnt: rcxCnt(x.l) })).filter(x => x.cnt != null && Math.round((x.cnt - x.doc) * 1000)));
   if (!D.length) return '';
   const nm = l => l.text || (stkDrink(l.item_id) || {}).name_de || l.name_de || '?';
-  const q = (l, n) => String(Math.round(n * 1000) / 1000).replace('.', ',') + ' ' + (l.unit_note || '');
+  const q = (l, n) => rcxDeQty(l, n);   // v233：「2 Kisten + 6 Flaschen」（以前「2,25 Kiste」）
   const head = ['Kochi ' + (R.store || ''), R.doc_no ? 'Lieferschein ' + R.doc_no : '', R.doc_date ? 'vom ' + R.doc_date.split('-').reverse().join('.') : ''].filter(Boolean).join(' · ');
   return `${head}\nBei der Lieferung gab es Abweichungen:\n` + D.map(x => x.doc ? `- ${nm(x.l)}: geliefert ${q(x.l, x.cnt)} statt ${q(x.l, x.doc)}` : `- ${nm(x.l)}: ${q(x.l, x.cnt)} geliefert, steht nicht auf dem Lieferschein`).join('\n')
     + `\nBitte um Gutschrift bzw. Nachlieferung. Vielen Dank!`;
+}
+// v233：给供应商的德文数量：整箱 + 散瓶（Kiste → Kisten，Dose → Dosen）
+function rcxDeQty(l, n){
+  const a = Math.round(n * 1000) / 1000, pu = rcxPu(l), un = l.unit_note || '';
+  if (!pu) return String(a).replace('.', ',') + ' ' + un;
+  const w = Math.floor(a + 1e-9), b = Math.round((a - w) * pu * 1000) / 1000, c = crtUnitOf(un), dose = /dose/i.test((stkDrink(l.item_id) || {}).unit || '');
+  const pl = w === 1 ? un : /^kasten$/i.test(un) ? 'Kästen' : c === 'Kiste' ? 'Kisten' : c === 'Karton' ? 'Kartons' : c === 'Tray' ? 'Trays' : c === 'Pack' ? 'Packs' : un;
+  const bt = (b === 1 ? (dose ? 'Dose' : 'Flasche') : (dose ? 'Dosen' : 'Flaschen'));
+  return [w ? w + ' ' + pl : '', b ? String(b).replace('.', ',') + ' ' + bt : ''].filter(Boolean).join(' + ') || '0 ' + un;
 }
 function rcxDiffBoxHTML(R){
   const D = R.diff || []; if (!D.length) return '';
@@ -10436,13 +10653,13 @@ function renderInvRcx(){
         ${pu || !l.extra ? `<div style="display:flex;gap:6px;align-items:center;margin-top:6px">
           ${pu ? `<span>+</span><input class="input" style="width:56px;flex:0 0 56px;text-align:center" inputmode="numeric" data-rcx="b" data-i="${x.i}" value="${esc(loose ? String(loose).replace('.', ',') : '')}" placeholder="0" aria-label="${esc(t('rcx_loose_aria'))}"><span style="white-space:nowrap">${esc(t('rcx_btl'))}</span>` : ''}
           ${l.extra ? '' : `<button class="btn${c == null ? '' : ' ghost'} sm" data-act="rcx-same" data-i="${x.i}" style="margin:0 0 0 auto;width:auto;padding:0 14px;white-space:nowrap">${esc(t('rcx_same'))}</button>`}</div>` : ''}
-        <div class="small" id="rcx-d-${x.i}" style="color:var(--copper);margin-top:4px">${esc(dt)}</div></div>`; }).join('')}</div>
+        <div class="small" id="rcx-d-${x.i}" style="color:var(--copper);margin-top:4px">${esc(dt)}</div>${crtDiffNote(l) ? `<div class="small" style="color:var(--copper);margin-top:4px">${esc(crtDiffNote(l))}</div>` : ''}${l.extra && l.kind === 'item' && !pu ? stkPackBtn(stkDrink(l.item_id), ' style="margin-top:6px"') : ''}</div>`; }).join('')}</div>
       <button class="link" data-act="rcx-add" style="margin:6px 0 8px">${esc(t('rcx_add'))}</button>`;
     bar = `<div class="rc-sum">${esc(t('rcx_counted', { n: nC, m: L.length }))}</div><div class="row"><button class="btn" data-act="rcx-go" data-k="check"${nC === L.length ? '' : ' disabled'}>${esc(t('rcx_to_check'))}</button></div>`;
   } else if (step === 'check'){
     const D = L.filter(x => rcxDiffTxt(x.l)), O = R.order && R.order.items ? R.order.items : null;
     const oRow = x => { if (!O || x.l.kind !== 'item' || !x.l.item_id || O[x.l.item_id] == null) return ''; const ob = +O[x.l.item_id], gb = rcxBtl(x.l, rcxCnt(x.l) || 0) || 0;
-      return `<div class="small${Math.round(ob) === Math.round(gb) ? ' muted' : ''}" style="${Math.round(ob) === Math.round(gb) ? '' : 'color:var(--copper)'}">${esc(t('rcx_ordered', { o: drkNum(ob), g: drkNum(gb) }))}</div>`; };
+      return `<div class="small${Math.round(ob) === Math.round(gb) ? ' muted' : ''}" style="${Math.round(ob) === Math.round(gb) ? '' : 'color:var(--copper)'}">${esc(t('rcx_ordered2', { o: drkBoxTxt(ob, rcPk(x.l)), g: drkBoxTxt(gb, rcPk(x.l)) }))}</div>`; };
     const miss = O ? Object.keys(O).filter(id => !L.some(x => x.l.item_id === id && (rcxCnt(x.l) || 0) > 0) && +O[id] > 0) : [];
     body = `${D.length ? `<div class="warnbox" style="margin:0 0 10px">${esc(t('rcx_diff_h', { n: D.length }))}<div class="small" style="margin-top:4px">${esc(t('rcx_diff_next'))}</div></div>`
       : `<div class="infobox" style="background:#E3F1EA;color:#1D5B43;margin:0 0 10px">${esc(t('rcx_all_ok', { n: L.length }))}</div>`}
@@ -10663,7 +10880,7 @@ function dpGroups(q, hint, list){   // v185：list = 另一份名单（配方编
   return { like, top, rest: all, n: all.length };
 }
 function dpRowsHTML(act, q, hint, cur, list, like){
-  const G = dpGroups(q, hint, list), sub = d => [drkPack(d), list ? drkContent(d) : ''].filter(Boolean).join(' · '), row = d => `<button class="qp-row${d.id === cur ? ' on' : ''}" data-act="${act}" data-id="${d.id}"><span class="qp-n"><strong>${esc(invName(d))}</strong>${sub(d) ? `<small>${esc(sub(d))}</small>` : ''}</span>${d.id === cur ? '<span class="qp-x">✓</span>' : ''}</button>`;
+  const G = dpGroups(q, hint, list), sub = d => [drkPack(d), list ? drkContent(d) : '', !list && !crtPk(d) && !crtKeg(d) ? t('crt_pick_none') : ''].filter(Boolean).join(' · '), row = d => `<button class="qp-row${d.id === cur ? ' on' : ''}" data-act="${act}" data-id="${d.id}"><span class="qp-n"><strong>${esc(invName(d))}</strong>${sub(d) ? `<small>${esc(sub(d))}</small>` : ''}</span>${d.id === cur ? '<span class="qp-x">✓</span>' : ''}</button>`;
   if (!G.n) return `<div class="empty">${esc(t('stk_no_drinks'))}</div>`;
   if (String(q || '').trim()) return G.rest.length ? G.rest.map(row).join('') : `<div class="empty">${esc(t('qp_no_match', { q: String(q).trim() }))}</div>`;
   return `${G.like.length ? `<div class="qp-sec">${esc(t(like || (list ? 'dp_like_art' : 'dp_like')))}</div>${G.like.map(row).join('')}` : ''}${G.top.length ? `<div class="qp-sec">${esc(t('dp_recent'))}</div>${G.top.map(row).join('')}` : ''}<div class="qp-sec">${esc(t('dp_all', { n: G.n }))}</div>${G.rest.map(row).join('')}`;
@@ -10706,6 +10923,31 @@ function stkTrKeep(){
   const n = document.getElementById('stk-tr-note'); if (n) T.note = n.value;
 }
 function stkTrBottles(l){ const d = stkDrink(l.item_id), q = stkNum(l.qty_note); if (!d || q == null) return null; return l.unit === 'pack' && d.pack_qty ? q * d.pack_qty : q; }
+// v233：饮料还没填「一箱几瓶」时，调货 / 报损 / 盘点旁边的小按钮（老板 2026-11-29「大多数是一箱作为单位」）。
+// 只改这件饮料的箱规格（其他资料原样带回 inv_item_save）；库存照旧按瓶存。老板、主管、库管能填，别人看到「请找库管」。
+function stkPackBtn(d, attrs){ return d && !d.pack_qty ? `<button class="link" data-act="stk-pack-set" data-id="${d.id}"${attrs || ''}>${esc(t('stk_pack_set'))}</button>` : ''; }
+async function stkPackSet(id, btn){
+  if (state.viewAs) return toast(t('err_VIEW_ONLY'), true);
+  const back = invS().view; if (btn) btn.disabled = true;
+  let x; try { x = await rpc('inv_item', { ...tok(), p_id: id }); } catch(e){ if (btn) btn.disabled = false; return toast(errText(e), true); }
+  if (btn) btn.disabled = false;
+  const m = state.me || {}; if (!x.can_edit && !(m.is_admin || isSup() || invIsKeeper())) return toast(t('stk_pack_ask'), true);   // 员工：请找库管（数据库也挡）
+  if (x.pack_qty) return stkReload(t('stk_pack_had', { x: drkPack(x) })).then(() => stkPackBack(back, x));
+  // v233（数据库 v162）：只改箱规格的新函数 inv_pack_set（以前整条 inv_item_save 覆盖）；窗口里选包装（箱 / 纸箱 / 托 / 包）
+  crtOpen(x, async r => { await stkReload(t('stk_pack_saved', { n: invName(x), q: drkNum(r.pack_qty) })); S0crt(back, { id, pack_qty: r.pack_qty, pack_unit: r.pack_unit }); });
+}
+function S0crt(back, x){ invS().drinks = null; stkPackBack(back, x); }
+function stkPackBack(v, x){
+  if (state.tab !== 'inv' || invS().view !== v) return;
+  if (v === 'tr'){ stkTrKeep(); keepScroll(renderInvTr); } else if (v === 'loss'){ lsKeep(); keepScroll(renderInvLoss); }
+  else if (v === 'rcx'){   // v233：收货「单上没有」补的行：按瓶数的换成按箱（瓶数不变）
+    const R = invS().rc; if (R && x && +x.pack_qty > 1){ let ch = false; R.lines.forEach(l => { if (l.extra && l.item_id === x.id && !(+l.per_unit > 1)){ const c = stkNum(l.cnt); l.per_unit = +x.pack_qty; l.pack_qty = +x.pack_qty; l.pack_unit = x.pack_unit; l.unit_note = x.pack_unit || 'Kiste'; if (c != null) l.cnt = Math.round(c / x.pack_qty * 1e6) / 1e6; ch = true; } }); if (ch) rcxSaveSoon(R); }
+    keepScroll(renderInvRcx); }
+  else if (v === 'count'){   // 盘点：不重新读（刚加到「其他」还没填数的行会丢），只把箱规格补进页面上的行
+    const C = invS().count; if (C && x) [...(C.places || []).flatMap(p => p.items || []), ...(C.others || []), ...(C.rest || [])]
+      .forEach(r => { if (r.id === x.id){ r.pack_qty = x.pack_qty; r.pack_unit = x.pack_unit; } });
+    keepScroll(renderInvCount); }
+}
 // v181：选饮料用窗口；i = 行号（换这一行的饮料），-1 = 加一行。选好才加行，数量先填 1（有「1 箱 = 几瓶」的按箱）
 function stkTrPick(i){
   stkTrKeep(); const T = invS().tr; if (!T) return; const l = i >= 0 ? T.lines[i] : null;
@@ -10726,7 +10968,7 @@ function renderInvTr(){
       <div class="ct-in" style="margin-top:8px"><button class="ct-f" data-act="stk-tr-step" data-i="${i}" data-d="-1" aria-label="−1">−</button><input class="input" inputmode="decimal" data-trl="qty_note" data-i="${i}" value="${esc(l.qty_note)}" aria-label="${esc(d ? invName(d) : '')}"><button class="ct-f" data-act="stk-tr-step" data-i="${i}" data-d="1" aria-label="+1">＋</button>
       ${d && d.pack_qty ? `<div class="seg sm">${['pack', 'unit'].map(k => `<button data-act="stk-tr-unit" data-i="${i}" data-u="${k}" class="${l.unit === k ? 'on' : ''}">${esc(k === 'pack' ? drkUnit(d.pack_unit) || t('stk_pack') : drkUnit(d.unit) || t('stk_unit'))}</button>`).join('')}</div>`
         : `<span>${esc(d ? drkUnit(d.unit) || t('stk_unit') : '')}</span>`}
-      <span id="stk-tq-${i}">${b != null ? '= ' + esc(t('stk_l_bottles', { n: drkNum(b) })) : ''}</span></div></div>`;
+      <span id="stk-tq-${i}">${b != null && l.unit === 'pack' && d && d.pack_qty ? '= ' + esc(t('stk_l_bottles', { n: drkNum(b) })) : ''}</span></div>${stkPackBtn(d, ' style="margin-top:6px"')}</div>`;
   };
   $('#main').innerHTML = `<button class="link" data-act="inv-stock" style="margin:2px 0 6px">${esc(t('inv_cancel'))}</button><h2 style="margin-top:4px">${esc(t('stk_tr_h'))}</h2>
     <details class="fold" style="margin-bottom:10px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('stk_tr_hint'))}</div></details>
@@ -10911,7 +11153,7 @@ async function shelfSave(btn){
 // 报损
 const LS_REASONS = ['broken', 'expired', 'staff', 'other'];
 function lsCard(x, i){
-  const what = `${invName(x) || '?'} ${x.unit === 'pack' ? t('stk_tr_packs', { n: drkNum(x.qty_note), u: drkUnit(x.pack_unit) || t('stk_pack'), b: drkNum(x.qty) }) : t('stk_tr_units', { n: drkNum(x.qty) })}`;
+  const what = `${invName(x) || '?'} ${x.unit === 'pack' ? crtPacksTxt(x.qty_note, x.pack_unit, x.qty) : t('stk_tr_units', { n: drkNum(x.qty) }) + drkBoxParen(x.qty, crtFind(x.item_id))}`;
   return `<div class="item"><div class="top"><div>${storeTag(x.store)} <strong>${esc(t('ls_card', { r: t('ls_r_' + x.reason) }))}</strong>${x.cancelled_at ? ` <span class="tag off">${esc(t('stk_st_cancel'))}</span>` : ''}
     <div>${esc(what)}</div><div class="meta">${esc([x.created_name, fmtDateTime(x.created_at), x.note].filter(Boolean).join(' · '))}</div>
     ${x.cancelled_at ? `<div class="small muted">${esc(t('stk_cancelled_by', { n: x.cancelled_name || '', r: x.cancel_note || '' }))}</div>` : ''}</div>
@@ -10923,7 +11165,7 @@ async function lsNew(){ const S = invS(), from = S.view === 'stock' ? 'stock' : 
   const r = LS.get('lsReason', 'staff'); S.ls = { from, item_id: '', qty_note: '1', unit: 'unit', reason: LS_REASONS.includes(r) && r !== 'other' ? r : 'staff', note: '', q: '', done: [], busy: false }; invGo('loss'); }
 function lsKeep(){ const L = invS().ls; if (!L) return; const q = document.getElementById('ls-qty'), n = document.getElementById('ls-note'), f = document.getElementById('ls-q'); if (q) L.qty_note = q.value; if (n) L.note = n.value; if (f) L.q = f.value; }
 function lsQtyText(L){ const d = stkDrink(L.item_id), q = stkNum(L.qty_note); if (!d || !(q > 0)) return '';
-  return L.unit === 'pack' && d.pack_qty ? t('stk_tr_packs', { n: drkNum(q), u: drkUnit(d.pack_unit) || t('stk_pack'), b: drkNum(Math.round(q * d.pack_qty * 1000) / 1000) }) : t('stk_tr_units', { n: drkNum(q) }); }
+  return L.unit === 'pack' && d.pack_qty ? crtPacksTxt(q, d.pack_unit, Math.round(q * d.pack_qty * 1000) / 1000) : t('stk_tr_units', { n: drkNum(q) }) + drkBoxParen(q, d); }
 function lsGoText(L){ return t('ls_go', { r: t('ls_r_' + L.reason), q: lsQtyText(L) || '?' }); }
 function renderInvLoss(){
   const S = invS(), L = S.ls; if (!L){ S.view = 'stock'; return viewInvStock(); }
@@ -10940,6 +11182,7 @@ function renderInvLoss(){
     ${d ? `<div class="rc-bar ls-bar" style="bottom:${navH}px"><div class="ls-cur"><strong>${esc(invName(d))}</strong><button class="link" data-act="ls-unpick">${esc(t('ls_x'))}</button></div>
       <div class="ct-in"><button class="ct-f" data-act="ls-step" data-d="-1" aria-label="−1">−</button><input class="input" id="ls-qty" inputmode="decimal" value="${esc(L.qty_note)}" aria-label="${esc(t('ls_qty'))}"><button class="ct-f" data-act="ls-step" data-d="1" aria-label="+1">＋</button>
       ${d.pack_qty ? `<div class="seg sm">${['unit', 'pack'].map(k => `<button data-act="ls-unit" data-u="${k}" class="${L.unit === k ? 'on' : ''}">${esc(k === 'pack' ? drkUnit(d.pack_unit) || t('stk_pack') : drkUnit(d.unit) || t('stk_unit'))}</button>`).join('')}</div>` : `<span>${esc(drkUnit(d.unit) || t('stk_unit'))}</span>`}</div>
+      ${stkPackBtn(d, ' style="margin:0 0 6px"')}
       <div class="row"><button class="btn" data-act="ls-save" id="ls-go"${L.busy ? ' disabled' : ''}>${esc(lsGoText(L))}</button></div></div>` : ''}`;
 }
 async function lsSave(btn){
@@ -10986,14 +11229,15 @@ function lvCountHTML(c, st){
   const ai = c.ai ? `<div class="small" style="white-space:pre-line;margin:6px 0">🤖 ${esc(state.lang === 'de' ? (c.ai.de || c.ai.zh) : (c.ai.zh || c.ai.de))}</div>` : '';
   const busy = invS().lvAi === c.id;
   const rows = (c.results || []).filter(r => +r.counted !== 0 || (r.expected != null && +r.expected !== 0));
+  const pkOf = r => ((st && st.items) || []).find(i => i.id === r.item_id) || crtFind(r.item_id);   // v233：箱规格从同一个回答的饮料里找
   const money = !!(invS().levels || {}).money && !c.first, dv = r => r.diff != null && r.cost_cents != null ? Math.round(+r.diff * r.cost_cents) : null;   // v168：差的钱（老板）
   const dsum = money ? rows.reduce((a, r) => a + (dv(r) || 0), 0) : 0;
   const S0 = invS(), isNew = S0.lvNew === c.id, wait = S0.lvWait === c.id && !c.ai && !c.first;   // v179：刚完成的那次打开着；AI 小结还在写就说一声
   return `<details class="fold" data-lvc="${c.id}"${isNew || (S0.lvOpen || {})[c.id] ? ' open' : ''}><summary>${esc(t('lv_res_h', { d: dayLabel(c.day), n: c.first ? t('lv_first') : off.length ? t('lv_diff_n', { n: off.length }) : t('lv_diff_ok') }))} <span class="small muted">· ${esc(c.done_name || '')}</span></summary><div class="inner">
     ${ai}${wait ? `<div class="small muted" style="margin:6px 0">${esc(t('lv_ai_wait'))}</div>` : ''}${S0.lvAiFail === c.id && !c.ai && !wait ? `<div class="small" style="color:var(--copper);margin:6px 0">${esc(t('lv_ai_failed'))}</div>` : ''}${!c.first && !c.ai && !state.viewAs && !wait ? `<button class="link" data-act="lv-ai" data-id="${c.id}"${busy ? ' disabled' : ''}>${esc(t(busy ? 'lv_ai_busy' : 'lv_ai_btn'))}</button>` : ''}
     <div class="sheet scroll"><table class="num"><tr><th></th><th class="r">${esc(t('lv_res_counted'))}</th>${c.first ? '' : `<th class="r">${esc(t('lv_res_expected'))}</th><th class="r">${esc(t('lv_res_diff'))}</th>`}${money ? `<th class="r" style="white-space:nowrap">${esc(t('lv_res_value'))}</th>` : ''}</tr>
-    ${rows.map(r => `<tr><td style="text-align:left">${esc(invName(r))}</td><td class="r">${drkNum(r.counted)}</td>${c.first ? '' : `<td class="r">${r.expected == null ? '—' : drkNum(r.expected)}</td>
-      <td class="r" style="${r.diff != null && Math.abs(+r.diff) >= 0.5 ? 'color:var(--copper);font-weight:600' : ''}">${r.diff == null ? '—' : (+r.diff > 0 ? '+' : '') + drkNum(r.diff)}</td>`}${money ? `<td class="r" style="white-space:nowrap">${dv(r) == null ? (r.diff != null && +r.diff !== 0 ? '—' : '·') : !dv(r) ? '·' : (dv(r) > 0 ? '+' : '') + eurSigned(dv(r))}</td>` : ''}</tr>`).join('')}</table></div>
+    ${rows.map(r => `<tr><td style="text-align:left">${esc(invName(r))}</td><td class="r">${drkNum(r.counted)}${drkBoxSub(r.counted, pkOf(r))}</td>${c.first ? '' : `<td class="r">${r.expected == null ? '—' : drkNum(r.expected) + drkBoxSub(r.expected, pkOf(r))}</td>
+      <td class="r" style="${r.diff != null && Math.abs(+r.diff) >= 0.5 ? 'color:var(--copper);font-weight:600' : ''}">${r.diff == null ? '—' : (+r.diff > 0 ? '+' : '') + drkNum(r.diff) + drkBoxSub(r.diff, pkOf(r), { sign: true })}</td>`}${money ? `<td class="r" style="white-space:nowrap">${dv(r) == null ? (r.diff != null && +r.diff !== 0 ? '—' : '·') : !dv(r) ? '·' : (dv(r) > 0 ? '+' : '') + eurSigned(dv(r))}</td>` : ''}</tr>`).join('')}</table></div>
     ${money ? `<div class="small" style="margin-top:6px">${esc(t('lv_res_value_sum', { v: (dsum > 0 ? '+' : '') + eurSigned(dsum) }))}</div>` : ''}</div></details>`;
 }
 function renderInvLevels(){
@@ -11009,7 +11253,7 @@ function renderInvLevels(){
         ${(st.items || []).map(x => { const k = x.calc || {}; if (k.base == null) return '';
           const inn = (+k.receipts || 0) + Math.max(0, +k.transfers || 0), out = Math.min(0, +k.transfers || 0) + (+k.losses || 0);
           return `<tr><td style="text-align:left">${esc(invName(x))}</td><td class="r">${drkNum(k.base_qty)}</td><td class="r">${inn ? '+' + drkNum(inn) : '·'}</td><td class="r">${out ? drkNum(out) : '·'}</td><td class="r">${+k.sales ? '−' + drkNum(k.sales) : '·'}</td>
-            <td class="r"><strong style="${+k.expected < 0 ? 'color:var(--copper)' : ''}">${drkNum(k.expected)}</strong></td>${L.money ? `<td class="r" style="white-space:nowrap">${x.cost_cents == null ? (+k.expected > 0 ? '—' : '·') : +k.expected > 0 ? eur(Math.round(+k.expected * x.cost_cents)) : '·'}</td>` : ''}</tr>`; }).join('')}
+            <td class="r"><strong style="${+k.expected < 0 ? 'color:var(--copper)' : ''}">${drkNum(k.expected)}</strong>${drkBoxSub(k.expected, x)}</td>${L.money ? `<td class="r" style="white-space:nowrap">${x.cost_cents == null ? (+k.expected > 0 ? '—' : '·') : +k.expected > 0 ? eur(Math.round(+k.expected * x.cost_cents)) : '·'}</td>` : ''}</tr>`; }).join('')}
         ${L.money ? (() => { const its = (st.items || []).filter(x => (x.calc || {}).base != null), tot = its.reduce((a, x) => a + (x.cost_cents == null ? 0 : Math.round(Math.max(0, +x.calc.expected) * x.cost_cents)), 0), gap = its.filter(x => x.cost_cents == null && +x.calc.expected > 0).length;
           return `<tr><td style="text-align:left" colspan="5"><strong>${esc(t('lv_total'))}</strong>${gap ? `<br><small style="color:var(--copper)">${esc(t('lv_value_gap', { n: gap }))}</small>` : ''}</td><td></td><td class="r" style="white-space:nowrap"><strong>${eur(tot)}</strong></td></tr>`; })() : ''}</table></div>`
         : `<div class="small" style="color:var(--copper);margin-bottom:8px">${esc(t('lv_no_count'))}</div>`}`;
@@ -11040,14 +11284,27 @@ async function viewInvCount(){
     if (!old && ctFilled(C).size) ctJumpTo(document.querySelector('.ct-place:not(.ct-done)')); }
 }
 function ctRow(x, placeId){
-  const ed = invS().count.status === 'open' && stkCanWrite(), key = (placeId || 'x') + ':' + x.id, bad = key in ctBad();
+  const ed = invS().count.status === 'open' && stkCanWrite(), key = (placeId || 'x') + ':' + x.id, bad = key in ctBad(), pk = crtPk(x);
+  if (pk) return ctRowBox(x, placeId, ed, key, bad, pk);   // v233：有箱规格 = 两个框「几箱 + 几瓶」，存之前换成瓶
   // v179：一行名字（右边是 ✓ / 没存上），一行数字框和按钮：¼ ½ ¾、−📦 +📦（一箱）；按钮够大，行不会被挤歪
   return `<div class="ct-row" data-ctrow="${key}" data-item="${x.id}" data-n="${esc((x.name_de || '') + ' ' + (x.name_zh || ''))}" data-filled="${x.qty != null && !bad ? 1 : 0}">
     <div class="ct-name"><span>${esc(invName(x))}${x.pack_qty ? ` <small class="muted">· ${esc(drkPack(x))}</small>` : ''}</span><span class="ct-ok${bad ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span></div>
     <div class="ct-in"><input class="input" inputmode="decimal" enterkeyhint="next" placeholder="${esc(t('ct_bottles'))}" aria-label="${esc(invName(x))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bad ? esc(ctBad()[key]) : x.qty == null ? '' : esc(drkNum(x.qty))}" ${ed ? '' : 'disabled'}>
       ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
-      ${ed && x.pack_qty ? `<button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="-${x.pack_qty}" title="${esc(t('ct_minus_box'))}" aria-label="${esc(t('ct_minus_box'))}">−📦</button><button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="${x.pack_qty}" title="${esc(t('ct_add_box'))}" aria-label="${esc(t('ct_add_box'))}">+📦</button>` : ''}</div></div>`;
+      ${ed && x.pack_qty ? `<button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="-${x.pack_qty}" title="${esc(t('ct_minus_box'))}" aria-label="${esc(t('ct_minus_box'))}">−📦</button><button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="${x.pack_qty}" title="${esc(t('ct_add_box'))}" aria-label="${esc(t('ct_add_box'))}">+📦</button>` : ed ? `<button class="ct-f box" data-act="stk-pack-set" data-id="${x.id}" title="${esc(t('stk_pack_set'))}" aria-label="${esc(t('stk_pack_set'))}" style="width:auto;padding:0 8px;font-size:13px;white-space:nowrap">${esc(t('stk_pack_short'))}</button>` : ''}</div></div>`;
 }
+// v233：有箱规格的一行：几箱 [ ] + 几瓶 [ ]（¼ ½ ¾ 改的是散瓶），下面一小行「= 51 瓶」；存的还是瓶（inv_count_set 不变）
+function ctRowBox(x, placeId, ed, key, bad, pk){
+  const bv = bad ? stkNum(ctBad()[key]) : x.qty == null ? null : +x.qty, w = bv == null ? '' : Math.floor(bv / pk.q + 1e-9), r = bv == null ? '' : Math.round((bv - w * pk.q) * 1000) / 1000;
+  return `<div class="ct-row" data-ctrow="${key}" data-item="${x.id}" data-n="${esc((x.name_de || '') + ' ' + (x.name_zh || ''))}" data-filled="${x.qty != null && !bad ? 1 : 0}">
+    <div class="ct-name"><span>${esc(invName(x))} <small class="muted">· ${esc(drkPack(x))}</small></span><span class="ct-ok${bad ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span></div>
+    <div class="ct-in"><input class="input ct-k" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('crt_n_crates'))}" data-ctk="${key}" data-pq="${pk.q}" value="${bv == null ? '' : esc(String(w))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(drkUnit(pk.u))}</span><span class="ct-u">+</span>
+      <input class="input ct-b" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('ct_bottles'))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bv == null ? '' : esc(drkNum(r))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(t('ct_bottles'))}</span>
+      ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
+      <span class="ct-t" id="ct-t-${esc(key)}">${bv != null && bv >= pk.q ? '= ' + esc(t('stk_l_bottles', { n: drkNum(bv) })) : ''}</span></div></div>`;
+}
+function ctTot(key){ const ki = document.querySelector(`[data-ctk="${key}"]`), s = document.getElementById('ct-t-' + key); if (!ki || !s) return;
+  const P = crtPairRead(ki, document.querySelector(`[data-ct="${key}"]`)); s.textContent = P.bad ? '?' : P.q != null ? '= ' + t('stk_l_bottles', { n: drkNum(P.q) }) : ''; }
 // v177：没存上的数记在这里（key → 输入框里的字），行上显示红色的「没存上」，重画页面也不丢
 function ctBad(){ const S = invS(), m = S.ctBad = S.ctBad || {}; return m[S.countId] = m[S.countId] || {}; }   // 每次盘点各记各的（开另一家店的盘点不会冲掉）
 function ctBadMark(key){ return key in ctBad() ? `<button class="link danger" data-act="ct-retry" data-key="${esc(key)}" style="white-space:normal;text-align:left">${esc(t('ct_fail'))}</button>` : ''; }
@@ -11093,9 +11350,9 @@ function renderInvCount(){
 }
 async function ctSave(inp){
   const S = invS(), C = S.count; if (!C) return;
-  const v = inp.value.trim(), q = v === '' ? null : stkNum(v);
-  if (v !== '' && !(q != null && q >= 0)) { toast(t('ct_bad_qty'), true); return; }   // v177：打的不是数字（stkNum 给 null）以前会被当成「清空」存掉
-  const key = inp.dataset.ct, bad = ctBad(), mark = h => { const ok = document.getElementById('ct-ok-' + key); if (ok){ ok.innerHTML = h; ok.classList.toggle('bad', h.includes('ct-retry')); } };
+  const key = inp.dataset.ct, P0 = crtPairRead(document.querySelector(`[data-ctk="${key}"]`), inp), v = P0.v, q = P0.q;   // v233：有「几箱」框的一起算成瓶
+  if (P0.bad) { toast(t('ct_bad_qty'), true); return; }   // v177：打的不是数字（stkNum 给 null）以前会被当成「清空」存掉
+  const bad = ctBad(), mark = h => { const ok = document.getElementById('ct-ok-' + key); if (ok){ ok.innerHTML = h; ok.classList.toggle('bad', h.includes('ct-retry')); } };
   const seq = S.ctSeq = S.ctSeq || {}, n = seq[key] = (seq[key] || 0) + 1;   // v177：同一个数连着改几次，只认最后一次的结果
   mark('…');
   const run = async () => {
@@ -11108,14 +11365,15 @@ async function ctSave(inp){
       if (String(e && e.message) === 'INV_COUNT_DONE') setTimeout(() => { if (invHere('count')) viewInvCount(); }, 1200); } }   // v206：别人刚点了完成：格子留红色「没存上」，页面刷新成已完成
     if (seq[key] === n){ const row = document.querySelector('[data-ctrow="' + key + '"]'); if (row){ row.dataset.filled = v !== '' && !(key in bad) ? '1' : '0'; row.dataset.keep = '1'; } ctRefresh(); }   // v179：进度、✓、「只看没填的」跟着变
     const el = document.querySelector('[data-ct="' + key + '"]');   // 保存期间页面重画过：把刚才填的数放回现在页面上的那一格
-    if (seq[key] === n && el && el !== inp && el !== document.activeElement) el.value = v;
+    const elk = document.querySelector('[data-ctk="' + key + '"]');   // v233：两个框：都不在手上才放回（按瓶数拆成箱 + 瓶）
+    if (seq[key] === n && el && el !== inp && el !== document.activeElement && elk !== document.activeElement){ if (elk) crtPairPut(elk, el, q); else el.value = v; }
   };
   const chain = S.ctChain = S.ctChain || {};   // 同一个数的保存一个接一个发，后发的不会被先发的盖掉
   await (chain[key] = (chain[key] || Promise.resolve()).then(run, run));
 }
 async function ctFinish(btn){
   const S = invS(), C = S.count; if (!C) return;
-  const act0 = document.activeElement; if (act0 && act0.dataset && act0.dataset.ct) act0.blur();   // v177：手还停在最后一格：先让它存
+  const act0 = document.activeElement; if (act0 && act0.dataset && (act0.dataset.ct || act0.dataset.ctk)) act0.blur();   // v177：手还停在最后一格：先让它存
   btn.disabled = true; await new Promise(r => setTimeout(r, 0)); await Promise.all(Object.values(S.ctChain || {})); btn.disabled = false;   // 等正在存的数都有结果
   if (invS().count !== C) return;
   const nBad = Object.keys(ctBad()).length;   // v177：有数没存上，先不让完成
@@ -11161,7 +11419,7 @@ async function ctCancel(restart){
 }
 
 // 一个收银商品配到哪样饮料：饮料清单里的 / 物品里找 / 新建
-function drkLinkOpen(article){ const S = invS(); S.backY = window.scrollY; S.dl = { article, factor: '1', q: '', res: null, nd: article, nz: '', unit: 'Flasche', pack_unit: 'Kiste', pack_qty: '' }; invGo('dlink'); }
+function drkLinkOpen(article){ const S = invS(); S.backY = window.scrollY; S.dl = { article, factor: '1', q: '', res: null, nd: article, nz: '', unit: 'Flasche', pack_unit: 'Kiste', pack_qty: String(crtNameGuess({ name_de: article }) || '') }; invGo('dlink'); }   // v233：名字里有「24x0,33」就先填上
 function drkLinkKeep(){ const L = invS().dl; if (!L) return; document.querySelectorAll('[data-drkl]').forEach(e => { L[e.dataset.drkl] = e.value; }); }
 function renderInvDlink(){
   const S = invS(), L = S.dl, D = S.drinks; if (!L || !D){ S.view = 'drinks'; return viewInvDrinks(); }
@@ -11173,7 +11431,7 @@ function renderInvDlink(){
     ${drinks.length ? `<h3>${esc(t('drk_l_drinks'))}</h3><div class="list">${drinks.map(x => `<div class="item" data-act="drk-l-pick" data-id="${x.id}" style="cursor:pointer"><strong>${esc(invName(x))}</strong>${drkPack(x) ? ` <span class="small muted">· ${esc(drkPack(x))}</span>` : ''}</div>`).join('')}</div>` : ''}
     <h3>${esc(t('drk_l_search'))}</h3><input type="search" class="input" id="drk-l-q" placeholder="${esc(t('drk_l_q_ph'))}" value="${esc(L.q)}" autocomplete="off" style="margin-bottom:8px">
     <div id="drk-l-res">${drkLinkResHTML(L)}</div>
-    <h3>${esc(t('drk_l_new'))}</h3><div class="sheet">${fld('nd', 'drk_f_de')}${fld('nz', 'drk_f_zh')}${fld('unit', 'drk_f_unit')}${fld('pack_unit', 'drk_f_pack')}${fld('pack_qty', 'drk_f_qty', 'inputmode="decimal"')}
+    <h3>${esc(t('drk_l_new'))}</h3><div class="sheet">${fld('nd', 'drk_f_de')}${fld('nz', 'drk_f_zh')}${fld('unit', 'drk_f_unit')}<div class="field"><label for="drk-l-pack_unit">${esc(t('drk_f_pack'))}</label>${crtSelHTML(`id="drk-l-pack_unit" data-drkl="pack_unit"`, L.pack_unit)}</div>${fld('pack_qty', 'drk_f_qty', 'inputmode="numeric"')}
     <button class="btn" data-act="drk-l-new">${esc(t('drk_l_new_btn'))}</button></div>`;
 }
 function drkLinkResHTML(L){
@@ -14176,6 +14434,7 @@ async function fbCapture(){
     ignoreElements: n => n.classList && (n.classList.contains('toast') || n.classList.contains('idlebar')),
     backgroundColor: getComputedStyle(document.body).backgroundColor || '#fff',
     onclone: doc => {
+      doc.documentElement.style.height = 'auto'; doc.body.style.height = 'auto';   // v233：页面高度 100%（v138 防回弹）时截图工具把底部菜单画到屏幕中间；只改截图用的副本
       doc.querySelectorAll('details:not([open]) > :not(summary)').forEach(n => { n.style.display = 'none'; });   // 截图工具不认收起的折叠块
       doc.querySelectorAll('.dlg-fb').forEach(n => { n.style.visibility = 'hidden'; });   // 窗口里的「反馈」不截进去（留着位置，内容不错位）
       const cd = dlg && doc.getElementById(dlg.id); if (!cd) return;
@@ -16271,11 +16530,11 @@ function renderSo(){
     const hr = x => { const nm = soNm(x), ev = x.ev || {}, it = byKey(x.key), dk = `data-dkey="${esc(x.dkey || '')}"`, kk = `data-key="${esc(x.key || '')}"`;
       const mark = soBtn('so-set', `data-state="out" ${x.item_id ? `data-item="${esc(x.item_id)}"` : x.pos_norm ? `data-pos="${esc(x.pos_norm)}"` : `data-name="${esc(nm)}"`}`, 'so_mark_btn'), back = soBtn('so-back', kk, 'so_back_btn'), dis = soBtn('so-dis', dk, 'so_dis_btn', true);
       let txt = '', b = '';
-      if (x.kind === 'back'){ const e = ev.src === 'receipt' ? t('so_h_ev_rc', { s: ev.supplier || '?', t: fmtDateTime(ev.at), b: ev.by || '?' }) : t(ev.kind === 'transfer' ? 'so_h_ev_tr' : 'so_h_ev_move', { q: drkNum(ev.qty), t: fmtDateTime(ev.at) });
+      if (x.kind === 'back'){ const e = ev.src === 'receipt' ? t('so_h_ev_rc', { s: ev.supplier || '?', t: fmtDateTime(ev.at), b: ev.by || '?' }) : t(ev.kind === 'transfer' ? 'so_h_ev_tr2' : 'so_h_ev_move2', { q: drkBoxTxt(ev.qty, x), t: fmtDateTime(ev.at) });   // v233：数据库 v162 给每条提示 pack_qty
         txt = t('so_h_back', { n: nm, d: it.since_day ? dayLabel(it.since_day) : it.since ? fmtDateTime(it.since) : '', x: e }); b = back + soBtn('so-keep', kk, 'so_keep_btn', true); }
       else if (x.kind === 'arrived'){ txt = t('so_h_arrived', { s: ev.supplier || '?', t: fmtDateTime(ev.at), n: nm }); b = back + dis; }
       else if (x.kind === 'sold'){ txt = t('so_h_sold', { n: nm, d: ev.day ? dayLabel(ev.day) : '', q: drkNum(ev.qty) }); b = back + dis; }
-      else if (x.kind === 'low'){ txt = t('so_h_low', { n: nm, q: drkNum(ev.q ?? ev.expected ?? ev.qty ?? 0) }); b = mark + dis; }
+      else if (x.kind === 'low'){ txt = t('so_h_low', { n: nm, q: drkBoxTxt(ev.q ?? ev.expected ?? ev.qty ?? 0, x) }); b = mark + dis; }
       else if (x.kind === 'silent'){ txt = t('so_h_silent', { n: nm, d: ev.day ? dayLabel(ev.day) : '', a: drkNum(ev.avg) }); b = mark + dis; }
       else return '';
       return `<div class="item${x.kind === 'back' ? ' bad' : ''}"><div>${esc(txt)}</div><div class="acts" style="flex-wrap:wrap;gap:8px;margin-top:6px">${b}</div></div>`; };
@@ -18109,6 +18368,19 @@ document.addEventListener('click', async ev => {
       m.busy = false; if ((state.onbForm || {}).msg === m) onbRedraw();
       break;
     }
+    case 'onba-remind': {   // v233：一键提醒还没填的人（发一条站内消息 + 推送）
+      const D = state.onbDet, P = D && D.plan; if (!P || el.disabled) break;
+      const day = el.dataset.day, self = el.dataset.side === 'self', who = el.dataset.name || '';
+      if (!confirm(t('onb_remind_q', { n: who }))) break;
+      const d = day.slice(8, 10) + '.' + day.slice(5, 7) + '.', tm = onbCloseDay(el.dataset.closes);   // 截止 = 第二天凌晨 5 点：写成营业日（页面上「还没填」也写这一天）
+      const v = { d, n: P.name, t: tm || d }, k = self ? 'onb_remind_txt_self' : 'onb_remind_txt_m';
+      const tx = l => I18N[l][k].replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m);
+      el.disabled = true;
+      try { const mid = await rpc('admin_onb_send_x', { ...tok(), p_plan: P.id, p_day: day, p_staff: el.dataset.to, p_text_zh: tx('zh'), p_text_de: tx('de') });
+        callPush('message', { message_id: mid }); toast(t('onb_remind_done', { n: who })); keepScroll(render); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
     case 'onba-msg-send': {
       onbMsgKeep(); const m = (state.onbForm || {}).msg; if (!m) break;
       if (!m.to.length) return toast(t('onb_msg_pick'), true);
@@ -19281,6 +19553,20 @@ document.addEventListener('click', async ev => {
     case 'stk-rc-cancel': stkRcCancel(); break;
     case 'stk-tr-new': stkTrNew(); break;
     case 'stk-tr-dir': { stkTrKeep(); const T = invS().tr; if (T){ T.from = el.dataset.from; T.to = STORES.find(s => s !== T.from); keepScroll(renderInvTr); } break; }
+    case 'stk-pack-set': stkPackSet(el.dataset.id, el); break;   // v233
+    case 'crt-list': invGo('pack'); break;   // v233（数据库 v162）：一箱几件
+    case 'crt-unit': { const C = state.crt; if (!C) break; C.unit = el.dataset.u; document.querySelectorAll('#crt-u button').forEach(b => b.classList.toggle('on', b === el)); break; }
+    case 'crt-send': crtSend(el, false); break;
+    case 'crt-dlg-none': crtSend(el, true); break;
+    case 'crt-use': { if (el.disabled) break; el.disabled = true; await crtListSet(el.dataset.id, el.dataset.u, +el.dataset.q); if (el.isConnected) el.disabled = false; break; }
+    case 'crt-fill': { const x = crtListItem(el.dataset.id); if (!x) break; const g = x.guess || {}; crtOpen(x, r => crtListDone(x, r), { guess: g.qty || null, unit: g.unit || x.pack_unit, noneBtn: ((invS().crtL || {}).missing || []).includes(x) }); break; }
+    case 'crt-nopack': { const x = crtListItem(el.dataset.id); if (!x || el.disabled) break; el.disabled = true; await crtListSet(x.id, null, null, true); if (el.isConnected) el.disabled = false; break; }
+    case 'crt-chg': { const x = crtListItem(el.dataset.id); if (!x || !confirm(t('crt_change_q', { n: invName(x), p: crtPkLabel(el.dataset.u), q: el.dataset.q, u: t('ct_bottles') }))) break; await crtListSet(x.id, el.dataset.u, +el.dataset.q); break; }
+    case 'crt-keep': { const x = crtListItem(el.dataset.id); if (!x || el.disabled) break; el.disabled = true;
+      try { await rpc('inv_pack_keep', { ...tok(), p_item: x.id }); toast(t('crt_kept')); crtChanged(); viewInvPack(); } catch(e){ el.disabled = false; toast(errText(e), true); } break; }
+    case 'otg-mode': { const G = invS().otg; if (!G) break;   // v233：按箱 / 按瓶：先把框里的数记到行上（正在存的照样存）
+      (G.rows || []).forEach(r => { const bi = document.querySelector('[data-otg="' + r.item + '"]'); if (!bi) return; const P = crtPairRead(document.querySelector('[data-otgk="' + r.item + '"]'), bi); if (!P.bad) r.target = P.q; });
+      LS.set('otgBox', el.dataset.m === 'box'); keepScroll(renderInvOtargets); break; }
     case 'stk-tr-unit': { stkTrKeep(); const T = invS().tr, l = T && T.lines[+el.dataset.i]; if (l){ l.unit = el.dataset.u; keepScroll(renderInvTr); } break; }
     case 'stk-tr-pick': stkTrPick(+el.dataset.i); break;   // v181：选饮料的窗口
     case 'stk-tr-step': { const inp = document.querySelector('[data-trl="qty_note"][data-i="' + el.dataset.i + '"]'); if (inp){ inp.value = drkNum(stepQty(inp.value, +el.dataset.d)); inp.dispatchEvent(new Event('input', { bubbles: true })); } break; }
@@ -19383,7 +19669,7 @@ document.addEventListener('click', async ev => {
     case 'ord-tick': { const o = invS().ordCur; if (!o) break; const k = ordTicks(o), si = el.dataset.si; if (k.has(si)) k.delete(si); else k.add(si); LS.set('ordTick:' + o.id, [...k]);
       el.classList.toggle('on', k.has(si)); const i = el.querySelector('i'); if (i) i.textContent = k.has(si) ? '✓' : '';
       const d = document.getElementById('ord-done'), L = (o.lines || []).filter(l => +l.qty > 0); if (d) d.textContent = t('ord_done_n', { k: L.filter(l => k.has(l.si)).length, n: L.length }); break; }
-    case 'ord-t-use': { const inp = document.querySelector('[data-otg="' + el.dataset.item + '"]'); if (!inp || el.disabled) break; el.disabled = true; inp.value = el.dataset.v;
+    case 'ord-t-use': { const inp = document.querySelector('[data-otg="' + el.dataset.item + '"]'); if (!inp || el.disabled) break; el.disabled = true; crtPairPut(document.querySelector('[data-otgk="' + el.dataset.item + '"]'), inp, stkNum(el.dataset.v)); otgTot(el.dataset.item);
       const ok = await ordSaveTarget(inp); if (ok === true) el.remove(); else el.disabled = false; break; }   // 不整页重画（会盖掉别的格子里正在打的数）
     case 'ord-open': { const S = invS(), o = ordFind(el.dataset.id); if (o){ S.ordCur = o; invGo('order'); } break; }
     case 'ord-targets': { const S = invS(), D = S.ord || {}; let name = ''; (D.stores || []).forEach(st => (st.suppliers || []).forEach(sp => { if (sp.id === el.dataset.sup) name = sp.name; }));
@@ -19447,6 +19733,7 @@ document.addEventListener('click', async ev => {
     case 'drk-sugg-cancel': invS().dEdit = null; keepScroll(() => renderInvDrinks()); break;
     case 'drk-sugg-save': { drkEditKeep(); const S = invS(), E = S.dEdit, g = ((S.drinks || {}).suggest || [])[+el.dataset.i]; if (!E || !g) break;
       if (!E.name_de.trim() && !E.name_zh.trim()){ toast(t('err_INV_NAME_EMPTY'), true); break; }
+      if (String(E.pack_qty || '').trim() !== '' && !crtQtyOk(E.pack_qty)){ toast(t('stk_pack_bad'), true); break; }   // v233
       drkSugg(g, 'create', null, { name_de: E.name_de, name_zh: E.name_zh, unit: E.unit, pack_unit: E.pack_unit, pack_qty: String(E.pack_qty || '').replace(',', '.') }); break; }
     case 'drk-sugg-all': { const S = invS(), L = (S.drinks || {}).suggest || [];   // v166：全部按建议（能对上已有饮料的用已有的，其余新建）
       if (!L.length || !confirm(t('drk_sugg_all_q', { n: L.length }))) break;
@@ -19507,12 +19794,15 @@ document.addEventListener('click', async ev => {
       const a = R.article; if (R.k) await rcpReloadK(); else { try { S.drinks = await rpc('inv_drinks', tok()); } catch(e){} }   // v220
       toast(t('drk_rc_ended', { a })); rcpBack(); break; }
     case 'drk-i-edit': { const S = invS(), x = ((S.drinks || {}).drinks || []).find(d => d.id === S.id); if (!x) break;
-      S.dInfo = { id: x.id, content_qty: x.content_qty != null ? drkNum4(x.content_qty) : '', content_unit: x.content_unit || 'ml', cost: x.cost_cents != null ? (x.cost_cents / 100).toFixed(2).replace('.', ',') : '', supplier: x.supplier || '' };
+      S.dInfo = { id: x.id, content_qty: x.content_qty != null ? drkNum4(x.content_qty) : '', content_unit: x.content_unit || 'ml', cost: x.cost_cents != null ? (x.cost_cents / 100).toFixed(2).replace('.', ',') : '', supplier: x.supplier || '',
+        pack_qty: x.pack_qty ? String(+x.pack_qty) : '', pack_unit: x.pack_unit || '', pk0: x.pack_qty ? String(+x.pack_qty) : '', pu0: x.pack_unit || '' };   // v233
       keepScroll(() => renderInvDrink()); break; }
     case 'drk-i-cancel': invS().dInfo = null; keepScroll(() => renderInvDrink()); break;
     case 'drk-i-save': { const S = invS(), E = S.dInfo; if (!E) break; document.querySelectorAll('[data-drki]').forEach(e => { E[e.dataset.drki] = e.value; });
       const cc = drkCents(E.cost); if (Number.isNaN(cc)){ toast(t('err_INV_DRINK_BAD'), true); break; }
-      try { await rpc('inv_drink_save', { ...tok(), p_item: E.id, p_data: { content_qty: String(E.content_qty || '').trim(), content_unit: E.content_unit, cost_cents: cc, supplier: E.supplier } }); }
+      const pd = { content_qty: String(E.content_qty || '').trim(), content_unit: E.content_unit, cost_cents: cc, supplier: E.supplier }, pq = String(E.pack_qty == null ? '' : E.pack_qty).trim();
+      if (E.pk0 != null && (pq !== E.pk0 || (E.pack_unit || '') !== E.pu0)){ if (pq !== '' && !crtQtyOk(pq)){ toast(t('stk_pack_bad'), true); break; } pd.pack_qty = pq; pd.pack_unit = E.pack_unit || null; }   // v233：一箱几瓶改了才发（数据库 v162）
+      try { await rpc('inv_drink_save', { ...tok(), p_item: E.id, p_data: pd }); }
       catch(e){ toast(errText(e), true); break; }
       S.dInfo = null; await keepScroll(() => drkReload(t('drk_i_saved'))); break; }
     case 'drk-i-cost-use': { const S = invS(), x = ((S.drinks || {}).drinks || []).find(d => d.id === S.id); if (!x || !x.cost_new) break;
@@ -19535,6 +19825,7 @@ document.addEventListener('click', async ev => {
       S.dl = null; S.view = 'drinks'; await drkReload(t('drk_l_done', { a: L.article, n: invName(x) })); window.scrollTo(0, S.backY || 0); refreshInvBadge(); break; }
     case 'drk-l-new': { drkLinkKeep(); const S = invS(), L = S.dl; if (!L) break; const f = drkFactor(L); if (isNaN(f)){ toast(t('err_INV_FACTOR'), true); break; }
       if (!L.nd.trim() && !L.nz.trim()){ toast(t('err_INV_NAME_EMPTY'), true); break; }
+      if (String(L.pack_qty || '').trim() !== '' && !crtQtyOk(L.pack_qty)){ toast(t('stk_pack_bad'), true); break; }   // v233
       const p_new = { name_de: L.nd, name_zh: L.nz, unit: L.unit, pack_unit: L.pack_unit, pack_qty: String(L.pack_qty || '').replace(',', '.') };
       await invLock(el, async () => {   // v184：点下去马上变灰，连点不会建出两件同名的饮料
         if (!await drkLinkSave(L.article, 'new', null, { factor: f, p_new })) return;
@@ -19913,8 +20204,8 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'b-wallet') ev.target.blur();
   if (ev.key === 'Enter' && ev.target.id === 'tf-say' && !ev.isComposing){ ev.preventDefault(); const b = document.querySelector('[data-act="tf-parse"]'); if (b && !b.disabled) b.click(); return; }   // v205：说一句话，回车 = ✨ 填表
-  if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.ct){ ev.preventDefault();   // v179：盘点时回车 = 到下一格
-    const all = [...document.querySelectorAll('[data-ct]')].filter(e => e.offsetParent && !e.disabled), i = all.indexOf(ev.target); ev.target.blur(); if (all[i + 1]) all[i + 1].focus(); return; }
+  if (ev.key === 'Enter' && ev.target.dataset && (ev.target.dataset.ct || ev.target.dataset.ctk)){ ev.preventDefault();   // v179：盘点时回车 = 到下一格（v233：几箱 → 几瓶 → 下一行）
+    const all = [...document.querySelectorAll('[data-ct],[data-ctk]')].filter(e => e.offsetParent && !e.disabled), i = all.indexOf(ev.target); ev.target.blur(); if (all[i + 1]) all[i + 1].focus(); return; }
   if (ev.key === 'Enter' && ev.target.id === 'lf-q' && !ev.isComposing){ ev.preventDefault(); clearTimeout(lfTimer); lfS().q = ev.target.value; ev.target.blur(); lfLoad(); return; }   // v215：失物，回车 = 马上搜
   if (ev.key === 'Enter' && ev.target.id === 'inv-q'){ ev.preventDefault(); clearTimeout(invTimer); clearTimeout(invLogTimer); ev.target.blur(); invSearch().then(invLogMiss); } });   // v91：回车 = 搜，搜不到记下
 document.addEventListener('input', ev => {   // v227：店外小费表单：改了就要重新看分配（先拿掉下面的分配）；银行合计跟着变
@@ -19944,7 +20235,7 @@ document.addEventListener('change', async ev => {
     try { await rpc('inv_supplier_item_link', { ...tok(), p_id: id, p_item: item }); } catch(e){ toast(errText(e), true); return; }
     toast(t('ord_linked')); invS().ord = null; await keepScroll(() => viewInvOrders()); return; }
   if (ev.target.dataset && ev.target.dataset.ctadd){ const C = invS().count, id = ev.target.value, x = C && (C.rest || []).find(r => r.id === id);   // v168：盘点时加一件这家店平时没有的饮料
-    if (x){ C.rest = C.rest.filter(r => r.id !== id); (C.others = C.others || []).push({ ...x, qty: null }); await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ct="x:${id}"]`); if (inp) inp.focus(); return; }
+    if (x){ C.rest = C.rest.filter(r => r.id !== id); (C.others = C.others || []).push({ ...x, qty: null }); await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ctk="x:${id}"],[data-ct="x:${id}"]`); if (inp) inp.focus(); return; }
     if (C && id && (C.others || []).some(r => r.id === id)){   // v179：有固定位置的饮料也放在别处了：在「别的地方」加一行
       const S = invS(); (S.ctShow = S.ctShow || {})[C.id] = { ...((S.ctShow || {})[C.id] || {}), [id]: true };
       await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ct="x:${id}"]`); if (inp) inp.focus(); }
@@ -19976,6 +20267,8 @@ document.addEventListener('change', async ev => {
     return;
   }
   if (ev.target.dataset && ev.target.dataset.ct){ ctSave(ev.target); return; }   // v143：盘点的数，改完就存
+  if (ev.target.dataset && ev.target.dataset.ctk){ const b = document.querySelector('[data-ct="' + ev.target.dataset.ctk + '"]'); if (b) ctSave(b); return; }   // v233：几箱
+  if (ev.target.dataset && ev.target.dataset.otgk){ const b = document.querySelector('[data-otg="' + ev.target.dataset.otgk + '"]'); if (b) ordSaveTarget(b); return; }   // v233：目标库存几箱
   if (ev.target.dataset && ev.target.dataset.shsel){ const X = invS().shelf; if (X){ X.sel[ev.target.dataset.shsel] = ev.target.checked; keepScroll(renderInvPlace); } return; }
   if (ev.target.dataset && ev.target.dataset.invlab){ invLabKeep(); const B = invS().lab; if (B){ B.sel[ev.target.dataset.invlab] = ev.target.checked; B.file = null; keepScroll(renderInvLabels); } return; }   // v93
   if (['inv-lab-start', 'inv-lab-border', 'inv-lab-copies', 'inv-lab-offy', 'inv-lab-offx'].includes(ev.target.id)){ invLabKeep(); const B = invS().lab; if (B){ B.file = null; keepScroll(renderInvLabels); } return; }
@@ -20127,6 +20420,8 @@ document.addEventListener('input', ev => {
   if (id === 'rcp-q'){ invS().rq = ev.target.value; clearTimeout(rcpTimer); rcpTimer = setTimeout(rcpFind, 300); return; }   // v220：配方页搜收银商品   // v215：失物，停手 0.35 秒再搜
   if (id === 'invs-code' && invS().sform && !invS().sform.id){ const x = ev.target, p = x.selectionStart; x.value = x.value.toUpperCase().replace(/\s/g, ''); try { x.setSelectionRange(p, p); } catch(e){} fieldErrClear(x.closest('.field')); return; }   // v215：房间代码边打边变大写
   if (id === 'ct-q'){ invS().ctQ = ev.target.value; ctRefresh(); return; }   // v179：盘点页找饮料
+  if (ev.target.dataset && (ev.target.dataset.ctk || (ev.target.dataset.ct && ev.target.classList.contains('ct-b')))){ ctTot(ev.target.dataset.ctk || ev.target.dataset.ct); return; }   // v233
+  if (ev.target.dataset && (ev.target.dataset.otg || ev.target.dataset.otgk)){ otgTot(ev.target.dataset.otg || ev.target.dataset.otgk); return; }   // v233
   if (id === 'ord-si-q'){ const O = invS().osi, b = document.getElementById('ord-si-list'); if (O && O.items && b){ O.q = ev.target.value; b.innerHTML = ordSiListHTML(O); } return; }   // v188
   if (id === 'dp-q'){ const P = state.dp, b = document.getElementById('dp-list'); if (P && b){ P.q = ev.target.value; b.innerHTML = dpRowsHTML('dp-pick', P.q, P.hint, P.cur, P.list, P.like); b.scrollTop = 0; } return; }   // v181：选饮料的窗口
   if (id === 'ls-q'){ const L = invS().ls, b = document.getElementById('ls-list'); if (L && b){ L.q = ev.target.value; b.innerHTML = dpRowsHTML('ls-pick', L.q, '', L.item_id); } return; }   // v181：报损页找饮料
@@ -20139,7 +20434,7 @@ document.addEventListener('input', ev => {
     if (l){ l[ev.target.dataset.rcl] = ev.target.value; l.sure = true; R.dirty = true; const q = stkLineQty(l), s = document.getElementById('stk-q-' + i), m = document.getElementById('stk-rc-sum');
       if (s) s.textContent = q != null ? t('stk_l_bottles', { n: drkNum(q) }) : '?'; if (m) m.innerHTML = stkRcSumHTML(R, true); } }
   if (ev.target.dataset && ev.target.dataset.trl === 'qty_note'){ const T = invS().tr, i = +ev.target.dataset.i, l = T && T.lines[i];
-    if (l){ l.qty_note = ev.target.value; const b = stkTrBottles(l), s = document.getElementById('stk-tq-' + i); if (s) s.textContent = b != null ? '= ' + t('stk_l_bottles', { n: drkNum(b) }) : ''; } }
+    if (l){ l.qty_note = ev.target.value; const b = stkTrBottles(l), dd = stkDrink(l.item_id), s = document.getElementById('stk-tq-' + i); if (s) s.textContent = b != null && l.unit === 'pack' && dd && dd.pack_qty ? '= ' + t('stk_l_bottles', { n: drkNum(b) }) : ''; } }
   if (id === 'invu-unit_no'){ invUnitKeep(); const b = $('#inv-u-prev'), U = invS().uform; if (b && U) b.textContent = t('inv_u_preview', { c: invUnitPreview(U) });
     const au = U && invUnitAuto(U), z = $('#invu-name_zh'), g = $('#invu-name_de'), h = $('#inv-u-auto');   // v207：自动的名字跟着号码
     if (z) z.placeholder = au ? au.zh : ''; if (g) g.placeholder = au ? au.de : ''; if (h) h.textContent = au ? t('inv_u_name_auto', au) : ''; }
