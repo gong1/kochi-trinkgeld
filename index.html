@@ -705,6 +705,8 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .qp-bar button:disabled{opacity:.4}
 .qp-row{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:var(--card);text-align:left;font-size:16px;line-height:1.25;color:var(--ink)}
 .qp-row:last-child{border-bottom:0}
+.qp-wrap{display:flex;border-bottom:1px solid var(--line)}.qp-wrap:last-child{border-bottom:0}.qp-wrap .qp-row{border-bottom:0}
+.qp-off{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-left:1px solid var(--line);background:var(--card);color:var(--copper);font-size:18px}.qp-off small{font-size:11px;line-height:1.1}
 .qp-row:disabled{opacity:.5}
 .qp-row .qp-n{flex:1;min-width:0;display:flex;flex-direction:column}
 .qp-row .qp-n small{color:var(--muted);font-size:13px}
@@ -762,7 +764,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v234';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v235';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -921,7 +923,7 @@ zh: {
   inv_f_de:'德文名', inv_f_zh:'中文名', inv_f_alias:'别名 / 关键词（用逗号分开，任何语言）', inv_f_alias_ph:'例如：Papierservietten, 纸巾, napkin',
   inv_f_cat:'分类', inv_f_cat_pick:'请选分类', inv_f_damp:'怕潮（纸品、布类、食品、电器、纸质文件）', inv_f_more:'更多资料（可不填）',
   inv_f_unit:'基本单位（瓶、kg、个……）', inv_f_pack:'包装单位（箱、包……）', inv_f_qty:'1 个包装 = 多少基本单位（例如 24）', inv_f_note:'备注',
-  inv_f_stock:'以后要管库存（现在还没用）', inv_f_expiry:'以后要管保质期（现在还没用）', inv_f_area:'房间', inv_f_unit_pick:'货架 / 柜子 / 抽屉',
+  inv_f_stock:'🍹 这是饮料：要盘点、订货、收货入库', inv_f_expiry:'以后要管保质期（现在还没用）', inv_f_area:'房间', inv_f_unit_pick:'货架 / 柜子 / 抽屉',
   inv_f_slot:'哪一层 / 哪一格（从上往下 A、B、C）', inv_f_pick:'请选', inv_f_chosen:'放在：{c}', inv_f_last:'（上次用的）', inv_f_noplace:'你还没有可以维护的房间（要老板授权区域主管）。',
   inv_save:'保存', inv_cancel:'← 取消', inv_saved:'已保存', inv_need_name:'请写名字（德文或中文至少一个）。', inv_need_cat:'请选分类。',
   inv_need_place:'请选放在哪里（房间 → 货架 → 层）。', inv_f_room:'这个房间没有货架：东西直接放在整个房间里，不用再选。', inv_f_room_chosen:'放在：{a}（整个房间）', inv_area_empty_tip:'小房间不用加货架：放东西时直接选这个房间就行。', inv_photo_wait:'照片还在上传，请等一下再保存。',
@@ -1160,7 +1162,7 @@ zh: {
   geo_btn:'按定位选门店', geo_hit:'📍 你在 {s}，已切到这家店。', geo_far:'📍 定位不在两家店附近（离 {s} 约 {d}），所以按排班或上次选的显示：{c}。要换请点上面的门店标签。',
   geo_denied:'定位没有被允许，所以不能自动选门店。请在手机「设置」里给浏览器 / 这个 App 打开「位置」，再点一次 📍；或者直接点门店标签。', geo_fail:'这次没定到位置（信号弱或超时）。请到窗边再点一次 📍，或者直接点门店标签。', geo_none:'这台设备不能定位。请直接点门店标签选门店。',
   dt_h:'🍹 饮料', dt_count:'盘点', dt_rc:'收货', dt_order:'订货', dt_more:'更多', dt_levels:'库存表', dt_tr:'调拨', dt_loss:'报损', dt_menu:'酒水单和成本', dt_sales:'销量和清单', dt_how:'ℹ 说明', dt_boss_h:'只有老板', dt_other_h:'其他',
-  stk_btn:'🍹 饮料', stk_title:'🍹 饮料', stk_back:'← 饮料', stk_hint:'送货到了：拍送货单，AI 读出每样几箱、几瓶，前场主管或老板确认后入库。两家店之间拿饮料：记一笔调拨。',
+  stk_btn:'🍹 饮料', stk_title:'🍹 饮料', stk_back:'← 饮料', stk_hint:'送货到了：点「收货」，拍送货单，AI 读出每样几箱、几瓶；数一遍、对一遍、放好，就入库了。两家店之间拿饮料：记一笔调拨。',
   stk_todo:'{n} 张送货单等你确认入库', stk_no_drinks:'饮料清单还是空的：老板要先在「物品 → 🍹 饮料 → 📈 销量和清单」里确认饮料，收货时才能配上。',
   stk_rc_new:'📷 登记收货（拍送货单）', stk_tr_new:'🔁 记一笔调拨（两家店之间）', stk_open_h:'等主管确认（{n}）', stk_open_h_sup:'等确认入库（{n}）', stk_hist_h:'最近 30 天', stk_hist_none:'{s} 最近 30 天还没有收货、调拨和报损。',
   stk_st_open:'等确认', stk_st_done:'已入库', stk_st_cancel:'已撤销', stk_rc_noname:'送货单', stk_rc_meta:'{d} · {n} 瓶 · {by} 登记', stk_cancelled_by:'{n} 撤销：{r}',
@@ -1730,7 +1732,7 @@ de: {
   inv_f_de:'Name Deutsch', inv_f_zh:'Name Chinesisch', inv_f_alias:'Andere Namen / Suchwörter (mit Komma getrennt, jede Sprache)', inv_f_alias_ph:'z. B. Papierservietten, 纸巾, napkin',
   inv_f_cat:'Kategorie', inv_f_cat_pick:'Kategorie wählen', inv_f_damp:'Feuchtigkeitsempfindlich (Papier, Textilien, Lebensmittel, Elektrogeräte, Dokumente)', inv_f_more:'Weitere Angaben (optional)',
   inv_f_unit:'Grundeinheit (Flasche, kg, Stück …)', inv_f_pack:'Verpackungseinheit (Kiste, Packung …)', inv_f_qty:'1 Verpackung = wie viele Grundeinheiten (z. B. 24)', inv_f_note:'Notiz',
-  inv_f_stock:'Später Bestand führen (noch nicht in Gebrauch)', inv_f_expiry:'Später MHD führen (noch nicht in Gebrauch)', inv_f_area:'Raum', inv_f_unit_pick:'Regal / Schrank / Schublade',
+  inv_f_stock:'🍹 Getränk: wird gezählt, bestellt und eingebucht', inv_f_expiry:'Später MHD führen (noch nicht in Gebrauch)', inv_f_area:'Raum', inv_f_unit_pick:'Regal / Schrank / Schublade',
   inv_f_slot:'Welche Ebene / welches Fach (von oben A, B, C)', inv_f_pick:'Bitte wählen', inv_f_chosen:'Platz: {c}', inv_f_last:'(zuletzt benutzt)', inv_f_noplace:'Du verwaltest noch keinen Raum (Freigabe als Bereichsleitung durch den Chef nötig).',
   inv_save:'Speichern', inv_cancel:'← Abbrechen', inv_saved:'Gespeichert', inv_need_name:'Bitte einen Namen eintragen (Deutsch oder Chinesisch).', inv_need_cat:'Bitte eine Kategorie wählen.',
   inv_need_place:'Bitte den Platz wählen (Raum → Regal → Ebene).', inv_f_room:'Dieser Raum hat kein Regal: Die Sachen liegen einfach im ganzen Raum, mehr musst du nicht wählen.', inv_f_room_chosen:'Platz: {a} (ganzer Raum)', inv_area_empty_tip:'Ein kleiner Raum braucht kein Regal: Beim Einräumen einfach diesen Raum wählen.', inv_photo_wait:'Das Foto wird noch hochgeladen – bitte kurz warten.',
@@ -1969,7 +1971,7 @@ de: {
   geo_btn:'Filiale per Standort wählen', geo_hit:'📍 Du bist in {s} – diese Filiale ist jetzt ausgewählt.', geo_far:'📍 Der Standort ist bei keiner Filiale (ca. {d} bis {s}). Angezeigt wird deshalb {c} (laut Dienstplan oder letzter Auswahl). Zum Wechseln oben auf die Filiale tippen.',
   geo_denied:'Der Standort ist nicht erlaubt, deshalb kann die Filiale nicht automatisch gewählt werden. Bitte in den Einstellungen des Handys für den Browser / diese App „Standort“ erlauben und noch einmal auf 📍 tippen – oder oben direkt die Filiale antippen.', geo_fail:'Der Standort konnte nicht ermittelt werden (schwaches Signal oder Zeitüberschreitung). Bitte am Fenster noch einmal auf 📍 tippen oder oben direkt die Filiale antippen.', geo_none:'Dieses Gerät kann keinen Standort ermitteln. Bitte oben direkt die Filiale antippen.',
   dt_h:'🍹 Getränke', dt_count:'Inventur', dt_rc:'Lieferung', dt_order:'Bestellen', dt_more:'Mehr', dt_levels:'Bestand', dt_tr:'Umlagerung', dt_loss:'Schwund', dt_menu:'Karte & Kosten', dt_sales:'Verkauf & Liste', dt_how:'ℹ Erklärung', dt_boss_h:'Nur Chef', dt_other_h:'Weitere',
-  stk_btn:'🍹 Getränke', stk_title:'🍹 Getränke', stk_back:'← Getränke', stk_hint:'Lieferung da: Lieferschein fotografieren, die KI liest Kisten und Flaschen; die Service-Leitung oder der Chef bestätigt, dann ist es im Bestand. Getränke zwischen den Filialen: Umlagerung eintragen.',
+  stk_btn:'🍹 Getränke', stk_title:'🍹 Getränke', stk_back:'← Getränke', stk_hint:'Lieferung da: „Wareneingang“ tippen, Lieferschein fotografieren, die KI liest Kisten und Flaschen; zählen, abgleichen, einräumen – dann ist es im Bestand. Getränke zwischen den Filialen: Umlagerung eintragen.',
   stk_todo:'{n} Lieferschein(e) warten auf deine Bestätigung', stk_no_drinks:'Die Getränkeliste ist noch leer: Der Chef muss zuerst unter „Artikel → 🍹 Getränke → 📈 Verkauf & Liste“ die Getränke bestätigen.',
   stk_rc_new:'📷 Wareneingang (Lieferschein fotografieren)', stk_tr_new:'🔁 Umlagerung eintragen (zwischen Filialen)', stk_open_h:'Wartet auf Bestätigung ({n})', stk_open_h_sup:'Zu bestätigen ({n})', stk_hist_h:'Letzte 30 Tage', stk_hist_none:'{s}: in den letzten 30 Tagen keine Lieferungen, Umlagerungen oder Schwund.',
   stk_st_open:'Wartet', stk_st_done:'Eingebucht', stk_st_cancel:'Storniert', stk_rc_noname:'Lieferschein', stk_rc_meta:'{d} · {n} Fl. · erfasst von {by}', stk_cancelled_by:'{n} hat storniert: {r}',
@@ -2616,6 +2618,9 @@ Object.assign(I18N.zh, { gs_unlink:"取消配对", gs_unlink_q:"取消这张照�
 Object.assign(I18N.de, { gs_unlink:"Zuordnung aufheben", gs_unlink_q:"Zuordnung von Foto und Rechnung aufheben? Danach ordnet das System wieder automatisch zu.", gs_unlinked:"Zuordnung aufgehoben", gs_title:"🎟 Heute erhaltene Gutscheine", gs_title_d:"🎟 Erhaltene Gutscheine · {d}", gs_hint:"Hat ein Gast einen Gutschein eingelöst: Rabattgutschein – ein Foto pro Gutschein; Geschenkgutscheine eines Tisches dürfen zusammen aufs Foto (Anzahl eintragen). Die Bon-Abgabe wird dadurch nicht blockiert, aber jeder eingelöste Gutschein muss fotografiert werden. 100-€-Papiergutscheine nach dem Foto mit dem Tagesbericht in den Umschlag.", gs_load_fail:"Gutscheine konnten nicht geladen werden:", gs_add:"📷 ＋ Gutschein fotografieren", gs_add_more:"📷 ＋ Noch einen fotografieren", gs_none:"Für diesen Tag noch keine Gutscheine erfasst.", gs_ro_view:"Ansichtsmodus: nur ansehen, nichts erfassen.", gs_ro_locked:"Diese Woche ist abgeschlossen – Gutscheine können nicht mehr erfasst oder geändert werden. Bei Fragen bitte an den Chef.", gs_ro_notmine:"Nur wer an diesem Tag die Bon abgegeben hat, kann Gutscheine erfassen (ohne Bon: mit Schicht heute oder gestern in diesem Restaurant).", gs_uploading:"Foto wird hochgeladen …", gs_ai_busy:"Die KI liest den Gutschein …", gs_ai_done:"Von der KI ausgefüllt – bitte kurz prüfen", gs_ai_fail:"Die KI konnte es nicht lesen – bitte die Art selbst wählen (das Foto ist hochgeladen)", gs_f_type:"Art des Gutscheins", gs_pick:"Bitte wählen …", gs_grp_money:"Rabattgutscheine (ab 100 €)", gs_grp_gift:"Geschenkgutscheine", gs_f_qty:"Anzahl", gs_f_table:"Tisch (optional)", gs_f_table_ph:"z. B. B5", gs_f_medium:"Papier oder digital", gs_med_paper:"Papier", gs_med_digital:"Digital (Handy)", gs_w_unsigned:"Im Kreis fehlt noch die Unterschrift: bitte erst unterschreiben, dann fotografieren", gs_retake:"📷 Neu fotografieren", gs_save_anyway:"Trotzdem speichern", gs_w_date:"Auf dem Gutschein steht {d}, nicht dieser Tag: bitte prüfen, ob er an diesem Tag eingelöst wurde.", gs_w_env:"Diesen 100-€-Gutschein bitte mit dem heutigen Bericht in den Umschlag legen", gs_save:"Speichern", gs_cancel_q:"Dieses Foto ist noch nicht gespeichert – verwerfen?", gs_saved:"Gespeichert", gs_saved_env:"Gespeichert – den 100-€-Gutschein bitte mit dem Tagesbericht in den Umschlag", gs_saved_nobon:"Nach der Bon-Abgabe wird er automatisch der Bon zugeordnet.", gs_saved_dup:"Dieses Foto scheint schon einmal hochgeladen worden zu sein – der Chef schaut es sich an.", gs_wait_up:"Das Foto wird noch hochgeladen, bitte kurz warten", gs_need_type:"Bitte die Art des Gutscheins wählen", gs_need_medium:"Bitte Papier oder digital wählen", gs_edit:"Ändern", gs_void:"Ungültig machen", gs_void_q:"Dieses Foto ungültig machen (z. B. falsch oder doppelt)? Ungültige zählen nicht, der Eintrag bleibt erhalten.", gs_voided:"ungültig", gs_void_ok:"Ungültig gemacht", gs_changed:"Geändert", gs_nochange:"Keine Änderung", gs_purged_tag:"Foto gelöscht (älter als 2 Jahre)", gs_tag_unsigned:"⚠ nicht unterschrieben", gs_tag_date:"⚠ anderes Datum", gs_tag_env:"📩 in den Umschlag", gs_tag_digital:"digital", gs_tag_paper:"Papier", gs_table:"Tisch {t}", gs_qty:"×{n}", gs_open:"🎟 Gutscheine", gs_back:"← Zurück", gs_ask_title:"🎟 Gutschein – bitte prüfen ({n})", gs_ask_missing:"{d}: Rechnung {at} {tb} mit {x} – in der App gibt es noch kein Foto des Gutscheins.", gs_ask_gift:"{d}: In der Kasse ist {x} gebucht – {n} mehr als Fotos in der App.", gs_ask_until:"Bitte bis {t} antworten", gs_ans_up:"📷 Foto nachreichen", gs_ans_all:"Alle abgegeben", gs_ans_not:"Kein Gutschein (falscher Rabatt gedrückt)", gs_ans_note_q:"Möchtest du etwas dazuschreiben? (optional, max. 300 Zeichen – leer lassen und OK)", gs_ans_ok:"Notiert, danke", gs_home_lbl:"🎟 Gutscheine", gs_home_line:"{a} erhalten · {b} passt · {c} Problem(e)", gs_home_wait:"{a} erhalten · wartet auf Lightspeed-Bericht", gs_home_wk_ok:"Wochenprüfung ✓", gs_home_wk_bad:"Wochenprüfung: {n} offen", gs_dig_tag:"{n} nachprüfen", gs_week_btn:"🎟 Gutscheine / Rabatte der Woche", gs_day_h:"🎟 Gutscheine", gs_day_recheck:"Neu prüfen", gs_day_rechecked:"Neu geprüft", gs_day_wait_rc:"Noch keine Lightspeed-Quittungen für diesen Tag (kommen am nächsten Morgen automatisch): erst die Fotos, die Prüfung folgt automatisch.", gs_day_sum:"{a} Fotos · {b} Rechnungen mit Gutschein · {c} passen · {d} Problem(e)", gs_day_gifts_wait:"Geschenkgutscheine warten auf den Produktbericht", gs_day_wk:"Wochenprüfung (DSFinV-K): {t}", gs_day_wk_none:"Wochenprüfung wartet auf DSFinV-K (wöchentlicher Import)", gs_day_none:"An diesem Tag keine Rechnungen mit Gutschein und keine Fotos.", gs_g_prob:"Probleme ({n})", gs_g_wait:"Offen ({n})", gs_g_ok:"Passt ({n})", gs_g_info:"Andere Rabatte (vermutet) ({n})", gs_g_disc:"Rabatte an diesem Tag (DSFinV-K)", gs_photos_other:"Weitere Fotos an diesem Tag ({n})", gs_n_times:"{n}×", gs_i_amt:"Gutschein {x}", gs_i_base:"vor Gutschein {x}", gs_i_disc:"Rabatt {x}", gs_i_cashier:"Kasse: {n}", gs_i_gift:"verkauft {a} · Fotos {b}", gs_i_guess:"vermutet: {x}", gs_pick_hint:"Kassierer nicht erkannt – jedes dieser Fotos kommt in Frage: bitte das richtige wählen", gs_pick_btn:"Dieses wählen", gs_hint_rids:"Mögliche Rechnungen derselben Person: {x}", gs_linked:"Zugeordnet", gs_wk_ok:"Woche ✓", gs_wk_wait:"Woche offen", gs_wk_bad:"Woche: prüfen", gs_ok_btn:"In Ordnung", gs_ok_q:"Warum in Ordnung? Kurze Notiz (optional):", gs_ok_saved:"Als in Ordnung markiert", gs_ok_done:"✓ vom Chef als in Ordnung markiert{n}", gs_reopen:"Zurücknehmen", gs_reopened:"Zurückgenommen", gs_dig:"Alle Gefragten sagen „alles abgegeben“ – bitte nachprüfen", gs_asked:"{n} gefragt: {x}", gs_asked_wait:"noch keine Antwort", gs_a_resubmit:"reicht nach", gs_a_all_given:"alles abgegeben", gs_a_not_voucher:"kein Gutschein", gs_by:"von {n}", gs_env_q:"Im Umschlag sollten {n} × 100-€-Gutschein sein", gs_env_yes:"Ja, drin", gs_env_no:"Fehlt", gs_env_ok:"✓ drin", gs_env_missing:"✗ fehlt", gs_env_saved:"Notiert", gs_wk_title:"🎟 Gutscheine / Rabatte · KW {w}", gs_wk_back:"← Abgleich", gs_wk_vouchers:"Rabattgutscheine", gs_wk_v_line:"{n} × · {x}", gs_wk_v_daily:"davon {n} nur aus der täglichen Prüfung (noch ohne DSFinV-K)", gs_wk_gifts:"Geschenkgutscheine (verkauft · Fotos)", gs_wk_probs:"Offene Probleme ({n})", gs_wk_rights:"⚠ Rabatt ohne Berechtigung ({n})", gs_wk_rights_line:"{d} · {g} {x} · von {n}", gs_wk_disc:"Rabatte (DSFinV-K, {n} Tage)", gs_wk_disc_none:"Für diese Woche noch keine DSFinV-K-Daten (wöchentlicher Import).", gs_wk_disc_line:"{n}× · {x}", gs_wk_by_person:"Nach Person", gs_wk_none:"Diese Woche keine Gutscheine.", gs_k_ok:"passt", gs_k_missing_photo:"Gutschein ohne Foto", gs_k_missing_bill:"Foto ohne passende Rechnung", gs_k_amount_mismatch:"Betrag passt nicht (Foto und Rechnung andere Art)", gs_k_pick:"Mehrere Fotos möglich – bitte wählen", gs_k_threshold_low:"unter 100 €", gs_k_duplicate_photo:"Foto doppelt", gs_k_date_mismatch:"Datum auf dem Gutschein passt nicht", gs_k_unsigned:"nicht unterschrieben", gs_k_gift_missing_photo:"Geschenkgutschein ohne Foto", gs_k_gift_extra_photo:"mehr Fotos als verkauft", gs_k_promo_after_end:"Aktion nach dem Ende verkauft", gs_k_envelope:"100-€-Gutscheine im Umschlag: noch nicht geprüft", gs_k_envelope_missing:"100-€-Gutschein fehlt im Umschlag", gs_k_waiting:"wartet auf Bericht", gs_k_info:"anderer Rabatt", gs_k_review_multi:"zwei Gutscheine auf einer Rechnung (prüfen)", gs_k_review_amount:"Gutscheinbetrag unklar (prüfen)", gs_k_weekly_voucher:"Gutschein erst in DSFinV-K gefunden", gs_k_type_differs:"Wochenprüfung: andere Gutscheinart", gs_k_not_voucher:"kein Gutschein (DSFinV-K)", gs_k_rights:"Rabatt ohne Berechtigung", gs_fl_threshold_low:"unter 100", gs_fl_guess:"vermutet (Gutschein + Rabatt)", gs_fl_near:"ein paar Cent daneben", gs_fl_cashier_unknown:"Kassierer unbekannt", gs_fl_linked:"vom Chef zugeordnet", gs_fl_duplicate_photo:"Foto doppelt", gs_fl_date_mismatch:"Datum", gs_fl_unsigned:"nicht unterschrieben", gs_k_threshold_split:"Geteilte Rechnung: dieser Teil unter 100 € (ganzer Tisch darüber)", gs_fl_threshold_split:"Teil unter 100", gs_fl_split:"geteilte Rechnung", gs_fl_ambiguous:"Gutscheinart unklar", gs_fl_alt:"Betrag passt auch zu anderem Gutschein + Rabatt", gs_fl_dsf:"DSFinV-K bestätigt", gs_fl_dsf_review:"DSFinV-K: prüfen", gs_fl_no_ai:"kein KI-Ergebnis (Unterschrift/Datum nicht geprüft)", gs_cands:"möglich: {x}", gs_type_unknown:"Gutschein (Art unklar)", gs_wk_waiting:"{n} Fotos erhalten – wartet auf Lightspeed-Bericht", gs_i_share:"dieser Teil {x}" });   // v230：Gutschein
 Object.assign(I18N.zh, {"bon2_title": "这是你今天在 {s} 的第 {n} 张 Bon", "bon2_hint": "同一个班已经交过一张（例如做完 Abschluss 又来了客人）。这张 Bon 和这次收的现金单独放一个信封，不要放进前面那个信封。Runner / 吧台请自己选这次还在帮忙的人，没有就点「无」。", "bon2_sched": "这是同一个班的第二张 Bon：排班上的人没有自动选上，请只选这次还在帮忙的人，没有就点「无」。", "bon2_again": "又接了客人？再交一张 Bon", "bon_date_mid": "✓ Bon 是 {t} 开始的（过了午夜），算营业日 {d}（Bon 上印的是 {a}），和全天报告一样。", "env_seq": "第 {k} 张（共 {n} 张）", "gs_env_q2": "这个人的 {k} 个信封里合计应有 {n} 张 100 € 券"});   // v232：同一个班的第二张 Bon
 Object.assign(I18N.de, {"bon2_title": "Das ist heute dein {n}. Bon in {s}", "bon2_hint": "Für diese Schicht hast du schon einen Bon abgegeben (z. B. nach dem Abschluss kamen noch Gäste). Diesen Bon und das Bargeld von jetzt in einen eigenen Umschlag – nicht in den vorherigen. Runner / Bar bitte selbst wählen: nur wer diesmal noch geholfen hat, sonst „Kein Runner“ / „Keine Bar“.", "bon2_sched": "Zweiter Bon derselben Schicht: Die Leute aus dem Dienstplan sind nicht automatisch gewählt. Bitte nur wählen, wer diesmal noch geholfen hat – sonst „Kein …“.", "bon2_again": "Noch Gäste gehabt? Weiteren Bon abgeben", "bon_date_mid": "✓ Der Bon begann um {t} (nach Mitternacht) und zählt zum Geschäftstag {d} (auf dem Bon steht {a}) – wie im Tagesbericht.", "env_seq": "{k}. von {n}", "gs_env_q2": "In den {k} Umschlägen dieser Person zusammen {n} × 100-€-Gutschein"});
+// v235：物品页状态块 / 不卖了 · 停用 / 销量表搜索 / 巡店没对上任务
+Object.assign(I18N.zh, {"inv_st_h": "状态", "inv_st_on_stock": "🟢 在用 · 是饮料：要盘点、订货", "inv_st_on": "🟢 在用", "inv_st_off": "⚪ 已停用：不盘点、不订货、搜不到", "inv_stop_btn": "🚫 不卖了 · 停用", "inv_stop_q": "「{n}」两家店都不卖了吗？\n\n停用后：不再盘点、订货、放位置，也搜不到；它的收银商品回到「还没配」。\n历史记录都留着，以后可以重新启用。", "inv_stop_done": "已停用「{n}」", "inv_drink_link": "🚚 进价、供应商、收银商品 ›", "inv_drink_none": "这件东西还没有饮料资料：先点「编辑物品」勾上「这是饮料」，保存后再来。", "inv_enable_done": "已重新启用。要重新盘点、订货：点「编辑物品」勾上「这是饮料」。", "inv_stop_short": "不卖了", "drk_q_ph": "搜饮料名字", "pt_match_none": "没找到对得上的任务。自己选一个，或者只记下来。", "pt_pick_self": "自己选任务", "pt_none_rec": "都不是（只记下来）"});
+Object.assign(I18N.de, {"inv_st_h": "Status", "inv_st_on_stock": "🟢 Aktiv · Getränk: wird gezählt und bestellt", "inv_st_on": "🟢 Aktiv", "inv_st_off": "⚪ Deaktiviert: keine Inventur, keine Bestellung, nicht auffindbar", "inv_stop_btn": "🚫 Nicht mehr verkauft · deaktivieren", "inv_stop_q": "„{n}“ in beiden Filialen nicht mehr verkauft?\n\nDanach: keine Inventur, keine Bestellung, kein Einräumen, nicht mehr auffindbar; seine Kassenartikel gehen zurück zu „noch nicht zugeordnet“.\nDer Verlauf bleibt gespeichert; später wieder aktivierbar.", "inv_stop_done": "„{n}“ deaktiviert", "inv_drink_link": "🚚 Einkaufspreis, Lieferant, Kassenartikel ›", "inv_drink_none": "Für diesen Artikel gibt es noch keine Getränke-Daten: zuerst „Artikel bearbeiten“ tippen, „Getränk“ ankreuzen, speichern – dann hier wieder.", "inv_enable_done": "Wieder aktiv. Für Inventur und Bestellung: „Artikel bearbeiten“ tippen und „Getränk“ ankreuzen.", "inv_stop_short": "Nicht mehr", "drk_q_ph": "Getränk suchen", "pt_match_none": "Keine passende Aufgabe gefunden. Selbst eine wählen oder nur notieren.", "pt_pick_self": "Aufgabe selbst wählen", "pt_none_rec": "Keine davon (nur notieren)"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2638,7 +2643,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=66'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=67'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -8090,7 +8095,7 @@ async function viewInv(){
   if (S.view === 'pack') return viewInvPack();   // v233：一箱几件
   if (S.view === 'kitchen') return viewKc();   // v209：后厨的串
   if (S.view === 'soldout') return viewSo();   // v231：今天售罄
-  if (S.view === 'unplaced') return renderInvUnplaced();
+  if (S.view === 'unplaced'){ S.view = 'qplace'; return viewInvQplace(); }   // v235：旧的「还没放位置」页并进「放位置」
   if (S.view === 'qplace') return viewInvQplace();   // v175：快速放位置
   if (S.view === 'settings' || S.view === 'aform' || S.view === 'cform') return viewInvSettings();
   return viewInvHome();
@@ -8618,9 +8623,27 @@ function renderInvItem(){
     ${X.note ? `<div class="sheet" style="margin:8px 0;white-space:pre-wrap">${esc(X.note)}</div>` : ''}
     ${(X.aliases || []).length || unitLine || X.note ? '<div style="height:8px"></div>' : ''}
     ${X.can_edit && X.active ? (invW() ? `<button class="btn ghost" data-act="inv-add-loc" style="margin-bottom:8px">${esc(t('inv_add_loc'))}</button><button class="btn ghost" data-act="inv-edit-item" style="margin-bottom:8px">${esc(t('inv_edit_item'))}</button>` : '') + `<button class="btn ghost" data-act="inv-lab-item">${esc(t('inv_lab_item_btn'))}</button>` : ''}
-    ${X.can_admin && !X.merged_into && invW() ? `<div class="row" style="gap:16px;margin-top:14px">${X.active ? `<button class="link" data-act="inv-merge">${esc(t('inv_merge'))}</button>` : ''}<button class="link${X.active ? ' danger' : ''}" data-act="inv-active" data-on="${X.active ? '' : '1'}">${esc(t(X.active ? 'inv_disable' : 'inv_enable'))}</button></div>` : ''}
+    ${X.can_admin && X.active && X.track_stock && invW() ? `<button class="btn ghost" data-act="inv-drink-card" style="margin-top:8px">${esc(t('inv_drink_link'))}</button>` : ''}
+    ${X.can_admin && !X.merged_into && invW() ? invStatusHTML(X) : ''}
     <div class="small muted" style="margin-top:14px">${esc(t('inv_by', { n: X.created_by || '?', t: fmtDateTime(X.created_at) }))}${X.updated_at ? '<br>' + esc(t('inv_upd', { n: X.updated_by || '?', t: fmtDateTime(X.updated_at) })) : ''}</div>`;
   invLoadPhotos();
+}
+
+// v235（老板 2026-11-30「找不到地方」）：物品页最下面一块「状态」——在用 / 是饮料 / 已停用，停用是正常大小的按钮
+function invStatusHTML(X){
+  return `<h3 style="margin-top:16px">${esc(t('inv_st_h'))}</h3><div class="sheet">
+    <div style="font-weight:600;margin-bottom:10px">${esc(t(!X.active ? 'inv_st_off' : X.track_stock ? 'inv_st_on_stock' : 'inv_st_on'))}</div>
+    ${X.active ? `<button class="btn ghost danger" data-act="inv-stop">${esc(t('inv_stop_btn'))}</button><button class="link" data-act="inv-merge" style="margin-top:10px">${esc(t('inv_merge'))}</button>`
+      : `<button class="btn ghost" data-act="inv-active" data-on="1">♻ ${esc(t('inv_enable'))}</button>`}</div>`;
+}
+// v235：老板「不卖了 · 停用」= 不管库存（收银商品回到「还没配」，和饮料卡底下的一样）+ 停用这件东西；历史都留着
+async function invStop(x, after){
+  if (!x || !confirm(t('inv_stop_q', { n: invName(x) }))) return;
+  try { await rpc('inv_drink_off', { ...tok(), p_item: x.id }); await rpc('inv_item_active', { ...tok(), p_item: x.id, p_active: false }); }
+  catch(e){ toast(errText(e), true); return; }
+  const S = invS(); S.home = null; S.res = null; S.drinks = null;
+  toast(t('inv_stop_done', { n: invName(x) })); refreshInvBadge();
+  if (after) await after();
 }
 
 // ---------- 录入 / 修改物品（拍照 → AI 填名字 → 选储位） ----------
@@ -8784,12 +8807,12 @@ function renderInvForm(){
     ${fld('aliases', t('inv_f_alias'), `placeholder="${esc(t('inv_f_alias_ph'))}" autocomplete="off"`)}
     <div class="field"><label for="invf-cat">${esc(t('inv_f_cat'))}</label><select class="input" id="invf-cat">
       <option value="">${esc(t('inv_f_cat_pick'))}</option>${cats.map(k => `<option value="${k.id}"${k.id === F.category_id ? ' selected' : ''}>${esc(invName(k))}</option>`).join('')}</select></div>
-    ${chk('damp', t('inv_f_damp'))}
+    ${chk('damp', t('inv_f_damp'))}${chk('track_stock', t('inv_f_stock'))}
     <details class="fold"><summary>${esc(t('inv_f_more'))}</summary><div class="inner">
       ${fld('unit', t('inv_f_unit'))}${(() => { const lk = !(state.me && state.me.is_admin) && !!F.pack_qty0;   // v233：包装是选择；已经填了的只有老板能改（数据库 v162）
         return `<div class="field"><label for="invf-pack_unit">${esc(t('inv_f_pack'))}</label>${crtSelHTML(`id="invf-pack_unit" data-invf="pack_unit"${lk ? ' disabled' : ''}`, F.pack_unit)}</div>${fld('pack_qty', t('inv_f_qty'), 'inputmode="numeric"' + (lk ? ' disabled' : ''))}${lk ? `<div class="small muted" style="margin:-6px 0 10px">${esc(t('crt_only_boss'))}</div>` : ''}`; })()}
       <div class="field"><label for="invf-note">${esc(t('inv_f_note'))}</label><textarea class="input" id="invf-note" data-invf="note" rows="2" style="height:auto;padding:10px 14px">${esc(F.note)}</textarea></div>
-      ${chk('track_stock', t('inv_f_stock'))}${chk('track_expiry', t('inv_f_expiry'))}</div></details>`}
+      ${chk('track_expiry', t('inv_f_expiry'))}</div></details>`}
     ${F.mode === 'edit' ? '' : `<h3>${esc(t(F.mode === 'loc' || F.mode === 'inbox' ? 'inv_s3_loc' : 'inv_s3'))}</h3><div id="inv-picker">${invPickerHTML(F)}</div>${invAipHTML(F)}`}
     <div class="rc-bar" style="bottom:${navH}px"><div class="row"><button class="btn" data-act="inv-save"><span id="inv-save-to">${esc(invSaveLabel(F))}</span></button></div></div>`;   // v183：保存固定在屏幕下面，写着放到哪；AI 推荐放在选位置的按钮下面
   invLoadPhotos();
@@ -9681,12 +9704,13 @@ function drkSuggHTML(D){
     <div class="list">${L.map(card).join('')}</div>`;
 }
 function drkListHTML(D){
-  const X = drkStats(D), L = (D.drinks || []).slice();
+  const X = drkStats(D), q = (invS().drkQ || '').trim().toLowerCase(), L = (D.drinks || []).filter(x => !q || [x.name_de, x.name_zh].some(v => v && String(v).toLowerCase().includes(q)));   // v235：能搜
+  if (q && !L.length) return `<div class="list"><div class="empty">${esc(t('qp_no_match', { q: invS().drkQ.trim() }))}</div></div>`;
   const tot = x => STORES.reduce((a, st) => a + X.sum(x, st, 7), 0);
   L.sort((a, b) => tot(b) - tot(a) || invName(a).localeCompare(invName(b)));
   const lastLine = STORES.map(st => `${storeTag(st)} ${X.last[st] ? esc(dayLabel(X.last[st])) : '—'}`).join(' ');
-  if (!L.length) return `<h3>${esc(t('drk_list_h', { n: 0 }))}</h3><div class="list"><div class="empty">${esc(t('drk_list_none'))}</div></div>`;
-  return `<h3>${esc(t('drk_list_h', { n: L.length }))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('drk_col_last'))}: ${lastLine}</div>
+  if (!L.length) return `<div class="list"><div class="empty">${esc(t('drk_list_none'))}</div></div>`;
+  return `<div class="small muted" style="margin-bottom:6px">${esc(t('drk_col_last'))}: ${lastLine}</div>
     <div class="sheet scroll" style="margin-bottom:12px"><table class="num"><tr><th></th>${STORES.map(st => `<th colspan="2">${storeTag(st)}</th>`).join('')}</tr>
     <tr><th></th>${STORES.map(() => `<th class="r small">${esc(t('drk_col_day'))}</th><th class="r small" style="white-space:nowrap">${esc(t('drk_col_7'))}</th>`).join('')}</tr>
     ${L.map(x => `<tr data-act="drk-open" data-id="${x.id}" style="cursor:pointer"><td style="text-align:left"><strong>${esc(invName(x))}</strong>${drkPack(x) ? `<br><small class="muted">${esc(drkPack(x))}</small>` : ''}</td>
@@ -9763,7 +9787,7 @@ function renderInvDrinks(){
     <details class="fold" style="margin-bottom:8px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('drk_step'))}</div></details>
     <button class="btn ghost" data-act="drk-menu" style="margin-bottom:10px">${esc(t('drk_menu_btn'))}</button>
     <div class="seg sm" style="margin-bottom:12px">${tb('todo', t('drk_tab_todo'), nTodo)}${tb('sales', t('drk_tab_sales'))}${tb('ign', t('drk_tab_ign'), nIgn)}</div>
-    ${tab === 'todo' ? `${aihRecipeHTML()}${drkSuggHTML(D)}${drkUnlinkedHTML(D)}${drkSelBarHTML()}` : tab === 'sales' ? `${drkImportsHTML(D)}${drkListHTML(D)}` : drkIgnoredHTML(D)}`;
+    ${tab === 'todo' ? `${aihRecipeHTML()}${drkSuggHTML(D)}${drkUnlinkedHTML(D)}${drkSelBarHTML()}` : tab === 'sales' ? `${drkImportsHTML(D)}<h3>${esc(t('drk_list_h', { n: (D.drinks || []).length }))}</h3>${(D.drinks || []).length ? `<input class="input" id="drk-q" type="search" value="${esc(S.drkQ || '')}" placeholder="${esc(t('drk_q_ph'))}" autocomplete="off" style="margin-bottom:8px">` : ''}<div id="drk-list">${drkListHTML(D)}</div>` : drkIgnoredHTML(D)}`;
 }
 function drkEditKeep(){ const E = invS().dEdit; if (!E) return; document.querySelectorAll('[data-drke]').forEach(e => { E[e.dataset.drke] = e.value; }); }
 async function drkReload(msg){ const S = invS(); if (msg) toast(msg); try { S.drinks = await rpc('inv_drinks', tok()); } catch(e){ toast(errText(e), true); }
@@ -9790,10 +9814,11 @@ function renderInvDrink(){
   if (!x){ S.view = 'drinks'; return renderInvDrinks(); }
   const days = [...new Set((x.days || []).map(d => d.day))].sort().reverse(), X = drkStats(D);
   const cell = (day, st) => { const r = (x.days || []).find(d => d.day === day && d.store === st); return r ? drkNum(r.qty) : '—'; };
-  $('#main').innerHTML = `<button class="link" data-act="inv-drinks" style="margin:2px 0 6px">${esc(t('drk_back'))}</button><h2 style="margin-top:4px">${esc(invName(x))}</h2>
+  const fromItem = S.drkFrom === x.id;   // v235：从物品页来的，返回回物品页
+  $('#main').innerHTML = `${fromItem ? `<button class="link" data-act="inv-item" data-id="${x.id}" style="margin:2px 0 6px;white-space:normal;text-align:left">← ${esc(invName(x))}</button>` : `<button class="link" data-act="inv-drinks" style="margin:2px 0 6px">${esc(t('drk_back'))}</button>`}<h2 style="margin-top:4px">${esc(invName(x))}</h2>
     ${invOther(x) ? `<div class="small muted">${esc(invOther(x))}</div>` : ''}${drkPack(x) ? `<div class="small" style="margin:4px 0">${esc(drkPack(x))}</div>` : ''}
     ${drkInfoHTML(x)}
-    <button class="link" data-act="inv-item" data-id="${x.id}" style="margin:4px 0 8px">${esc(t('drk_d_item'))}</button>
+    ${fromItem ? '' : `<button class="link" data-act="inv-item" data-id="${x.id}" style="margin:4px 0 8px">${esc(t('drk_d_item'))}</button>`}
     <h3>${esc(t('drk_d_pos_h'))}</h3><div class="list">${drkUses(x).map(u => { const li = u.link ? (x.links || []).findIndex(l => l.id === u.link) : -1;
       return `<div class="item"><div class="top"><div><strong>${esc(u.article)}</strong> ${u.recipe ? u.stores.map(storeTag).join(' ') : ''}<div class="meta">${esc(t('drk_d_use', { q: drkQtyU(u.qty, u.unit, x) }))}${u.factor == null ? ` · <span style="color:var(--copper)">${esc(t('drk_m_nofactor'))}</span>` : ''}</div></div>
       ${u.recipe ? `<button class="link" data-act="drk-rc-open" data-store="${esc(u.stores[0])}" data-article="${esc(u.article)}">${esc(t('drk_rc_edit'))}</button>` : li >= 0 ? `<button class="link danger" data-act="drk-unlink" data-i="${li}">${esc(t('drk_d_unlink'))}</button>` : ''}</div></div>`; }).join('') || `<div class="empty">—</div>`}</div>
@@ -11002,14 +11027,6 @@ function stkTrCancel(i){
 }
 
 // ---------- v143（数据库 v104 / 文件服务 tasks v25，老板 2026-11-06）：库管待办、AI 拍一层认饮料、报损、库存和盘点 ----------
-function renderInvUnplaced(){
-  const S = invS(), u = ((state.invTodo || {}).unplaced || []).find(x => x.store === S.ustore);
-  $('#main').innerHTML = `<button class="link" data-act="inv-home" style="margin:2px 0 6px">${esc(t('inv_back'))}</button><h2 style="margin-top:4px">${esc(t('kp_unplaced_h', { s: S.ustore || '' }))}</h2>
-    <div class="small muted" style="margin-bottom:10px">${esc(t('kp_unplaced_hint'))}</div>
-    <div class="list">${u && u.items.length ? u.items.map(x => `<div class="item" data-act="inv-item" data-id="${x.id}" style="cursor:pointer"><div class="inv-row">${invImg(x.photo_t, 'sm')}<div class="inv-txt"><strong>${esc(invName(x))}</strong><div class="meta">${esc(invOther(x))}</div></div></div></div>`).join('')
-      : `<div class="empty">✓</div>`}</div>`;
-  invLoadPhotos();
-}
 // ---------- v175（数据库 v128，老板 2026-11-12：「给饮料添加位置太麻烦」）：快速放位置 ----------
 // 先选一次位置（房间 → 货架 → 层），下面是这家店的饮料，点一下就放进当前位置（inv_place_item），不跳页；走到下一层点「下一层」。
 function qpS(){ const S = invS(); return S.qp || (S.qp = { store: curStore(), area: null, unit_id: null, place: null, q: '', data: null, busy: null, more: false }); }
@@ -11042,7 +11059,9 @@ function qpListsHTML(){
   const match = x => !q || [x.name_de, x.name_zh].some(v => v && String(v).toLowerCase().includes(q));
   const at = x => (x.places || []).some(p => p.place === Q.place);
   const un = drinks.filter(x => !(x.places || []).length && match(x)), placed = drinks.filter(x => (x.places || []).length && !(Q.place && at(x)) && match(x));
-  const row = x => `<button class="qp-row" data-act="qp-put" data-id="${x.id}"${W && !Q.busy ? '' : ' disabled'}><span class="qp-n"><strong>${esc(invName(x))}</strong>${(x.places || []).length ? `<small class="num">${esc(x.places.map(p => p.code).join(' · '))}</small>` : drkPack(x) ? `<small>${esc(drkPack(x))}</small>` : ''}</span>${W ? '<span class="qp-x">＋</span>' : ''}</button>`;
+  const boss = !!(state.me && state.me.is_admin) && W;   // v235：老板在这里就能把不卖的停用
+  const row0 = x => `<button class="qp-row" data-act="qp-put" data-id="${x.id}"${W && !Q.busy ? '' : ' disabled'}><span class="qp-n"><strong>${esc(invName(x))}</strong>${(x.places || []).length ? `<small class="num">${esc(x.places.map(p => p.code).join(' · '))}</small>` : drkPack(x) ? `<small>${esc(drkPack(x))}</small>` : ''}</span>${W ? '<span class="qp-x">＋</span>' : ''}</button>`;
+  const row = x => boss ? `<div class="qp-wrap">${row0(x)}<button class="qp-off" data-act="qp-stop" data-id="${x.id}" aria-label="${esc(t('inv_stop_btn'))}">🚫<small>${esc(t('inv_stop_short'))}</small></button></div>` : row0(x);
   const nUn = drinks.filter(x => !(x.places || []).length).length, nPl = drinks.filter(x => (x.places || []).length && !(Q.place && at(x))).length;
   return `<div class="qp-sec">${esc(t('qp_un_h', { n: nUn }))}</div>
     <div class="list">${un.length ? un.map(row).join('') : `<div class="empty">${esc(nUn ? t('qp_no_match', { q: Q.q.trim() }) : t('qp_un_none'))}</div>`}</div>
@@ -16706,8 +16725,9 @@ function ptResHTML(){
   const P = state.patrol, A = P.ai, ms = (A.matches || []).filter(m => ptTask(m.def_id));
   let h = `<div class="sheet" style="margin-bottom:12px">${ptL(A.problem) ? `<div style="margin-bottom:6px">${esc(t('pt_seen', { x: ptL(A.problem) + (ptL(A.place) ? ' · ' + ptL(A.place) : '') }))}</div>` : ''}`
     + (A.people ? `<div class="warnbox" style="margin:6px 0">${esc(t('pt_people_warn'))}</div>` : '')
-    + `<h3 style="margin:8px 0 6px">${esc(t('pt_match_h'))}</h3>` + ms.map(m => ptRow(ptTask(m.def_id), P.def === m.def_id)).join('')
-    + `<div class="chips" style="margin-top:4px"><button type="button" class="chip none" data-act="pt-all">${esc(t('pt_other'))}</button><button type="button" class="chip none${P.def === '' ? ' on' : ''}" data-act="pt-pick" data-def="">${esc(t('pt_none'))}</button></div>`;
+    + (ms.length ? `<h3 style="margin:8px 0 6px">${esc(t('pt_match_h'))}</h3>` + ms.map(m => ptRow(ptTask(m.def_id), P.def === m.def_id)).join('')
+      : `<div style="margin:8px 0 6px;font-weight:600">${esc(t('pt_match_none'))}</div>`)   // v235：AI 一个任务都没对上：不再写「是这个任务吗？」下面空着
+    + `<div class="chips" style="margin-top:4px"><button type="button" class="chip none" data-act="pt-all">${esc(t(ms.length ? 'pt_other' : 'pt_pick_self'))}</button><button type="button" class="chip none${P.def === '' ? ' on' : ''}" data-act="pt-pick" data-def="">${esc(t(ms.length ? 'pt_none' : 'pt_none_rec'))}</button></div>`;
   const m0 = ms.find(m => m.def_id === P.def); if (m0 && ptL(m0.why)) h += `<div class="small muted" style="margin-top:6px">✨ ${esc(ptL(m0.why))}</div>`;
   return h + '</div>';
 }
@@ -19478,7 +19498,7 @@ document.addEventListener('click', async ev => {
       break;
     }
     case 'inv-misses': invGo('misses'); break;
-    case 'inv-drinks': { const S = invS(), y = S.dl ? S.backY || 0 : 0; S.dEdit = null; S.dl = null; S.dInfo = null; S.rcp = null; invGo('drinks'); if (y) window.scrollTo(0, y); break; }   // v137：饮料库存；v184：从「配到饮料」取消回来，停在原来的位置
+    case 'inv-drinks': { const S = invS(), y = S.dl ? S.backY || 0 : 0; S.dEdit = null; S.drkFrom = null; S.dl = null; S.dInfo = null; S.rcp = null; invGo('drinks'); if (y) window.scrollTo(0, y); break; }   // v137：饮料库存；v184：从「配到饮料」取消回来，停在原来的位置
     case 'drk-tab': { const S = invS(); S.drkTab = el.dataset.k; renderInvDrinks(); break; }
     case 'drk-week': { const S = invS(); S.wkFrom = S.view === 'home' ? 'home' : 'stock';   // v187：每周饮料小结
       if (storeOk(el.dataset.store) && el.dataset.store !== curStore()){ state.storeSel = { s: el.dataset.store, at: Date.now(), auto: autoStore() }; LS.set('curStore', el.dataset.store); }
@@ -20025,9 +20045,15 @@ document.addEventListener('click', async ev => {
     }
     case 'inv-active': {
       const X = invS().item, on = !!el.dataset.on; if (!X || (!on && !confirm(t('inv_disable_q', { n: invName(X) })))) break;
-      try { await rpc('inv_item_active', { ...tok(), p_item: X.id, p_active: on }); invS().home = null; invS().res = null; keepScroll(viewInvItem); } catch(e){ toast(errText(e), true); }
+      try { await rpc('inv_item_active', { ...tok(), p_item: X.id, p_active: on }); invS().home = null; invS().res = null; if (on && !X.track_stock) toast(t('inv_enable_done')); keepScroll(viewInvItem); } catch(e){ toast(errText(e), true); }
       break;
     }
+    case 'inv-stop': { const X = invS().item; if (X) invStop(X, () => keepScroll(viewInvItem)); break; }   // v235
+    case 'qp-stop': { const x = ((qpS().data || {}).drinks || []).find(d => d.id === el.dataset.id); if (x) invStop(x, () => keepScroll(viewInvQplace)); break; }   // v235：「还没放位置」里直接停用
+    case 'inv-drink-card': { const S = invS(), X = S.item; if (!X) break;   // v235：物品页 → 饮料卡（进价、供应商、收银商品）
+      try { S.drinks = await rpc('inv_drinks', tok()); S.drkAt = Date.now(); } catch(e){ toast(errText(e), true); break; }
+      if (!((S.drinks || {}).drinks || []).some(d => d.id === X.id)){ toast(t('inv_drink_none'), true); break; }
+      S.drkFrom = X.id; invGo('drink', X.id); break; }
     case 'inv-unit-new': invUnitOpen(null); break;
     case 'inv-unit-edit': invUnitOpen(el.dataset.id); break;
     case 'inv-unit-cancel': { const S = invS(), b = (S.uform || {}).back || { view: 'home' }; S.uform = null; invGo(b.view, b.id); break; }
@@ -20429,6 +20455,7 @@ document.addEventListener('input', ev => {
   if (id === 'dp-q'){ const P = state.dp, b = document.getElementById('dp-list'); if (P && b){ P.q = ev.target.value; b.innerHTML = dpRowsHTML('dp-pick', P.q, P.hint, P.cur, P.list, P.like); b.scrollTop = 0; } return; }   // v181：选饮料的窗口
   if (id === 'ls-q'){ const L = invS().ls, b = document.getElementById('ls-list'); if (L && b){ L.q = ev.target.value; b.innerHTML = dpRowsHTML('ls-pick', L.q, '', L.item_id); } return; }   // v181：报损页找饮料
   if (id === 'ls-qty'){ const L = invS().ls, b = document.getElementById('ls-go'); if (L){ L.qty_note = ev.target.value; if (b) b.textContent = lsGoText(L); } return; }
+  if (id === 'drk-q'){ invS().drkQ = ev.target.value; const b = document.getElementById('drk-list'); if (b) b.innerHTML = drkListHTML(invS().drinks || {}); return; }   // v235
   if (id === 'qp-q'){ qpS().q = ev.target.value; const b = document.getElementById('qp-lists'); if (b) b.innerHTML = qpListsHTML(); return; }   // v175
   if (id === 'inv-pq'){ const K = invS().pickItem; if (K){ K.q = ev.target.value; clearTimeout(invPickTimer); invPickTimer = setTimeout(invPickSearch, 250); } }
   if (id === 'drk-l-q'){ const L = invS().dl; if (L){ L.q = ev.target.value; clearTimeout(drkLinkTimer); drkLinkTimer = setTimeout(drkLinkSearch, 250); } }   // v137
