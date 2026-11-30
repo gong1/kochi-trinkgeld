@@ -762,7 +762,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v233';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v234';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -5737,13 +5737,13 @@ const toName = x => state.lang === 'de' ? enT(x.name_de) : x.name_zh;
 const toWhen = x => x.slot && ['lunch', 'dinner'].includes(x.slot) && x.timing !== 'anytime' ? t('tk_slot_' + x.slot + '_' + (x.timing === 'arrival' ? 'arrival' : 'closing'))   // v193：指定了午班 / 晚班
   : t('tk_once_' + (x.timing === 'arrival' ? 'arrival' : x.timing === 'anytime' ? 'anytime' : 'closing'));   // v118：点名任务 = 全天
 // v120：周期任务（数据库 v86）：「每周一」「每月 5 号」…；这一期：逾期 N 天（红）/ 今天最后一天（橙）/ 截止哪天
-const WDAYS = { zh: ['一', '二', '三', '四', '五', '六', '日'], de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] };
+const WDAYS = { zh: ['一', '二', '三', '四', '五', '六', '日'], de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] };   // v234：英文
 const isPer = x => ['week', 'month', 'quarter', 'year'].includes(x.repeat);
 function perLabel(x){
   const d = +x.repeat_day || 1, m = +x.repeat_month || 1;
   const n = +(x.times || (x.period || {}).times || 1);   // v132：每周 3 次（员工的任务卡片从 period 里拿）
   if (isPer(x) && n > 1) return t('tf_pern_' + x.repeat, { n });
-  if (x.repeat === 'week') return t('tf_per_week', { d: WDAYS[state.lang === 'de' ? 'de' : 'zh'][d - 1] });
+  if (x.repeat === 'week') return t('tf_per_week', { d: WDAYS[state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh'][d - 1] });
   return isPer(x) ? t('tf_per_' + x.repeat, { d, m }) : dowsLabel(x) || t('tf_daily');   // v231：只在周五、周六
 }
 // v205（数据库 v142）：某天前做完（截止日）：截止 周四 · 还剩 N 天（灰）/ 今天最后一天（橙）/ 逾期 N 天（红）；做完了 = null
@@ -5830,7 +5830,7 @@ function eachFacts(x){
 }
 function tkRow(o){
   const facts = (o.facts || String(o.sub || '').split(' · ')).map(x => String(x || '').trim()).filter(Boolean), flags = (o.flags || []).filter(Boolean);   // o.facts：按重要的排（逾期 / 截止在前），行里只显示前 2 件
-  const show = facts.slice(0, flags.length ? 1 : 2).map(x => `<span class="${o.cls || ''}">${esc(x)}</span>`).concat(flags.map(f => `<span class="${f.c || ''}">${esc(f.t)}</span>`)).slice(0, 2);
+  const show = (o.rowFacts || facts).slice(0, flags.length ? 1 : 2).map(x => `<span class="${o.cls || ''}">${esc(x)}</span>`).concat(flags.map(f => `<span class="${f.c || ''}">${esc(f.t)}</span>`)).slice(0, 2);
   TK_SHEET[o.k] = { name: o.name, desc: (o.desc || []).filter(Boolean).concat(facts, flags.map(f => f.t)), acts: o.acts || '', photo: o.photo || '' };
   const k = esc(o.k);
   return `<div class="tkr"><span class="tsr-d ${o.dot || ''}"></span><button type="button" class="tkr-m" data-act="tk-sheet" data-k="${k}"><span class="tkr-n">${esc(o.name)}${o.icon ? ' ' + o.icon : ''}</span>${show.length ? `<span class="tkr-s">${show.join(' · ')}</span>` : ''}</button>`
@@ -6391,7 +6391,7 @@ function tfFormHTML(){
     sub = (w === 'longer' ? `<div class="chips" style="margin-bottom:8px">${['quarter', 'year'].map(v => chip('tf-when', `data-v="${v}"`, e.repeat === v, t('tf_' + v))).join('')}</div>` : '')
       + lbl(t('tf_times')) + `<div class="tfstep"><button type="button" data-act="tf-times" data-d="-1" aria-label="−"${times <= 1 ? ' disabled' : ''}>−</button><b>${esc(t('tf_times_n', { n: times }))}</b><button type="button" data-act="tf-times" data-d="1" aria-label="+"${times >= mx ? ' disabled' : ''}>+</button></div>`
       + (times > 1 ? hint(t('tf_times_hint', { n: times })) : lbl(t('tf_start')) + (e.repeat === 'week'
-        ? `<div class="chips" style="margin-bottom:10px">${[1, 2, 3, 4, 5, 6, 7].map(d => chip('tf-set', `data-k="rd" data-v="${d}"`, +e.rd === d, WDAYS[state.lang === 'de' ? 'de' : 'zh'][d - 1])).join('')}</div>`
+        ? `<div class="chips" style="margin-bottom:10px">${[1, 2, 3, 4, 5, 6, 7].map(d => chip('tf-set', `data-k="rd" data-v="${d}"`, +e.rd === d, WDAYS[state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh'][d - 1])).join('')}</div>`
         : (e.repeat === 'quarter' ? seg('rm', [1, 2, 3].map(m => [m, t('tf_qm', { m })])) : '')
           + `<div class="row" style="gap:8px;margin-bottom:10px">${e.repeat === 'year' ? `<select class="input" id="tf-rm" aria-label="${esc(t('tf_start'))}" style="flex:1">${[...Array(12)].map((_, i) => opt('rm', i + 1, t('tf_month_n', { m: i + 1 }))).join('')}</select>` : ''}
             <select class="input" id="tf-rd" aria-label="${esc(t('tf_start'))}" style="flex:1">${[...Array(28)].map((_, i) => opt('rd', i + 1, t('tf_day_n', { d: i + 1 }))).join('')}</select></div>`));
@@ -6470,11 +6470,14 @@ function tcRow(x){
   const rate = per ? (r.total ? t('tc_rate_' + x.repeat, { a: r.done, b: r.total }) + (+r.times > 1 && r.miss ? ' · ' + t('tc_miss', { n: r.miss }) : '') : t('tc_rate0_per')) : r.total ? t('tc_rate', { a: r.done, b: r.total }) : t('tc_rate0');   // v132：少做几次
   // v205：行里只写 谁 + 现在的状态（没有就写完成率）；多久一次、什么时候、拍照、几项、SOP、完成率都在点开的完整描述里
   const sub = [who, now || rate].filter(Boolean).join(' · ');
+  // v234（老板 2026-11-30：清单里几条一样的任务看不出是周几、哪家店）：行里「谁」后面写多久一次 / 星期几，指定某个人的再写店
+  const whenL = per ? perLabel(x) : dowsLabel(x) || '', storeL = person && x.store ? x.store : '';
+  const rowFacts = whenL || storeL ? [[who, whenL, storeL].filter(Boolean).join(' · '), now || rate].filter(Boolean) : null;
   const acts = (x.can_edit && nmCan() ? (x.active ? `<button class="link" data-act="tf-edit" data-def="${x.def_id}">${esc(t('to_edit'))}</button><button class="link danger" data-act="tc-on" data-def="${x.def_id}" data-on="0">${esc(t('tc_disable'))}</button>`
     : `<button class="link" data-act="tc-on" data-def="${x.def_id}" data-on="1">${esc(t('tc_enable'))}</button>`) : '') + (x.active && !per ? bfBtn(x) : '');   // v171：老板发现没做
   const bad = x.active && r.total && r.done < r.total;
   const A = x.att || {}, refN = (A.photos || []).length, refM = Object.keys(A.meta || {}).length, phTask = x.active && x.photo !== 'check' && !x.need_result;   // v231：对照图
-  return tkRow({ k: 'tc|' + x.def_id, name: toName(x), dot: !x.active ? '' : pd && pd.cls === 'bad' ? 'bad' : bad || (x.sop && x.sop.gone) ? 'todo' : r.total ? 'ok' : '', sub,
+  return tkRow({ k: 'tc|' + x.def_id, name: toName(x), rowFacts, dot: !x.active ? '' : pd && pd.cls === 'bad' ? 'bad' : bad || (x.sop && x.sop.gone) ? 'todo' : r.total ? 'ok' : '', sub,
     cls: pd && pd.cls === 'bad' ? 'negc' : pd && pd.cls === 'warn' ? 'warnc' : '', flags: [x.sop && x.sop.gone && { t: t('tc_sop_gone', { n: sopTitle(x.sop) }), c: 'warnc' }, phTask && !refN && { t: t('tc_no_ref'), c: 'warnc' }, phTask && refN && !refM && { t: t('tc_ref_nomean'), c: 'muted' },
       x.dows_from && { t: t('tc_dows_from', { d: dayLabel(x.dows_from), x: dowsLabel(x) || t('tf_daily') }), c: 'muted' }], acts,   // v231：星期几明天起改
     desc: [perLabel(x), person ? (per ? '' : t('tc_on_shift')) : toWhen(x), t('tf_ph_' + ph), x.items > 1 ? t('tc_items', { n: x.items }) : '', x.sop && !x.sop.gone ? sop : '', now ? rate : '', x.store && person ? x.store : ''] });
