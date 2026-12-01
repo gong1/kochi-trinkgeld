@@ -499,7 +499,11 @@ label.photo img{display:block;max-width:100%;max-height:220px;object-fit:contain
 .sd-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}   /* v238：渠道的颜色 */
 .sd-als{margin-bottom:10px} .sd-al{padding:8px 10px;border-radius:var(--r-s);background:var(--copper-soft);margin-bottom:6px;font-size:14px}
 .sd-al.bad{background:#F6E3DD} .sd-al.good{background:var(--celadon-soft)}
-.sd-ai{margin-bottom:10px;border-left:4px solid var(--celadon)}
+.sd-ai{margin-top:10px;border-left:4px solid var(--celadon);padding-top:0;padding-bottom:0}
+.sd-ai-h{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:12px 0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.sd-ai-h>span:first-child{flex:1;min-width:0} .sd-ai-h .chev{color:var(--muted);transition:transform .15s} .sd-ai.open .sd-ai-h .chev{transform:rotate(90deg)}
+.sd-ai-b{display:none;padding-bottom:12px} .sd-ai.open .sd-ai-b{display:block}
+.sd-home{margin-bottom:14px} .sd-home:empty{display:none} .sd-home-all{margin-top:10px}
 th .link.on{font-weight:700}
 .sd-mt th,.sd-mt td{white-space:nowrap;padding-left:6px;padding-right:6px}
 .errbox{background:#F8E1DA;color:var(--neg);border-radius:var(--r-s);padding:10px 12px;margin:10px 0;font-size:15px}
@@ -791,7 +795,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v241';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v242';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2668,6 +2672,8 @@ Object.assign(I18N.de, {"__v240": 1, "sd_more": "📊 Umsatz", "sd_ro_note": "De
 // v241：物品跟进 2（老板 2026-12-01「好的 按建议」）
 Object.assign(I18N.zh, {"__v241": 1, "inv_store_back": "{n} 在 {s} 标过「不卖了」，收到货后自动改回在卖", "stk_undo_ask": "要撤销请找 {n} 或老板（只有记录的人 24 小时内和老板能撤销）", "stk_undo_ask_boss": "要撤销请找老板（记录的人只能在 24 小时内撤销）", "stk_dup_hidden": "另有一张同号的送货单（你看不到详情）", "stk_dup_hidden_ask": "请问老板或那家店的主管是不是同一张单。", "more_week": "📊 周结", "inv_k_damp_drinks": "饮料：新登记的饮料不再自动怕潮（要怕潮在物品里勾上）"});
 Object.assign(I18N.de, {"__v241": 1, "inv_store_back": "In {s} als „In dieser Filiale nicht mehr verkauft“ markiert, nach dem Wareneingang automatisch wieder im Verkauf: {n}", "stk_undo_ask": "Zum Stornieren bitte {n} oder den Chef fragen (nur die erfassende Person innerhalb von 24 Std. oder der Chef darf stornieren)", "stk_undo_ask_boss": "Zum Stornieren bitte den Chef fragen (die erfassende Person kann nur innerhalb von 24 Std. stornieren)", "stk_dup_hidden": "Es gibt bereits einen Lieferschein mit dieser Nummer (Details nicht sichtbar)", "stk_dup_hidden_ask": "Bitte den Chef oder die Leitung dort fragen, ob es derselbe Lieferschein ist.", "more_week": "📊 Abschluss", "inv_k_damp_drinks": "Getränke: neu erfasste Getränke sind nicht mehr automatisch feuchtigkeitsempfindlich (bei Bedarf am Artikel ankreuzen)"});
+Object.assign(I18N.zh, {"__v242": 1, "sd4_home_all": "看全部销售 ›", "sd4_ai_new": "新"});
+Object.assign(I18N.de, {"__v242": 1, "sd4_home_all": "Alle Umsätze ansehen ›", "sd4_ai_new": "Neu"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2690,7 +2696,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=73'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=74'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3834,6 +3840,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
 ['admin_patrol_ctx', 'admin_patrol_list', 'soldout_today', 'soldout_day', 'soldout_names', 'soldout_history', 'sched_open_times'].forEach(f => RPC_RO.add(f));   // v231（数据库 v159，stable）
 ['gs_my', 'gs_my_asks', 'gs_overview', 'gs_day', 'gs_week'].forEach(f => RPC_RO.add(f));   // v230：Gutschein（数据库 v161，stable）
 ['sd_uber', 'outside_sales_list'].forEach(f => RPC_RO.add(f));   // v238：Uber Eats、店外账单（数据库 v165，stable）
+['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
 const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search'.split(' '));
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
@@ -4295,6 +4302,7 @@ async function viewToday(){
   // v68：有上次的内容就先显示，同时向服务器要新的（一起要，不再一个接一个）；内容变了再重画
   const shown = !!state.tasks;
   if (shown || state.expNew || state.tfEdit || state.lockOpen || state.ocOpen) renderToday(); else $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;   // v206：整页的表单不等任务数据（people-6）
+  if (sdCan()) sdHomeLoad();   // v242：销售概览自己读，不等任务
   const before = JSON.stringify([state.tasks, state.envPend, state.weekTodo, state.areaToday, state.invTodo, state.closing, state.led, state.onb, state.named, state.cdMine, state.missRes, state.missRev, state.gsAsks, state.soToday]);   // v230：问我的 Gutschein   // v194：新的行为记录也要重画
   const fresh = state.tasksAt && Date.now() - state.tasksAt < 5000;   // 刚启动时已经要过
   const who = state.token;   // v206：等的时候换了人（共用设备自动退出、换人登录）：回来的数据不写进新的人
@@ -4396,7 +4404,7 @@ function renderToday(){
   if (state.ocOpen){ renderOcMine(); return; }   // v124：我的带教清单
   if (state.expNew){ viewExpenseNew(); return; }   // v67：正在记垫付
   if (state.tfEdit){ $('#main').innerHTML = `<button class="link" data-act="tf-close" style="margin:2px 0 10px">← ${esc(t('back'))}</button>` + tfFormHTML(); return; }   // v118：负责人建任务（v119：统一的表单）
-  if (!T){ $('#main').innerHTML = `<div class="empty">${esc(t('td_all_fail'))}<br><button class="btn ghost" data-act="td-retry" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>` + expTodayHTML(); return; }   // v206（tasks-3）：重新要（不只重画）
+  if (!T){ $('#main').innerHTML = sdHomeHTML() + `<div class="empty">${esc(t('td_all_fail'))}<br><button class="btn ghost" data-act="td-retry" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>` + expTodayHTML(); return; }   // v206（tasks-3）：重新要（不只重画）
   const order = { overdue: 0, now: 1, later: 2 };
   const all = viewTasks().filter(x => x.scope !== 'store' && x.scope !== 'upcoming'), store = viewTasks().filter(x => x.scope === 'store'), up = viewTasks().filter(x => x.scope === 'upcoming'), open = all.filter(x => x.status !== 'done').sort((a, b) => (b.kind === 'message') - (a.kind === 'message') || order[a.status] - order[b.status] || String(a.due || '').localeCompare(String(b.due || '')));
   const done = all.filter(x => x.status === 'done');
@@ -4410,7 +4418,7 @@ function renderToday(){
   const nOther = rest.filter(x => x.status !== 'later').length, hasList = !!(cl.length || upCl.length);   // v206：小费管理员的提醒在上面的「待处理」卡里
   const doneO = done.filter(x => !isCl(x));
   // v205：漏做 / 老板发现没做 / 不属实 / 申诉结果合成一张「要处理（N）」卡；负责人 / 主管的任务合成一块「我区域今天」（myAreaHTML，里面有「＋ 新任务」）
-  $('#main').innerHTML = cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts + soTodayHTML()   // v231：今天售罄
+  $('#main').innerHTML = sdHomeHTML() + cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts + soTodayHTML()   // v231：今天售罄
     + msgs.map(taskCardHTML).join('') + (state.closing === null ? tdFailHTML() : tdlHTML(cl, upCl)) + ocMineHTML()
     + (rest.length ? `<h3>${esc(nOther ? t(hasList ? 'td_other' : 'td_mine', { n: nOther }) : t(hasList ? 'td_other0' : 'td_mine_ok'))}</h3>` + rest.map(taskCardHTML).join('')
       : hasList || msgs.length || tm.length ? '' : `<h3>${esc(t('td_mine_ok'))}</h3><div class="list"><div class="empty">${esc(t('td_alldone'))}</div></div>`)
@@ -6956,14 +6964,17 @@ const sdWd = d => t('wd')[d - 1];   // isodow 1–7 → 周一…周日（t('wd'
 // v238（数据库 v165）：营业额 = 四个渠道加起来（o.ch：店内 Lightspeed + Uber Eats + 店外账单 + Dish），Brutto、Netto 两张卡分开比（老板 2026-12-01：
 //   「数据应该是按照 brutto 和 netto 分开对比」——2026 年起食物税 19 % → 7 %，只比含税的会差）。比上一期 / 去年用全部渠道（ch_prev_has / ch_ly_has）。
 //   单均、小费、折扣、来源、月底预测只有店内（只有收银机有单）；人均 = 店内 + 店外账单的客人（Uber、Dish 没有人数）。
+const SD_AI_SEEN = {};   // v242：这台设备本次打开 App 已经看过的 AI 周报（周一日期 → true）；手机不让存 localStorage 时「新」也不会每次重画又出来
 function sdOvHTML(o){
   const k = o.kpi || {}, p = o.prev_has === false ? {} : o.prev || {}, n = sdDays(o.from, o.to);   // 两家店比时，一家那时还没开就不比
   const C = o.ch || null, A = sdA(C, k), P = C ? (o.ch_prev_has === false ? {} : sdA(o.ch_prev)) : sdA(null, p), L = C ? (o.ch_ly_has ? sdA(o.ch_ly) : null) : (o.ly_has ? sdA(null, o.ly) : null);
   const vp = t('sd2_vs_prev', { n }), vl = t('sd2_vs_ly');
   const card = (lbl, val, a, b, c) => `<div class="sd-card"><div class="small muted">${esc(lbl)}</div><div class="sd-v num">${val}</div>
     <div class="small">${sdDelta(sdChg(a, b), vp)}${L ? `<br>${sdDelta(sdChg(a, c), vl)}` : ''}</div></div>`;
-  const ai = o.ai ? `<div class="sheet sd-ai"><div class="sd-bt">✨ ${esc(t('sd2_ai_h', { a: dayLabel(o.ai.week), b: dayLabel(addDays(o.ai.week, 6)) }))}</div>${wkText(o.ai)}
-      <button class="link" data-act="sd-more" data-v="week">${esc(t('sd2_ai_all'))}</button></div>` : '';
+  // v242（老板 2026-12-01：「这个周报不管我点哪个页面，它都在这里」）：周报放到数字后面，收起来只占一行（点开 / 收起），这台设备还没打开过这周的 = 「新」
+  const S0 = sdS(), aiNew = o.ai && !SD_AI_SEEN[o.ai.week] && !LS.get('sdAiSeen:' + o.ai.week, false), aiOpen = o.ai && S0.aiOpen === o.ai.week;
+  const ai = o.ai ? `<div class="sheet sd-ai${aiOpen ? ' open' : ''}"><button type="button" class="sd-ai-h" data-act="sd-ai-tg" data-w="${esc(o.ai.week)}" aria-expanded="${aiOpen ? 'true' : 'false'}"><span>✨ ${esc(t('sd2_ai_h', { a: dm(o.ai.week), b: dm(addDays(o.ai.week, 6)) }))}</span>${aiNew ? `<span class="tag pend sd-ai-new" style="margin:0">${esc(t('sd4_ai_new'))}</span>` : ''}<span class="chev" aria-hidden="true">›</span></button>
+      <div class="sd-ai-b">${wkText(o.ai)}<button class="link" data-act="sd-more" data-v="week">${esc(t('sd2_ai_all'))}</button></div></div>` : '';
   const al = (o.alerts || []).map(a => a.kind === 'dev' ? `<div class="sd-al ${a.pct < 0 ? 'bad' : 'good'}">${storeTag(a.store)} ${esc(t(a.pct < 0 ? 'sd2_al_low' : 'sd2_al_high', { d: dayLabel(a.day), r: sdE0(a.rev), p: Math.abs(a.pct), a: sdE0(a.avg) }))}</div>`
     : a.kind === 'missing' ? `<div class="sd-al bad">${storeTag(a.store)} ${esc(t('sd2_al_missing', { d: dayLabel(a.day) }))}</div>`
     : `<div class="sd-al bad" data-act="sd-more" data-v="check" style="cursor:pointer">${storeTag(a.store)} ${esc(t('sd2_al_check', { d: dayLabel(a.day) }))}</div>`).join('');
@@ -6977,12 +6988,12 @@ function sdOvHTML(o){
   const src = o.sources || {}, parts = SD_SRC.filter(([s]) => src[s]).map(([s, c]) => ({ lbl: t('sd2_src_' + s), v: src[s].n, c }));
   const srcBox = parts.length ? sdBox(t('sd2_src_h'), sdStack(parts) + (src.named ? `<div class="small muted" style="margin-top:6px">${esc(t('sd2_src_pc', { a: src.named.cov ? eur(Math.round(src.named.rev / src.named.cov)) : '—', b: src.walkin && src.walkin.cov ? eur(Math.round(src.walkin.rev / src.walkin.cov)) : '—' }))}</div>` : ''), t('sd2_src_hint') + ' · ' + t('sd3_ls_only')) : '';
   // v217：人工成本去掉（老板 2026-11-22：Kassenladenbericht 只是登录收银机的时间，不是上班时间）
-  return ai + (al || prov ? `<div class="sd-als">${prov}${al}</div>` : '')
+  return (al || prov ? `<div class="sd-als">${prov}${al}</div>` : '')
     + `<div class="sd-cards">${card(t('sd3_rev_b'), sdE0(A.rev), +A.rev, +P.rev, L && +L.rev)}${card(t('sd3_rev_n'), sdE0(A.net), +A.net, +P.net, L && +L.net)}
        ${card(t('sd2_cov'), lsN(A.cov), +A.cov, +P.cov, L && +L.cov)}${card(t('sd2_pc'), A.cov ? eur(sdPc(A)) : '—', sdPc(A), sdPc(P), L && sdPc(L))}</div>
      <div class="small muted" style="margin:6px 2px 10px">${esc(t('sd3_kpi_ls', { n: k.n || 0, a: k.n ? eur(sdTk(k)) : '—', d: k.days || 0, t: sdE0(k.tip), r: sdPctOf(+k.tip || 0, +k.rev || 0) ?? '—', x: sdE0(k.disc) }))}</div>`
     + (L && o.ch_ly && o.ch_ly.dish && +o.ch_ly.dish.rev ? `<div class="small muted" style="margin:-4px 2px 10px">${esc(t('sd3_ly_dish', { d: o.ch_ly.dish.days || 0, n }))}</div>` : '')   // 去年同期是 Dish：只有几天的话比较不准
-    + sdChBox(C) + st + month + srcBox;
+    + sdChBox(C) + st + ai + month + srcBox;
 }
 // ---- 趋势 ----
 function sdTrendHTML(o){
@@ -7115,15 +7126,51 @@ function sdWeekHTML(){
     + (W.length ? card(W[0], true) + W.slice(1).map(n => card(n, false)).join('') : `<div class="empty">${esc(t('sd2_wk_none'))}</div>`);
 }
 
+// v242：门店、时间段的按钮（销售页和员工「今天」上的概览共用）
+function sdStoresHTML(){ const S = sdS(); return `<div class="seg sm" style="margin-bottom:8px">${['', ...STORES].map(s => `<button data-act="sd-store" data-store="${s}" class="${S.store === s ? 'on' : ''}">${s ? esc(s) : esc(t('sd_both'))}</button>`).join('')}</div>`; }
+function sdPerHTML(){ const S = sdS(), [f, to] = sdRange();
+  return `<div class="seg sm" style="margin-bottom:6px">${SD_PERS.map(p => `<button data-act="sd-per" data-p="${p}" class="${S.per === p ? 'on' : ''}">${esc(t('sd2_per_' + p))}</button>`).join('')}</div>
+    ${S.per === 'custom' ? `<div class="row" style="gap:8px;margin-bottom:6px"><input class="input" type="date" id="sd-from" value="${f}" max="${addDays(today(), -1)}"><input class="input" type="date" id="sd-to" value="${to}" max="${addDays(today(), -1)}">
+      <button class="btn" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="sd-apply">${esc(t('sd2_apply'))}</button></div>` : ''}
+    <div class="small muted" style="margin-bottom:10px">${esc(f === to ? dayLabel(f) : `${dayLabel(f)} – ${dayLabel(to)}`)} · ${esc(t('sd_days', { n: sdDays(f, to) }))}</div>`; }
+// v242（老板 2026-12-02：「让除了我以外其他能看销售数据的人，打开的首页就安排上这个数据页」）：有「可以看销售数据」的员工，「今天」最上面 = 销售概览
+//   （和「更多 → 📊 销售 → 概览」同一个画法 sdOvHTML、同一个门店 / 时间段、同一份缓存），下面一个「看全部销售 ›」。老板自己的首页不变（老板在「管理 → 📊 销售」）。
+//   单独读（不等任务、不挡任务）：读不出来只在这块写原因 + 重试；SALES_FORBIDDEN（权限刚被收回）= 整块不显示。30 分钟内不重读。
+function sdHomeOn(){ return state.tab === 'today' && sdCan(); }
+function sdHKey(){ const S = sdS(), [f, to] = sdRange(); return `ov|${S.store}|${f}|${to}`; }   // 和销售页概览的 sdKey 一样：缓存共用
+function sdHomeInner(){
+  const S = sdS(), d = S.cache[sdHKey()];
+  if (d && d.hide) return '';
+  const body = !d ? `<div class="small muted" style="padding:10px 2px">${esc(t('loading'))}</div>`
+    : d.err ? `<div class="sd-al">${esc(d.err)} <button class="link" data-act="sd-retry">${esc(t('retry_btn'))}</button></div>`
+    : sdOvHTML(d);
+  return `<h3 style="margin-top:0">${esc(t('sd_more'))}</h3>` + sdStoresHTML() + sdPerHTML() + body
+    + `<button class="btn ghost sd-home-all" data-act="sdh-all">${esc(t('sd4_home_all'))}</button>`;
+}
+function sdHomeHTML(){ return sdCan() ? `<div id="sdhome" class="sd-home">${sdHomeInner()}</div>` : ''; }
+function sdHomePaint(){ const a = $('#sdhome'); if (a && sdHomeOn()) a.innerHTML = sdHomeInner(); }
+async function sdHomeLoad(force){
+  if (!sdCan()) return;
+  const S = sdS(), k = sdHKey(), [f, to] = sdRange(), c = S.cache[k], at = (S.hAt || {})[k];
+  if (c && c.hide && !force) return;
+  if (!force && c && !c.err && (!at || Date.now() - at < 30 * 60e3)){ sdHomePaint(); return; }
+  if (S.hBusy === k) return;
+  S.hBusy = k;
+  if (!c || c.err || force){ S.cache[k] = null; sdHomePaint(); }   // 旧的还新鲜就先留着显示，等新的
+  const who = state.token;
+  let d;
+  try { d = await rpc('sd_overview', { ...tok(), p_store: S.store || null, p_from: f, p_to: to }); }
+  catch(e){ d = String(e && e.message || '') === 'SALES_FORBIDDEN' ? { hide: true } : { err: errText(e) }; }
+  if (S.hBusy === k) S.hBusy = null;
+  if (state.token !== who || state.sd !== S) return;   // 等的时候换了人 / 进出「查看」
+  S.cache[k] = d; (S.hAt || (S.hAt = {}))[k] = Date.now();
+  if (sdHKey() === k) sdHomePaint();
+}
 function sdHTML(){
   const S = sdS(), [f, to] = sdRange(), tab = S.tab;
   const tabs = `<div class="seg sm sd-tabs" style="margin-bottom:8px">${SD_TABS.map(k => `<button data-act="sd-tab" data-t="${k}" class="${tab === k ? 'on' : ''}">${esc(t('sd2_t_' + k))}</button>`).join('')}</div>`;
   if (tab === 'more') return h3i(esc(t('sd_title')), t('sd2_hint')) + tabs + lsHTML(true);
-  const stores = `<div class="seg sm" style="margin-bottom:8px">${['', ...STORES].map(s => `<button data-act="sd-store" data-store="${s}" class="${S.store === s ? 'on' : ''}">${s ? esc(s) : esc(t('sd_both'))}</button>`).join('')}</div>`;
-  const per = tab === 'trend' ? '' : `<div class="seg sm" style="margin-bottom:6px">${SD_PERS.map(p => `<button data-act="sd-per" data-p="${p}" class="${S.per === p ? 'on' : ''}">${esc(t('sd2_per_' + p))}</button>`).join('')}</div>
-    ${S.per === 'custom' ? `<div class="row" style="gap:8px;margin-bottom:6px"><input class="input" type="date" id="sd-from" value="${f}" max="${addDays(today(), -1)}"><input class="input" type="date" id="sd-to" value="${to}" max="${addDays(today(), -1)}">
-      <button class="btn" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="sd-apply">${esc(t('sd2_apply'))}</button></div>` : ''}
-    <div class="small muted" style="margin-bottom:10px">${esc(f === to ? dayLabel(f) : `${dayLabel(f)} – ${dayLabel(to)}`)} · ${esc(t('sd_days', { n: sdDays(f, to) }))}</div>`;
+  const stores = sdStoresHTML(), per = tab === 'trend' ? '' : sdPerHTML();
   const d = S.cache[sdKey()];
   const body = !d ? `<div class="loading">${esc(t('loading'))}</div>`
     : d.err ? `<div class="empty">${esc(d.err)}<div style="margin-top:10px"><button class="btn ghost" data-act="sd-retry">${esc(t('retry_btn'))}</button></div></div>`
@@ -19958,17 +20005,27 @@ document.addEventListener('click', async ev => {
       break; }
     // v216：销售分析
     case 'sd-tab': { const S = sdS(); S.tab = el.dataset.t; sdLoad(); window.scrollTo(0, 0); break; }
-    case 'sd-store': sdS().store = el.dataset.store || ''; sdLoad(); break;
+    case 'sd-store': sdS().store = el.dataset.store || ''; sdHomeOn() ? sdHomeLoad() : sdLoad(); break;
     case 'sd-per': { const S = sdS(); S.per = el.dataset.p;
       if (S.per === 'custom' && !(S.from && S.to)){ const y = addDays(today(), -1); S.from = addDays(y, -29); S.to = y; }
-      sdLoad(); break; }
+      sdHomeOn() ? sdHomeLoad() : sdLoad(); break; }
     case 'sd-apply': { const S = sdS(), f = ($('#sd-from') || {}).value, to = ($('#sd-to') || {}).value, y = addDays(today(), -1);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(f || '') || !/^\d{4}-\d{2}-\d{2}$/.test(to || '') || to < f || to > y || sdDays(f, to) > 400){ toast(t('sd2_range_bad'), true); break; }
-      S.from = f; S.to = to; sdLoad(); break; }
-    case 'sd-retry': sdLoad(true); break;
+      S.from = f; S.to = to; sdHomeOn() ? sdHomeLoad() : sdLoad(); break; }
+    case 'sd-retry': sdHomeOn() ? sdHomeLoad(true) : sdLoad(true); break;
+    case 'sd-ai-tg': {   // v242：AI 周报点开 / 收起（原地，不重画）
+      const box = el.closest('.sd-ai'), w = el.dataset.w, S = sdS(); if (!box) break;
+      const open = !box.classList.contains('open'); box.classList.toggle('open', open); el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      S.aiOpen = open ? w : null;
+      if (open){ SD_AI_SEEN[w] = true; LS.set('sdAiSeen:' + w, true); const n = el.querySelector('.sd-ai-new'); if (n) n.remove(); }
+      break; }
+    case 'sdh-all': {   // v242：员工「今天」上的「看全部销售 ›」= 更多 → 📊 销售（同一个门店 / 时间段，概览已经读好的不再读）
+      if (!sdCan()) break; const S = sdS(), keep = S.cache;
+      morePage('salesPage'); sdReset(); S.cache = keep; S.tab = 'ov'; render(); window.scrollTo(0, 0); sdLoad(); break; }
     case 'sd-tm': sdS().tm = el.dataset.m; sdPaint(); break;
     case 'sd-psort': sdS().ps = el.dataset.k; keepScroll(async () => sdPaint()); break;
-    case 'sd-more': { const S = sdS(); S.tab = 'more'; state.lsView = el.dataset.v || 'check'; state.lsDay = null; sdLoad(); window.scrollTo(0, 0); break; }
+    case 'sd-more': { const S = sdS(); if (sdHomeOn()){ morePage('salesPage'); sdReset(); S.tab = 'more'; state.lsView = el.dataset.v || 'check'; state.lsDay = null; render(); window.scrollTo(0, 0); sdLoad(); break; }   // v242：从「今天」上的概览点进去
+      S.tab = 'more'; state.lsView = el.dataset.v || 'check'; state.lsDay = null; sdLoad(); window.scrollTo(0, 0); break; }
     case 'sd-set-reload': sdS().set = null; sdPaint(); sdSetLoad(); break;
     // v238：Uber Eats、店外账单
     case 'ub-store': ubS().store = el.dataset.store || ''; ubLoad(); break;
