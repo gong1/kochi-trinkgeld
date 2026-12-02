@@ -795,7 +795,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v242';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v243';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1153,8 +1153,8 @@ zh: {
   drk_tab_todo:'待处理', drk_tab_sales:'销量', drk_tab_ign:'不扣库存的', drk_todo_none:'✓ {s} 现在没有要处理的。', drk_un_stores:'还没配：{s}', drk_un_other:'另一家店还有 {n} 个，点上面的门店标签看。',
   drk_grp_none:'没有分组', drk_grp_ign:'整组不扣库存（{n}）', drk_grp_q:'把「{g}」这一组的 {n} 个都标成「不扣库存」？（之后可以在「不扣库存的」里改回来）', drk_sel_ign:'选中的 {n} 个 → 不扣库存', drk_sel_clear:'不选了',
   drk_ign_n:'已标「不扣库存」{n} 个', drk_ign_fail:'有 {n} 个没存上，已经放回清单，请再试一次。', drk_guess:'→ 配到 {n}', drk_link_other:'配到别的饮料', drk_undone:'已撤销', drk_done_n:'已处理 {n} 个', drk_todo_line:'{s}：{n} 个收银商品还没配',
-  drk_m_bad_n:'⚠ 有问题的 {n} 行排在每段最前面，点黄色的字当场补上。', drk_m_fix_h:'补上缺的资料', drk_m_fix_content:'{n}：每瓶多少 ml', drk_m_fix_cost:'{n}：进价（每瓶，不含税，€）', drk_m_fix_need:'请至少填一项。',
-  drk_rc_q_unit:'整瓶', drk_rc_q_glass:'一杯 170 ml', drk_rc_q_shot:'shot 60 ml', drk_rc_cq:'每瓶多少 ml', drk_rc_cq_save:'保存每瓶多少', drk_rc_cq_bad:'每瓶多少要填数字，例如 750。', drk_rc_price_bad:'卖价要填数字，例如 6,90。',
+  drk_m_bad_n:'⚠ 有问题的 {n} 行排在每段最前面，点黄色的字当场补上。', drk_m_fix_h:'补上缺的资料', drk_m_fix_content:'{n}：每瓶多少', drk_m_fix_cost:'{n}：进价（每瓶，不含税，€）', drk_m_fix_need:'请至少填一项。',
+  drk_rc_q_unit:'整瓶', drk_rc_q_glass:'一杯 170 ml', drk_rc_q_shot:'shot 60 ml', drk_rc_cq:'每瓶多少', drk_rc_cq_save:'保存每瓶多少', drk_rc_cq_bad:'每瓶多少要填数字，例如 750。', drk_rc_price_bad:'卖价要填数字，例如 6,90。',
   drk_rc_till:'空着 = 按收银机实际卖的价（现在 {p}）', drk_rc_note:'收银商品：{a}', dp_like_art:'名字像这个收银商品的',
   oil_other_open:'{s} 也有一轮收废油在进行（{x}）›', oil_other_late:'⚠ {s} 的收废油检查逾期 {n} 天 ›',
   dt_week:'每周小结', drk_wk_h:'📝 每周饮料小结', drk_wk_line:'📝 饮料周小结 · {s}（{a}–{b}）', drk_wk_range:'{a}–{b}', drk_wk_auto:'周一中午自动写的', drk_wk_by:'{n} 点「现在生成」',
@@ -1963,8 +1963,8 @@ de: {
   drk_tab_todo:'Offen', drk_tab_sales:'Verkauf', drk_tab_ign:'Bucht keinen Bestand ab', drk_todo_none:'✓ {s}: im Moment nichts offen.', drk_un_stores:'Noch nicht zugeordnet: {s}', drk_un_other:'In der anderen Filiale sind noch {n} – oben die Filiale wechseln.',
   drk_grp_none:'Ohne Warengruppe', drk_grp_ign:'Ganze Gruppe bucht keinen Bestand ab ({n})', drk_grp_q:'Alle {n} Artikel der Gruppe „{g}“ als „bucht keinen Bestand ab“ markieren? (Unter „Bucht keinen Bestand ab“ kann man es zurücknehmen.)', drk_sel_ign:'{n} ausgewählte → bucht keinen Bestand ab', drk_sel_clear:'Auswahl aufheben',
   drk_ign_n:'{n} als „bucht keinen Bestand ab“ markiert', drk_ign_fail:'{n} konnten nicht gespeichert werden und stehen wieder in der Liste. Bitte noch einmal versuchen.', drk_guess:'→ {n} zuordnen', drk_link_other:'Anderes Getränk zuordnen', drk_undone:'Rückgängig gemacht', drk_done_n:'{n} erledigt', drk_todo_line:'{s}: {n} Kassenartikel noch nicht zugeordnet',
-  drk_m_bad_n:'⚠ {n} Zeilen mit fehlenden Angaben stehen in jedem Abschnitt oben – auf den gelben Text tippen und gleich ergänzen.', drk_m_fix_h:'Fehlende Angaben ergänzen', drk_m_fix_content:'{n}: Inhalt pro Flasche in ml', drk_m_fix_cost:'{n}: Einkaufspreis (pro Flasche, netto, €)', drk_m_fix_need:'Bitte mindestens ein Feld ausfüllen.',
-  drk_rc_q_unit:'Ganze Flasche', drk_rc_q_glass:'Glas 170 ml', drk_rc_q_shot:'Shot 60 ml', drk_rc_cq:'Inhalt pro Flasche in ml', drk_rc_cq_save:'Inhalt speichern', drk_rc_cq_bad:'Der Inhalt muss eine Zahl sein, z. B. 750.', drk_rc_price_bad:'Der Preis muss eine Zahl sein, z. B. 6,90.',
+  drk_m_bad_n:'⚠ {n} Zeilen mit fehlenden Angaben stehen in jedem Abschnitt oben – auf den gelben Text tippen und gleich ergänzen.', drk_m_fix_h:'Fehlende Angaben ergänzen', drk_m_fix_content:'{n}: Inhalt pro Flasche', drk_m_fix_cost:'{n}: Einkaufspreis (pro Flasche, netto, €)', drk_m_fix_need:'Bitte mindestens ein Feld ausfüllen.',
+  drk_rc_q_unit:'Ganze Flasche', drk_rc_q_glass:'Glas 170 ml', drk_rc_q_shot:'Shot 60 ml', drk_rc_cq:'Inhalt pro Flasche', drk_rc_cq_save:'Inhalt speichern', drk_rc_cq_bad:'Der Inhalt muss eine Zahl sein, z. B. 750.', drk_rc_price_bad:'Der Preis muss eine Zahl sein, z. B. 6,90.',
   drk_rc_till:'Leer = Preis aus der Kasse (zurzeit {p})', drk_rc_note:'Kassenartikel: {a}', dp_like_art:'Passt zu diesem Kassenartikel',
   oil_other_open:'{s}: dort läuft auch eine Altfett-Runde ({x}) ›', oil_other_late:'⚠ {s}: Altfett-Prüfung {n} Tag(e) überfällig ›',
   dt_week:'Wochenbericht', drk_wk_h:'📝 Getränke-Wochenbericht', drk_wk_line:'📝 Getränke-Wochenbericht · {s} ({a}–{b})', drk_wk_range:'{a}–{b}', drk_wk_auto:'Automatisch am Montagmittag', drk_wk_by:'{n} hat „Jetzt erstellen“ getippt',
@@ -2674,6 +2674,8 @@ Object.assign(I18N.zh, {"__v241": 1, "inv_store_back": "{n} 在 {s} 标过「不
 Object.assign(I18N.de, {"__v241": 1, "inv_store_back": "In {s} als „In dieser Filiale nicht mehr verkauft“ markiert, nach dem Wareneingang automatisch wieder im Verkauf: {n}", "stk_undo_ask": "Zum Stornieren bitte {n} oder den Chef fragen (nur die erfassende Person innerhalb von 24 Std. oder der Chef darf stornieren)", "stk_undo_ask_boss": "Zum Stornieren bitte den Chef fragen (die erfassende Person kann nur innerhalb von 24 Std. stornieren)", "stk_dup_hidden": "Es gibt bereits einen Lieferschein mit dieser Nummer (Details nicht sichtbar)", "stk_dup_hidden_ask": "Bitte den Chef oder die Leitung dort fragen, ob es derselbe Lieferschein ist.", "more_week": "📊 Abschluss", "inv_k_damp_drinks": "Getränke: neu erfasste Getränke sind nicht mehr automatisch feuchtigkeitsempfindlich (bei Bedarf am Artikel ankreuzen)"});
 Object.assign(I18N.zh, {"__v242": 1, "sd4_home_all": "看全部销售 ›", "sd4_ai_new": "新"});
 Object.assign(I18N.de, {"__v242": 1, "sd4_home_all": "Alle Umsätze ansehen ›", "sd4_ai_new": "Neu"});
+Object.assign(I18N.zh, {"__v243": 1, "ord_recalc_q_man2": "重新算会按今天的库存出一张新的订货建议：手动加的 {n} 样东西会去掉，你手改过的数量也会换成新的建议（要的话重新算以后再加、再改）。继续？", "cq_l_big": "升数很大：{n} L = {m} ml。对吗？如果其实是 ml，请点「取消」，把单位改成 ml。", "cq_ml_small": "每瓶只有 {n} ml？如果其实是升，请点「取消」，把单位改成 L。", "pk_made": "建好了。请在上面选一下。", "ord_add_none_link": "还没配饮料的供应商商品不在这里：先在供应商的「商品和饮料」里配好，再来加。", "cu_l": "L", "ic_mix": "主供应商是 {a}，但配上的供应商商品是 {b} 的 → 订货建议会出现在 {b} 的订货单里。如果其实是 {a} 送货，点「配 / 换」取消这个配对；如果 {b} 才对，把主供应商改成 {b}。", "ic_mix_to": "主供应商改成 {b}", "ic_mix_boss": "（这两样只有老板能改，请告诉老板。）", "ic_mix_to_q": "把「{n}」的主供应商改成 {b}？（配上的供应商商品不变）", "il_f_supmix": "供应商对不上", "pk_room_new": "＋ 新房间", "pk_unit_new": "＋ 新货架 / 柜子", "pk_room_h": "{s}：新房间", "pk_unit_h": "{a}：新货架 / 柜子", "pk_room_hint": "代码 3 个字母或数字，第一个是字母（例如 BAR、KEL）。怕潮、能不能放食品 / 清洁剂这些规矩先用默认（不怕潮、能放食品、不放清洁剂），老板以后在「⚙ 设置 → 房间」里改。", "pk_unit_hint": "层数：从上往下有几层，0 = 不分层（整个当一个位置）。名字不填就自动叫「货架 3」这样。以后在房间页可以改名字、加层。", "pk_unit_levels": "几层（0–12）", "pk_need_names": "中文名和德文名都要写。请补上再保存。", "pk_levels_bad": "层数要填 0 到 12 的整数。请改一下再保存。", "pk_room_ok": "新房间建好了，已经选上", "pk_unit_ok": "新货架 / 柜子建好了，已经选上", "ord_new_tag": "新加", "ord_added_by": "{n} 手动加的", "ord_late_q": "改数量", "ord_late_q_h": "改数量（确认以后加的）", "ord_late_q_hint": "填 0 = 不要了。改了以后记得在供应商那边也改。", "ord_late_q_ok": "数量改好了。记得在供应商那边也改。", "ord_add_btn": "＋ 加一样东西", "ord_add_late_hint": "确认以后，到送货日当天为止还能加。加的标「新加」，「已输好」里没打勾，复制清单里也有。", "ord_add_h": "加一样东西", "ord_add_hint_cat": "{p} 的商品里、配好了饮料的（已经在单上的不列）。点一样，填数量。", "ord_add_hint_nocat": "{p} 没有商品目录：从 {s} 的饮料里选（主供应商是 {p} 的排前面）。点一样，填数量。", "ord_add_late_warn": "这张订货单已经确认了：加的东西要你自己在 {p} 那边也加上（单上标「新加」）。", "ord_add_q": "搜名字或货号", "ord_add_none": "没有能加的东西了（都已经在单上）。", "ord_add_none_q": "搜不到。换个词试试。", "ord_add_more": "还有 {n} 样，请搜索。", "ord_add_t_main": "主供应商", "ord_add_t_in0": "单上是 0", "ord_add_t_off": "这家店不卖了", "ord_add_t_other": "不是这家店的饮料", "ord_add_w_off": "注意：这样东西在 {s} 标了「这家店不卖了」。", "ord_add_w_other": "注意：这样东西不在 {s} 的饮料清单里。", "ord_add_qty": "订多少（{u}）", "ord_add_qty_bad": "数量要填 1 到 9999 的整数（几个订货单位）。请改一下。", "ord_add_go": "加进订货单", "ord_add_back": "← 换一样", "ord_add_ok": "「{n}」加进订货单了", "ord_add_ok_late": "「{n}」加进去了，标「新加」。记得在 {p} 那边也加上。", "ord_recalc_q_man": "重新算会按今天的库存出一张新的订货建议，手动加的 {n} 样东西会去掉（要的话重新算以后再加）。继续？", "act_inv_order_add": "订货单：加一样东西"});   // v243：物品反馈（供应商对不上、升、选位置时建房间 / 货架、订货单加东西）
+Object.assign(I18N.de, {"__v243": 1, "ord_recalc_q_man2": "Neu berechnen erstellt einen neuen Bestellvorschlag mit dem heutigen Bestand: Die {n} von Hand hinzugefügten Artikel fallen weg, und deine geänderten Mengen werden durch den neuen Vorschlag ersetzt (danach bei Bedarf neu hinzufügen bzw. ändern). Weiter?", "cq_l_big": "Sehr viel: {n} l = {m} ml. Stimmt das? Falls ml gemeint ist, bitte „Abbrechen“ tippen und die Einheit auf ml stellen.", "cq_ml_small": "Nur {n} ml pro Flasche? Falls Liter gemeint sind, bitte „Abbrechen“ tippen und die Einheit auf l stellen.", "pk_made": "Angelegt. Bitte oben auswählen.", "ord_add_none_link": "Lieferantenartikel ohne verknüpftes Getränk stehen nicht hier: zuerst beim Lieferanten unter „Artikel und Getränke“ verknüpfen, dann hinzufügen.", "cu_l": "l", "ic_mix": "Hauptlieferant ist {a}, aber der verknüpfte Lieferantenartikel ist von {b} → der Bestellvorschlag erscheint in der Bestellung bei {b}. Liefert in Wirklichkeit {a}, mit „Zuordnen / ändern“ die Verknüpfung aufheben; stimmt {b}, den Hauptlieferanten auf {b} ändern.", "ic_mix_to": "Hauptlieferant → {b}", "ic_mix_boss": "(Beides kann nur der Chef ändern – bitte dem Chef Bescheid geben.)", "ic_mix_to_q": "Hauptlieferant von „{n}“ auf {b} ändern? (Die verknüpften Lieferantenartikel bleiben.)", "il_f_supmix": "Lieferant passt nicht", "pk_room_new": "＋ Neuer Raum", "pk_unit_new": "＋ Neues Regal / Schrank", "pk_room_h": "{s}: neuer Raum", "pk_unit_h": "{a}: neues Regal / Schrank", "pk_room_hint": "Kürzel: 3 Buchstaben oder Ziffern, das erste ein Buchstabe (z. B. BAR, KEL). Regeln wie feuchteempfindlich, Lebensmittel / Reinigungsmittel erlaubt bleiben erst auf Standard (nicht feucht, Lebensmittel ja, Reinigungsmittel nein); der Chef ändert sie später unter „⚙ Einstellungen → Räume“.", "pk_unit_hint": "Ebenen: wie viele Fächer von oben nach unten, 0 = keine Ebenen (alles ein Platz). Ohne Namen heißt es automatisch z. B. „Regal 3“. Name und Ebenen lassen sich später auf der Raumseite ändern.", "pk_unit_levels": "Ebenen (0–12)", "pk_need_names": "Bitte chinesischen und deutschen Namen eintragen, dann speichern.", "pk_levels_bad": "Ebenen: bitte eine ganze Zahl von 0 bis 12 eintragen und nochmal speichern.", "pk_room_ok": "Neuer Raum angelegt und ausgewählt", "pk_unit_ok": "Neues Regal / Schrank angelegt und ausgewählt", "ord_new_tag": "Neu", "ord_added_by": "Von {n} hinzugefügt", "ord_late_q": "Menge ändern", "ord_late_q_h": "Menge ändern (nach Bestätigung hinzugefügt)", "ord_late_q_hint": "0 = nicht mehr gewünscht. Bitte danach auch beim Lieferanten ändern.", "ord_late_q_ok": "Menge geändert. Bitte auch beim Lieferanten ändern.", "ord_add_btn": "＋ Artikel hinzufügen", "ord_add_late_hint": "Nach der Bestätigung geht das bis zum Liefertag. Hinzugefügtes ist „Neu“ markiert, in „Eingegeben“ nicht abgehakt und steht auch in der kopierten Liste.", "ord_add_h": "Artikel hinzufügen", "ord_add_hint_cat": "Artikel von {p}, die mit einem Getränk verknüpft sind (was schon in der Bestellung steht, fehlt). Antippen und Menge eintragen.", "ord_add_hint_nocat": "{p} hat keinen Artikelkatalog: aus den Getränken von {s} wählen (Hauptlieferant {p} zuerst). Antippen und Menge eintragen.", "ord_add_late_warn": "Diese Bestellung ist schon bestätigt: Was du hinzufügst, musst du selbst auch bei {p} nachtragen (in der Liste „Neu“ markiert).", "ord_add_q": "Name oder Artikelnummer suchen", "ord_add_none": "Nichts mehr zum Hinzufügen (alles steht schon in der Bestellung).", "ord_add_none_q": "Nichts gefunden. Bitte anderes Suchwort versuchen.", "ord_add_more": "Noch {n} weitere – bitte suchen.", "ord_add_t_main": "Hauptlieferant", "ord_add_t_in0": "Steht mit 0 drin", "ord_add_t_off": "Hier nicht mehr verkauft", "ord_add_t_other": "Kein Getränk dieser Filiale", "ord_add_w_off": "Achtung: Dieser Artikel ist in {s} als „Hier nicht mehr verkauft“ markiert.", "ord_add_w_other": "Achtung: Dieser Artikel steht nicht auf der Getränkeliste von {s}.", "ord_add_qty": "Menge ({u})", "ord_add_qty_bad": "Die Menge muss eine ganze Zahl von 1 bis 9999 sein (Bestelleinheiten). Bitte korrigieren.", "ord_add_go": "In die Bestellung", "ord_add_back": "← Anderen Artikel wählen", "ord_add_ok": "„{n}“ zur Bestellung hinzugefügt", "ord_add_ok_late": "„{n}“ hinzugefügt und „Neu“ markiert. Bitte auch bei {p} nachtragen.", "ord_recalc_q_man": "Neu berechnen erstellt einen neuen Bestellvorschlag mit dem heutigen Bestand; die {n} von Hand hinzugefügten Artikel fallen dabei weg (danach bei Bedarf neu hinzufügen). Weiter?", "act_inv_order_add": "Bestellung: Artikel hinzugefügt"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2696,7 +2698,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=74'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=75'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2980,6 +2982,11 @@ const ERR_ZH = {
   INV_ORDER_DONE: '这张订货单已经确认或撤销了，不能再改。请返回订货页重新看。',   // v169
   INV_ORDER_QTY: '数量要填 0 或更大的整数（几个订货单位）。请改一下。',   // v169
   INV_ORDER_EMPTY: '订货单里一行数量都没有，不能确认。请先填要订的数量，或者撤销这张订货单。',   // v169
+  INV_ORDER_DAY_PASSED: '这张订货单的送货日已经过了，请开一张新的订货单。',   // v243（数据库 v171）
+  INV_ORDER_LINE_EXISTS: '这一样确认的时候已经订了，确认过的数量不能改。要多订，请在供应商那边改，或者开一张新的订货单。',   // v243
+  INV_ORDER_ITEM_BAD: '这样东西不能加进这张订货单（不是这个供应商的、没配物品、停用了或不是这家店的饮料）。请刷新后重新选。',   // v243
+  INV_ORDER_USE_CATALOG: '这个供应商有商品目录，请从目录里选。',   // v243
+  INV_ORDER_DELIVERED: '这张订货单的货已经收了（有对上的送货单），不能再加。还要订的，请开一张新的订货单。',   // v243（数据库 v171）
   INV_BOOST_BAD: '「这批多订」没保存：倍数要在 0,5 到 3 之间，送货日要在今天到 4 个月以内。请改一下再保存。',   // v197
   KITCHEN_NOT_ALLOWED: "只有厨房的人、老板和后厨主管能看和改「串」。如果你在厨房上班，请老板在员工里把你的主岗位设成厨房的岗位。",   // v209
   KITCHEN_INPUT: "没保存：填的内容不对（数字或名字）。请检查一下再试。",   // v209
@@ -3447,6 +3454,11 @@ const ERR_DE = {
   INV_ORDER_DONE: 'Diese Bestellung ist schon bestätigt oder storniert und kann nicht mehr geändert werden. Bitte zurück zur Bestellseite.',   // v169
   INV_ORDER_QTY: 'Die Menge muss eine ganze Zahl ab 0 sein (Bestelleinheiten). Bitte korrigieren.',   // v169
   INV_ORDER_EMPTY: 'In der Bestellung steht noch keine Menge, deshalb kann sie nicht bestätigt werden. Bitte Mengen eintragen oder die Bestellung stornieren.',   // v169
+  INV_ORDER_DAY_PASSED: 'Der Liefertag dieser Bestellung ist schon vorbei. Bitte eine neue Bestellung anlegen.',   // v243 (DB v171)
+  INV_ORDER_LINE_EXISTS: 'Dieser Artikel war bei der Bestätigung schon bestellt; die bestätigte Menge kann nicht geändert werden. Für mehr bitte beim Lieferanten ändern oder eine neue Bestellung anlegen.',   // v243
+  INV_ORDER_ITEM_BAD: 'Dieser Artikel kann nicht in diese Bestellung (anderer Lieferant, nicht verknüpft, deaktiviert oder kein Getränk dieser Filiale). Bitte neu laden und erneut wählen.',   // v243
+  INV_ORDER_USE_CATALOG: 'Dieser Lieferant hat einen Artikelkatalog – bitte aus dem Katalog wählen.',   // v243
+  INV_ORDER_DELIVERED: 'Die Ware dieser Bestellung ist schon eingegangen (passender Lieferschein erfasst), deshalb kann nichts mehr hinzugefügt werden. Für weitere Artikel bitte eine neue Bestellung anlegen.',   // v243 (DB v171)
   INV_BOOST_BAD: '„Mehr bestellen“ nicht gespeichert: Der Faktor muss zwischen 0,5 und 3 liegen und der Liefertag zwischen heute und 4 Monaten. Bitte korrigieren und erneut speichern.',   // v197
   KITCHEN_NOT_ALLOWED: "Nur Küchenpersonal, Chef und Küchenleitung können „Spieße“ sehen und ändern. Wenn du in der Küche arbeitest: Der Chef soll deine Hauptrolle auf eine Küchenrolle setzen.",   // v209
   KITCHEN_INPUT: "Nicht gespeichert: Eingabe ungültig (Zahl oder Name). Bitte prüfen und nochmal versuchen.",   // v209
@@ -9335,7 +9347,7 @@ function icBasicHTML(X){
   if ((drink || X.pack_qty) && !keg) rows.push(icRow(t('ic_pack'), crtPk(X) ? esc(drkPack(X)) : X.pack_none ? esc(t('crt_none_short')) : drink ? icNone() : '—',
     W && C.pack ? icBtn('ic-pack', t(crtPk(X) ? 'ic_edit' : 'ic_fill')) : ''));
   if (drink || X.content_qty){
-    if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cq">${esc(t('ic_content'))}</label><div class="row" style="gap:8px"><input class="input" id="ic-cq" enterkeyhint="done" value="${esc(X.content_qty != null ? drkNum4(X.content_qty) : '')}" inputmode="decimal" placeholder="750" style="flex:1;min-width:0"><select class="input" id="ic-cu" aria-label="${esc(t('ic_content'))}" style="width:90px">${['ml', 'g'].map(u => `<option value="${u}"${(X.content_unit || 'ml') === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div>
+    if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cq">${esc(t('ic_content'))}</label><div class="row" style="gap:8px"><input class="input" id="ic-cq" enterkeyhint="done" value="${esc(X.content_qty != null ? (drkCqL(X) ? drkNum4(X.content_qty / 1000) : drkNum4(X.content_qty)) : '')}" inputmode="decimal" placeholder="750" style="flex:1;min-width:0">${drkCuSel(`id="ic-cu" aria-label="${esc(t('ic_content'))}" style="width:90px"`, drkCqL(X) ? 'l' : X.content_unit || 'ml', ['ml', 'l', 'g'])}</div>
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-act="ic-content-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="ic-x">${esc(t('drk_f_cancel'))}</button></div></div>`);
     else rows.push(icRow(t('ic_content'), drkContent(X) ? esc(drkContent(X)) : drink ? icNone() : '—', W && C.content ? icBtn('ic-content', t(X.content_qty ? 'ic_edit' : 'ic_fill')) : ''));
   }
@@ -9362,6 +9374,7 @@ function icBuyHTML(X){
   const S = invS(), W = invW(), C = X.can || {}, boss = icBoss(), sp = X.supplier || {}, E = S.icEdit && S.icEdit.k === 'cost' ? S.icEdit : null;
   const name = sp.id ? esc(sp.name || '') : sp.text ? esc(t('ic_sup_other_v', { x: sp.text })) : icNone('ic_sup_none');
   const rows = [icRow(t('ic_sup'), name, W && C.supplier ? icBtn('ic-sup', t('ic_edit')) : '')];
+  const mix = icSupMix(X); if (mix) rows.push(mix);   // v243
   if ('cost_cents' in X){
     if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cost">${esc(t('ic_cost'))}</label><input class="input" id="ic-cost" enterkeyhint="done" value="${esc(X.cost_cents != null ? eurInput(X.cost_cents) || '0' : '')}" inputmode="decimal" placeholder="6,40">
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-act="ic-cost-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="ic-x">${esc(t('drk_f_cancel'))}</button></div></div>`);
@@ -9376,6 +9389,17 @@ function icBuyHTML(X){
       ${(a.days || []).filter(d => d.order_dow || d.delivery_dow).map(d => `<div class="meta">${storeTag(d.store)} ${esc(t('ord_days', { o: ordDow(d.order_dow), d: ordDow(d.delivery_dow) }))}</div>`).join('')}</div>
       ${W && boss ? `<button class="link" data-act="ord-si" data-sup="${esc(a.supplier_id)}" data-name="${esc(a.supplier || '')}" style="flex:none">${esc(t('ic_sup_link'))}</button>` : ''}</div></div>`).join('')}</div>` : '';
   return `<div class="ic-blk" id="ic-buy">${icH(t('ic_b_buy'))}<div class="sheet">${rows.join('')}${arts}</div></div>`;
+}
+// v243（反馈 5073cbeb）：主供应商和配上的供应商商品对不上（像 Kirin alkoholfrei：主供应商 JFC，配的却是 Doppstadt #21421）→ 黄色提示。
+//   订货建议跟着配上的商品走；老板可以一下把主供应商改过去，或者去「配 / 换」取消配对。什么都不自动改
+function icSupMix(X){
+  const sp = X.supplier || {}, SI = X.supplier_items || [];
+  if (!sp.id || !SI.length || SI.some(a => a.supplier_id === sp.id)) return '';
+  const B = [...new Map(SI.filter(a => a.supplier_id).map(a => [a.supplier_id, a.supplier || ''])).entries()], b = B.map(x => x[1]).join(state.lang === 'zh' ? '、' : ', ');
+  const W = invW(), C = X.can || {}, boss = icBoss();
+  const link = W && boss ? B.map(([id, n]) => `<button data-act="ord-si" data-sup="${esc(id)}" data-name="${esc(n)}">${esc(B.length > 1 ? n + ' · ' + t('ic_sup_link') : t('ic_sup_link'))}</button>`).join('') : '';
+  const to = W && boss && C.supplier ? B.map(([id, n]) => `<button data-act="ic-sup-to" data-sup="${esc(id)}" data-name="${esc(n)}">${esc(t('ic_mix_to', { b: n }))}</button>`).join('') : '';
+  return `<div class="infobox" style="background:#FFF1C9;color:#6B5200;margin:8px 0 4px;white-space:normal">⚠ ${esc(t('ic_mix', { a: sp.name || '', b }))}${boss ? '' : ' ' + esc(t('ic_mix_boss'))}${link || to ? `<div class="rc-quick">${link}${to}</div>` : ''}</div>`;
 }
 // 4 卖：每家店卖不卖（开关 = 和清单一样的确认）、卖什么会扣它（老板：改配方 / 取消配对；库管：去配方页）
 function icSellHTML(X){
@@ -9536,17 +9560,86 @@ function invAiLine(F){
 // v183：选位置和「放位置」页一样用一排按钮（房间 → 货架 → 层），不再是下拉框；门店先用门店标签上选中的那家
 function invPickerHTML(F){
   const P = invS().pick || [];
-  if (!P.length) return `<div class="empty">${esc(t('inv_f_noplace'))}</div>`;
+  if (!P.length) return `<div class="empty">${esc(t('inv_f_noplace'))}</div>${pkRoomOk(curStore()) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', curStore())}</div>` : ''}`;   // v243
   const stores = [...new Set(P.map(a => a.store))], st = F.store && stores.includes(F.store) ? F.store : stores.includes(curStore()) ? curStore() : stores[0];
   const areas = P.filter(a => a.store === st), A = areas.find(a => a.id === F.area), U = A && (A.units || []).find(u => u.id === F.unit_id);
   const chip = (act, id, label, on) => `<button class="chip${on ? ' on' : ''}" data-act="${act}" data-id="${id}">${esc(label)}</button>`;
   return `${stores.length > 1 ? `<div class="seg sm" style="margin-bottom:10px">${stores.map(x => `<button data-act="inv-pick-store" data-store="${x}" class="${x === st ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>` : ''}
     <div class="qp-sec" style="margin-top:4px">${esc(t('inv_f_area'))}</div>
-    <div class="chips" style="margin-bottom:8px">${areas.map(a => chip('inv-pick-area', a.id, invName(a), A && a.id === A.id)).join('')}</div>
-    ${A && !(A.units || []).length ? `<div class="infobox">${esc(t('inv_f_room'))}</div><div class="inv-chosen">${esc(t('inv_f_room_chosen', { a: invName(A) }))}</div>` : ''}
-    ${A && (A.units || []).length ? `<div class="qp-sec">${esc(t('inv_f_unit_pick'))}</div><div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('inv-pick-unit', u.id, u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim(), U && u.id === U.id)).join('')}</div>` : ''}
+    <div class="chips" style="margin-bottom:8px">${areas.map(a => chip('inv-pick-area', a.id, invName(a), A && a.id === A.id)).join('')}${pkRoomOk(st) ? pkNewBtn('room', st) : ''}</div>
+    ${A && !(A.units || []).length ? `<div class="infobox">${esc(t('inv_f_room'))}</div><div class="inv-chosen">${esc(t('inv_f_room_chosen', { a: invName(A) }))}</div>${pkUnitOk() ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('unit', st, A.id)}</div>` : ''}` : ''}
+    ${A && (A.units || []).length ? `<div class="qp-sec">${esc(t('inv_f_unit_pick'))}</div><div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('inv-pick-unit', u.id, u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim(), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', st, A.id) : ''}</div>` : ''}
     ${U && (U.slots || []).length > 1 ? `<div class="qp-sec">${esc(t('inv_f_slot'))}</div><div style="margin-bottom:8px">${invSlotPicker(U, F)}</div>` : ''}
     ${F.place ? `<div class="inv-chosen">${esc(t('inv_f_chosen', { c: invPickCode() }))}${F.lastUsed ? ' <span class="small muted">' + esc(t('inv_f_last')) + '</span>' : ''}</div>` : ''}`;
+}
+// v243（反馈 7da8bec3）：选位置时没有合适的房间 / 货架：房间那排最后「＋ 新房间」、货架那排最后「＋ 新货架 / 柜子」。
+//   小窗口里建（和 ⚙ 设置 → 房间、房间页「＋」同样的服务器函数和权限：inv_area_save / inv_place_save），建好就选上，接着放；
+//   正在填的物品表单不重画（只重画选位置那一块），打好的字不丢。查看模式不显示
+function pkRoomOk(st){ return invW() && !state.viewAs && ((invS().home || {}).area_new || []).includes(st); }
+function pkUnitOk(){ return invW() && !state.viewAs; }   // inv_pick 只列他能改的房间（_inv_area_ok），能改的房间就能加货架
+function pkNewBtn(kind, st, area){ return `<button class="chip" data-act="${kind === 'room' ? 'pk-room-new' : 'pk-unit-new'}" data-store="${esc(st)}"${area ? ` data-area="${esc(area)}"` : ''} style="border-style:dashed">${esc(t(kind === 'room' ? 'pk_room_new' : 'pk_unit_new'))}</button>`; }
+function pkNewOpen(kind, st, areaId){
+  const S = invS(), boss = !!(state.me && state.me.is_admin), dlg = $('#photoDlg');
+  if (!st || (kind === 'room' ? !pkRoomOk(st) : !pkUnitOk())) return;
+  if (S.view === 'form') invFormKeep();
+  const A = kind === 'unit' ? (S.pick || []).find(a => a.id === areaId) : null; if (kind === 'unit' && !A) return;
+  S.pkNew = { kind, store: st, area: A ? A.id : null, from: S.view };
+  const fld = (k, label, attrs, v) => `<div class="field"><label for="pkn-${k}">${esc(label)}</label><input class="input" id="pkn-${k}" value="${esc(v || '')}" ${attrs || ''}></div>`;
+  let body;
+  if (kind === 'room'){
+    const own = ['front', 'kitchen', 'shared'].filter(k => boss || invKeepArea(st, k)), side = own.filter(k => k !== 'shared'), def = !boss && side.length === 1 ? side[0] : own.includes('shared') ? 'shared' : own[0];   // 和 ⚙ 设置里新建房间一样：只管一边的默认那一边
+    body = `<h2 style="margin-top:0">${esc(t('pk_room_h', { s: st }))}</h2>
+      ${fld('code', t('inv_a_code'), 'autocapitalize="characters" maxlength="3" autocomplete="off"')}${fld('name_zh', t('inv_f_zh'), 'maxlength="60"')}${fld('name_de', t('inv_f_de'), 'maxlength="60"')}
+      <div class="field"><label>${esc(t('inv_a_owner'))}</label><div class="ic-opts">${own.map(k => `<label class="ic-opt"><input type="radio" name="pkn-owner" value="${k}"${k === def ? ' checked' : ''}> <span>${esc(t('inv_owner_' + k))}</span></label>`).join('')}</div></div>
+      <div class="small muted" style="margin-bottom:8px">${esc(t('pk_room_hint'))}</div>`;
+  } else {
+    body = `<h2 style="margin-top:0">${esc(t('pk_unit_h', { a: invName(A) }))}</h2>
+      <div class="field"><label for="pkn-type">${esc(t('inv_u_type'))}</label><select class="input" id="pkn-type">${INV_TYPES.map(k => `<option value="${k}">${INV_TYPE_ICON[k]} ${esc(t('inv_type_' + k))} (${k})</option>`).join('')}</select></div>
+      ${fld('levels', t('pk_unit_levels'), 'inputmode="numeric" maxlength="2"', '4')}${fld('name_zh', t('inv_u_name_zh'), 'maxlength="80"')}${fld('name_de', t('inv_u_name_de'), 'maxlength="80"')}
+      <div class="small muted" style="margin-bottom:8px">${esc(t('pk_unit_hint'))}</div>`;
+  }
+  dlg.innerHTML = `${body}<div id="pkn-err" class="small" role="alert" style="color:var(--copper);margin:0 0 8px"></div>
+    <button class="btn" data-act="pk-new-save" style="margin:4px 0 8px">${esc(t('inv_save'))}</button><button class="link" data-act="photo-close">${esc(t('cancel'))}</button>`;
+  dlg.showModal();
+}
+async function pkNewSave(el){
+  const S = invS(), N = S.pkNew; if (!N || el.disabled) return;
+  const v = k => String(($('#pkn-' + k) || {}).value || '').trim(), err = m => { const e = $('#pkn-err'); if (e) e.textContent = m || ''; };
+  err('');
+  let d;
+  if (N.kind === 'room'){
+    const code = v('code').toUpperCase(), r = document.querySelector('input[name="pkn-owner"]:checked');
+    if (!INV_CODE_RE.test(code)){ err(t('inv_a_code_bad')); return; }
+    if (!v('name_zh') || !v('name_de')){ err(t('pk_need_names')); return; }
+    d = { store: N.store, code, name_zh: v('name_zh'), name_de: v('name_de'), owner: r ? r.value : 'shared', damp: false, food_ok: true, chem_ok: false, sort: '50', active: true };
+  } else {
+    const A = (S.pick || []).find(a => a.id === N.area); if (!A) return;
+    const ty = INV_TYPES.includes(v('type')) ? v('type') : 'R', lvS = v('levels'), lv = lvS === '' ? 0 : +lvS;
+    if (!/^\d{0,2}$/.test(lvS) || lv > 12){ err(t('pk_levels_bad')); return; }
+    const nos = (A.units || []).map(u => /^([A-Z]+)(\d+)$/.exec(String(u.code || '').split('-')[2] || '')).filter(m => m && m[1] === ty).map(m => +m[2]), nx = Math.max(0, ...nos) + 1;
+    const au = !v('name_zh') && !v('name_de');   // 名字不填就叫「货架 3 / Regal 3」（和房间页「＋」一样）
+    N.auto = au ? { no: nx } : null;
+    d = { area_id: A.id, unit_type: ty, unit_no: '', name_zh: au ? INV_TYPE_NAME.zh[ty] + ' ' + nx : v('name_zh'), name_de: au ? INV_TYPE_NAME.de[ty] + ' ' + nx : v('name_de'), use_zh: '', use_de: '', levels: lv > 0 ? String(lv) : '', rows: '', cols: '' };
+  }
+  el.disabled = true;
+  let id; try { id = await rpc(N.kind === 'room' ? 'inv_area_save' : 'inv_place_save', { ...tok(), p_id: null, p_data: d }); }
+  catch(e){ el.disabled = false; err(N.kind === 'room' && String(e && e.message) === 'INV_CODE_TAKEN' ? t('inv_a_code_taken', { c: d.code, s: N.store }) : errText(e)); return; }
+  const pick = await soft(rpc('inv_pick', tok()), null); if (pick) S.pick = pick;
+  if (N.kind === 'room') soft(rpc('inv_home', tok()), null).then(h => { if (h) S.home = h; });   // 房间清单（⚙ 设置、首页）跟着更新；表单要的分类不受影响
+  S.pkNew = null; const dlg = $('#photoDlg'); if (dlg.open) dlg.close();
+  const a = (S.pick || []).find(x => x.id === (N.kind === 'room' ? id : N.area)), u = N.kind === 'unit' && a ? (a.units || []).find(x => x.id === id) : null;
+  toast(t(N.kind === 'room' ? (a ? 'pk_room_ok' : 'pk_made') : (u ? 'pk_unit_ok' : 'pk_made')));   // 刷新没拿到新的那一个：只说建好了
+  const um = u && N.auto && /^([A-Z]+)(\d+)$/.exec(String(u.code || '').split('-')[2] || '');   // 自动起的名字按服务器给的号码（停用的货架也占号）
+  if (um && +um[2] !== N.auto.no){ const nz = INV_TYPE_NAME.zh[um[1]] + ' ' + (+um[2]), nd = INV_TYPE_NAME.de[um[1]] + ' ' + (+um[2]);
+    if (await soft(rpc('inv_place_save', { ...tok(), p_id: id, p_data: { name_zh: nz, name_de: nd, use_zh: '', use_de: '' } }), null)) Object.assign(u, { name_zh: nz, name_de: nd }); }
+  if (N.from === 'form' && S.form && S.view === 'form' && state.tab === 'inv'){ const F = S.form;
+    if (a) Object.assign(F, { store: a.store, area: a.id, unit_id: null, place: null, lastUsed: false });
+    if (u) invPickUnit(F, u);
+    invRepaintPicker(); }
+  else if (N.from === 'qplace' && S.view === 'qplace' && state.tab === 'inv'){ const Q = qpS();
+    if (a) Object.assign(Q, { area: a.id, unit_id: null, place: null, hereOpen: false, open: true });
+    if (u){ Q.unit_id = u.id; qpUnitSet(u); }
+    keepScroll(renderInvQplace); }
 }
 // 选了货架：不分层的、只有一层的直接选上
 function invPickUnit(F, u){ const sl = u.slots || []; F.unit_id = u.id; F.place = !sl.length && u.holds ? u.id : sl.length === 1 ? sl[0].id : null; }
@@ -9632,6 +9725,8 @@ async function invAiPlace(F){
   if (S.form === F && S.view === 'form') paint();
 }
 function renderInvForm(){
+  if (!invS().home && invW() && !invS().homeBusy){ const S0 = invS(); S0.homeBusy = true;
+    soft(rpc('inv_home', tok()), null).then(h => { S0.homeBusy = false; if (h && !S0.home){ S0.home = h; if (S0.view === 'form' && state.tab === 'inv' && (h.area_new || []).length) invRepaintPicker(); } }); }   // v243：「＋ 新房间」要知道他能在哪家店建房间
   const S = invS(), F = S.form, H = S.home || {}, cats = (H.categories || []).filter(k => k.active || k.id === F.category_id);
   const fld = (k, label, attrs) => `<div class="field"><label for="invf-${k}">${esc(label)}</label><input class="input" id="invf-${k}" data-invf="${k}" value="${esc(F[k] || '')}" ${attrs || ''}></div>`;
   const chk = (k, label) => `<label class="small" style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" data-invf="${k}"${F[k] ? ' checked' : ''} style="width:22px;height:22px">${esc(label)}</label>`;
@@ -10919,13 +11014,20 @@ async function ordSiSet(x, v){
 function ordExpired(store, sup){ const D = invS().ord || {}, st = (D.stores || []).find(x => x.store === store), sp = st && (st.suppliers || []).find(x => x.id === sup); return sp && sp.open && sp.open.delivery_day <= today() ? sp.open : null; }   // v197
 function ordFind(id){ const D = invS().ord || {}; for (const st of D.stores || []) for (const sp of st.suppliers || []) { if (sp.open && sp.open.id === id) return sp.open; const o = (sp.orders || []).find(x => x.id === id); if (o) return o; } return null; }
 function ordPortal(o){ if (o.portal) return o.portal; const D = invS().ord || {}; for (const st of D.stores || []) for (const sp of st.suppliers || []) if (sp.id === o.supplier_id) return sp.portal || ''; return ''; }
-function ordListText(o){ return (o.lines || []).filter(l => +l.qty > 0).map(l => `${l.art_no}\t${drkNum(l.qty)} ${l.order_unit}\t${l.sname}`).join('\n'); }
+function ordListText(o){ return (o.lines || []).filter(l => +l.qty > 0).map(l => `${l.art_no ? l.art_no + '\t' : ''}${drkNum(l.qty)} ${l.order_unit || ''}\t${l.sname || invName(l)}`).join('\n'); }   // v243：没有商品目录的行（JFC）没有货号，写饮料名字
+// v243：订货单的一行用哪个键：供应商商品 si；没有商品目录的供应商（JFC）那一行没有 si，用物品（数据库 v171 inv_order_add）
+function ordKey(l){ return l.si || 'i:' + l.item; }
+function ordLineFind(o, k){ return ((o && o.lines) || []).find(x => ordKey(x) === k); }
+// 「已输好」的勾：确认以后加的行带上数量（改了数量要重新输一次，勾就没了）
+function ordTk(l){ return l.late ? ordKey(l) + '#' + (+l.qty) : ordKey(l); }
+function ordSubTxt(l){ return [l.si ? l.sname : '', l.art_no ? t('ord_art', { a: l.art_no }) : ''].filter(Boolean).join(' · '); }
+function ordAddTag(l){ return l.late ? ` <span class="tag pend">${esc(t('ord_new_tag'))}</span>` : ''; }
 function ordLineHTML(l, ed){
-  const calc = ordCalcText(l);
+  const calc = l.manual ? (l.added_name ? t('ord_added_by', { n: l.added_name }) : '') : ordCalcText(l), k = ordKey(l);   // v243：手动加的行没有建议
   const step = +l.step > 0 ? +l.step : 1;   // v180：数量用 −/＋ 改（一次一个订货单位的倍数），也可以直接打字；点「用建议」回到建议的数
-  return `<div class="ord-row"><div><strong>${esc(invName(l))}</strong></div><small>${esc(l.sname)} · ${esc(t('ord_art', { a: l.art_no }))}</small><small>${esc(calc)}</small>${l.min1 ? `<small style="color:var(--copper)">${esc(t('ord_min1'))}</small>` : ''}
-    <div class="ct-in">${ed ? `<button class="ct-f" data-act="ord-step" data-si="${l.si}" data-d="-${step}" aria-label="−${step}">−</button>` : ''}<input class="input" inputmode="numeric" data-ordq="${l.si}" aria-label="${esc(invName(l))}" value="${esc(drkNum(l.qty))}" ${ed ? '' : 'disabled'}>${ed ? `<button class="ct-f" data-act="ord-step" data-si="${l.si}" data-d="${step}" aria-label="+${step}">＋</button>` : ''}
-      <span class="small">${esc(ordUnit(l))}</span><span id="ord-sg-${l.si}" style="display:contents">${ordSugHTML(l, ed)}</span><span class="ct-ok" id="ord-ok-${l.si}"></span></div></div>`;
+  return `<div class="ord-row"><div><strong>${esc(invName(l))}</strong>${ordAddTag(l)}</div>${ordSubTxt(l) ? `<small>${esc(ordSubTxt(l))}</small>` : ''}${calc ? `<small>${esc(calc)}</small>` : ''}${l.min1 ? `<small style="color:var(--copper)">${esc(t('ord_min1'))}</small>` : ''}
+    <div class="ct-in">${ed ? `<button class="ct-f" data-act="ord-step" data-si="${esc(k)}" data-d="-${step}" aria-label="−${step}">−</button>` : ''}<input class="input" inputmode="numeric" data-ordq="${esc(k)}" aria-label="${esc(invName(l))}" value="${esc(drkNum(l.qty))}" ${ed ? '' : 'disabled'}>${ed ? `<button class="ct-f" data-act="ord-step" data-si="${esc(k)}" data-d="${step}" aria-label="+${step}">＋</button>` : ''}
+      <span class="small">${esc(ordUnit(l))}</span><span id="ord-sg-${esc(k)}" style="display:contents">${l.manual ? '' : ordSugHTML(l, ed)}</span><span class="ct-ok" id="ord-ok-${esc(k)}"></span></div></div>`;
 }
 // v197：在路上、这批多订（× 倍数）、同一件饮料配了两个商品（只在第一个上算）
 function ordCalcText(l){
@@ -10972,7 +11074,7 @@ function ordBoostROHTML(store, sp, W){   // v210：供应商卡片里只显示�
   return `<div style="margin-top:8px">${on.map(x => `<div class="small" style="color:var(--celadon-deep);font-weight:600;margin:2px 0">${esc(t('ord_boost_ro', { d: dayLabel(x.day), f: drkNum(+x.boost.factor) }))}${x.boost.note ? ` <span class="muted" style="font-weight:400">· ${esc(x.boost.note)}</span>` : ''}</div>`).join('')}
     ${W ? `<button class="link" data-act="ord-boost-go" data-store="${esc(store)}">${esc(t('ord_boost_go'))}</button>` : ''}</div>`;
 }
-function ordSugHTML(l, ed){ return ed && +l.qty !== +l.suggest ? `<button class="link" data-act="ord-sug" data-si="${l.si}">${esc(t('ord_use_sug', { n: drkNum(l.suggest) }))}</button>` : `<span class="small muted">${esc(t('ord_sug', { n: drkNum(l.suggest) }))}</span>`; }
+function ordSugHTML(l, ed){ return ed && +l.qty !== +l.suggest ? `<button class="link" data-act="ord-sug" data-si="${esc(ordKey(l))}">${esc(t('ord_use_sug', { n: drkNum(l.suggest) }))}</button>` : `<span class="small muted">${esc(t('ord_sug', { n: drkNum(l.suggest) }))}</span>`; }
 function ordTicks(o){ const a = LS.get('ordTick:' + o.id, []); return new Set(Array.isArray(a) ? a : []); }   // v180：照着清单往供应商那边输，输好一行点一下（记在这台设备上）
 function renderInvOrder(){
   const S = invS(), o = S.ordCur; if (!o){ S.view = 'orders'; return viewInvOrders(); }
@@ -10987,23 +11089,87 @@ function renderInvOrder(){
       ${o.no_count ? `<div class="small" style="color:var(--copper);margin-bottom:8px">${esc(t('ord_no_count'))}</div>` : ''}${ordBoostBanner(o, ed && !(od && od < today()))}
       <div class="sheet" style="margin-bottom:10px">${main.map(l => ordLineHTML(l, ed)).join('') || `<div class="empty">${esc(t('ord_main_none'))}<br>${toT}</div>`}</div>
       ${rest.length ? `<details class="fold"${S.ordRest === o.id ? ' open' : ''} data-ordrest="${o.id}"><summary>${esc(t('ord_rest', { n: rest.length }))}</summary><div class="inner">${nNt ? `<div class="small" style="color:var(--copper);margin-bottom:6px">${esc(t('ord_rest_nt', { n: nNt }))} ${toT}</div>` : ''}${rest.map(l => ordLineHTML(l, ed)).join('')}</div></details>` : ''}
+      ${ed ? `<button class="btn ghost" data-act="ord-add" style="margin-bottom:10px">${esc(t('ord_add_btn'))}</button>` : ''}
       ${ed ? `<div class="rc-bar" style="bottom:${navH}px"><div class="rc-sum" id="ord-sum">${esc(ordSumText(o))}</div><div class="row"><button class="btn" data-act="ord-confirm">${esc(t('ord_confirm'))}</button></div></div>
         <button class="link danger" data-act="ord-cancel" style="margin-top:12px">${esc(t('ord_cancel'))}</button>` : ''}`;
     return;
   }
   const lines = L.filter(l => +l.qty > 0), got = o.got || {}, portal = ordPortal(o), conf = o.status === 'confirmed', ticks = conf ? ordTicks(o) : new Set();
+  const addOk = conf && W && o.delivery_day >= today() && !+o.receipts;   // v243（数据库 v171）：确认了的订货单，送货日当天还能加东西；货已经收了（有对上的送货单）就不能加
   const cmp = l => { const ord = +l.qty * +l.unit_qty, g = +got[l.item] || 0; if (!+o.receipts) return '';
     const p = ordPk(l), B = v => drkBoxTxt(v, p);   // v233：「订 3 箱，到 2 箱 + 12 瓶，少 12 瓶」
     return `<small style="${Math.abs(g - ord) < 0.01 ? 'color:var(--celadon-deep)' : 'color:var(--copper);font-weight:600'}">${esc(Math.abs(g - ord) < 0.01 ? t('ord_cmp_ok', { g: B(g) }) : g < ord ? t('ord_cmp_less', { o: B(ord), g: B(g), d: B(ord - g) }) : t('ord_cmp_more', { o: B(ord), g: B(g), d: B(g - ord) }))}</small>`; };
   // v180：确认以后最上面就是「复制清单」和「打开供应商的下单页面」；清单只列一遍，每行可以点一下标成「输好了」
-  const row = l => conf ? `<button class="ord-tick${ticks.has(l.si) ? ' on' : ''}" data-act="ord-tick" data-si="${l.si}"><i>${ticks.has(l.si) ? '✓' : ''}</i><span class="ord-t"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}<small>${esc(l.sname)} · ${esc(t('ord_art', { a: l.art_no }))}</small>${cmp(l)}</span></button>`
-    : `<div class="ord-row"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}<small>${esc(l.sname)} · ${esc(t('ord_art', { a: l.art_no }))}</small></div>`;
+  const late = l => l.late ? `<div class="small muted" style="margin:-4px 0 8px 40px">${esc(l.added_name ? t('ord_added_by', { n: l.added_name }) : t('ord_new_tag'))}${addOk ? ` · <button class="link" data-act="ord-late-q" data-si="${esc(ordKey(l))}">${esc(t('ord_late_q'))}</button>` : ''}</div>` : '';   // v243：确认以后加的
+  const row = l => conf ? `<button class="ord-tick${ticks.has(ordTk(l)) ? ' on' : ''}" data-act="ord-tick" data-si="${esc(ordTk(l))}"><i>${ticks.has(ordTk(l)) ? '✓' : ''}</i><span class="ord-t"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}${ordAddTag(l)}${ordSubTxt(l) ? `<small>${esc(ordSubTxt(l))}</small>` : ''}${cmp(l)}</span></button>${late(l)}`
+    : `<div class="ord-row"><strong>${esc(drkNum(l.qty))} ${esc(ordUnit(l))}</strong> · ${esc(invName(l))}${ordAddTag(l)}${ordSubTxt(l) ? `<small>${esc(ordSubTxt(l))}</small>` : ''}</div>`;
   $('#main').innerHTML = head + `${conf ? `<div class="small" style="margin-bottom:6px;font-weight:600">${esc(t('ord_list_h'))}</div>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-act="ord-copy" style="height:48px;font-size:15px">${esc(t('ord_copy'))}</button>${portal ? `<a class="btn ghost" href="${esc(portal)}" target="_blank" rel="noopener" style="height:48px;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.2">${esc(t('ord_portal', { p: o.supplier }))}</a>` : ''}</div>
-      <div class="small muted" id="ord-done" style="margin-bottom:6px">${esc(t('ord_done_n', { k: lines.filter(l => ticks.has(l.si)).length, n: lines.length }))}</div>${ordEurText(o) ? `<div class="small muted" style="margin-bottom:6px">${esc(ordEurText(o))}</div>` : ''}${ordBoostBanner(o, false)}` : ''}
+      <div class="small muted" id="ord-done" style="margin-bottom:6px">${esc(t('ord_done_n', { k: lines.filter(l => ticks.has(ordTk(l))).length, n: lines.length }))}</div>${ordEurText(o) ? `<div class="small muted" style="margin-bottom:6px">${esc(ordEurText(o))}</div>` : ''}${ordBoostBanner(o, false)}` : ''}
     <div class="sheet" style="margin-bottom:10px">${lines.map(row).join('') || `<div class="empty">—</div>`}</div>
+    ${addOk ? `<button class="btn ghost" data-act="ord-add" style="margin-bottom:4px">${esc(t('ord_add_btn'))}</button><div class="small muted" style="margin-bottom:12px">${esc(t('ord_add_late_hint'))}</div>` : ''}
     ${conf ? `<h3>${esc(t('ord_cmp_h'))}</h3>${+o.receipts ? ((o.extra || []).length ? `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('ord_cmp_extra', { l: o.extra.map(x => `${invName(x)} ${drkBoxTxt(x.qty, crtFind(x.item || x.item_id || x.id))}`).join('、') }))}</div>` : '') : `<div class="small muted" style="margin-bottom:10px">${esc(t('ord_cmp_none'))}</div>`}
       ${W ? `<button class="link danger" data-act="ord-cancel" style="margin-top:14px">${esc(t('ord_cancel'))}</button>` : ''}` : ''}`;
+}
+// v243（反馈 4387f991，数据库 v171 inv_order_add_options / inv_order_add）：订货单页「＋ 加一样东西」。
+//   还没确认的：照常加；确认了的（已经在供应商那边输了一半）：送货日当天还能加，加的行标「新加」，「已输好」里不打勾，复制清单里也有。
+//   有商品目录的供应商（Doppstadt）从它配好了饮料的商品里选；没有目录的（JFC）从这家店的饮料里选。没有价格（照旧只有老板看得到进价）
+async function ordAddOpen(){
+  const S = invS(), o = S.ordCur; if (!o || S.ordBusy || !stkCanWrite()) return;
+  const a0 = document.activeElement; if (a0 && a0.dataset && a0.dataset.ordq) a0.blur();   // 手还停在数量格里：先让它存
+  await new Promise(r => setTimeout(r, 0)); await Promise.all(Object.values(S.ordChain || {}));
+  let r; try { r = await rpc('inv_order_add_options', { ...tok(), p_id: o.id }); } catch(e){ toast(errText(e), true); return; }
+  if (invS().ordCur !== o || !invHere('order')) return;
+  S.ordAdd = { o, r, q: '', pick: null, qty: '' }; ordAddDraw();
+  const d = $('#photoDlg'); if (!d.open) d.showModal();
+  const q = $('#oa-q'); if (q && !('ontouchstart' in window)) q.focus();
+}
+function ordAddRows(A){
+  const q = String(A.q || '').trim().toLowerCase(), L = (A.r.options || []).map((x, i) => ({ x, i }))
+    .filter(({ x }) => !q || [x.name_de, x.name_zh, x.sname, x.art_no].some(v => v && String(v).toLowerCase().includes(q)));
+  return L.filter(({ x }) => x.here !== false).concat(L.filter(({ x }) => x.here === false));   // 这家店的排前面
+}
+function ordAddListHTML(A){
+  const L = ordAddRows(A), M = 80;
+  if (!L.length) return `<div class="empty">${esc(t((A.r.options || []).length ? 'ord_add_none_q' : 'ord_add_none'))}${A.r.catalogue ? '<br>' + esc(t('ord_add_none_link')) : ''}</div>`;
+  const tag = x => [x.main ? t('ord_add_t_main') : '', x.in_order ? t('ord_add_t_in0') : '', x.off ? t('ord_add_t_off') : '', x.here === false ? t('ord_add_t_other') : ''].filter(Boolean).join(' · ');
+  return `<div class="list" style="margin-bottom:8px">${L.slice(0, M).map(({ x, i }) => `<button class="qp-row" data-act="oa-pick" data-i="${i}"><span class="qp-n"><strong>${esc(invName(x))}</strong><small>${esc([ordSubTxt(x), ordUnit(x)].filter(Boolean).join(' · '))}</small>${tag(x) ? `<small style="color:var(--copper)">${esc(tag(x))}</small>` : ''}</span><span class="qp-x">＋</span></button>`).join('')}</div>
+    ${L.length > M ? `<div class="small muted" style="margin-bottom:8px">${esc(t('ord_add_more', { n: L.length - M }))}</div>` : ''}`;
+}
+function ordAddDraw(){
+  const S = invS(), A = S.ordAdd, dlg = $('#photoDlg'); if (!A) return;
+  const o = A.o, late = A.r.late || o.status === 'confirmed';
+  if (A.pick){ const x = A.pick, step = +x.step > 0 ? +x.step : 1;
+    dlg.innerHTML = `<h2 style="margin-top:0">${esc(t(A.edit ? 'ord_late_q_h' : 'ord_add_h'))}</h2>
+      <div><strong>${esc(invName(x))}</strong></div>${ordSubTxt(x) ? `<div class="small muted">${esc(ordSubTxt(x))}</div>` : ''}
+      ${x.off ? `<div class="small" style="color:var(--copper);margin-top:4px">${esc(t('ord_add_w_off', { s: o.store }))}</div>` : ''}${x.here === false ? `<div class="small" style="color:var(--copper);margin-top:4px">${esc(t('ord_add_w_other', { s: o.store }))}</div>` : ''}
+      <div class="field" style="margin-top:12px"><label for="oa-qty">${esc(t('ord_add_qty', { u: ordUnit(x) }))}</label>
+        <div class="ct-in"><button class="ct-f" data-act="oa-step" data-d="-${step}" aria-label="−${step}">−</button><input class="input" id="oa-qty" inputmode="numeric" value="${esc(String(A.qty))}" aria-label="${esc(invName(x))}"><button class="ct-f" data-act="oa-step" data-d="${step}" aria-label="+${step}">＋</button><span class="small">${esc(ordUnit(x))}</span></div></div>
+      ${A.edit ? `<div class="small muted" style="margin:-4px 0 8px">${esc(t('ord_late_q_hint'))}</div>` : ''}
+      ${late ? `<div class="infobox" style="background:#FFF1C9;color:#6B5200">${esc(t('ord_add_late_warn', { p: o.supplier }))}</div>` : ''}
+      <div id="oa-err" class="small" role="alert" style="color:var(--copper);margin:0 0 8px"></div>
+      <button class="btn" data-act="oa-go" style="margin:4px 0 8px">${esc(t(A.edit ? 'inv_save' : 'ord_add_go'))}</button>
+      <button class="link" data-act="${A.edit ? 'photo-close' : 'oa-back'}">${esc(t(A.edit ? 'cancel' : 'ord_add_back'))}</button>`;
+    return; }
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('ord_add_h'))}</h2>
+    <div class="small muted" style="margin-bottom:8px">${esc(t(A.r.catalogue ? 'ord_add_hint_cat' : 'ord_add_hint_nocat', { p: o.supplier, s: o.store }))}</div>
+    ${late ? `<div class="infobox" style="background:#FFF1C9;color:#6B5200">${esc(t('ord_add_late_warn', { p: o.supplier }))}</div>` : ''}
+    <input type="search" class="input" id="oa-q" value="${esc(A.q)}" placeholder="${esc(t('ord_add_q'))}" aria-label="${esc(t('ord_add_q'))}" autocomplete="off" style="margin-bottom:8px">
+    <div id="oa-list" style="max-height:52vh;overflow:auto">${ordAddListHTML(A)}</div>
+    <button class="link" data-act="photo-close">${esc(t('cancel'))}</button>`;
+  const qi = $('#oa-q'); if (qi) qi.addEventListener('input', () => { A.q = qi.value; const b = $('#oa-list'); if (b) b.innerHTML = ordAddListHTML(A); });
+}
+async function ordAddGo(el){
+  const S = invS(), A = S.ordAdd; if (!A || !A.pick || el.disabled) return; const x = A.pick, o = A.o;
+  const v = String(($('#oa-qty') || {}).value || '').trim(), q = stkNum(v === '' ? '0' : v), err = m => { const e = $('#oa-err'); if (e) e.textContent = m || ''; };
+  if (!(q != null && q >= (A.edit ? 0 : 1) && q <= 9999) || q !== Math.floor(q)){ err(t(A.edit ? 'err_INV_ORDER_QTY' : 'ord_add_qty_bad')); return; }
+  el.disabled = true; err('');
+  let r; try { r = await rpc('inv_order_add', { ...tok(), p_id: o.id, p_si: x.si || null, p_item: x.si ? null : x.item, p_qty: q }); }
+  catch(e){ el.disabled = false; err(errText(e)); return; }
+  S.ordAdd = null; const d = $('#photoDlg'); if (d.open) d.close();
+  S.ord = null; if (invS().ordCur === o){ S.ordCur = r; S.ordSeq = {}; S.ordChain = {}; }
+  toast(t(A.edit ? 'ord_late_q_ok' : r && r.status === 'confirmed' ? 'ord_add_ok_late' : 'ord_add_ok', { n: invName(x), p: o.supplier }));
+  if (invHere('order') && invS().ordCur === r) keepScroll(renderInvOrder);
 }
 async function ordSaveQty(inp){
   const S = invS(), o = S.ordCur; if (!o || o.status !== 'open') return;
@@ -11011,8 +11177,9 @@ async function ordSaveQty(inp){
   const mark = h => { const ok = document.getElementById('ord-ok-' + si); if (ok) ok.textContent = h; };
   const seq = S.ordSeq = S.ordSeq || {}, n = seq[si] = (seq[si] || 0) + 1; mark('…');   // v180：同一行连着点几下 −/＋：一个接一个存，只认最后一次
   const run = async () => {
-    const here = () => invS().ordCur === o && invS().view === 'order', l = (o.lines || []).find(x => x.si === si);
-    try { await rpc('inv_order_set', { ...tok(), p_id: o.id, p_si: si, p_qty: q });
+    const here = () => invS().ordCur === o && invS().view === 'order', l = ordLineFind(o, si);
+    try { if (l && !l.si) await rpc('inv_order_add', { ...tok(), p_id: o.id, p_si: null, p_item: l.item, p_qty: q });   // v243：没有商品目录的行（JFC）用 inv_order_add 改数量
+      else await rpc('inv_order_set', { ...tok(), p_id: o.id, p_si: si, p_qty: q });
       if (l) l.qty = q;
       if (seq[si] === n && here()){ mark('✓'); const f = document.querySelector('[data-ordq="' + si + '"]'); if (f && f !== document.activeElement) f.value = drkNum(q); } }
     catch(e){ S.ordFail = (S.ordFail || 0) + 1;
@@ -11070,7 +11237,17 @@ async function ordSaveTarget(inp){
   return true;
 }
 // ---------- v166：饮料进销存第 1 步（数据库 v121，老板 2026-11-11）：每瓶多少 / 进价 / 供应商、配方（按杯、几种原料、每家店可以不一样）、酒水单和成本 ----------
-function drkContent(x){ return x && x.content_qty ? `${drkNum(x.content_qty)} ${x.content_unit}` : ''; }
+function drkContent(x){ return x && x.content_qty ? (drkCqL(x) ? `${drkNum(x.content_qty / 1000)} l` : `${drkNum(x.content_qty)} ${x.content_unit}`) : ''; }
+// v243（反馈 6bff0de3）：每瓶多少可以按升填；存的永远是 ml（升 × 1000）。≥ 1000 ml 又是整 10 ml 的写成升（1 l、1,5 l）
+function drkCqL(x){ const q = +(x && x.content_qty); return !!x && x.content_unit === 'ml' && q >= 1000 && Math.abs(q % 10) < 1e-9; }
+// v243：「每瓶多少」先查：只收 750 / 0,7 这样的数（「1.000」「1,000.5」不收）；升数很大或 ml 很小先问一句（L / ml 选错了）
+function drkCqChk(v, u){ const s = String(v == null ? '' : v).trim(), n = parseFloat(s.replace(',', '.'));
+  if (!/^\d+([.,]\d+)?$/.test(s) || !(n > 0)){ toast(t('drk_rc_cq_bad'), true); return false; }
+  if (u === 'l' && n > 30) return confirm(t('cq_l_big', { n: drkNum4(n), m: drkNum(n * 1000) }));
+  if (u !== 'l' && u !== 'g' && n < 10) return confirm(t('cq_ml_small', { n: drkNum4(n) }));
+  return true; }
+function drkCqIn(v, u){ const s = String(v == null ? '' : v).trim(), n = parseFloat(s.replace(',', '.')); if (u !== 'l') return { q: s, u: u || 'ml' }; return { q: n > 0 ? String(Math.round(n * 1000 * 10000) / 10000) : s, u: 'ml' }; }
+function drkCuSel(attrs, cur, units){ return `<select class="input" ${attrs}>${units.map(u => `<option value="${u}"${cur === u ? ' selected' : ''}>${esc(u === 'l' ? t('cu_l') : u)}</option>`).join('')}</select>`; }
 function drkNum4(n){ return String(Math.round((+n || 0) * 10000) / 10000).replace('.', ','); }
 function drkQtyU(qty, unit, item){ return unit === 'unit' ? `${drkNum4(qty)} ${drkUnit((item && item.unit) || '') || t('drk_rc_u_unit')}` : `${drkNum4(qty)} ${unit}`; }
 function drkCents(v){ const c = String(v == null ? '' : v).trim(); if (c === '') return ''; const n = Math.round(parseFloat(c.replace(',', '.')) * 100); return n >= 0 ? n : NaN; }
@@ -11100,7 +11277,7 @@ function renderInvDmenu(){
       ${miss ? (needs.length ? `<br><button class="link" data-act="drk-m-fix" data-i="${m.i}" style="color:var(--copper);white-space:normal;text-align:left;min-height:32px">⚠ ${esc(miss)} ›</button>` : `<br><small style="color:var(--copper)">⚠ ${esc(miss)}</small>`) : ''}${till ? `<br><small style="color:var(--copper)">⚠ ${esc(till)}</small>` : ''}</td>
       <td class="r" style="white-space:nowrap">${price != null ? eur(price) : '—'}</td><td class="r" style="white-space:nowrap">${m.cost_cents != null ? eur(m.cost_cents) : '—'}</td><td class="r" style="white-space:nowrap">${mg != null ? mg + ' %' : '—'}</td></tr>
       ${fix ? `<tr><td colspan="4" style="text-align:left;background:var(--paper)"><strong>${esc(t('drk_m_fix_h'))}</strong>
-        ${needs.map(n => `${n.content ? `<div class="field" style="margin:6px 0"><label>${esc(t('drk_m_fix_content', { n: n.name }))}</label><input class="input" data-mfix="content" data-id="${n.id}" inputmode="decimal" placeholder="750"></div>` : ''}${n.cost ? `<div class="field" style="margin:6px 0"><label>${esc(t('drk_m_fix_cost', { n: n.name }))}</label><input class="input" data-mfix="cost" data-id="${n.id}" inputmode="decimal" placeholder="6,40"></div>` : ''}`).join('')}
+        ${needs.map(n => `${n.content ? `<div class="field" style="margin:6px 0"><label>${esc(t('drk_m_fix_content', { n: n.name }))}</label><div class="row" style="gap:8px"><input class="input" data-mfix="content" data-id="${n.id}" inputmode="decimal" placeholder="750" style="flex:1;min-width:0">${drkCuSel(`data-mfixu="${n.id}" aria-label="${esc(t('drk_m_fix_content', { n: n.name }))}" style="flex:0 0 80px;width:80px"`, 'ml', ['ml', 'l'])}</div></div>` : ''}${n.cost ? `<div class="field" style="margin:6px 0"><label>${esc(t('drk_m_fix_cost', { n: n.name }))}</label><input class="input" data-mfix="cost" data-id="${n.id}" inputmode="decimal" placeholder="6,40"></div>` : ''}`).join('')}
         <div class="row" style="gap:8px;margin-top:6px"><button class="btn" data-act="drk-m-fix-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="drk-m-fix-cancel">${esc(t('drk_f_cancel'))}</button></div></td></tr>` : ''}`; };
   const table = (L0, h) => { const L = L0.slice().sort((a, b) => drkMenuBad(b) - drkMenuBad(a));   // 有问题的排最前（其余顺序不变）
     return L.length ? `<h3>${esc(h)}</h3><div class="sheet scroll" style="margin-bottom:12px"><table class="num"><tr><th style="text-align:left">${esc(t('drk_m_col_a'))}</th><th class="r">${esc(t('drk_m_col_p'))}</th><th class="r">${esc(t('drk_m_col_c'))}</th><th class="r" style="white-space:nowrap">${esc(t('drk_m_col_m'))}</th></tr>${L.map(rowHTML).join('')}</table></div>` : ''; };
@@ -11159,7 +11336,7 @@ function renderInvRecipe(){
       <div class="row" style="gap:8px;align-items:flex-end;margin-top:8px"><div class="field" style="flex:1;min-width:0;margin-bottom:0"><label for="rcp-qty-${i}">${esc(t('drk_rc_qty'))}</label><input class="input" id="rcp-qty-${i}" data-rcp="qty" data-i="${i}" value="${esc(l.qty)}" inputmode="decimal"></div>
       <select class="input" data-rcp="unit" data-i="${i}" aria-label="${esc(t('drk_rc_qty'))}" style="width:150px">${units.map(u => `<option value="${u}"${u === l.unit ? ' selected' : ''}>${esc(u === 'unit' ? t('drk_rc_u_unit') : u)}</option>`).join('')}</select></div>
       ${x && !x.content_unit ? `<div class="small muted" style="margin-top:8px">${esc(t('drk_rc_nocontent'))}</div>
-        <div class="row" style="gap:8px;align-items:center;margin-top:4px"><input class="input" data-rcp="cq" data-i="${i}" value="${esc(l.cq || '')}" inputmode="decimal" placeholder="750" aria-label="${esc(t('drk_rc_cq'))}" style="flex:0 0 100px"><span style="flex:none">ml</span><button class="btn ghost" data-act="drk-rc-cq" data-i="${i}" style="height:48px;font-size:15px">${esc(t('drk_rc_cq_save'))}</button></div>` : ''}
+        <div class="row" style="gap:8px;align-items:center;margin-top:4px"><input class="input" data-rcp="cq" data-i="${i}" value="${esc(l.cq || '')}" inputmode="decimal" placeholder="750" aria-label="${esc(t('drk_rc_cq'))}" style="flex:0 0 100px">${drkCuSel(`data-rcp="cu" data-i="${i}" aria-label="${esc(t('drk_rc_cq'))}" style="flex:0 0 72px;width:72px;padding:0 6px"`, l.cu || 'ml', ['ml', 'l'])}<button class="btn ghost" data-act="drk-rc-cq" data-i="${i}" style="height:48px;font-size:15px">${esc(t('drk_rc_cq_save'))}</button></div>` : ''}
       ${R.lines.length > 1 ? `<button class="link danger" data-act="drk-rc-del" data-i="${i}" style="margin-top:6px">${esc(t('drk_rc_del'))}</button>` : ''}</div>`; };
   $('#main').innerHTML = `<button class="link" data-act="drk-rc-cancel" style="margin:2px 0 6px">${esc(t('inv_cancel'))}</button><h2 style="margin-top:4px">${esc(t('drk_rc_h', { a: R.article }))}</h2>
     <details class="fold" style="margin-bottom:10px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('drk_rc_hint'))}<br>${esc(t('drk_rc_store_hint'))}${boss ? '' : '<br>' + esc(t('rcp_k_hint'))}</div></details>
@@ -12048,6 +12225,7 @@ async function viewInvQplace(){
   catch(e){ if (state.tab === 'inv' && S.view === 'qplace') $('#main').innerHTML = `${back}<div class="stabs-row"><h2>${esc(t('qp_h'))}</h2>${storeTabsHTML()}</div><div class="empty">${esc(errText(e))}</div>`; return; }
   if (state.tab !== 'inv' || S.view !== 'qplace' || S.qp !== Q) return;
   S.pick = pick; Q.data = data;
+  if (!S.home && invW()) soft(rpc('inv_home', tok()), null).then(h => { if (h && !S.home){ S.home = h; if (invHere('qplace') && S.qp === Q && (h.area_new || []).length) keepScroll(renderInvQplace); } });   // v243：「＋ 新房间」要知道他能在哪家店建房间
   if (!Q.area){ const last = LS.get('qpLast:' + Q.store, null), h = last && qpFind(last); if (h) Object.assign(Q, { area: h.a.id, unit_id: h.u.id, place: last }); }   // 上次放到哪
   if (Q.place && !qpFind(Q.place)) Q.place = null;
   if (Q.open == null) Q.open = !Q.place;   // v183：位置已经选好就把选位置的按钮收起来，清单就在眼前
@@ -12090,9 +12268,9 @@ function renderInvQplace(){
     <details class="fold" style="margin-bottom:8px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('qp_hint'))}</div></details>
     ${!drinks.length ? `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('qp_empty'))}</div>` : ''}
     ${open ? `<div class="qp-sec">${esc(t('qp_where'))}</div>
-    ${areas.length ? `<div class="chips" style="margin-bottom:8px">${areas.map(a => chip('qp-area', a.id, invName(a), A && a.id === A.id)).join('')}</div>` : `<div class="empty">${esc(t('qp_no_area'))}</div>`}
-    ${room ? `<div class="infobox">${esc(t('qp_room'))}</div>` : ''}
-    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim(), U && u.id === U.id)).join('')}</div>` : ''}
+    ${areas.length ? `<div class="chips" style="margin-bottom:8px">${areas.map(a => chip('qp-area', a.id, invName(a), A && a.id === A.id)).join('')}${pkRoomOk(Q.store) ? pkNewBtn('room', Q.store) : ''}</div>` : `<div class="empty">${esc(t('qp_no_area'))}</div>${pkRoomOk(Q.store) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', Q.store)}</div>` : ''}`}
+    ${room ? `<div class="infobox">${esc(t('qp_room'))}</div>${pkUnitOk() ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('unit', Q.store, A.id)}</div>` : ''}` : ''}
+    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim(), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', Q.store, A.id) : ''}</div>` : ''}
     ${U && (U.slots || []).length > 1 ? `<div style="margin-bottom:8px">${invSlotPicker(U, Q).split('data-act="inv-pick-slot"').join('data-act="qp-slot"')}</div>` : ''}` : ''}
     <div class="qp-bar" style="top:${top}px"><div class="row"><div class="qp-cur">${h || room ? `${esc(open ? t('qp_cur').replace(/^①\s*/, '') : t('qp_cur'))} <span class="num">${esc(code)}</span><small>${esc(where)}</small>` : `<span style="color:var(--copper)">${esc(t('qp_cur_none'))}</span>`}</div>
       ${h || room ? `<button data-act="qp-top">${esc(t('qp_change'))}${open ? ' ▴' : ''}</button>` : ''}</div>
@@ -12135,7 +12313,7 @@ async function qpTake(id, link){
 // ---------- v236（数据库 v163，老板 2026-11-30 物品改版第 2 版）：「这家店不卖了 / 又卖了」、停用 / 重新启用（一次多件，能撤销）、全部物品清单 ----------
 // 清单 ilist = inv_item_list（筛选：全部 / 饮料 / 没放位置 / 缺一箱几件 / 没供应商 / 这家店不卖 / 已停用 / 按供应商）。「没放位置」「缺一箱几件」两个筛选就是原来的放位置页、一箱几件页（上面同一排筛选）
 function ilS(){ const S = invS(); return S.il || (S.il = { filter: 'all', q: '', data: null, cnt: null, sel: {}, selOn: false, undo: null }); }
-const IL_F = ['all', 'drinks', 'unplaced', 'pack', 'nosup', 'off', 'stopped'];
+const IL_F = ['all', 'drinks', 'unplaced', 'pack', 'nosup', 'supmix', 'off', 'stopped'];   // v243：supmix = 主供应商和配上的商品对不上（只有数字 > 0 才显示）
 let ilTimer = null, ilSeq = 0;
 // 返回：放位置、一箱几件从哪来回哪（今天页的待办 / 物品首页 / 全部物品）；别的页按上一级（E12）
 function invParent(view){
@@ -12167,7 +12345,7 @@ function ilPerm(st){
 }
 function ilChipsHTML(active){
   const S = invS(), st = S.view === 'qplace' ? qpS().store : curStore(), P = ilPerm(st);
-  const chip = f => f in P ? `<button class="chip${active === f ? ' on' : ''}" data-act="il-f" data-f="${f}">${esc(t('il_f_' + f))}${P[f] != null ? ` <span class="muted">${P[f]}</span>` : ''}</button>` : '';
+  const chip = f => f in P && !(f === 'supmix' && !(+P[f] > 0) && active !== f) ? `<button class="chip${active === f ? ' on' : ''}" data-act="il-f" data-f="${f}">${esc(t('il_f_' + f))}${P[f] != null ? ` <span class="muted">${P[f]}</span>` : ''}</button>` : '';
   const sups = 'nosup' in P ? (((S.stock || {}).suppliers) || []) : [], cur = String(active || '').startsWith('sup:') ? active.slice(4) : '';
   const sel = sups.length ? `<select class="input il-sup" id="il-sup" aria-label="${esc(t('il_f_sup'))}"><option value="">${esc(t('il_f_sup'))}</option>${sups.map(s => `<option value="${esc(s.id)}"${s.id === cur ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : '';
   return `<div class="chips scroll" style="margin-bottom:10px">${IL_F.map(chip).join('')}${sel}</div>`;
@@ -17640,6 +17818,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
   'ct-finish', 'ct-cancel', 'ct-restart', 'sh-save', 'inv-pick-it', 'inv-pick-undo', 'inv-dup-same', 'inv-dup-new', 'inv-force', 'stk-dup-ok', 'stk-dup-cancel', 'sup-bulk', 'sb-save', 'qp-undo', 'ord-cancel'].forEach(a => VIEW_BLOCK.add(a));
 ['il-off', 'il-on', 'il-stop', 'il-restart', 'il-go-off', 'il-go-on', 'il-go-stop', 'il-go-restart', 'il-undo', 'il-m-off', 'il-m-on', 'il-m-stop', 'il-m-restart', 'il-unplaced-off', 'ic-move', 'ic-move-go', 'ic-store', 'ic-sup', 'ic-sup-save', 'ic-stock-sw', 'ic-stop', 'ic-stop-go', 'ic-restart',
   'ic-target', 'ic-target-save', 'ic-content', 'ic-content-save', 'ic-cost', 'ic-cost-save', 'ic-cost-use', 'ic-unlink', 'ic-pack', 'ic-rc', 'inv-stop', 'qp-stop', 'drk-off'].forEach(a => VIEW_BLOCK.add(a));   // v236（数据库 v163）：这家店卖不卖、停用、物品卡的「改」   // v206（网页 3/4）：饮料 / 订货
+['ic-sup-to', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['kc-zero', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['ex-confirm', 'ex-cancel', 'ex-save', 'doc-send', 'doc-again', 'onb-send', 'lib-confirm', 'sop-new', 'sop-edit', 'sop-fix', 'sop-gap-write', 'sop-gap-done', 'sop-gap-wrong', 'an-ack'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 3/4）：垫付、证件、带教、资料、SOP
 ['lf-new', 'lf-save', 'lf-ret', 'lf-ret-save', 'lf-edit', 'lf-edit-save', 'lf-disp', 'lf-disp-save', 'lf-undo', 'lf-place-edit', 'lf-place-save'].forEach(a => VIEW_BLOCK.add(a));   // v215：失物招领的写入
@@ -20973,9 +21152,11 @@ document.addEventListener('click', async ev => {
       S.ordBusy = false; S.ordCur = o; S.ord = null; S.ordSeq = {}; S.ordChain = {}; if (ex && o && o.id !== ex.id) toast(t('ord_expired_done', { d: dayLabel(ex.delivery_day) }));
       invGo('order'); invTodoLoad().then(refreshInvBadge); break; }
     case 'ord-step': { const inp = document.querySelector('[data-ordq="' + el.dataset.si + '"]'); if (inp && !inp.disabled){ inp.value = drkNum(Math.max(0, Math.round(stkNum(inp.value) || 0) + (+el.dataset.d))); ordSaveQty(inp); } break; }
-    case 'ord-sug': { const o = invS().ordCur, l = o && (o.lines || []).find(x => x.si === el.dataset.si), inp = document.querySelector('[data-ordq="' + el.dataset.si + '"]'); if (l && inp){ inp.value = drkNum(l.suggest); ordSaveQty(inp); } break; }   // 存完 ordSaveQty 自己把这个按钮换回「建议 N」，不整页重画（重画会盖掉别的格子里正在打的数）
+    case 'ord-sug': { const o = invS().ordCur, l = o && ordLineFind(o, el.dataset.si), inp = document.querySelector('[data-ordq="' + el.dataset.si + '"]'); if (l && inp){ inp.value = drkNum(l.suggest); ordSaveQty(inp); } break; }   // 存完 ordSaveQty 自己把这个按钮换回「建议 N」，不整页重画（重画会盖掉别的格子里正在打的数）
     case 'ord-recalc': { const S = invS(), o = S.ordCur; if (!o || o.status !== 'open' || S.ordBusy) break;   // v180：旧的订货建议按今天的库存重新算（撤掉旧的、出一张新的）
-      if (!confirm(t((o.lines || []).some(l => +l.qty !== +l.suggest) ? 'ord_recalc_q2' : 'ord_recalc_q'))) break;
+      const nMan = (o.lines || []).filter(l => l.manual && +l.qty > 0).length;   // v243：重新算会去掉手动加的行，先说清楚
+      const chg = (o.lines || []).some(l => !l.manual && +l.qty !== +l.suggest);   // 手改过建议的数量
+      if (!confirm(nMan ? t(chg ? 'ord_recalc_q_man2' : 'ord_recalc_q_man', { n: nMan }) : t(chg ? 'ord_recalc_q2' : 'ord_recalc_q'))) break;
       S.ordBusy = true; el.disabled = true;
       try { await Promise.all(Object.values(S.ordChain || {}));   // v206：数据库 v143 一个事务里撤旧出新（以前先撤再出，出新单失败时手改的数量就丢了）
         const n = await rpc('inv_order_recalc', { ...tok(), p_id: o.id });
@@ -20986,7 +21167,7 @@ document.addEventListener('click', async ev => {
       S.ordBusy = false; invTodoLoad().then(refreshInvBadge); break; }
     case 'ord-tick': { const o = invS().ordCur; if (!o) break; const k = ordTicks(o), si = el.dataset.si; if (k.has(si)) k.delete(si); else k.add(si); LS.set('ordTick:' + o.id, [...k]);
       el.classList.toggle('on', k.has(si)); const i = el.querySelector('i'); if (i) i.textContent = k.has(si) ? '✓' : '';
-      const d = document.getElementById('ord-done'), L = (o.lines || []).filter(l => +l.qty > 0); if (d) d.textContent = t('ord_done_n', { k: L.filter(l => k.has(l.si)).length, n: L.length }); break; }
+      const d = document.getElementById('ord-done'), L = (o.lines || []).filter(l => +l.qty > 0); if (d) d.textContent = t('ord_done_n', { k: L.filter(l => k.has(ordTk(l))).length, n: L.length }); break; }
     case 'ord-t-use': { const inp = document.querySelector('[data-otg="' + el.dataset.item + '"]'); if (!inp || el.disabled) break; el.disabled = true; crtPairPut(document.querySelector('[data-otgk="' + el.dataset.item + '"]'), inp, stkNum(el.dataset.v)); otgTot(el.dataset.item);
       const ok = await ordSaveTarget(inp); if (ok === true) el.remove(); else el.disabled = false; break; }   // 不整页重画（会盖掉别的格子里正在打的数）
     case 'ord-open': { const S = invS(), o = ordFind(el.dataset.id); if (o){ S.ordCur = o; invGo('order'); } break; }
@@ -21003,8 +21184,8 @@ document.addEventListener('click', async ev => {
       S.ordBusy = true; el.disabled = true; await new Promise(r => setTimeout(r, 0)); await Promise.all(Object.values(S.ordChain || {})); S.ordBusy = false; el.disabled = false;
       if (invS().ordCur !== o) break;
       if ((S.ordFail || 0) !== f0) break;   // 刚才有数量没存上（红色提示还在）：先让人看一眼
-      const bad = [...document.querySelectorAll('[data-ordq]')].filter(i => { const l = (o.lines || []).find(x => x.si === i.dataset.ordq); return l && stkNum(i.value === '' ? '0' : i.value) !== +l.qty; });
-      if (bad.length){ bad.forEach(i => { const l = (o.lines || []).find(x => x.si === i.dataset.ordq); i.value = drkNum(l.qty); }); bad[0].scrollIntoView({ block: 'center' }); toast(t('ord_unsaved'), true); break; }   // 页面上的数和存好的不一样：放回存好的数，不确认
+      const bad = [...document.querySelectorAll('[data-ordq]')].filter(i => { const l = ordLineFind(o, i.dataset.ordq); return l && stkNum(i.value === '' ? '0' : i.value) !== +l.qty; });
+      if (bad.length){ bad.forEach(i => { const l = ordLineFind(o, i.dataset.ordq); i.value = drkNum(l.qty); }); bad[0].scrollIntoView({ block: 'center' }); toast(t('ord_unsaved'), true); break; }   // 页面上的数和存好的不一样：放回存好的数，不确认
       const n = (o.lines || []).filter(l => +l.qty > 0).length;
       if (!n){ toast(t('err_INV_ORDER_EMPTY'), true); break; } if (!confirm(t('ord_confirm_q', { n, p: o.supplier }))) break;
       S.ordBusy = true; el.disabled = true;
@@ -21019,6 +21200,13 @@ document.addEventListener('click', async ev => {
       S.ordBusy = true; el.disabled = true;
       try { await rpc('inv_order_cancel', { ...tok(), p_id: el.dataset.id, p_note: null }); S.ord = null; toast(t('ord_cancelled')); invTodoLoad().then(refreshInvBadge); await ordReload(); } catch(e){ el.disabled = false; toast(errText(e), true); }
       S.ordBusy = false; break; }
+    case 'ord-add': await invLock(el, ordAddOpen); break;   // v243
+    case 'oa-pick': { const A = invS().ordAdd, x = A && (A.r.options || [])[+el.dataset.i]; if (!x) break; A.pick = x; A.qty = String(+x.step > 0 ? +x.step : 1); ordAddDraw(); const i = $('#oa-qty'); if (i) i.focus(); break; }
+    case 'oa-back': { const A = invS().ordAdd; if (!A) break; A.pick = null; ordAddDraw(); break; }
+    case 'oa-step': { const i = $('#oa-qty'); if (i) i.value = drkNum(Math.max(0, Math.round(stkNum(i.value) || 0) + (+el.dataset.d))); break; }
+    case 'oa-go': await ordAddGo(el); break;
+    case 'ord-late-q': { const S = invS(), o = S.ordCur, l = o && ordLineFind(o, el.dataset.si); if (!l || !l.late) break;   // 确认以后加的那行改数量（0 = 不要了）
+      S.ordAdd = { o, r: { late: true, options: [] }, q: '', pick: l, qty: drkNum(l.qty), edit: true }; ordAddDraw(); const d = $('#photoDlg'); if (!d.open) d.showModal(); break; }
     case 'ord-copy': { const o = invS().ordCur; if (!o) break; const m = ordListText(o); try { await navigator.clipboard.writeText(m); toast(t('ord_copied')); } catch(e){ prompt(t('ord_copy'), m); } break; }
     case 'ord-boost-go': { const S = invS(); S.ordBoostOpen = el.dataset.store;   // v210：去门店一级的「忙的时候多订」；v236：它在「🚚 供应商」页
       if (S.view !== 'sups'){ S.ordCur = null; S.otg = null; S.ordBoostJump = true; S.view = 'sups'; S.id = null; state.tab = 'inv'; window.scrollTo(0, 0); render(); }   // 先回顶上再画（画完会滚到「忙的时候多订」）
@@ -21081,21 +21269,22 @@ document.addEventListener('click', async ev => {
       const PL = (R.k ? (S.rh || {}).drinks : (S.drinks || {}).drinks) || [];   // v220：配方页用不带进价的那份清单
       drkPickOpen({ list: PL, hint: R.article, note: t('drk_rc_note', { a: R.article }), cur: l.item_id || null, on: v => {
         const R2 = invS().rcp; if (R2 !== R || !R.lines.includes(l) || state.tab !== 'inv' || invS().view !== 'recipe') return; rcpKeep();
-        if (l.item_id !== v){ l.item_id = v; l.cq = ''; const d = PL.find(x => x.id === v); if (!(d && d.content_unit && l.unit === d.content_unit)){ l.unit = 'unit'; l.qty = '1'; } }   // 换了饮料：先按整瓶，要按杯点下面的按钮
+        if (l.item_id !== v){ l.item_id = v; l.cq = ''; l.cu = ''; const d = PL.find(x => x.id === v); if (!(d && d.content_unit && l.unit === d.content_unit)){ l.unit = 'unit'; l.qty = '1'; } }   // 换了饮料：先按整瓶，要按杯点下面的按钮
         keepScroll(() => renderInvRecipe()); } }); break; }
     case 'drk-rc-cq': { rcpKeep(); const S = invS(), R = S.rcp, l = R && R.lines[+el.dataset.i]; if (!l || !l.item_id) break;   // 当场填这件饮料每瓶多少 ml（存进饮料，之后这一行才能按 ml 扣）
-      const v = parseFloat(String(l.cq || '').replace(',', '.')); if (!(v > 0)){ toast(t('drk_rc_cq_bad'), true); break; }
+      if (!drkCqChk(l.cq, l.cu === 'l' ? 'l' : 'ml')) break;
       await invLock(el, async () => {
-        try { await rpc('inv_drink_save', { ...tok(), p_item: l.item_id, p_data: { content_qty: String(l.cq).trim(), content_unit: 'ml' } }); } catch(e){ toast(errText(e), true); return; }
-        if (R.k) await rcpReloadK(); else { const d2 = await soft(rpc('inv_drinks', tok()), null); if (d2) S.drinks = d2; } l.cq = '';   // v220
+        const c = drkCqIn(l.cq, l.cu === 'l' ? 'l' : 'ml');   // v243：升 × 1000 存成 ml
+        try { await rpc('inv_drink_save', { ...tok(), p_item: l.item_id, p_data: { content_qty: c.q, content_unit: c.u } }); } catch(e){ toast(errText(e), true); return; }
+        if (R.k) await rcpReloadK(); else { const d2 = await soft(rpc('inv_drinks', tok()), null); if (d2) S.drinks = d2; } l.cq = ''; l.cu = '';   // v220
         toast(t('drk_i_saved')); if (invS().rcp === R && state.tab === 'inv' && S.view === 'recipe'){ rcpKeep(); keepScroll(() => renderInvRecipe()); } });
       break; }
     case 'drk-m-fix': { const S = invS(), m = ((S.drinks || {}).menu || [])[+el.dataset.i]; if (!m) break; const k = m.store + '|' + m.article; S.mFix = S.mFix === k ? null : k; keepScroll(() => renderInvDmenu()); break; }   // v185：酒水单上当场补进价 / 每瓶多少
     case 'drk-m-fix-cancel': { invS().mFix = null; keepScroll(() => renderInvDmenu()); break; }
     case 'drk-m-fix-save': { const S = invS(), by = {}; let bad = false;
       document.querySelectorAll('[data-mfix]').forEach(e => { const v = String(e.value || '').trim(); if (!v) return; const o = by[e.dataset.id] = by[e.dataset.id] || {};
-        if (e.dataset.mfix === 'content'){ if (!(parseFloat(v.replace(',', '.')) > 0)) bad = 'drk_rc_cq_bad'; o.content_qty = v; o.content_unit = 'ml'; } else { const c = drkCents(v); if (Number.isNaN(c)) bad = 'err_INV_DRINK_BAD'; o.cost_cents = c; } });
-      if (bad){ toast(t(bad), true); break; } if (!Object.keys(by).length){ toast(t('drk_m_fix_need'), true); break; }
+        if (e.dataset.mfix === 'content'){ const uu = document.querySelector('[data-mfixu="' + e.dataset.id + '"]'), cu = uu && uu.value === 'l' ? 'l' : 'ml'; if (!bad && !drkCqChk(v, cu)) bad = 'quiet'; const c = drkCqIn(v, cu); o.content_qty = c.q; o.content_unit = c.u; } else { const c = drkCents(v); if (Number.isNaN(c)) bad = 'err_INV_DRINK_BAD'; o.cost_cents = c; } });
+      if (bad){ if (bad !== 'quiet') toast(t(bad), true); break; } if (!Object.keys(by).length){ toast(t('drk_m_fix_need'), true); break; }
       await invLock(el, async () => {
         try { for (const id of Object.keys(by)) await rpc('inv_drink_save', { ...tok(), p_item: id, p_data: by[id] }); } catch(e){ toast(errText(e), true); return; }
         S.mFix = null; await keepScroll(() => drkReload(t('drk_i_saved'))); });
@@ -21351,8 +21540,9 @@ document.addEventListener('click', async ev => {
     case 'ic-cost': invS().icEdit = { k: 'cost' }; keepScroll(renderInvCard); break;
     case 'ic-target': invS().icEdit = { k: 'target', st: el.dataset.store }; keepScroll(renderInvCard); break;
     case 'ic-content-save': { const X = invS().card; if (!X) break; const v = String(($('#ic-cq') || {}).value || '').trim(), u = ($('#ic-cu') || {}).value || 'ml';
-      if (v !== '' && !(parseFloat(v.replace(',', '.')) > 0)){ toast(t('drk_rc_cq_bad'), true); break; }
-      await icWrite(el, () => rpc('inv_drink_save', { ...tok(), p_item: X.id, p_data: { content_qty: v, content_unit: u } }), t('drk_i_saved')); break; }
+      if (v !== '' && !drkCqChk(v, u)) break;
+      const c = drkCqIn(v, u);   // v243：升 × 1000 存成 ml
+      await icWrite(el, () => rpc('inv_drink_save', { ...tok(), p_item: X.id, p_data: { content_qty: c.q, content_unit: c.u } }), t('drk_i_saved')); break; }
     case 'ic-cost-save': { const X = invS().card; if (!X) break; const c = drkCents(($('#ic-cost') || {}).value); if (Number.isNaN(c)){ toast(t('err_INV_DRINK_BAD'), true); break; }
       await icWrite(el, () => rpc('inv_drink_save', { ...tok(), p_item: X.id, p_data: { cost_cents: c } }), t('drk_i_saved')); break; }
     case 'ic-cost-use': { const X = invS().card; if (!X || !X.cost_new) break; await icWrite(el, () => rpc('inv_drink_save', { ...tok(), p_item: X.id, p_data: { cost_cents: X.cost_new.cost_cents } }), t('drk_i_saved')); break; }
@@ -21362,6 +21552,11 @@ document.addEventListener('click', async ev => {
     case 'ic-pack': { const X = invS().card; if (X) crtOpen(X, () => { crtChanged(); toast(t('drk_i_saved')); if (invHere('card')) keepScroll(viewInvCard); }); break; }
     case 'ic-sup': icSupOpen(); break;
     case 'ic-sup-save': icSupSave(el); break;
+    case 'pk-room-new': pkNewOpen('room', el.dataset.store); break;   // v243
+    case 'pk-unit-new': pkNewOpen('unit', el.dataset.store, el.dataset.area); break;
+    case 'pk-new-save': await pkNewSave(el); break;
+    case 'ic-sup-to': { const X = invS().card; if (!X || !el.dataset.sup || !confirm(t('ic_mix_to_q', { n: invName(X), b: el.dataset.name || '' }))) break;   // v243：主供应商改成配上的商品的供应商（老板）
+      await icWrite(el, () => rpc('inv_item_supplier_set', { ...tok(), p_item: X.id, p_supplier: el.dataset.sup, p_text: null }), t('inv_saved')); break; }
     case 'ic-stock-sw': { const X = invS().card; if (!X) break; const on = el.dataset.on === '1'; if (!on && !confirm(t('ic_q_stock_off'))) break;
       await icWrite(el, async () => { await rpc('inv_item_stock_set', { ...tok(), p_item: X.id, p_on: on }); crtChanged(); }, t('drk_i_saved')); break; }
     case 'ic-store': { const X = invS().card; if (X) ilConfirm(el.dataset.on === '1' ? 'on' : 'off', [X.id], { store: el.dataset.store, rows: [X], card: X }); break; }
@@ -21383,7 +21578,7 @@ document.addEventListener('click', async ev => {
     case 'ist-due': { const S = invS(); S.setsDue = !S.setsDue; keepScroll(renderInvSets); break; }
     case 'irp-moves': { const S = invS(); if (S.view === 'loss') S.ls = null; invGo('moves'); break; }   // E23：员工在这里撤销自己记错的报损 / 调拨
     case 'irp-sales': case 'irp-import': { const S = invS(); S.drkTab = 'sales'; S.dEdit = null; S.dl = null; S.dInfo = null; S.rcp = null; S.drkImpJump = act === 'irp-import'; S.fromSets = null; invGo('drinks'); break; }
-    case 'il-open': { const S = invS(); if (S.view === 'ilist' && ilS().filter === 'nosup') S.cardFocus = 'buy'; S.nav = []; invGo('card', el.dataset.id); break; }
+    case 'il-open': { const S = invS(); if (S.view === 'ilist' && ['nosup', 'supmix'].includes(ilS().filter)) S.cardFocus = 'buy'; S.nav = []; invGo('card', el.dataset.id); break; }
     case 'il-back': ilBack(); break;
     case 'il-sel': ilSelToggle(); break;
     case 'il-sel-clear': { ilS().sel = {}; if (invHere('qplace')) keepScroll(renderInvQplace); else keepScroll(renderInvList); break; }
