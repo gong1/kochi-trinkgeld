@@ -795,7 +795,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v244';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v245';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2678,6 +2678,8 @@ Object.assign(I18N.zh, {"__v243": 1, "ord_recalc_q_man2": "重新算会按今天
 Object.assign(I18N.de, {"__v243": 1, "ord_recalc_q_man2": "Neu berechnen erstellt einen neuen Bestellvorschlag mit dem heutigen Bestand: Die {n} von Hand hinzugefügten Artikel fallen weg, und deine geänderten Mengen werden durch den neuen Vorschlag ersetzt (danach bei Bedarf neu hinzufügen bzw. ändern). Weiter?", "cq_l_big": "Sehr viel: {n} l = {m} ml. Stimmt das? Falls ml gemeint ist, bitte „Abbrechen“ tippen und die Einheit auf ml stellen.", "cq_ml_small": "Nur {n} ml pro Flasche? Falls Liter gemeint sind, bitte „Abbrechen“ tippen und die Einheit auf l stellen.", "pk_made": "Angelegt. Bitte oben auswählen.", "ord_add_none_link": "Lieferantenartikel ohne verknüpftes Getränk stehen nicht hier: zuerst beim Lieferanten unter „Artikel und Getränke“ verknüpfen, dann hinzufügen.", "cu_l": "l", "ic_mix": "Hauptlieferant ist {a}, aber der verknüpfte Lieferantenartikel ist von {b} → der Bestellvorschlag erscheint in der Bestellung bei {b}. Liefert in Wirklichkeit {a}, mit „Zuordnen / ändern“ die Verknüpfung aufheben; stimmt {b}, den Hauptlieferanten auf {b} ändern.", "ic_mix_to": "Hauptlieferant → {b}", "ic_mix_boss": "(Beides kann nur der Chef ändern – bitte dem Chef Bescheid geben.)", "ic_mix_to_q": "Hauptlieferant von „{n}“ auf {b} ändern? (Die verknüpften Lieferantenartikel bleiben.)", "il_f_supmix": "Lieferant passt nicht", "pk_room_new": "＋ Neuer Raum", "pk_unit_new": "＋ Neues Regal / Schrank", "pk_room_h": "{s}: neuer Raum", "pk_unit_h": "{a}: neues Regal / Schrank", "pk_room_hint": "Kürzel: 3 Buchstaben oder Ziffern, das erste ein Buchstabe (z. B. BAR, KEL). Regeln wie feuchteempfindlich, Lebensmittel / Reinigungsmittel erlaubt bleiben erst auf Standard (nicht feucht, Lebensmittel ja, Reinigungsmittel nein); der Chef ändert sie später unter „⚙ Einstellungen → Räume“.", "pk_unit_hint": "Ebenen: wie viele Fächer von oben nach unten, 0 = keine Ebenen (alles ein Platz). Ohne Namen heißt es automatisch z. B. „Regal 3“. Name und Ebenen lassen sich später auf der Raumseite ändern.", "pk_unit_levels": "Ebenen (0–12)", "pk_need_names": "Bitte chinesischen und deutschen Namen eintragen, dann speichern.", "pk_levels_bad": "Ebenen: bitte eine ganze Zahl von 0 bis 12 eintragen und nochmal speichern.", "pk_room_ok": "Neuer Raum angelegt und ausgewählt", "pk_unit_ok": "Neues Regal / Schrank angelegt und ausgewählt", "ord_new_tag": "Neu", "ord_added_by": "Von {n} hinzugefügt", "ord_late_q": "Menge ändern", "ord_late_q_h": "Menge ändern (nach Bestätigung hinzugefügt)", "ord_late_q_hint": "0 = nicht mehr gewünscht. Bitte danach auch beim Lieferanten ändern.", "ord_late_q_ok": "Menge geändert. Bitte auch beim Lieferanten ändern.", "ord_add_btn": "＋ Artikel hinzufügen", "ord_add_late_hint": "Nach der Bestätigung geht das bis zum Liefertag. Hinzugefügtes ist „Neu“ markiert, in „Eingegeben“ nicht abgehakt und steht auch in der kopierten Liste.", "ord_add_h": "Artikel hinzufügen", "ord_add_hint_cat": "Artikel von {p}, die mit einem Getränk verknüpft sind (was schon in der Bestellung steht, fehlt). Antippen und Menge eintragen.", "ord_add_hint_nocat": "{p} hat keinen Artikelkatalog: aus den Getränken von {s} wählen (Hauptlieferant {p} zuerst). Antippen und Menge eintragen.", "ord_add_late_warn": "Diese Bestellung ist schon bestätigt: Was du hinzufügst, musst du selbst auch bei {p} nachtragen (in der Liste „Neu“ markiert).", "ord_add_q": "Name oder Artikelnummer suchen", "ord_add_none": "Nichts mehr zum Hinzufügen (alles steht schon in der Bestellung).", "ord_add_none_q": "Nichts gefunden. Bitte anderes Suchwort versuchen.", "ord_add_more": "Noch {n} weitere – bitte suchen.", "ord_add_t_main": "Hauptlieferant", "ord_add_t_in0": "Steht mit 0 drin", "ord_add_t_off": "Hier nicht mehr verkauft", "ord_add_t_other": "Kein Getränk dieser Filiale", "ord_add_w_off": "Achtung: Dieser Artikel ist in {s} als „Hier nicht mehr verkauft“ markiert.", "ord_add_w_other": "Achtung: Dieser Artikel steht nicht auf der Getränkeliste von {s}.", "ord_add_qty": "Menge ({u})", "ord_add_qty_bad": "Die Menge muss eine ganze Zahl von 1 bis 9999 sein (Bestelleinheiten). Bitte korrigieren.", "ord_add_go": "In die Bestellung", "ord_add_back": "← Anderen Artikel wählen", "ord_add_ok": "„{n}“ zur Bestellung hinzugefügt", "ord_add_ok_late": "„{n}“ hinzugefügt und „Neu“ markiert. Bitte auch bei {p} nachtragen.", "ord_recalc_q_man": "Neu berechnen erstellt einen neuen Bestellvorschlag mit dem heutigen Bestand; die {n} von Hand hinzugefügten Artikel fallen dabei weg (danach bei Bedarf neu hinzufügen). Weiter?", "act_inv_order_add": "Bestellung: Artikel hinzugefügt"});
 Object.assign(I18N.zh, {"__v244": 1, "ic_mix": "主供应商是 {a}，但配上的供应商商品是 {b} 的 → 订货建议会出现在 {b} 的订货单里。如果其实是 {a} 送货，点「留 {a}，去掉 {b} 的配对」；如果 {b} 才对，把主供应商改成 {b}。", "ic_mix_off": "留 {a}，去掉 {b} 的配对", "ic_mix_off_q": "「{n}」不再配 {b} 的商品（{arts}）？\n主供应商照旧是 {a}。以后 {b} 的订货建议里就没有它了。", "ic_mix_off_ok": "已去掉，主供应商是 {a}", "ic_mix_see": "看 {b} 的商品 {x}", "ic_mix_off_part": "去掉了 {n} / {m} 个配对，后面的没成功，卡片上是现在真实的状态。请再点一次："});   // v244：物品卡供应商对不上 → 一下去掉错的配对
 Object.assign(I18N.de, {"__v244": 1, "ic_mix": "Hauptlieferant ist {a}, aber der verknüpfte Lieferantenartikel ist von {b} → der Bestellvorschlag erscheint in der Bestellung bei {b}. Liefert in Wirklichkeit {a}, tippe „{a} behalten, Verknüpfung mit {b} entfernen“; stimmt {b}, den Hauptlieferanten auf {b} ändern.", "ic_mix_off": "{a} behalten, Verknüpfung mit {b} entfernen", "ic_mix_off_q": "„{n}“ nicht mehr mit dem Artikel von {b} ({arts}) verknüpfen?\nHauptlieferant bleibt {a}. Bei {b} wird es dann nicht mehr zur Bestellung vorgeschlagen.", "ic_mix_off_ok": "Entfernt – Hauptlieferant ist {a}", "ic_mix_see": "Artikel {x} bei {b} ansehen", "ic_mix_off_part": "{n} von {m} Verknüpfungen entfernt, der Rest hat nicht geklappt; die Karte zeigt jetzt den echten Stand. Bitte nochmal tippen:"});
+Object.assign(I18N.zh, {"__v245": 1, "ic_none": "主供应商是 {a}，但 {a} 的商品里还没有配它 → 它不会出现在 {a} 的订货单里，送货单上的这一项也不会算进库存。", "ic_none_go": "去配：在 {a} 的商品里选一个", "ord_si_for_h": "给「{n}」选一个 {s} 的商品：找到它，点下面的「配给『{n}』」。还没配饮料的商品排在前面。", "ord_si_for": "配给『{n}』", "ord_si_for_q": "{a} 现在配的是「{d}」。改成配「{n}」？（「{d}」就不再从这个商品订货）", "ord_si_for_ok": "配好了：{s} {a} → 「{n}」。下一张订货单就有它；已经确认的订货单请用「＋ 加一样东西」加上。"});   // v245：主供应商有商品目录但没配 → 提醒 + 去配
+Object.assign(I18N.de, {"__v245": 1, "ic_none": "Hauptlieferant ist {a}, aber unter den Artikeln von {a} ist es noch nicht verknüpft → es erscheint nicht in der Bestellung bei {a}, und diese Zeile im Lieferschein wird nicht in den Bestand gebucht.", "ic_none_go": "Verknüpfen: Artikel von {a} wählen", "ord_si_for_h": "Einen Artikel von {s} für „{n}“ wählen: suchen und darunter „Mit ‚{n}‘ verknüpfen“ tippen. Artikel ohne Getränk stehen oben.", "ord_si_for": "Mit ‚{n}‘ verknüpfen", "ord_si_for_q": "{a} ist gerade mit „{d}“ verknüpft. Stattdessen mit „{n}“ verknüpfen? („{d}“ wird dann nicht mehr über diesen Artikel bestellt.)", "ord_si_for_ok": "Verknüpft: {s} {a} → „{n}“. Die nächste Bestellung enthält es; in schon bestätigte Bestellungen bitte mit „＋ Artikel hinzufügen“ eintragen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2700,7 +2702,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=76'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=77'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -9316,6 +9318,7 @@ async function viewInvCard(){
   catch(e){ if (!invHere('card') || S.id !== id) return; $('#main').innerHTML = `<button class="link" data-act="ic-back" style="margin:2px 0 6px">${esc(t('inv_back'))}</button>${retryHTML(errText(e))}`; return; }
   if (!invHere('card') || S.id !== id) return;
   S.card = x; S.item = x; renderInvCard();   // S.item：编辑、再放一处、标签、合并这些旧的功能还读它
+  icSupCatLoad(x);   // v245
 }
 function icBoss(){ return !!(state.me && state.me.is_admin) && !state.viewAs; }
 function icH(title, btn, id){ return `<div class="ic-h"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3>${btn || ''}</div>`; }
@@ -9377,6 +9380,7 @@ function icBuyHTML(X){
   const name = sp.id ? esc(sp.name || '') : sp.text ? esc(t('ic_sup_other_v', { x: sp.text })) : icNone('ic_sup_none');
   const rows = [icRow(t('ic_sup'), name, W && C.supplier ? icBtn('ic-sup', t('ic_edit')) : '')];
   const mix = icSupMix(X); if (mix) rows.push(mix);   // v243
+  const none = icSupNone(X); if (none) rows.push(none);   // v245
   if ('cost_cents' in X){
     if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cost">${esc(t('ic_cost'))}</label><input class="input" id="ic-cost" enterkeyhint="done" value="${esc(X.cost_cents != null ? eurInput(X.cost_cents) || '0' : '')}" inputmode="decimal" placeholder="6,40">
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-act="ic-cost-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="ic-x">${esc(t('drk_f_cancel'))}</button></div></div>`);
@@ -9404,6 +9408,25 @@ function icSupMix(X){
   const link = W && boss ? SI.filter(a => a.supplier_id).map(a => `<button data-act="ord-si" data-sup="${esc(a.supplier_id)}" data-name="${esc(a.supplier || '')}" data-q="${esc(a.art_no || a.name || '')}">${esc(t('ic_mix_see', { b: a.supplier || '', x: a.art_no ? '#' + a.art_no : a.name || '' }))}</button>`).join('') : '';
   const to = W && boss && C.supplier ? B.map(([id, n]) => `<button data-act="ic-sup-to" data-sup="${esc(id)}" data-name="${esc(n)}">${esc(t('ic_mix_to', { b: n }))}</button>`).join('') : '';
   return `<div class="infobox" style="background:#FFF1C9;color:#6B5200;margin:8px 0 4px;white-space:normal">⚠ ${esc(t('ic_mix', { a: sp.name || '', b }))}${boss ? '' : ' ' + esc(t('ic_mix_boss'))}${off || link || to ? `<div class="rc-quick">${off}${to}${link}</div>` : ''}</div>`;
+}
+// v245（老板 12-02：Schloss Quelle 两种水主供应商是 Doppstadt，却没进订货单）：主供应商有商品目录，但它的商品里一个都没配这件 →
+//   订货单、收货都对不上它。黄框 +「去配」：打开这个供应商的商品，给这件选一个。只有老板（配商品本来就只让老板）
+function icSupNoneNeed(X){ return !!(X && X.active && !X.merged_into && X.track_stock && X.supplier && X.supplier.id && !(X.supplier_items || []).length && invW() && icBoss()); }
+function icSupNone(X){
+  if (!icSupNoneNeed(X)) return '';
+  const C = invS().supCat || {}, n = C[X.supplier.id]; if (!n || !n.length) return '';
+  const a = X.supplier.name || '';
+  return `<div class="infobox" style="background:#FFF1C9;color:#6B5200;margin:8px 0 4px;white-space:normal">⚠ ${esc(t('ic_none', { a }))}<div class="rc-quick"><button data-act="ic-si-go">${esc(t('ic_none_go', { a }))}</button></div></div>`;
+}
+// 打开卡片以后在后台查一次这个供应商有没有商品目录（每个供应商查一次，记在这次打开 App 里）
+async function icSupCatLoad(X){
+  if (!icSupNoneNeed(X)) return;
+  const S = invS(), id = X.supplier.id; S.supCat = S.supCat || {}; if (id in S.supCat) return;
+  S.supCat[id] = null;
+  try { const L = await rpc('inv_supplier_items_list', { ...tok(), p_supplier: id }); S.supCat[id] = L.items || []; }
+  catch(e){ delete S.supCat[id]; return; }
+  // 正在改进价 / 每瓶多少这些的时候不重画（不丢正在填的）；黄框下次画卡片时出
+  if (S.supCat[id].length && invHere('card') && S.card && S.card.id === X.id && !S.icEdit) await keepScroll(renderInvCard);
 }
 // 4 卖：每家店卖不卖（开关 = 和清单一样的确认）、卖什么会扣它（老板：改配方 / 取消配对；库管：去配方页）
 function icSellHTML(X){
@@ -10993,6 +11016,7 @@ function ordSiListHTML(O){
       <div style="margin-top:4px">→ ${x.item_id ? `<strong>${esc(invName(x) || '?')}</strong>` : `<span style="color:var(--copper)">${esc(t('ord_si_none'))}</span>`}</div>
       ${x.item_off ? `<div class="small" style="color:var(--copper)">${esc(t('ord_si_off'))}</div>` : ''}
       ${x.item_id && cnt[x.item_id] > 1 ? `<div class="small" style="color:var(--copper)">${esc(t('ord_si_twice'))}</div>` : ''}
+      ${O.forItem && x.item_id !== O.forItem.id ? `<button class="btn" data-act="ord-si-for" data-id="${x.id}" style="height:42px;margin-top:6px">${esc(t('ord_si_for', { n: O.forItem.name }))}</button>` : ''}
       <div class="row" style="gap:8px;margin-top:6px"><button class="btn ghost" data-act="ord-si-pick" data-id="${x.id}" style="height:42px;flex:1">${esc(t(x.item_id ? 'ord_si_change' : 'ord_si_link'))}</button>${x.item_id ? `<button class="btn ghost danger" data-act="ord-si-off" data-id="${x.id}" style="height:42px;flex:1">${esc(t('ord_si_unlink'))}</button>` : ''}</div></div>`).join('')
     || `<div class="empty">${esc(t('qp_no_match', { q: String(O.q || '').trim() }))}</div>`;
 }
@@ -11001,6 +11025,7 @@ function renderInvOrdSi(){
   $('#main').innerHTML = `<button class="link" data-act="isu-back" style="margin:2px 0 6px">${esc(isuBackLbl())}</button>
     <h2 style="margin-top:4px">${esc(t('ord_si_h', { s: O.name || '' }))}</h2>
     <div class="small muted" style="margin-bottom:8px">${esc(t('ord_si_hint'))}</div>
+    ${O.forItem ? `<div class="infobox" style="margin:0 0 8px;white-space:normal">${esc(t('ord_si_for_h', { n: O.forItem.name, s: O.name || '' }))}</div>` : ''}
     <input type="search" class="input" id="ord-si-q" placeholder="${esc(t('ord_si_q'))}" value="${esc(O.q || '')}" autocomplete="off" style="margin-bottom:8px">
     <div class="small muted" style="margin-bottom:6px">${esc(t('ord_si_n', { n: O.items.length, u: O.items.filter(x => !x.item_id).length }))}</div>
     <div class="list" id="ord-si-list">${ordSiListHTML(O)}</div>`;
@@ -11012,7 +11037,8 @@ async function ordSiSet(x, v){
   O.busy = true;
   try { await rpc('inv_supplier_item_link', { ...tok(), p_id: x.id, p_item: v || null }); }
   catch(e){ O.busy = false; toast(errText(e), true); return; }
-  O.busy = false; S.ord = null; toast(t(v ? 'ord_linked' : 'ord_si_unlinked'));
+  O.busy = false; S.ord = null; if (S.supCat) delete S.supCat[O.sup];   // v245：配对变了，物品卡上的「还没配」重新查
+  toast(t(v ? 'ord_linked' : 'ord_si_unlinked'));
   if (state.tab === 'inv' && S.view === 'ordsi' && S.osi === O) await keepScroll(() => viewInvOrdSi());
 }
 function ordExpired(store, sup){ const D = invS().ord || {}, st = (D.stores || []).find(x => x.store === store), sp = st && (st.suppliers || []).find(x => x.id === sup); return sp && sp.open && sp.open.delivery_day <= today() ? sp.open : null; }   // v197
@@ -17822,7 +17848,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
   'ct-finish', 'ct-cancel', 'ct-restart', 'sh-save', 'inv-pick-it', 'inv-pick-undo', 'inv-dup-same', 'inv-dup-new', 'inv-force', 'stk-dup-ok', 'stk-dup-cancel', 'sup-bulk', 'sb-save', 'qp-undo', 'ord-cancel'].forEach(a => VIEW_BLOCK.add(a));
 ['il-off', 'il-on', 'il-stop', 'il-restart', 'il-go-off', 'il-go-on', 'il-go-stop', 'il-go-restart', 'il-undo', 'il-m-off', 'il-m-on', 'il-m-stop', 'il-m-restart', 'il-unplaced-off', 'ic-move', 'ic-move-go', 'ic-store', 'ic-sup', 'ic-sup-save', 'ic-stock-sw', 'ic-stop', 'ic-stop-go', 'ic-restart',
   'ic-target', 'ic-target-save', 'ic-content', 'ic-content-save', 'ic-cost', 'ic-cost-save', 'ic-cost-use', 'ic-unlink', 'ic-pack', 'ic-rc', 'inv-stop', 'qp-stop', 'drk-off'].forEach(a => VIEW_BLOCK.add(a));   // v236（数据库 v163）：这家店卖不卖、停用、物品卡的「改」   // v206（网页 3/4）：饮料 / 订货
-['ic-sup-to', 'ic-si-off', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
+['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['kc-zero', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['ex-confirm', 'ex-cancel', 'ex-save', 'doc-send', 'doc-again', 'onb-send', 'lib-confirm', 'sop-new', 'sop-edit', 'sop-fix', 'sop-gap-write', 'sop-gap-done', 'sop-gap-wrong', 'an-ack'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 3/4）：垫付、证件、带教、资料、SOP
 ['lf-new', 'lf-save', 'lf-ret', 'lf-ret-save', 'lf-edit', 'lf-edit-save', 'lf-disp', 'lf-disp-save', 'lf-undo', 'lf-place-edit', 'lf-place-save'].forEach(a => VIEW_BLOCK.add(a));   // v215：失物招领的写入
@@ -21083,6 +21109,15 @@ document.addEventListener('click', async ev => {
     case 'ord-si': { const S = invS(); S.osi = { sup: el.dataset.sup, name: el.dataset.name || '', q: el.dataset.q || '', from: S.view, fromId: S.id }; invGo('ordsi'); break; }   // v188：供应商的商品配了哪些饮料
     case 'ord-si-pick': { const O = invS().osi, x = O && (O.items || []).find(r => r.id === el.dataset.id); if (!x || O.busy) break;
       drkPickOpen({ list: O.drinks || [], like: 'dp_like_si', hint: x.name, note: t('ord_si_pick_note', { x: x.name }), cur: x.item_id, on: v => ordSiSet(x, v) }); break; }
+    case 'ord-si-for': { const S = invS(), O = S.osi, x = O && (O.items || []).find(r => r.id === el.dataset.id); if (!x || !O.forItem || O.busy) break;   // v245
+      if (x.item_id && x.item_id !== O.forItem.id && !confirm(t('ord_si_for_q', { a: x.art_no ? '#' + x.art_no : x.name, d: invName(x) || '?', n: O.forItem.name }))) break;
+      const F = O.forItem; O.busy = true;
+      await invLock(el, async () => {
+        try { await rpc('inv_supplier_item_link', { ...tok(), p_id: x.id, p_item: F.id }); } catch(e){ O.busy = false; toast(errText(e), true); return; }
+        O.busy = false; S.ord = null; S.home = null; S.drinks = null; S.res = null; S.card = null; if (S.supCat) delete S.supCat[O.sup];
+        toast(t('ord_si_for_ok', { s: O.name || '', a: x.art_no ? '#' + x.art_no : x.name, n: F.name }));
+        if (state.tab === 'inv' && S.view === 'ordsi' && S.osi === O){ S.osi = null; invGo('card', F.id); }
+      }); O.busy = false; break; }
     case 'ord-si-off': { const O = invS().osi, x = O && (O.items || []).find(r => r.id === el.dataset.id); if (!x || O.busy) break;
       if (confirm(t('ord_si_unlink_q', { x: x.name, d: invName(x) || '?' }))) ordSiSet(x, null); break; }
     case 'undo-r': undoPick(el.dataset.r); break;
@@ -21571,11 +21606,16 @@ document.addEventListener('click', async ev => {
         if (!confirm(t('ic_mix_off_q', { n: invName(X), a, b, arts: bad.map(r => r.art_no ? '#' + r.art_no : r.name || '?').join(', ') }))) return;
         let n = 0, err = null;
         for (const r of bad){ try { await rpc('inv_supplier_item_link', { ...tok(), p_id: r.si, p_item: null }); n++; } catch(e){ err = e; break; } }
-        S.icEdit = null; S.home = null; S.drinks = null; S.res = null;
+        S.icEdit = null; S.home = null; S.drinks = null; S.res = null; if (S.supCat) for (const r of bad) delete S.supCat[r.supplier_id];
         // 中途失败：说清去掉了几个，卡片照样重读（显示真实的状态）
         if (err) toast(t('ic_mix_off_part', { n, m: bad.length }) + ' ' + errText(err), true); else toast(t('ic_mix_off_ok', { a }));
         if (invHere('card')) await keepScroll(viewInvCard);
       }); break; }
+    case 'ic-si-go': { const S = invS(), X = S.card; if (!X || !X.supplier || !X.supplier.id) break;   // v245：给这件选一个供应商的商品
+      // 名字里有和某个还没配的商品一样的编号（像「30407 Schloss Quelle …」）→ 搜索框先填好这个编号
+      const L = (S.supCat || {})[X.supplier.id] || [], nums = `${X.name_de || ''} ${X.name_zh || ''}`.match(/\d{3,}/g) || [];
+      const hit = L.find(r => !r.item_id && r.art_no && nums.includes(String(r.art_no)));
+      S.osi = { sup: X.supplier.id, name: X.supplier.name || '', q: hit ? String(hit.art_no) : '', from: 'card', fromId: X.id, forItem: { id: X.id, name: invName(X) } }; invGo('ordsi'); break; }
     case 'ic-sup-to': { const X = invS().card; if (!X || !el.dataset.sup || !confirm(t('ic_mix_to_q', { n: invName(X), b: el.dataset.name || '' }))) break;   // v243：主供应商改成配上的商品的供应商（老板）
       await icWrite(el, () => rpc('inv_item_supplier_set', { ...tok(), p_item: X.id, p_supplier: el.dataset.sup, p_text: null }), t('inv_saved')); break; }
     case 'ic-stock-sw': { const X = invS().card; if (!X) break; const on = el.dataset.on === '1'; if (!on && !confirm(t('ic_q_stock_off'))) break;
