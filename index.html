@@ -795,7 +795,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v246';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v247';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2680,6 +2680,8 @@ Object.assign(I18N.zh, {"__v244": 1, "ic_mix": "主供应商是 {a}，但配上�
 Object.assign(I18N.de, {"__v244": 1, "ic_mix": "Hauptlieferant ist {a}, aber der verknüpfte Lieferantenartikel ist von {b} → der Bestellvorschlag erscheint in der Bestellung bei {b}. Liefert in Wirklichkeit {a}, tippe „{a} behalten, Verknüpfung mit {b} entfernen“; stimmt {b}, den Hauptlieferanten auf {b} ändern.", "ic_mix_off": "{a} behalten, Verknüpfung mit {b} entfernen", "ic_mix_off_q": "„{n}“ nicht mehr mit dem Artikel von {b} ({arts}) verknüpfen?\nHauptlieferant bleibt {a}. Bei {b} wird es dann nicht mehr zur Bestellung vorgeschlagen.", "ic_mix_off_ok": "Entfernt – Hauptlieferant ist {a}", "ic_mix_see": "Artikel {x} bei {b} ansehen", "ic_mix_off_part": "{n} von {m} Verknüpfungen entfernt, der Rest hat nicht geklappt; die Karte zeigt jetzt den echten Stand. Bitte nochmal tippen:"});
 Object.assign(I18N.zh, {"__v245": 1, "ic_none": "主供应商是 {a}，但 {a} 的商品里还没有配它 → 它不会出现在 {a} 的订货单里，收货时也认不出送货单上它的货号。", "ic_none_go": "去配：在 {a} 的商品里选一个", "ord_si_for_h": "给「{n}」选一个 {s} 的商品：找到它，点下面的「配给『{n}』」。还没配饮料的商品排在前面。", "ord_si_for": "配给『{n}』", "ord_si_for_q": "{a} 现在配的是「{d}」。改成配「{n}」？（「{d}」就不再从这个商品订货）", "ord_si_for_ok": "配好了：{s} {a} → 「{n}」。下一张订货单就有它；已经确认的订货单请用「＋ 加一样东西」加上。"});   // v245：主供应商有商品目录但没配 → 提醒 + 去配
 Object.assign(I18N.de, {"__v245": 1, "ic_none": "Hauptlieferant ist {a}, aber unter den Artikeln von {a} ist es noch nicht verknüpft → es erscheint nicht in der Bestellung bei {a}, und beim Wareneingang wird seine Artikelnummer auf dem Lieferschein nicht erkannt.", "ic_none_go": "Verknüpfen: Artikel von {a} wählen", "ord_si_for_h": "Einen Artikel von {s} für „{n}“ wählen: suchen und darunter „Mit ‚{n}‘ verknüpfen“ tippen. Artikel ohne Getränk stehen oben.", "ord_si_for": "Mit ‚{n}‘ verknüpfen", "ord_si_for_q": "{a} ist gerade mit „{d}“ verknüpft. Stattdessen mit „{n}“ verknüpfen? („{d}“ wird dann nicht mehr über diesen Artikel bestellt.)", "ord_si_for_ok": "Verknüpft: {s} {a} → „{n}“. Die nächste Bestellung enthält es; in schon bestätigte Bestellungen bitte mit „＋ Artikel hinzufügen“ eintragen."});
+Object.assign(I18N.zh, {"__v247": 1, "ih_role_btn": "❓ 我要做什么？", "ih_role_close": "收起", "ih_role_other": "看别人的卡：", "hint_inv_role": "物品页新加了「❓ 我要做什么？」：点开只看你自己要做的几件事。", "rc_t_staff": "🧑‍🍳 服务员 / Runner / 吧台", "rc_t_kitchen": "🔪 后厨", "rc_t_keep": "📦 前厅库管 / 前场主管", "rc_t_klead": "🧑‍🍳 厨房主管", "rc_t_boss": "👔 老板（只有你能做的）", "rc_staff": "东西卖完了 → 「🚫 今天售罄」。\n打碎、过期、自己喝了 → 「🗑 报损」。自己喝的不在 Lightspeed 里打。\n从另一家店拿了饮料 → 「🔁 调拨」。\n收到「收货」任务 → 「📷 收货」拍送货单 → 一样一样数 → 放好。\n不知道东西放哪 → 搜索框搜名字，或扫货架上的码。", "rc_kitchen": "卖完了 → 「🚫 今天售罄」；坏了、扔了 → 「🗑 报损」。\n从另一家店拿东西 → 「🔁 调拨」。\n开门前一起做售罄核对。\nFlingern 出串的：晚上「数剩余」，第二天按「今天要串」做。\n后厨共用账号用不了物品，要用自己的账号登录。", "rc_keep": "每天先看物品页「要处理」，从上往下做完。\n送货单等确认 → 看差多少 → 「✓ 确认入库」。\n送货单上有饮料行被标成「不进库存」 → 在那一行选对的饮料。\n订货日 → 「🛒 订货」→ 确认 → 复制清单去供应商那边下单。\n周一开门前盘点饮料。", "rc_klead": "每天 10:00 前定「📝 备串计划」（Flingern）。\n自己店不再卖的饮料 → 物品卡上「这家店不卖了」。\n新东西 → 登记物品、放好位置。", "rc_boss": "新饮料要进订货单 → 在供应商的商品里「配」上它。不配就不会出现在订货单里，收货也认不出它的货号。\nLightspeed 里有新商品 → 「🔗 收银商品配对」。不配的话卖了不扣库存。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。"});
+Object.assign(I18N.de, {"__v247": 1, "ih_role_btn": "❓ Was muss ich tun?", "ih_role_close": "Schließen", "ih_role_other": "Karten der anderen:", "hint_inv_role": "Neu auf der Lager-Seite: „❓ Was muss ich tun?“ – zeigt nur die paar Dinge, die du selbst erledigen musst.", "rc_t_staff": "🧑‍🍳 Service / Runner / Bar", "rc_t_kitchen": "🔪 Küche", "rc_t_keep": "📦 Lagerverwaltung Service / Serviceleitung", "rc_t_klead": "🧑‍🍳 Küchenleitung", "rc_t_boss": "👔 Chef (nur du)", "rc_staff": "Etwas ist ausverkauft → „🚫 Heute ausverkauft“.\nZerbrochen, abgelaufen oder selbst getrunken → „🗑 Schwund“. Selbst Getrunkenes nicht in Lightspeed buchen.\nGetränke aus dem anderen Laden geholt → „🔁 Umlagerung“.\nAufgabe „Ware annehmen“ bekommen → „📷 Lieferung“: Lieferschein fotografieren → alles zählen → einräumen.\nWo liegt etwas? → Namen im Suchfeld suchen oder den Code am Regal scannen.", "rc_kitchen": "Ausverkauft → „🚫 Heute ausverkauft“; verdorben, weggeworfen → „🗑 Schwund“.\nEtwas aus dem anderen Laden geholt → „🔁 Umlagerung“.\nVor dem Öffnen gemeinsam den Ausverkauft-Check machen.\nSpieße in Flingern: abends „Rest zählen“, am nächsten Tag nach „Heute aufspießen“ arbeiten.\nMit dem gemeinsamen Küchen-Konto geht die Lager-Seite nicht – mit dem eigenen Konto anmelden.", "rc_keep": "Jeden Tag zuerst „Zu erledigen“ auf der Lager-Seite von oben nach unten abarbeiten.\nLieferschein wartet auf Bestätigung → Differenzen ansehen → „✓ Einbuchen“.\nGetränkezeile auf dem Lieferschein steht auf „Nicht in den Bestand“ → in der Zeile das richtige Getränk wählen.\nBestelltag → „🛒 Bestellen“ → bestätigen → Liste kopieren und beim Lieferanten bestellen.\nMontag vor dem Öffnen die Getränke zählen (Inventur).", "rc_klead": "Jeden Tag bis 10:00 den „📝 Spieß-Plan“ festlegen (Flingern).\nGetränk wird im eigenen Laden nicht mehr verkauft → auf der Artikelkarte „In dieser Filiale nicht mehr verkauft“.\nNeue Sachen → Artikel anlegen und einen Platz geben.", "rc_boss": "Neues Getränk soll in die Bestellung → bei den Artikeln des Lieferanten verknüpfen. Ohne Verknüpfung steht es nicht in der Bestellung, und beim Wareneingang wird seine Artikelnummer nicht erkannt.\nNeuer Artikel in Lightspeed → „🔗 Kassenartikel zuordnen“. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2702,7 +2704,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=78'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=79'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -9072,6 +9074,7 @@ function renderInvHome(){
     <button class="link" id="inv-clr" data-act="inv-q-clear" style="margin:0 0 8px"${S.q.trim() ? '' : ' hidden'}>${esc(t('inv_q_clear'))}</button>
     <div id="inv-mid"${S.q.trim() ? ' hidden' : ''}>
     ${W && (H.admin || ((S.stock || {}).count_stores || []).length || rcpStores().length) ? hintCardHTML('inv_moved') : ''}
+    ${ihRoleHTML()}
     ${ihTodoHTML(state.invTodo)}
     ${ihGridHTML()}
     ${kcTilesHTML()}
@@ -9082,6 +9085,23 @@ function renderInvHome(){
     <div id="inv-res">${S.q.trim() ? invResultsHTML() : ''}</div>`;
   if (S.focus){ S.focus = false; const q = $('#inv-q'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
   invLoadPhotos();
+}
+// v247（老板 2026-12-02「做吧」：说明书太复杂，改成每个角色一张小卡，最多 5 条）：物品页「❓ 我要做什么？」只显示自己角色的卡；老板能切着看每张
+function ihRole(){ const m = state.me || {}, A = m.areas || [], K = ((invS().home || {}).keeper) || state.invKeep || [];
+  if (m.is_admin) return 'boss';
+  if (A.some(a => a.area === 'front') || K.some(k => k.side === 'front')) return 'keep';
+  if (A.some(a => a.area === 'kitchen')) return 'klead';
+  if (isKRole(m.main_role) || K.some(k => k.side === 'kitchen')) return 'kitchen';
+  return 'staff'; }
+const IH_ROLES = ['staff', 'kitchen', 'keep', 'klead', 'boss'];
+function ihRoleHTML(){
+  const S = invS(), mine = ihRole(), r = S.roleView || mine;
+  if (!S.roleOpen) return hintCardHTML('inv_role') + `<button class="btn ghost sm" style="width:auto;margin:0 0 10px" type="button" data-act="ih-role">${esc(t('ih_role_btn'))}</button>`;
+  const lines = String(t('rc_' + r)).split('\n').filter(Boolean);
+  return `<div class="infobox" style="text-align:left;margin:0 0 10px"><strong>${esc(t('rc_t_' + r))}</strong>
+    <ol style="margin:6px 0 0;padding-left:20px">${lines.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ol>
+    ${mine === 'boss' ? `<div class="small muted" style="margin-top:8px">${esc(t('ih_role_other'))} ${IH_ROLES.filter(x => x !== r).map(x => `<button class="link" type="button" data-act="ih-role-see" data-r="${x}" style="margin-right:10px">${esc(t('rc_t_' + x))}</button>`).join('')}</div>` : ''}
+    <button class="link" type="button" data-act="ih-role" style="margin-top:6px">${esc(t('ih_role_close'))}</button></div>`;
 }
 // v236：「要处理」卡片：最多 3 行，「全部 n 件」展开；老板另有「需要你决定」一组（不算进底部的数字，E21）
 function ihTodoHTML(T){
@@ -18617,6 +18637,10 @@ document.addEventListener('click', async ev => {
     case 'tip-stats': state.tipStats = true; state.tipYear = null; viewTipStats(); window.scrollTo(0, 0); break;   // v164
     case 'tip-stats-close': state.tipStats = false; render(); break;
     case 'tip-year': if (el.dataset.y){ state.tipYear = el.dataset.y; viewTipStats(); } break;
+    case 'ih-role': { const S = invS(); S.roleOpen = !S.roleOpen; S.roleView = null; keepScroll(render);   // v247
+      if (S.roleOpen && state.hintAcks && !state.hintAcks.includes('inv_role') && !state.viewAs) soft(rpc('hint_ack', { ...tok(), p_code: 'inv_role' }), null).then(a => { if (a) state.hintAcks = a; });
+      break; }
+    case 'ih-role-see': invS().roleView = el.dataset.r; keepScroll(render); break;   // v247：老板看别人的卡
     case 'hint-ack': {   // v167：一次性提示点「知道了」
       el.disabled = true;
       try { state.hintAcks = await rpc('hint_ack', { ...tok(), p_code: el.dataset.code }) || []; keepScroll(render); }
