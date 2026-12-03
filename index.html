@@ -176,6 +176,8 @@ body.en #main::after{content:"Tasks, notices and SOPs are translated by AI. Germ
 .task .todo-n{border-top:0;padding-top:4px}
 /* v103：员工「今天的任务」打勾清单（按到店后 / 收店时分组） */
 .tdl{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px 8px;margin:12px 0}
+.rc-line{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(0,0,0,.08);padding:8px 2px;font:inherit;color:inherit;cursor:pointer;line-height:1.45}
+.rc-line:first-child{border-top:0}.rc-plain{cursor:default}
 .tdl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .tdl-h b{font-size:18px}
 .tdl-bar{height:6px;border-radius:3px;background:var(--celadon-soft);overflow:hidden;margin:8px 0 2px}
@@ -818,7 +820,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v248';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v249';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2707,6 +2709,8 @@ Object.assign(I18N.zh, {"__v245": 1, "ic_none": "主供应商是 {a}，但 {a} �
 Object.assign(I18N.de, {"__v245": 1, "ic_none": "Hauptlieferant ist {a}, aber unter den Artikeln von {a} ist es noch nicht verknüpft → es erscheint nicht in der Bestellung bei {a}, und beim Wareneingang wird seine Artikelnummer auf dem Lieferschein nicht erkannt.", "ic_none_go": "Verknüpfen: Artikel von {a} wählen", "ord_si_for_h": "Einen Artikel von {s} für „{n}“ wählen: suchen und darunter „Mit ‚{n}‘ verknüpfen“ tippen. Artikel ohne Getränk stehen oben.", "ord_si_for": "Mit ‚{n}‘ verknüpfen", "ord_si_for_q": "{a} ist gerade mit „{d}“ verknüpft. Stattdessen mit „{n}“ verknüpfen? („{d}“ wird dann nicht mehr über diesen Artikel bestellt.)", "ord_si_for_ok": "Verknüpft: {s} {a} → „{n}“. Die nächste Bestellung enthält es; in schon bestätigte Bestellungen bitte mit „＋ Artikel hinzufügen“ eintragen."});
 Object.assign(I18N.zh, {"__v247": 1, "ih_role_btn": "❓ 我要做什么？", "ih_role_close": "收起", "ih_role_other": "看别人的卡：", "hint_inv_role": "物品页新加了「❓ 我要做什么？」：点开只看你自己要做的几件事。", "rc_t_staff": "🧑‍🍳 服务员 / Runner / 吧台", "rc_t_kitchen": "🔪 后厨", "rc_t_keep": "📦 前厅库管 / 前场主管", "rc_t_klead": "🧑‍🍳 厨房主管", "rc_t_boss": "👔 老板（只有你能做的）", "rc_staff": "东西卖完了 → 「🚫 今天售罄」。\n打碎、过期、自己喝了 → 「🗑 报损」。自己喝的不在 Lightspeed 里打。\n从另一家店拿了饮料 → 「🔁 调拨」。\n收到「收货」任务 → 「📷 收货」拍送货单 → 一样一样数 → 放好。\n不知道东西放哪 → 搜索框搜名字，或扫货架上的码。", "rc_kitchen": "卖完了 → 「🚫 今天售罄」；坏了、扔了 → 「🗑 报损」。\n从另一家店拿东西 → 「🔁 调拨」。\n开门前一起做售罄核对。\nFlingern 出串的：晚上「数剩余」，第二天按「今天要串」做。\n后厨共用账号用不了物品，要用自己的账号登录。", "rc_keep": "每天先看物品页「要处理」，从上往下做完。\n送货单等确认 → 看差多少 → 「✓ 确认入库」。\n送货单上有饮料行被标成「不进库存」 → 在那一行选对的饮料。\n订货日 → 「🛒 订货」→ 确认 → 复制清单去供应商那边下单。\n周一开门前盘点饮料。", "rc_klead": "每天 10:00 前定「📝 备串计划」（Flingern）。\n自己店不再卖的饮料 → 物品卡上「这家店不卖了」。\n新东西 → 登记物品、放好位置。", "rc_boss": "新饮料要进订货单 → 在供应商的商品里「配」上它。不配就不会出现在订货单里，收货也认不出它的货号。\nLightspeed 里有新商品 → 「🔗 收银商品配对」。不配的话卖了不扣库存。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。"});
 Object.assign(I18N.de, {"__v247": 1, "ih_role_btn": "❓ Was muss ich tun?", "ih_role_close": "Schließen", "ih_role_other": "Karten der anderen:", "hint_inv_role": "Neu auf der Lager-Seite: „❓ Was muss ich tun?“ – zeigt nur die paar Dinge, die du selbst erledigen musst.", "rc_t_staff": "🧑‍🍳 Service / Runner / Bar", "rc_t_kitchen": "🔪 Küche", "rc_t_keep": "📦 Lagerverwaltung Service / Serviceleitung", "rc_t_klead": "🧑‍🍳 Küchenleitung", "rc_t_boss": "👔 Chef (nur du)", "rc_staff": "Etwas ist ausverkauft → „🚫 Heute ausverkauft“.\nZerbrochen, abgelaufen oder selbst getrunken → „🗑 Schwund“. Selbst Getrunkenes nicht in Lightspeed buchen.\nGetränke aus dem anderen Laden geholt → „🔁 Umlagerung“.\nAufgabe „Ware annehmen“ bekommen → „📷 Lieferung“: Lieferschein fotografieren → alles zählen → einräumen.\nWo liegt etwas? → Namen im Suchfeld suchen oder den Code am Regal scannen.", "rc_kitchen": "Ausverkauft → „🚫 Heute ausverkauft“; verdorben, weggeworfen → „🗑 Schwund“.\nEtwas aus dem anderen Laden geholt → „🔁 Umlagerung“.\nVor dem Öffnen gemeinsam den Ausverkauft-Check machen.\nSpieße in Flingern: abends „Rest zählen“, am nächsten Tag nach „Heute aufspießen“ arbeiten.\nMit dem gemeinsamen Küchen-Konto geht die Lager-Seite nicht – mit dem eigenen Konto anmelden.", "rc_keep": "Jeden Tag zuerst „Zu erledigen“ auf der Lager-Seite von oben nach unten abarbeiten.\nLieferschein wartet auf Bestätigung → Differenzen ansehen → „✓ Einbuchen“.\nGetränkezeile auf dem Lieferschein steht auf „Nicht in den Bestand“ → in der Zeile das richtige Getränk wählen.\nBestelltag → „🛒 Bestellen“ → bestätigen → Liste kopieren und beim Lieferanten bestellen.\nMontag vor dem Öffnen die Getränke zählen (Inventur).", "rc_klead": "Jeden Tag bis 10:00 den „📝 Spieß-Plan“ festlegen (Flingern).\nGetränk wird im eigenen Laden nicht mehr verkauft → auf der Artikelkarte „In dieser Filiale nicht mehr verkauft“.\nNeue Sachen → Artikel anlegen und einen Platz geben.", "rc_boss": "Neues Getränk soll in die Bestellung → bei den Artikeln des Lieferanten verknüpfen. Ohne Verknüpfung steht es nicht in der Bestellung, und beim Wareneingang wird seine Artikelnummer nicht erkannt.\nNeuer Artikel in Lightspeed → „🔗 Kassenartikel zuordnen“. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
+Object.assign(I18N.zh, {"__v249": 1, "rc_btn": "❓ 我要做什么？", "rc_go_lbl": "去", "rc_today": "现在", "hint_rc_any": "每个页面右上角都有「❓ 我要做什么？」：点开只看你在这一页要做的几件事，点一条直接过去；亮着的是现在就要做的。", "rc_t_service": "🧾 服务员", "rc_t_helper": "🏃 Runner / 吧台", "rc_t_tip": "💶 小费管理员", "rc_t_all": "👥 员工（前场、后厨）", "rc_t_lead": "🧭 主管", "rc_t_sched": "🗓 排班的人（主管、老板）", "rc_bon_staff": "下班前「交 Bon」：拍 Bon，核对 AI 读的数，提交。\n不会拍 → 「怎么拍？」看例子。\n客人用了 Gutschein 券 → 交 Bon 时把券也拍上。\n每周看「账本」，哪条不对就点「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_helper": "你平时不用交 Bon；排成服务员的那天才要交。\n每周看「账本」：你的小费按服务员交的 Bon 分。\n哪条不对 → 在账本那一行点「有疑问」。\n店外小费上写了你 → 在账本里点「没问题」或「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_tip": "每周一把上周锁定：「周结」→「锁定本周，生成结算单」。\n锁定前先处理员工的「有疑问」。\n发小费 → 「周结」里发放，发完员工签收。", "rc_bon_boss": "每天「💵 点信封」：数信封里的钱。\n谁没交 Bon、哪天对不上 → 「今天」页的对账里看。\n每周「周结」：锁定、发放。\n店外小费 → 「周结」里「＋ 店外小费」。", "rc_task_staff": "「今天的任务」从上往下做；要拍照的拍清楚。\n收店的任务下班前做完（服务员交 Bon 前会被提醒）。\n漏做了 → 「现在补做」。\n不是你的问题 → 48 小时内点「不是我的问题」，写一句原因。", "rc_task_lead": "每天看「我区域今天」：谁的任务没做完。\n要安排事情 → 「＋ 新任务」，三个问题填完就好。\n有申诉等你判定 → 48 小时内判。\n改或停你安排的任务 → 「📝 我安排的 / 重复的」。", "rc_task_boss": "看「任务提醒」：申诉、AI 有疑问的照片、漏做。\n巡店 → 「📷 巡店」：拍下问题，AI 找到对应的任务。\n新任务、任务清单、统计 → 「管理 → 任务」。", "rc_plan_staff": "「我的」看这周和下周的班。\n每周标下周哪些班不能上（截止前）。\n下周都能上 → 在「今天」页点「下周都能上」。\n排班改了会通知你 → 在「今天」页点确认。", "rc_plan_sched": "排下周：「排班」→「✨ AI 排这一周」先把空着的班排上。\n点格子换人、改时间。\n排好 → 「发布排班」，员工会收到通知。\n发布后又改了 → 「重新发布」，看谁还没确认，点「WhatsApp 提醒」。"});
+Object.assign(I18N.de, {"__v249": 1, "rc_btn": "❓ Was muss ich tun?", "rc_go_lbl": "Los", "rc_today": "Jetzt", "hint_rc_any": "Oben rechts auf jeder Seite gibt es „❓ Was muss ich tun?“: zeigt nur die paar Dinge, die du auf dieser Seite tun musst; antippen führt direkt hin. Markiert = jetzt zu tun.", "rc_t_service": "🧾 Service", "rc_t_helper": "🏃 Runner / Bar", "rc_t_tip": "💶 Trinkgeld-Verwaltung", "rc_t_all": "👥 Mitarbeiter (Service, Küche)", "rc_t_lead": "🧭 Leitung", "rc_t_sched": "🗓 Dienstplanung (Leitung, Chef)", "rc_bon_staff": "Vor Feierabend „Bon einreichen“: Bon fotografieren, die von der KI gelesenen Zahlen prüfen, absenden.\nUnsicher beim Foto → „Wie fotografieren?“ zeigt Beispiele.\nGast hat einen Gutschein benutzt → beim Bon den Gutschein mitfotografieren.\nJede Woche das „Konto“ ansehen; stimmt etwas nicht → „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_helper": "Normalerweise reichst du keinen Bon ein – nur an Tagen, an denen du als Service eingeplant bist.\nJede Woche das „Konto“ ansehen: dein Trinkgeld wird nach den Bons der Servicekräfte verteilt.\nStimmt eine Zeile nicht → in der Zeile „Frage melden“.\nDu stehst auf einem Trinkgeld außer Kasse → im Konto „Stimmt“ oder „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_tip": "Jeden Montag die Vorwoche abschließen: „Abschluss“ → „Woche abschließen und Abrechnung erstellen“.\nVorher die „Fragen“ der Mitarbeiter klären.\nTrinkgeld auszahlen → im „Abschluss“; danach quittieren die Mitarbeiter.", "rc_bon_boss": "Jeden Tag „💵 Umschläge zählen“.\nFehlende Bons, Tage die nicht stimmen → im Abgleich auf der Seite „Heute“.\nJede Woche „Abschluss“: abschließen, auszahlen.\nTrinkgeld außer Kasse → im „Abschluss“ „＋ Trinkgeld außer Kasse“.", "rc_task_staff": "„Heute zu erledigen“ von oben nach unten abarbeiten; Fotos scharf machen.\nFeierabend-Aufgaben vor dem Gehen erledigen (Service wird vor dem Bon erinnert).\nEtwas vergessen → „Jetzt nachholen“.\nNicht deine Schuld → innerhalb von 48 Stunden „Nicht meine Schuld“ und kurz begründen.", "rc_task_lead": "Jeden Tag „Mein Bereich heute“ ansehen: wer hat was nicht erledigt.\nEtwas anordnen → „＋ Neue Aufgabe“, drei Fragen beantworten, fertig.\nEinspruch wartet auf dich → innerhalb von 48 Stunden entscheiden.\nGeplante Aufgaben ändern oder beenden → „📝 Geplant / Wiederkehrend“.", "rc_task_boss": "„Aufgaben-Hinweise“ ansehen: Einsprüche, Fotos mit KI-Zweifel, Vergessenes.\nRundgang → „📷 Rundgang“: Problem fotografieren, die KI findet die passende Aufgabe.\nNeue Aufgabe, Aufgabenliste, Statistik → „Verwaltung → Aufgaben“.", "rc_plan_staff": "Unter „Meins“ deine Schichten dieser und nächster Woche.\nJede Woche vor dem Stichtag markieren, wann du nächste Woche nicht kannst.\nNächste Woche geht alles → auf „Heute“ „Nächste Woche alles ok“.\nDienstplan geändert → du bekommst Bescheid; auf „Heute“ bestätigen.", "rc_plan_sched": "Nächste Woche planen: „Planen“ → „✨ KI plant diese Woche“ füllt die leeren Schichten.\nZelle antippen: Person tauschen, Zeit ändern.\nFertig → „Dienstplan veröffentlichen“; alle bekommen Bescheid.\nNach dem Veröffentlichen geändert → „Erneut veröffentlichen“, sehen wer noch nicht bestätigt hat, „WhatsApp-Erinnerung“."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2729,7 +2733,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=80'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=81'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4461,7 +4465,7 @@ function renderToday(){
   const nOther = rest.filter(x => x.status !== 'later').length, hasList = !!(cl.length || upCl.length);   // v206：小费管理员的提醒在上面的「待处理」卡里
   const doneO = done.filter(x => !isCl(x));
   // v205：漏做 / 老板发现没做 / 不属实 / 申诉结果合成一张「要处理（N）」卡；负责人 / 主管的任务合成一块「我区域今天」（myAreaHTML，里面有「＋ 新任务」）
-  $('#main').innerHTML = sdHomeHTML() + cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts + soTodayHTML()   // v231：今天售罄
+  $('#main').innerHTML = rcHTML('task') + sdHomeHTML() + cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts + soTodayHTML()   // v231：今天售罄
     + msgs.map(taskCardHTML).join('') + (state.closing === null ? tdFailHTML() : tdlHTML(cl, upCl)) + ocMineHTML()
     + (rest.length ? `<h3>${esc(nOther ? t(hasList ? 'td_other' : 'td_mine', { n: nOther }) : t(hasList ? 'td_other0' : 'td_mine_ok'))}</h3>` + rest.map(taskCardHTML).join('')
       : hasList || msgs.length || tm.length ? '' : `<h3>${esc(t('td_mine_ok'))}</h3><div class="list"><div class="empty">${esc(t('td_alldone'))}</div></div>`)
@@ -5559,7 +5563,7 @@ async function viewReconHome(){
   state.reconDay = o.day;
   const stores = o.stores.slice().sort((a, b) => rcProblem(b) - rcProblem(a));
   const mine = viewTasks().filter(x => x.status !== 'done' && x.kind !== 'closing'), myCl = viewTasks().filter(x => x.kind === 'closing');   // v118：老板自己的点名任务放进上面的「今天的任务」清单
-  $('#main').innerHTML = ptEntryHTML() + trCardHTML() + hrepCardHTML() + tdlHTML(myCl.filter(x => x.scope !== 'upcoming'), myCl.filter(x => x.scope === 'upcoming')) + `<div class="weeknav"><button data-act="recon-home-day" data-d="-1" aria-label="${esc(t('rk_prev'))}">‹</button>
+  $('#main').innerHTML = rcHTML('task') + ptEntryHTML() + trCardHTML() + hrepCardHTML() + tdlHTML(myCl.filter(x => x.scope !== 'upcoming'), myCl.filter(x => x.scope === 'upcoming')) + `<div class="weeknav"><button data-act="recon-home-day" data-d="-1" aria-label="${esc(t('rk_prev'))}">‹</button>
       <div class="wl">${esc(t('rk_home'))}<small>${(() => { const n = Math.round((parseD(o.today) - parseD(o.day)) / 864e5); return n >= 0 && n <= 2 ? esc(t('rk_rel' + n)) + ' · ' : ''; })()}${esc(dayLabel(o.day))}</small></div>
       <button data-act="recon-home-day" data-d="1" aria-label="${esc(t('rk_next'))}" ${o.day >= o.today ? 'disabled' : ''}>›</button></div>
     ${o.day !== o.today ? `<div style="text-align:center;margin:-6px 0 12px"><button class="link" data-act="recon-home-today">${esc(t('rk_go_today'))}</button></div>` : ''}`
@@ -9441,12 +9445,11 @@ function renderInvHome(){
   // v206（inv-4）：没读到物品首页：说清原因 + 重新加载（以前只有一句「出错了」，只能切走再回来）
   if (!H){ $('#main').innerHTML = `${invBackMore()}<h2>${esc(t('inv_title'))}</h2><div class="list"><div class="empty">${esc(t('inv_home_fail'))}<div style="margin-top:12px"><button class="btn ghost" type="button" data-act="inv-home">${esc(t('inv_reload'))}</button></div></div></div>`; return; }
   const W = invW(), boss = !!(state.me && state.me.is_admin) && !state.viewAs;
-  $('#main').innerHTML = `${invBackMore()}<div class="stabs-row"><h2>${esc(t('inv_title'))}</h2>${storeTabsHTML()}</div>
+  $('#main').innerHTML = `${invBackMore()}${rcHTML('inv')}<div class="stabs-row"><h2>${esc(t('inv_title'))}</h2>${storeTabsHTML()}</div>
     <div class="row" style="gap:8px;margin-bottom:10px"><input type="search" class="input" id="inv-q" placeholder="${esc(t('inv_q_ph'))}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search"><button class="inv-scanbtn" data-act="inv-scan">${esc(t('inv_scan'))}</button></div>
     <button class="link" id="inv-clr" data-act="inv-q-clear" style="margin:0 0 8px"${S.q.trim() ? '' : ' hidden'}>${esc(t('inv_q_clear'))}</button>
     <div id="inv-mid"${S.q.trim() ? ' hidden' : ''}>
     ${W && (H.admin || ((S.stock || {}).count_stores || []).length || rcpStores().length) ? hintCardHTML('inv_moved') : ''}
-    ${ihRoleHTML()}
     ${ihTodoHTML(state.invTodo)}
     ${ihGridHTML()}
     ${kcTilesHTML()}
@@ -9458,22 +9461,76 @@ function renderInvHome(){
   if (S.focus){ S.focus = false; const q = $('#inv-q'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
   invLoadPhotos();
 }
-// v247（老板 2026-12-02「做吧」：说明书太复杂，改成每个角色一张小卡，最多 5 条）：物品页「❓ 我要做什么？」只显示自己角色的卡；老板能切着看每张
+// v247（老板 2026-12-02「做吧」：说明书太复杂，改成每个角色一张小卡，最多 5 条）；v249（老板 2026-12-03「三步一起做」）：
+//   通用的「❓ 我要做什么？」：每个模块页面右上角一个按钮，点开只看自己角色的卡；每条点一下直达那个功能，现在就要做的亮起来（只用已经读到的数据，不多发请求）。
+//   卡的文字：rc_<模块>_<角色>（物品沿用 v247 的 rc_<角色>），一行一条；下面 RC 里每个角色的数组和文字的行一一对应（改文字时一起改）。
 function ihRole(){ const m = state.me || {}, A = m.areas || [], K = ((invS().home || {}).keeper) || state.invKeep || [];
   if (m.is_admin) return 'boss';
   if (A.some(a => a.area === 'front') || K.some(k => k.side === 'front')) return 'keep';
   if (A.some(a => a.area === 'kitchen')) return 'klead';
   if (isKRole(m.main_role) || K.some(k => k.side === 'kitchen')) return 'kitchen';
   return 'staff'; }
-const IH_ROLES = ['staff', 'kitchen', 'keep', 'klead', 'boss'];
-function ihRoleHTML(){
-  const S = invS(), mine = ihRole(), r = S.roleView || mine;
-  if (!S.roleOpen) return hintCardHTML('inv_role') + `<button class="btn ghost sm" style="width:auto;margin:0 0 10px" type="button" data-act="ih-role">${esc(t('ih_role_btn'))}</button>`;
-  const lines = String(t('rc_' + r)).split('\n').filter(Boolean);
-  return `<div class="infobox" style="text-align:left;margin:0 0 10px"><strong>${esc(t('rc_t_' + r))}</strong>
-    <ol style="margin:6px 0 0;padding-left:20px">${lines.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ol>
-    ${mine === 'boss' ? `<div class="small muted" style="margin-top:8px">${esc(t('ih_role_other'))} ${IH_ROLES.filter(x => x !== r).map(x => `<button class="link" type="button" data-act="ih-role-see" data-r="${x}" style="margin-right:10px">${esc(t('rc_t_' + x))}</button>`).join('')}</div>` : ''}
-    <button class="link" type="button" data-act="ih-role" style="margin-top:6px">${esc(t('ih_role_close'))}</button></div>`;
+function rcFire(act, ds){ const b = document.createElement('button'); b.type = 'button'; b.hidden = true; b.dataset.act = act;   // 用现有的按钮动作（查看模式照样挡写入）
+  Object.entries(ds || {}).forEach(([k, v]) => { b.dataset[k] = v; }); document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 0); }
+function rcTab(tab){ rcFire('tab', { tab }); }
+function rcScroll(sel){ keepScroll(render); setTimeout(() => { const e = sel.split(',').map(x => document.querySelector(x.trim())).find(Boolean); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+const rcN = f => { try { return f(); } catch(e){ return 0; } };
+const rcInvRc = () => { const D = invS().stock || {}, st = curStore(); return (D.open || []).filter(r => r.store === st).length + (D.deliveries || []).filter(d => d.store === st && d.status === 'open').length; };
+const rcSo = () => { const so = ((state.soToday || {}).stores || []).find(x => x.store === curStore()); return so ? (+(so.bar || {}).n || 0) + (+(so.kitchen || {}).n || 0) : 0; };
+const rcSoTask = side => (state.closing || []).filter(c => soTaskSide(c) === side && ['now', 'later', 'overdue'].includes(c.status)).length;   // 售罄核对是清单任务
+const rcMiss = () => (state.myBon && state.myBon.missing || []).filter(x => !bonTooOld(x)).length;
+const rcRcpt = () => rcTodo().length;
+const rcRcGo = () => { const l = rcTodo()[0]; if (l && l.week_start) rcFire('rc-go', { week: l.week_start }); else rcTab('ledger'); };
+const rcPlanEdit = () => { state.tab = 'plan'; state.planSub = 'edit'; state.planWeek = addDays(mondayOf(today()), 7); state.menu = false; render(); window.scrollTo(0, 0); };
+const rcAdminTasks = () => { state.tab = 'admin'; state.adminSub = 'tasks'; state.adminPick = false; state.menu = false; render(); window.scrollTo(0, 0); };
+const rcTk = k => ((state.tasks || {}).tasks || []).filter(x => x.kind === k);
+const RC = {
+  inv: { role: ihRole, roles: ['staff', 'kitchen', 'keep', 'klead', 'boss'], key: r => 'rc_' + r, title: r => 'rc_t_' + r, L: {
+    staff: [{ go: () => rcFire('so-go', { store: curStore() }), n: rcSo }, { go: () => rcFire('ls-new') }, { go: () => rcFire('stk-tr-new') },
+            { go: () => rcFire('ih-recv'), n: rcInvRc }, { go: () => rcScroll('#inv-q') }],
+    kitchen: [{ go: () => rcFire('so-go', { store: curStore() }), n: rcSo }, { go: () => rcFire('stk-tr-new') }, { go: () => rcFire('so-go', { store: curStore(), side: 'kitchen' }), n: () => rcSoTask('kitchen') },
+              { go: () => rcFire('kc-go', { store: 'Flingern', tab: kcHour() >= 15 || kcHour() < 5 ? 'count' : 'made' }) }, {}],
+    keep: [{ go: () => rcScroll('#inv-mid'), n: () => invTodoItems(state.invTodo).filter(x => !x.nob).length }, { go: () => rcFire('stk-open-todo'), n: () => +(state.invTodo || {}).rc_open || 0 },
+           { go: () => rcFire('ih-recv'), n: () => ((invS().stock || {}).open || []).filter(r => r.can_confirm && (r.lines || []).some(l => l.kind === 'other')).length },
+           { go: () => rcFire('ord-home'), n: () => ((state.invTodo || {}).order_due || []).some(d => d.store === curStore()) },
+           { go: () => rcScroll('.tiles'),   // 只带到「盘点」格子，不直接开始盘点（开始盘点会写数据）
+             n: () => { const cs = (invS().stock || {}).count_stores || []; return mondayOf(bizToday()) === bizToday() && cs.some(st => !((state.invTodo || {}).count_open || []).some(c => c.store === st)); } }],
+    klead: [{ go: () => rcFire('kc-go', { store: 'Flingern', tab: 'plan' }), n: () => kcHour() < 10 && curStore() === 'Flingern' }, { go: () => rcFire('ih-all') }, { go: () => rcFire('inv-new') }],
+    boss: [{ go: () => rcFire('ist-sups') }, { go: () => rcFire('drk-todo') }, { go: () => rcScroll('#inv-mid'), n: () => invDecideItems(state.invTodo).length }, { go: () => rcFire('ih-all') }] } },
+  bon: { role: () => { const m = state.me || {}; return m.is_admin ? 'boss' : m.is_tip_manager ? 'tip' : ['runner', 'bar'].includes(m.main_role || mainRoleOf(m.id)) ? 'helper' : 'staff'; },
+    roles: ['staff', 'helper', 'tip', 'boss'], key: r => 'rc_bon_' + r, title: r => 'rc_t_' + ({ staff: 'service', helper: 'helper', tip: 'tip', boss: 'boss' })[r], L: {
+    staff: [{ go: () => rcFire('miss-go'), n: rcMiss }, { go: () => rcFire('bon-guide') }, { go: () => rcFire('miss-go') }, { go: () => rcTab('ledger') }, { go: rcRcGo, n: rcRcpt }],
+    helper: [{}, { go: () => rcTab('ledger') }, { go: () => rcTab('ledger') }, { go: () => rcTab('ledger') }, { go: rcRcGo, n: rcRcpt }],
+    tip: [{ go: () => rcTab('week'), n: () => !!(state.weekTodo || {}).lock }, { go: () => rcTab('week') }, { go: () => rcTab('week'), n: () => +(state.weekTodo || {}).payN || 0 }],
+    boss: [{ go: () => { state.tab = 'today'; rcFire('env-all'); }, n: () => hrepPend() }, { go: () => rcTab('today') }, { go: () => rcTab('week'), n: () => !!(state.weekTodo || {}).lock || +(state.weekTodo || {}).payN || 0 }, { go: () => rcTab('week') }] } },
+  task: { role: () => { const m = state.me || {}; return m.is_admin ? 'boss' : taskRight(m) ? 'lead' : 'staff'; }, roles: ['staff', 'lead', 'boss'], key: r => 'rc_task_' + r,
+    title: r => 'rc_t_' + ({ staff: 'all', lead: 'lead', boss: 'boss' })[r], L: {
+    staff: [{ go: () => rcScroll('.tdl'), n: () => taskCount() }, { go: () => rcScroll('.tdl'), n: () => viewTasks().filter(x => x.kind === 'closing' && x.scope !== 'upcoming' && x.status !== 'done').length },
+            { go: () => rcScroll('.trc.bad,.tdl'), n: () => (state.misses || []).length }, { go: () => rcScroll('.trc.bad,.tdl'), n: () => (state.misses || []).filter(m => m.can_appeal).length }],
+    lead: [{ go: () => rcScroll('#my-area') }, { go: () => rcFire('tf-new') }, { go: () => rcScroll('#mr-home,#my-area'), n: () => mrPending().length }, { go: () => rcFire('tp-go') }],
+    boss: [{ go: () => { state.tab = 'today'; rcScroll('.trc,#main'); }, n: () => (state.aiRev || []).length + mrPending().length }, { go: () => rcFire('pt-open') }, { go: rcAdminTasks }] } },
+  plan: { role: () => isSched() ? 'sched' : 'staff', roles: ['staff', 'sched'], key: r => 'rc_plan_' + r, title: r => 'rc_t_' + ({ staff: 'all', sched: 'sched' })[r], L: {
+    staff: [{ go: () => { state.tab = 'plan'; state.planSub = 'mine'; rcFire('plan-this'); } }, { go: () => { state.tab = 'plan'; state.planSub = 'mine'; state.planWeek = addDays(mondayOf(today()), 7); state.menu = false; render(); window.scrollTo(0, 0); }, n: () => rcTk('avail').length }, { go: () => rcTab('today'), n: () => rcTk('avail').length },
+            { go: () => rcTab('today'), n: () => rcTk('notice').length || (state.notices || []).length }],
+    sched: [{ go: rcPlanEdit }, { go: rcPlanEdit }, { go: rcPlanEdit }, { go: rcPlanEdit }] } },
+};
+function rcLines(mod, r){ return String(t(RC[mod].key(r))).split('\n').filter(Boolean); }
+// 页面右上角的按钮 + 打开的卡；第一次（任何一页）黄框提示一次
+function rcHTML(mod){
+  const C = RC[mod]; if (!C || !state.me || state.me.is_kitchen) return '';
+  const R = state.rc || {}, mine = C.role(), open = R.open === mod;
+  const btn = `<div style="display:flex;justify-content:flex-end;margin:0 0 6px"><button class="link" type="button" data-act="rcard-open" data-m="${mod}" style="font-size:14px">${esc(t('rc_btn'))}</button></div>`;
+  if (!open) return hintCardHTML('rc_any') + btn;
+  const r = R.see && C.roles.includes(R.see) ? R.see : mine, spec = C.L[r] || [];
+  const rows = rcLines(mod, r).map((x, i) => { const g = spec[i] || {}, n = g.n ? rcN(g.n) : 0, on = !!n;
+    const tag = on ? `<span class="tag bad" style="flex:none">${n === true ? esc(t('rc_today')) : n}</span>` : '';
+    const inner = `<span style="flex:1;min-width:0"><b class="num">${i + 1}.</b> ${on ? `<strong>${esc(x)}</strong>` : esc(x)}</span>${tag}`;
+    return g.go ? `<button type="button" class="rc-line" data-act="rcard-go" data-m="${mod}" data-r="${r}" data-i="${i}">${inner}<span class="muted" style="flex:none">›</span></button>`
+                : `<div class="rc-line rc-plain">${inner}</div>`; }).join('');
+  const see = mine === 'boss' || (mod === 'plan' && state.me.is_admin) ? C.roles : mod === 'bon' && mine === 'tip' ? ['tip', 'staff'] : [];   // 小费管理员自己也交 Bon
+  const others = see.length ? `<div class="small muted" style="margin-top:8px">${esc(t('ih_role_other'))} ${see.filter(x => x !== r).map(x => `<button class="link" type="button" data-act="rcard-see" data-m="${mod}" data-r="${x}" style="margin-right:10px">${esc(t(C.title(x)))}</button>`).join('')}</div>` : '';
+  return btn + `<div class="infobox rc-card" style="text-align:left;margin:0 0 12px"><strong>${esc(t(C.title(r)))}</strong><div style="margin-top:6px">${rows}</div>${others}
+    <button class="link" type="button" data-act="rcard-open" data-m="${mod}" style="margin-top:6px">${esc(t('ih_role_close'))}</button></div>`;
 }
 // v236：「要处理」卡片：最多 3 行，「全部 n 件」展开；老板另有「需要你决定」一组（不算进底部的数字，E21）
 function ihTodoHTML(T){
@@ -13968,7 +14025,7 @@ function bonChipsBlock(){
 function entryHeadHTML(){
   if (state.form.entryId) return '';   // 修改记录时上面已经有「正在修改 … 取消」
   const c = state.entryCtx || {}, title = c.title || (state.me.is_admin ? t('tab_entry') : t('tk_bon_btn'));
-  return `<div class="pagehead"><button class="link" data-act="entry-back">← ${esc(t('back'))}</button><strong>${esc(title)}</strong></div>`;
+  return `<div class="pagehead"><button class="link" data-act="entry-back">← ${esc(t('back'))}</button><strong>${esc(title)}</strong></div>` + rcHTML('bon');   // v249
 }
 // v126（老板 2026-11-01）：整张单子分两张拍，「Zahlungen」那一段两张都要有。平时只有按钮上的一句说明和「怎么拍？」；
 // 第一次拍（这台手机上这个人）自动出来一次；识别服务 bon v18 说没拍全时再弹出来，可以重拍或「我确认拍全了，继续」（数据库 v91）
@@ -14790,7 +14847,8 @@ async function viewLedger(){
   if (rl && rl.receipt.status === 'todo') hero += `<div class="warnbox" style="display:flex;align-items:center;gap:12px"><span style="flex:1">${esc(t('rc_ledger_todo'))}</span><button class="btn" style="flex:none;width:auto;height:40px;padding:0 16px;font-size:15px" data-act="rc-go" data-week="${rl.week_start}">${esc(t('rc_go'))}</button></div>`;
   else if (rl && ['signed', 'paper', 'disputed'].includes(rl.receipt.status)) hero += `<div style="margin:-6px 0 12px">${rsLabel(rl.receipt)}</div>`;
   hero += tipTotLine();   // v164
-  $('#main').innerHTML = weekNav() + hero +
+  $('#main').innerHTML = rcHTML('bon') + weekNav() + hero +   // v249
+   
     (rec ? `<h3>${esc(t('received'))}</h3>${rec}` : '') + ots +
     (mine ? `<h3>${esc(t('my_list'))}</h3><div class="list">${mine}</div>` : '') +
     (adj ? `<h3>${esc(t('adjustments'))}</h3><div class="list">${adj}</div>` : '') +
@@ -15771,7 +15829,7 @@ async function viewWeek(){
         <div class="meta num">${esc(t('ex_wk_row', { g: x.giver, r: x.recipient, role: t(x.role), b: eur(x.base_cents), x: eur(x.extra_cents) }))}</div></div>`).join('')}</div></div></details>` : '';
   const entriesBlock = extrasBlock + h3i(esc(t('entries')), '') + (entries || `<div class="list"><div class="empty">${esc(t('empty'))}</div></div>`);
   state.weekStats = weekStats({ ...ov, week_start: state.week }, wex, dist && !dist.err ? dist : null, prevOv);
-  let html = weekNav() + arcH + schedCheckHTML() + disputes + rcH + weekStatsHTML(state.weekStats);
+  let html = rcHTML('bon') + weekNav() + arcH + schedCheckHTML() + disputes + rcH + weekStatsHTML(state.weekStats);
 
   if (ov.locked){
     if (!dist.err){ await gmLoad(['receipt:' + dist.week_start]); if (gone()) return; }   // v81
@@ -17580,7 +17638,7 @@ function planHead(){
     `<button data-act="plan-area" data-k="${k}" class="${planArea() === k ? 'on' : ''}">${esc(t('area_' + k))}</button>`).join('')}</div>` : '';
   const sub = isSched() ? `<div class="seg sm" style="margin-bottom:12px">${['edit', 'mine'].concat(hrCan() ? ['hours'] : []).map(k =>   // v97：工时
     `<button data-act="plan-sub" data-k="${k}" class="${state.planSub === k ? 'on' : ''}">${esc(t('plan_' + k))}</button>`).join('')}</div>` : '';
-  return area + sub + (state.planSub === 'hours' ? '' : planNav());
+  return rcHTML('plan') + area + sub + (state.planSub === 'hours' ? '' : planNav());   // v249
 }
 // ============ 后厨工时统计（v97，数据库 v70，老板 2026-10-20）：只按排班算小时数，不是打卡 ============
 // v97（老板 2026-10-20 改）：只给后厨主管本人（区域授权 kitchen）：老板 / 管理员、只有旧排班员字段的人、查看模式都没有（数据库 v71 同样拒绝）
@@ -19009,10 +19067,12 @@ document.addEventListener('click', async ev => {
     case 'tip-stats': state.tipStats = true; state.tipYear = null; viewTipStats(); window.scrollTo(0, 0); break;   // v164
     case 'tip-stats-close': state.tipStats = false; render(); break;
     case 'tip-year': if (el.dataset.y){ state.tipYear = el.dataset.y; viewTipStats(); } break;
-    case 'ih-role': { const S = invS(); S.roleOpen = !S.roleOpen; S.roleView = null; keepScroll(render);   // v247
-      if (S.roleOpen && state.hintAcks && !state.hintAcks.includes('inv_role') && !state.viewAs) soft(rpc('hint_ack', { ...tok(), p_code: 'inv_role' }), null).then(a => { if (a) state.hintAcks = a; });
+    case 'rcard-open': { const R = state.rc || (state.rc = {}), m = el.dataset.m; R.open = R.open === m ? null : m; R.see = null; keepScroll(render);   // v247 / v249
+      if (R.open && state.hintAcks && !state.hintAcks.includes('rc_any') && !state.viewAs) soft(rpc('hint_ack', { ...tok(), p_code: 'rc_any' }), null).then(a => { if (a) state.hintAcks = a; });
       break; }
-    case 'ih-role-see': invS().roleView = el.dataset.r; keepScroll(render); break;   // v247：老板看别人的卡
+    case 'rcard-see': { const R = state.rc || (state.rc = {}); R.see = el.dataset.r; keepScroll(render); break; }   // 老板看别人的卡
+    case 'rcard-go': { const C = RC[el.dataset.m], g = C && (C.L[el.dataset.r] || [])[+el.dataset.i];   // v249：点一条直达
+      state.rc = {}; if (g && g.go) g.go(); else keepScroll(render); break; }
     case 'hint-ack': {   // v167：一次性提示点「知道了」
       el.disabled = true;
       try { state.hintAcks = await rpc('hint_ack', { ...tok(), p_code: el.dataset.code }) || []; keepScroll(render); }
