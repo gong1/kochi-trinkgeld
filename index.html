@@ -271,7 +271,7 @@ dialog.tks{margin:auto auto 0;width:100%;max-width:560px;border-radius:16px 16px
 .tfq .chip{min-height:44px}
 .tfsub{border-left:3px solid var(--celadon-soft);padding:2px 0 2px 10px;margin:0 0 10px}
 .tfsub.err{border:1.5px solid var(--neg);border-radius:var(--r-s);padding:8px 10px}
-.tfw .chip{flex:1 1 calc(25% - 8px);text-align:center;padding:8px 4px;min-width:0;font-size:15px;line-height:1.2}
+.tfw .chip{flex:1 1 calc(25% - 8px);text-align:center;padding:8px 4px;min-width:0;font-size:15px;line-height:1.2;-webkit-hyphens:auto;hyphens:auto}   /* v251：德文「Wöchentlich」在 375 宽的手机上放不下 → 自动断字 */
 .tfdow{flex-wrap:nowrap;gap:4px;margin-bottom:8px} .tfdow .chip{flex:1 1 0;min-width:0;padding:8px 0;text-align:center;font-size:15px}   /* v231：只在星期几 */
 .chip:disabled{opacity:.4}
 .tfstep{display:flex;align-items:center;gap:12px;margin-bottom:10px} .tfstep button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1} .tfstep button:disabled{opacity:.4} .tfstep b{min-width:72px;text-align:center}
@@ -820,7 +820,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v249';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v251';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1323,14 +1323,14 @@ zh: {
   sg_new:'建这个任务', sg_link:'连上', sg_no:'不用', sg_link_txt:'已有任务「{n}」好像就是按这条做的',
   sg_done:'AI 看了 {a} 条 SOP：{b} 条建议，{c} 条不是日常职责。', sg_nothing:'没有新的 SOP 要看（都连了任务，或者这一版已经建议过）。',
   sg_dismissed:'好的，这一版 SOP 不再建议。', sg_after_ok:'AI 建议把刚确认的 SOP 变成任务：',
-  tf_week:'每周', tf_month:'每月', tf_quarter:'每季度', tf_year:'每年', tf_start:'从哪天开始出现', tf_per_new:'这一期的开始日已经过了，今天就出现；还没到，就等到那天。',
-  tf_per_week:'每周{d}', tf_per_month:'每月 {d} 号', tf_per_quarter:'每季度第 {m} 个月 {d} 号', tf_per_year:'每年 {m} 月 {d} 日',
+  tf_week:'每周', tf_week2:'每两周', tf_month:'每月', tf_quarter:'每季度', tf_year:'每年', tf_start:'从哪天开始出现', tf_per_new:'这一期的开始日已经过了，今天就出现；还没到，就等到那天。',
+  tf_per_week:'每周{d}', tf_per_week2:'每两周 · 周{d}起', tf_per_month:'每月 {d} 号', tf_per_quarter:'每季度第 {m} 个月 {d} 号', tf_per_year:'每年 {m} 月 {d} 日',
   tf_qm:'第 {m} 个月', tf_day_n:'{d} 号', tf_month_n:'{m} 月',
-  tf_end_week:'周日', tf_end_month:'月底', tf_end_quarter:'季度最后一天', tf_end_year:'12 月 31 日',
+  tf_end_week:'周日', tf_end_week2:'第二周的周日', tf_w2_hint:'两周一期：从周一到第二周的周日，全公司一样。这一期 {a} – {b}，下一期 {c} 起。', tf_end_month:'月底', tf_end_quarter:'季度最后一天', tf_end_year:'12 月 31 日',
   tf_per_hint_role:'{s}起，那几天这家店排了这个岗位 / 区域的人都会看到，一人做完就算完，这一期里不再出现；{e}截止，没做就一直挂着（标「逾期」），直到有人做完。',
   tf_per_hint_person:'{s}起他每天都看到（不看排班），做完这一期就不再出现；{e}截止，没做就一直挂着（标「逾期」）。',
   tf_role_hint_per:'这一期里，哪天这家店排了这个岗位的人，他们就看到；一人做完就算完（Runner 没排就由服务员做）。',
-  tf_times:'这一期做几次', tf_times_n:'{n} 次', tf_pern_week:'每周 {n} 次', tf_pern_month:'每月 {n} 次', tf_pern_quarter:'每季度 {n} 次', tf_pern_year:'每年 {n} 次',   // v132
+  tf_times:'这一期做几次', tf_times_n:'{n} 次', tf_pern_week:'每周 {n} 次', tf_pern_week2:'每两周 {n} 次', tf_pern_month:'每月 {n} 次', tf_pern_quarter:'每季度 {n} 次', tf_pern_year:'每年 {n} 次',   // v132
   tf_times_hint:'从这一期第一天起就出现；做了一次，第二天不出现，隔一天再出现（剩下的天数不够时就不隔）。一天最多算一次，做满 {n} 次这一期就不再出现。',
   tf_makeup:'这一期没做完怎么办', tf_mk_yes:'要补', tf_mk_no:'过掉',
   tf_mk_yes_hint:'差的次数一直挂着（标「逾期」），补完了下一期才开始。适合一定要做的，例如冰柜 Wartung。',
@@ -1339,7 +1339,7 @@ zh: {
   tf_per_late:'逾期 {n} 天', tf_per_last:'今天最后一天', tf_per_due:'截止 {d}', tf_per_missed:'到期没做 · {p}', tf_per_done_late:'晚了 {n} 天',
   tf_saved_rep:'已保存：{n} · {r}', tdl_g_period:'这几天内做完', tb_wait:'这天没人上班', tk_per:'{r}：{n} · {s}',
   tk_adm_wait:'{n}：还没做，这天没人上班（{d}）', tk_adm_per_missed:'{n}：到期没做（{p}）', tk_close_photo_period:'这个任务要拍照',
-  tc_rate_week:'近 {b} 周按时做完 {a} 周', tc_rate_month:'近 {b} 个月按时做完 {a} 个月', tc_rate_quarter:'近 {b} 个季度按时做完 {a} 个', tc_rate_year:'近 {b} 年按时做完 {a} 年',
+  tc_rate_week:'近 {b} 周按时做完 {a} 周', tc_rate_week2:'近 {b} 期（两周一期）按时做完 {a} 期', tc_rate_month:'近 {b} 个月按时做完 {a} 个月', tc_rate_quarter:'近 {b} 个季度按时做完 {a} 个', tc_rate_year:'近 {b} 年按时做完 {a} 年',
   tc_rate0_per:'还没到第一期的截止日', tc_done_today:'今天做完了 ✓', tc_next:'下次 {d}', tc_people:'指定的人', tc_on_shift:'有班的日子',
   tf_slot:'哪个班', tf_slot_last:'最后一个班', tf_slot_lunch:'午班', tf_slot_dinner:'晚班', tf_slot_hint_last:'这家店这天最后一个班（有晚班就是晚班）的人做。', tf_slot_hint_lunch:'午班的人做：午班开始后出现，午班下班前 1 小时提醒。那天没有午班就不用做。', tf_slot_hint_dinner:'晚班的人做。那天没有晚班就不用做。', tf_slot_hint_both:'午班、晚班各建一条：午班的人做一次，晚班的人再做一次。哪天没有午班，午班那条就不用做。', tf_slot_multi:'（午班、晚班可以一起选）', cd_draft_kept:'上次没记完的内容还在，接着写就行。',
   tk_slot_lunch_closing:'午班下班时', tk_slot_lunch_arrival:'午班到店后', tk_slot_dinner_closing:'晚班下班时', tk_slot_dinner_arrival:'晚班到店后', task_svcrun:'服务员和 Runner 一起负责{r}任务',
@@ -2133,14 +2133,14 @@ de: {
   sg_new:'Aufgabe anlegen', sg_link:'Verknüpfen', sg_no:'Nein danke', sg_link_txt:'Die Aufgabe „{n}“ scheint genau diese SOP zu sein',
   sg_done:'KI hat {a} SOPs gelesen: {b} Vorschläge, {c} keine regelmäßige Pflicht.', sg_nothing:'Keine neuen SOPs (alle verknüpft oder diese Version schon vorgeschlagen).',
   sg_dismissed:'Ok, für diese SOP-Version kein Vorschlag mehr.', sg_after_ok:'KI-Vorschlag für die gerade bestätigte SOP:',
-  tf_week:'Wöchentlich', tf_month:'Monatlich', tf_quarter:'Vierteljährlich', tf_year:'Jährlich', tf_start:'Ab wann sichtbar', tf_per_new:'Ist der Starttag in diesem Zeitraum schon vorbei, erscheint es ab heute; sonst ab dem Starttag.',
-  tf_per_week:'jede Woche ab {d}', tf_per_month:'jeden Monat ab dem {d}.', tf_per_quarter:'jedes Quartal ab dem {d}. im {m}. Monat', tf_per_year:'jedes Jahr ab dem {d}.{m}.',
+  tf_week:'Wöchentlich', tf_week2:'Alle 2 Wochen', tf_month:'Monatlich', tf_quarter:'Vierteljährlich', tf_year:'Jährlich', tf_start:'Ab wann sichtbar', tf_per_new:'Ist der Starttag in diesem Zeitraum schon vorbei, erscheint es ab heute; sonst ab dem Starttag.',
+  tf_per_week:'jede Woche ab {d}', tf_per_week2:'alle 2 Wochen ab {d}', tf_per_month:'jeden Monat ab dem {d}.', tf_per_quarter:'jedes Quartal ab dem {d}. im {m}. Monat', tf_per_year:'jedes Jahr ab dem {d}.{m}.',
   tf_qm:'{m}. Monat', tf_day_n:'{d}.', tf_month_n:'Monat {m}',
-  tf_end_week:'Sonntag', tf_end_month:'Monatsende', tf_end_quarter:'Quartalsende', tf_end_year:'31.12.',
+  tf_end_week:'Sonntag', tf_end_week2:'Sonntag der 2. Woche', tf_w2_hint:'Ein Zeitraum = 2 Wochen (Montag bis Sonntag der zweiten Woche, für alle gleich). Dieser Zeitraum: {a} – {b}; ab {c} beginnt der nächste.', tf_end_month:'Monatsende', tf_end_quarter:'Quartalsende', tf_end_year:'31.12.',
   tf_per_hint_role:'Wiederholung: {s}. Ab dann sehen es alle, die in dieser Filiale auf dieser Position / in diesem Bereich eingeplant sind; eine Person reicht, danach verschwindet es bis zum nächsten Mal. Frist: {e}; nicht erledigt bleibt es stehen („überfällig“), bis es jemand macht.',
   tf_per_hint_person:'Wiederholung: {s}. Ab dann sieht die Person es jeden Tag (unabhängig vom Dienstplan); erledigt verschwindet es bis zum nächsten Mal. Frist: {e}; nicht erledigt bleibt es stehen („überfällig“).',
   tf_role_hint_per:'In diesem Zeitraum sehen es alle, die an einem Tag in dieser Filiale auf dieser Position eingeplant sind; eine Person reicht (ohne Runner macht es der Service).',
-  tf_times:'Wie oft pro Zeitraum', tf_times_n:'{n}×', tf_pern_week:'{n}× pro Woche', tf_pern_month:'{n}× pro Monat', tf_pern_quarter:'{n}× pro Quartal', tf_pern_year:'{n}× pro Jahr',   // v132
+  tf_times:'Wie oft pro Zeitraum', tf_times_n:'{n}×', tf_pern_week:'{n}× pro Woche', tf_pern_week2:'{n}× in 2 Wochen', tf_pern_month:'{n}× pro Monat', tf_pern_quarter:'{n}× pro Quartal', tf_pern_year:'{n}× pro Jahr',   // v132
   tf_times_hint:'Sichtbar ab dem ersten Tag des Zeitraums; nach einem Mal am nächsten Tag nicht, erst am Tag danach wieder (reichen die restlichen Tage nicht, ohne Pause). Pro Tag zählt höchstens ein Mal; nach {n} Mal verschwindet es bis zum nächsten Zeitraum.',
   tf_makeup:'Nicht geschafft – was dann?', tf_mk_yes:'Nachholen', tf_mk_no:'Verfällt',
   tf_mk_yes_hint:'Was fehlt, bleibt stehen („überfällig“), bis es nachgeholt ist; erst dann beginnt der nächste Zeitraum. Für Pflichtaufgaben, z. B. Wartung der Kühltruhe.',
@@ -2149,7 +2149,7 @@ de: {
   tf_per_late:'{n} Tage überfällig', tf_per_last:'Heute letzter Tag', tf_per_due:'Frist {d}', tf_per_missed:'Frist verpasst · {p}', tf_per_done_late:'{n} Tage zu spät',
   tf_saved_rep:'Gespeichert: {n} · {r}', tdl_g_period:'In den nächsten Tagen erledigen', tb_wait:'An diesem Tag niemand im Dienst', tk_per:'{r}: {n} · {s}',
   tk_adm_wait:'{n}: noch offen, an diesem Tag niemand im Dienst ({d})', tk_adm_per_missed:'{n}: Frist verpasst ({p})', tk_close_photo_period:'Mit Foto',
-  tc_rate_week:'Letzte {b} Wochen: {a} pünktlich erledigt', tc_rate_month:'Letzte {b} Monate: {a} pünktlich erledigt', tc_rate_quarter:'Letzte {b} Quartale: {a} pünktlich erledigt', tc_rate_year:'Letzte {b} Jahre: {a} pünktlich erledigt',
+  tc_rate_week:'Letzte {b} Wochen: {a} pünktlich erledigt', tc_rate_week2:'Letzte {b} Zwei-Wochen-Zeiträume: {a} pünktlich erledigt', tc_rate_month:'Letzte {b} Monate: {a} pünktlich erledigt', tc_rate_quarter:'Letzte {b} Quartale: {a} pünktlich erledigt', tc_rate_year:'Letzte {b} Jahre: {a} pünktlich erledigt',
   tc_rate0_per:'Erste Frist noch nicht erreicht', tc_done_today:'Heute erledigt ✓', tc_next:'Nächstes Mal {d}', tc_people:'Bestimmte Personen', tc_on_shift:'an Diensttagen',
   tf_slot:'Welche Schicht', tf_slot_last:'Letzte Schicht', tf_slot_lunch:'Mittag', tf_slot_dinner:'Abend', tf_slot_hint_last:'Die letzte Schicht der Filiale an diesem Tag (abends, wenn es eine Abendschicht gibt).', tf_slot_hint_lunch:'Die Mittagsschicht: erscheint ab Schichtbeginn, Erinnerung 1 Stunde vor Ende der Mittagsschicht. Ohne Mittagsschicht an dem Tag entfällt sie.', tf_slot_hint_dinner:'Die Abendschicht. Ohne Abendschicht an dem Tag entfällt sie.', tf_slot_hint_both:'Je eine Aufgabe für Mittag und Abend: die Mittagsschicht macht sie, die Abendschicht noch einmal. Ohne Mittagsschicht an dem Tag entfällt die Mittags-Aufgabe.', tf_slot_multi:'(Mittag und Abend zusammen möglich)', cd_draft_kept:'Dein angefangener Eintrag ist noch da – einfach weiterschreiben.',
   tk_slot_lunch_closing:'Ende Mittagsschicht', tk_slot_lunch_arrival:'Beginn Mittagsschicht', tk_slot_dinner_closing:'Ende Abendschicht', tk_slot_dinner_arrival:'Beginn Abendschicht', task_svcrun:'Service und Runner gemeinsam für {r}-Aufgabe',
@@ -2733,7 +2733,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=81'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=83'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -5912,14 +5912,17 @@ const toWhen = x => x.slot && ['lunch', 'dinner'].includes(x.slot) && x.timing !
   : t('tk_once_' + (x.timing === 'arrival' ? 'arrival' : x.timing === 'anytime' ? 'anytime' : 'closing'));   // v118：点名任务 = 全天
 // v120：周期任务（数据库 v86）：「每周一」「每月 5 号」…；这一期：逾期 N 天（红）/ 今天最后一天（橙）/ 截止哪天
 const WDAYS = { zh: ['一', '二', '三', '四', '五', '六', '日'], de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] };   // v234：英文
-const isPer = x => ['week', 'month', 'quarter', 'year'].includes(x.repeat);
+const isPer = x => ['week', 'week2', 'month', 'quarter', 'year'].includes(x.repeat);   // v251（数据库 v175）：每两周
 function perLabel(x){
   const d = +x.repeat_day || 1, m = +x.repeat_month || 1;
   const n = +(x.times || (x.period || {}).times || 1);   // v132：每周 3 次（员工的任务卡片从 period 里拿）
   if (isPer(x) && n > 1) return t('tf_pern_' + x.repeat, { n });
-  if (x.repeat === 'week') return t('tf_per_week', { d: WDAYS[state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh'][d - 1] });
+  if (x.repeat === 'week' || x.repeat === 'week2') return t('tf_per_' + x.repeat, { d: WDAYS[state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh'][d - 1] });
   return isPer(x) ? t('tf_per_' + x.repeat, { d, m }) : dowsLabel(x) || t('tf_daily');   // v231：只在周五、周六
 }
+// v251（数据库 v175）：每两周 = 固定的两周一期（从 2024-01-01 周一起每 14 天，和数据库 _task_period_start 一样）
+function wk2Start(s){ const m = mondayOf(s), k = ((Math.round((parseD(m) - parseD('2024-01-01')) / 864e5) % 14) + 14) % 14; return addDays(m, -k); }
+function wk2Txt(){ const a = wk2Start(bizToday()); return t('tf_w2_hint', { a: dayLabel(a), b: dayLabel(addDays(a, 13)), c: dayLabel(addDays(a, 14)) }); }
 // v205（数据库 v142）：某天前做完（截止日）：截止 周四 · 还剩 N 天（灰）/ 今天最后一天（橙）/ 逾期 N 天（红）；做完了 = null
 function dlDue(x){ const d = x.deadline; if (!d || d.state === 'done') return null;
   if (d.state === 'late') return { txt: t('tdl_late', { n: +d.late || 1 }), cls: 'bad' };
@@ -6352,7 +6355,7 @@ function tfMemSave(e){
 }
 // 什么时候：今天 / 明天 / 选一天 / 某天前做完 / 每天 / 每周 / 每月 / 更长（每季度、每年）
 const tfWhen = e => e.repeat === 'once' ? (e.due || e.dayMode === 'due' ? 'due' : e.dayMode || '') : ['quarter', 'year'].includes(e.repeat) ? 'longer' : e.repeat || '';
-const tfTimesMax = r => r === 'week' ? 7 : r === 'month' ? 28 : r === 'quarter' ? 60 : 100;   // 和数据库 TASK_TIMES_BAD 一样
+const tfTimesMax = r => r === 'week' ? 7 : r === 'week2' ? 14 : r === 'month' ? 28 : r === 'quarter' ? 60 : 100;   // 和数据库 TASK_TIMES_BAD 一样
 const tfSun = n => { const bd = bizToday(); return addDays(bd, (6 - wdIdx(bd)) + 7 * n); };   // 本周日（今天是周日 = 今天）/ 下周日
 const tfDueMin = e => e.wasDue && e.dueFrom && e.dueFrom > bizToday() ? e.dueFrom : bizToday();
 function tfSync(){ const e = state.tfEdit; if (!e) return;
@@ -6422,7 +6425,7 @@ function sgForm(x){ const g = x.suggestion || {}, a = x.area, ok = tfStoresFor(a
     dayMode: 'tomorrow', day: addDays(bizToday(), 1), timing: g.timing === 'arrival' ? 'arrival' : 'closing', slot: 'last', stores: ok.length === 1 ? ok.slice() : [], tag: '',
     photo: g.photo || 'photo', text: sopTitle(x), text0: sopTitle(x), zh: x.title_zh || x.title_de, de: x.title_de || x.title_zh, zh0: x.title_zh || x.title_de, de0: x.title_de || x.title_zh,
     sop: x.sop_item_id, sopTitle: sopTitle(x), sopAi: true, refHint: ((x.suggestion || {}).ref_hint || []).slice(0, 2) }; }   // v231：AI 建议的对照图
-function sgText(x){ const g = x.suggestion || {}, per = ['week', 'month', 'quarter', 'year'].includes(g.repeat);
+function sgText(x){ const g = x.suggestion || {}, per = ['week', 'week2', 'month', 'quarter', 'year'].includes(g.repeat);
   return [g.who === 'area' || !g.role ? t('tf_area_' + x.area) : t('grp_' + g.role), perLabel({ repeat: g.repeat, repeat_day: g.repeat_day, repeat_month: g.repeat_month }),
     toWhen({ timing: g.timing }), t('tf_ph_' + (g.photo === 'check' ? 'check' : per ? 'photo' : g.photo === 'always' ? 'always' : 'learn'))].join(' · '); }
 function sgRow(x){ const g = x.suggestion || {}, link = g.kind === 'link' && x.def, why = state.lang === 'de' ? g.reason_de || g.reason_zh : g.reason_zh || g.reason_de;
@@ -6540,7 +6543,7 @@ function tfFormHTML(){
     + `<div class="small muted" style="margin-bottom:8px">${esc(t('tf_kitchen_note'))}</div>`;
   // ---- 什么时候 ----
   const wchip = (v, txt, dis) => chip('tf-when', `data-v="${v}"`, w === v, txt, dis);
-  const row1 = [['today', t('nm_today')], ['tomorrow', t('nm_tomorrow')], ['pick', t('tf_w_pick')], ['due', t('tf_w_due')]], row2 = [['daily', t('tf_daily')], ['week', t('tf_week')], ['month', t('tf_month')], ['longer', t('tf_w_longer')]];
+  const row1 = [['today', t('nm_today')], ['tomorrow', t('nm_tomorrow')], ['pick', t('tf_w_pick')], ['due', t('tf_w_due')]], row2 = [['daily', t('tf_daily')], ['week', t('tf_week')], ['week2', t('tf_week2')], ['month', t('tf_month')], ['longer', t('tf_w_longer')]];
   const dueOff = !!e.who && e.who !== 'person';
   let when = '';
   if (e.who === 'each') when = `<div class="tflock">${esc(t('tf_lock_each'))}</div>`;
@@ -6564,11 +6567,12 @@ function tfFormHTML(){
     const times = +e.times || 1, mx = tfTimesMax(e.repeat), opt = (k, v, txt) => `<option value="${v}"${String(e[k]) === String(v) ? ' selected' : ''}>${esc(txt)}</option>`;
     sub = (w === 'longer' ? `<div class="chips" style="margin-bottom:8px">${['quarter', 'year'].map(v => chip('tf-when', `data-v="${v}"`, e.repeat === v, t('tf_' + v))).join('')}</div>` : '')
       + lbl(t('tf_times')) + `<div class="tfstep"><button type="button" data-act="tf-times" data-d="-1" aria-label="−"${times <= 1 ? ' disabled' : ''}>−</button><b>${esc(t('tf_times_n', { n: times }))}</b><button type="button" data-act="tf-times" data-d="1" aria-label="+"${times >= mx ? ' disabled' : ''}>+</button></div>`
-      + (times > 1 ? hint(t('tf_times_hint', { n: times })) : lbl(t('tf_start')) + (e.repeat === 'week'
+      + (times > 1 ? hint(t('tf_times_hint', { n: times })) : lbl(t('tf_start')) + (['week', 'week2'].includes(e.repeat)
         ? `<div class="chips" style="margin-bottom:10px">${[1, 2, 3, 4, 5, 6, 7].map(d => chip('tf-set', `data-k="rd" data-v="${d}"`, +e.rd === d, WDAYS[state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh'][d - 1])).join('')}</div>`
         : (e.repeat === 'quarter' ? seg('rm', [1, 2, 3].map(m => [m, t('tf_qm', { m })])) : '')
           + `<div class="row" style="gap:8px;margin-bottom:10px">${e.repeat === 'year' ? `<select class="input" id="tf-rm" aria-label="${esc(t('tf_start'))}" style="flex:1">${[...Array(12)].map((_, i) => opt('rm', i + 1, t('tf_month_n', { m: i + 1 }))).join('')}</select>` : ''}
             <select class="input" id="tf-rd" aria-label="${esc(t('tf_start'))}" style="flex:1">${[...Array(28)].map((_, i) => opt('rd', i + 1, t('tf_day_n', { d: i + 1 }))).join('')}</select></div>`));
+    if (e.repeat === 'week2') sub += hint(wk2Txt());   // v251：每两周：这一期是哪两周
   }
   const odOk = ['role', 'area'].includes(e.who) && e.timing === 'arrival' && ['daily', 'once'].includes(e.repeat) && !e.auto && !e.flow;   // v231：开门前做完（默认勾上；自动打勾的、收废油的任务系统本来就不按开门算，不显示）
   const timing = e.who === 'role' || e.who === 'area' ? `<div class="tfsub">${lbl(t('tf_when'))}${seg('timing', [['arrival', t('tk_once_arrival')], ['closing', t('tk_once_closing')]])}`
@@ -19278,7 +19282,7 @@ document.addEventListener('click', async ev => {
       }
       if (e.repeat !== 'daily' && e.photo === 'always'){ e.photo = 'photo'; e.phNote = t('tf_ph_note_always'); }   // v120：一次 / 周期只有 拍照 / 打勾
       if (e.repeat !== 'once' && e.photo === 'result'){ e.photo = 'photo'; e.phNote = t('tf_ph_note_result'); }   // v128：交回结果只给一次性的任务
-      if (e.repeat === 'week' && +e.rd > 7) e.rd = 1;
+      if (['week', 'week2'].includes(e.repeat) && +e.rd > 7) e.rd = 1;
       if (+e.times > tfTimesMax(e.repeat)) e.times = tfTimesMax(e.repeat);
       if (!isPer(e)) e.times = 1;
       tfRedraw(); break;
@@ -19319,7 +19323,7 @@ document.addEventListener('click', async ev => {
       const e = state.tfEdit; if (!e || e.parsing) break; tfSync();
       const txt = (e.say || '').trim(); if (!txt){ toast(t('tf_say_empty'), true); const i = document.getElementById('tf-say'); if (i) i.focus(); break; }
       e.parsing = true; tfRedraw();
-      try { await tfSopsLoad(); const r = await callTasks({ action: 'task_parse', text: txt }); if (state.tfEdit === e){ tfApplyParse(e, r); e.sy = 0; } }
+      try { await tfSopsLoad(); const r = await callTasks({ action: 'task_parse', text: txt, caps: ['week2'] }); if (state.tfEdit === e){ tfApplyParse(e, r); e.sy = 0; } }
       catch(err){ toast(errText(err), true); }
       e.parsing = false; if (state.tfEdit === e) tfRedraw();
       break;
