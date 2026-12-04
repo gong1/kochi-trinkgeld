@@ -824,7 +824,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v254';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v255';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1404,7 +1404,9 @@ zh: {
   bs_k_READ:'识别没通过', bs_k_COVER:'没拍全', bs_k_NO_RID:'没有报告编号', bs_k_OTHER_STAFF:'工号是别人的', bs_k_OWN_OTHER:'他绑了别的工号', bs_k_DATE_OLD:'超过 14 天', bs_k_DUP:'编号重复', tag_boss_ok:'老板手动确认',
   act_bon_entry_boss:'老板交 Bon', ad_skipped:'跳过的检查', ad_bind:'绑定工号',
   prob_NO_REPORT_ID:'没读到报告编号', prob_NO_USER_ID:'没读到工号', prob_NO_DATE:'没读到日期', prob_NO_STORE:'没读到门店', prob_REPORT_OPEN:'报告还开着（没有 Entstempeln）', prob_DATE_ODD:'日期不在最近 14 天里', prob_BLOCK_MISMATCH:'刷卡区块的数字对不上', prob_PAYMENTS_MISMATCH:'收款合计对不上', prob_NO_PAYMENTS:'没读到收款', prob_NOT_SHIFT_REPORT:'拍的不是收银机报告', prob_NOT_USER_REPORT:'拍的不是员工报告（Nutzerbericht）', prob_USER_ID_ODD:'工号读出来不像工号，可能读错了', prob_RID_DUP:'报告编号和 {a} {b} 的 Bon 一样，可能是同一张交了两次（老板确认后存的）：对照两张照片，真的重复就删掉一张，不是就改编号',
-  admin_docs:'证件', doc_more:'🪪 我的证件', doc_title:'我的证件', doc_lead:'在餐饮行业工作，这两份证件必须交给店里。', doc_due:'请在 {t} 前交齐。', doc_late:'期限（{t}）已经过了，请尽快交。', doc_none:'现在不用交证件。',
+  admin_docs:'档案', doc_more:'🗂 我的档案', doc_title:'我的档案', doc_lead:'在餐饮行业工作，这两份证件必须交给店里。', doc_due:'请在 {t} 前交齐。', doc_late:'期限（{t}）已经过了，请尽快交。', doc_none:'现在不用交证件。',
+  // v255：员工档案
+  pa_c_contract:"劳动合同", pa_c_change:"合同变更", pa_c_notice:"通知", pa_c_instruction:"培训确认", pa_c_permit:"居留 / 工作许可", pa_c_student:"学生证明", pa_c_minijob:"Minijob 文件", pa_c_warning:"警告", pa_c_reference:"证明信", pa_c_leave:"离职文件", pa_c_other:"其他", pa_days_over:"已经过了 {n} 天", pa_days_today:"就是今天", pa_days_left:"还有 {n} 天", pa_doc_date:"日期", pa_start:"开始", pa_prob:"试用期到", pa_until:"有效到", pa_by_me:"我交的", pa_acked_at:"已确认 {t}", pa_ack_open:"还没确认", pa_ack_btn:"我已阅读并知晓", pa_ack_q:"确认你已经看完这份文件、知道了里面的内容？", pa_ack_done:"已确认。", pa_give:"交文件给老板", pa_give_hint:"新的学生证明、居留 / 工作许可，或者老板让你交的文件：拍照或选 PDF，老板会看到。", pa_until_opt:"有效到（没有就空着）", pa_until_con:"合同到期（没有期限就空着）", pa_my_due:"你的{c}有效到 {d}（{n}）。请尽快交新的。", pa_my_open:"要你确认的（{n}）", pa_my_files:"我的文件", pa_my_none:"还没有文件。", pa_my_lead:"你在店里的文件都在这里：合同、通知、培训确认、证件。只有你和老板能看。", pa_need_file:"请先选文件（照片或 PDF）。", pa_tk_ack:"老板发给你 {n} 份文件要确认", pa_tk_ack_sub:"有空时看完，点「我已阅读并知晓」", pa_tk_btn:"去看", pa_tk_due_sub:"在「更多 → 我的档案」交新的", pa_tab_people:"员工", pa_tab_certs:"卫生证件", pa_tab_batch:"发给多人", pa_tab_bulk:"一次传很多份", pa_lead:"每个人一份档案：合同、通知、培训确认、居留、学生证明……只有你和员工本人能看。纸质原件照样放文件夹。", pa_no_contract:"还没有合同", pa_contract_ok:"合同 ✓", pa_unlimited:"没有期限", pa_boss:"老板", pa_left:"离职 {d}", pa_n_files:"{n} 份", pa_ack_n:"{n} 份没确认", pa_al_prob:"试用期 {d} 结束", pa_al_exp:"{c}有效到 {d}", pa_al_prob_hint:"要不要留，试用期结束前想好（试用期里两周就能解约）", pa_new_line:"交了{c}", pa_new_h:"员工新交的（{n}）", pa_al_h:"快到期 / 要注意（{n}）", pa_people_h:"在职（{n}）", pa_old_h:"离职 / 停用（{n}）", pa_keep_hint:"离职的人的档案照样留着、找得到。保存多久、什么时候销毁，等你和税务师定了再做，现在什么都不删。", pa_by_staff:"员工自己交的", pa_voided:"已作废", pa_not_acked:"还没确认", pa_text:"通知的文字", pa_void_why:"作废原因：{r}（{n}）", pa_added:"{n} 加的 · {t}", pa_seen_btn:"看过了", pa_back:"全部员工", pa_left_full:"离职日期：{d}", pa_active:"在职", pa_inactive:"账号已停用", pa_certs:"卫生证件", pa_certs_go:"去证件页处理", pa_add:"＋ 加文件", pa_leave_edit:"改离职日期", pa_leave:"离职日期", pa_print:"🖨 打印清单", pa_empty:"档案里还没有文件。", pa_dead_h:"已作废的（{n}）", pa_f_cat:"类别", pa_f_title:"标题", pa_pick:"选文件（照片或 PDF，最多 10 个）", pa_max:"最多 10 个文件。", pa_add_h:"加一份文件", pa_add_hint:"一份文件可以有几页（几张照片或一个 PDF）。传完 AI 会读出类别、日期，你看一下再存。", pa_ai_busy:"AI 正在读…", pa_ai_go:"✨ AI 再读一次", pa_ai_other:"AI 看到文件上的名字是「{n}」，不像这个人，请看一下。", pa_body_h:"通知的文字（可以不写）", pa_note:"备注（员工也看得到）", pa_need_ack:"要员工点「我已阅读并知晓」", pa_batch_lead:"同一份通知或培训确认，一次放进很多人的档案（例如最低工资通知）。每个人的档案里各有一份，你能看到谁确认了。", pa_batch_ai_hint:"写几句要说什么（任何语言），AI 写出中文、德文的标题和文字，你改好再发。", pa_batch_req_ph:"例如：从 2027 年 1 月 1 日起最低工资从 13,90 € 涨到 14,60 €，工资单从 1 月开始按新的算。", pa_files_opt:"附文件（可以不附，例如签字的培训单、PDF）：", pa_batch_note:"要确认的：发出后马上推送；3 天还没确认，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废。", pa_batch_send:"发出去", pa_batch_q:"发给 {w}？发出后不能改。", pa_batch_done:"已经放进 {n} 个人的档案。", pa_n_people:"{n} 个人", pa_batches_h:"最近发给多人的", pa_b_acked:"已确认 {a} / {b} 人", pa_b_sent:"发给 {n} 人", pa_b_open:"还没确认：", pa_b_nopush:"（没开通知）", pa_bulk_lead:"例如把合同一起扫描好：每个文件 = 一份，最多 20 个。AI 读出是谁的、什么文件、日期，你一份一份看过再存；认不出是谁的就自己选。", pa_bulk_pick_files:"📥 选文件（最多 20 个）", pa_bulk_saved:"已存进 {n} 的档案", pa_bulk_who:"是谁的", pa_bulk_pick:"请选人", pa_former:"已离职", pa_bulk_unknown:"AI 看到的名字是「{n}」，名单里找不到，请自己选。", pa_bulk_skip:"不要这份", pa_bulk_need_who:"请先选是谁的。", pa_left_on:"最后一天上班", pa_leave_hint:"写了离职日期以后，这个人的到期提醒就停了，档案照样留着。账号要另外在「员工」里停用。", pa_leave_undo:"撤销离职日期", pa_leave_note:"备注（只有你看得到）", pa_leave_undo_q:"撤销离职日期？到期提醒会重新开始。", pa_void:"作废", pa_void_hint:"作废的文件员工就看不到了，你这里还留着（标「已作废」），不会删掉。", pa_void_ph:"为什么作废（例如：传错了人、有新的一版）", pa_print_h:"员工档案：{n}", pa_print_at:"打印时间 {t}", pa_print_dates:"期限", pa_print_ack:"确认", pa_print_n:"文件数", pa_print_foot:"Kochi Team · 文件本身在 App 里（管理 → 员工 → 档案）；签字的原件在纸质文件夹里。",
   doc_t_ifsg:'Gesundheitsamt 证书（§43 IfSG）', doc_t_haccp:'Hygieneschulung（HACCP 证书）', doc_s_ifsg:'§43', doc_s_haccp:'HACCP',
   doc_st_missing:'还没交', doc_st_pending:'等老板确认', doc_st_ok:'已确认', doc_st_rejected:'退回了', doc_st_exempt:'不用交', doc_st_expired:'过期了',
   doc_reason:'退回原因：{r}', doc_valid:'有效到 {t}', doc_sub_at:'{t} 交的', doc_how:'怎么办',
@@ -2214,7 +2216,9 @@ de: {
   bs_k_READ:'Prüfung nicht bestanden', bs_k_COVER:'nicht vollständig fotografiert', bs_k_NO_RID:'keine Berichtsnummer', bs_k_OTHER_STAFF:'Nummer gehört jemand anderem', bs_k_OWN_OTHER:'andere Nummer verknüpft', bs_k_DATE_OLD:'älter als 14 Tage', bs_k_DUP:'Nummer doppelt', tag_boss_ok:'Vom Chef bestätigt',
   act_bon_entry_boss:'Bon durch Chef abgegeben', ad_skipped:'Übersprungene Prüfungen', ad_bind:'Nummer verknüpft',
   prob_NO_REPORT_ID:'Berichtsnummer nicht gelesen', prob_NO_USER_ID:'Mitarbeiternummer nicht gelesen', prob_NO_DATE:'Datum nicht gelesen', prob_NO_STORE:'Filiale nicht gelesen', prob_REPORT_OPEN:'Bericht noch offen (nicht ausgestempelt)', prob_DATE_ODD:'Datum nicht in den letzten 14 Tagen', prob_BLOCK_MISMATCH:'Zahlen im Kartenblock passen nicht', prob_PAYMENTS_MISMATCH:'Summe der Zahlungen passt nicht', prob_NO_PAYMENTS:'Zahlungen nicht gelesen', prob_NOT_SHIFT_REPORT:'Kein Kassenbericht fotografiert', prob_NOT_USER_REPORT:'Kein Nutzerbericht fotografiert', prob_USER_ID_ODD:'Mitarbeiternummer sieht falsch aus, wahrscheinlich falsch gelesen', prob_RID_DUP:'Gleiche Berichtsnummer wie der Bon von {b} vom {a} – vielleicht wurde er zweimal abgegeben (vom Chef bestätigt): bitte beide Fotos vergleichen; wirklich doppelt → einen löschen, sonst die Nummer ändern',
-  admin_docs:'Nachweise', doc_more:'🪪 Meine Nachweise', doc_title:'Meine Nachweise', doc_lead:'Wer in der Gastronomie arbeitet, muss diese zwei Nachweise im Restaurant abgeben.', doc_due:'Bitte bis {t} abgeben.', doc_late:'Die Frist ({t}) ist vorbei. Bitte so schnell wie möglich abgeben.', doc_none:'Du musst gerade keine Nachweise abgeben.',
+  admin_docs:'Personalakte', doc_more:'🗂 Meine Personalakte', doc_title:'Meine Personalakte', doc_lead:'Wer in der Gastronomie arbeitet, muss diese zwei Nachweise im Restaurant abgeben.', doc_due:'Bitte bis {t} abgeben.', doc_late:'Die Frist ({t}) ist vorbei. Bitte so schnell wie möglich abgeben.', doc_none:'Du musst gerade keine Nachweise abgeben.',
+  // v255：员工档案
+  pa_c_contract:"Arbeitsvertrag", pa_c_change:"Vertragsänderung", pa_c_notice:"Mitteilung", pa_c_instruction:"Unterweisung", pa_c_permit:"Aufenthaltstitel / Arbeitserlaubnis", pa_c_student:"Immatrikulationsbescheinigung", pa_c_minijob:"Minijob-Unterlage", pa_c_warning:"Abmahnung", pa_c_reference:"Zeugnis", pa_c_leave:"Austritt", pa_c_other:"Sonstiges", pa_days_over:"seit {n} Tagen abgelaufen", pa_days_today:"heute", pa_days_left:"noch {n} Tage", pa_doc_date:"Datum", pa_start:"Beginn", pa_prob:"Probezeit bis", pa_until:"Gültig bis", pa_by_me:"von mir", pa_acked_at:"Bestätigt {t}", pa_ack_open:"Noch nicht bestätigt", pa_ack_btn:"Gelesen und verstanden", pa_ack_q:"Hast du das Dokument gelesen und den Inhalt verstanden?", pa_ack_done:"Bestätigt.", pa_give:"Dokument beim Chef abgeben", pa_give_hint:"Neue Immatrikulationsbescheinigung, Aufenthaltstitel / Arbeitserlaubnis oder ein Dokument, um das der Chef gebeten hat: Foto oder PDF – der Chef sieht es.", pa_until_opt:"Gültig bis (leer lassen, wenn keins)", pa_until_con:"Vertrag endet am (leer bei unbefristet)", pa_my_due:"Deine {c} ist gültig bis {d} ({n}). Bitte bald eine neue abgeben.", pa_my_open:"Zum Bestätigen ({n})", pa_my_files:"Meine Dokumente", pa_my_none:"Noch keine Dokumente.", pa_my_lead:"Hier sind deine Unterlagen im Restaurant: Vertrag, Mitteilungen, Unterweisungen, Nachweise. Nur du und der Chef sehen sie.", pa_need_file:"Bitte zuerst eine Datei wählen (Foto oder PDF).", pa_tk_ack:"{n} Dokument(e) vom Chef zum Bestätigen", pa_tk_ack_sub:"Wenn du Zeit hast: lesen und „Gelesen und verstanden“ tippen", pa_tk_btn:"Ansehen", pa_tk_due_sub:"Neue Unterlage unter „Mehr → Meine Personalakte“ abgeben", pa_tab_people:"Mitarbeitende", pa_tab_certs:"Hygiene-Nachweise", pa_tab_batch:"An mehrere", pa_tab_bulk:"Viele auf einmal", pa_lead:"Eine Akte pro Person: Vertrag, Mitteilungen, Unterweisungen, Aufenthaltstitel, Studienbescheinigung … Nur du und die Person selbst sehen sie. Die Originale bleiben im Ordner.", pa_no_contract:"Noch kein Vertrag", pa_contract_ok:"Vertrag ✓", pa_unlimited:"unbefristet", pa_boss:"Chef", pa_left:"ausgetreten {d}", pa_n_files:"{n} Dok.", pa_ack_n:"{n} nicht bestätigt", pa_al_prob:"Probezeit endet {d}", pa_al_exp:"{c} gültig bis {d}", pa_al_prob_hint:"Vor Ende der Probezeit entscheiden (in der Probezeit 2 Wochen Kündigungsfrist)", pa_new_line:"hat abgegeben: {c}", pa_new_h:"Neu abgegeben ({n})", pa_al_h:"Läuft bald ab / beachten ({n})", pa_people_h:"Aktiv ({n})", pa_old_h:"Ausgetreten / deaktiviert ({n})", pa_keep_hint:"Die Akten Ausgetretener bleiben erhalten und auffindbar. Wie lange aufbewahrt und wann vernichtet wird, entscheidest du mit der Steuerberaterin – bis dahin wird nichts gelöscht.", pa_by_staff:"selbst abgegeben", pa_voided:"ungültig", pa_not_acked:"Noch nicht bestätigt", pa_text:"Text der Mitteilung", pa_void_why:"Ungültig: {r} ({n})", pa_added:"hinzugefügt von {n} · {t}", pa_seen_btn:"Gesehen", pa_back:"Alle Mitarbeitenden", pa_left_full:"Austritt: {d}", pa_active:"aktiv", pa_inactive:"Konto deaktiviert", pa_certs:"Hygiene-Nachweise", pa_certs_go:"Zur Nachweis-Seite", pa_add:"＋ Dokument", pa_leave_edit:"Austrittsdatum ändern", pa_leave:"Austrittsdatum", pa_print:"🖨 Liste drucken", pa_empty:"Noch keine Dokumente in der Akte.", pa_dead_h:"Ungültig gemacht ({n})", pa_f_cat:"Art", pa_f_title:"Titel", pa_pick:"Dateien wählen (Foto oder PDF, max. 10)", pa_max:"Höchstens 10 Dateien.", pa_add_h:"Dokument hinzufügen", pa_add_hint:"Ein Dokument kann mehrere Seiten haben (mehrere Fotos oder ein PDF). Danach liest die KI Art und Daten – bitte kurz prüfen und speichern.", pa_ai_busy:"KI liest …", pa_ai_go:"✨ KI noch einmal lesen", pa_ai_other:"Auf dem Dokument steht „{n}“ – passt nicht zu dieser Person, bitte prüfen.", pa_body_h:"Text der Mitteilung (optional)", pa_note:"Notiz (die Person sieht sie auch)", pa_need_ack:"Person soll „Gelesen und verstanden“ tippen", pa_batch_lead:"Dieselbe Mitteilung oder Unterweisung auf einmal in viele Akten legen (z. B. Mindestlohn). Jede Person hat eine eigene Kopie, du siehst, wer bestätigt hat.", pa_batch_ai_hint:"Ein paar Sätze schreiben (beliebige Sprache), die KI schreibt Titel und Text auf Chinesisch und Deutsch, du prüfst und sendest.", pa_batch_req_ph:"z. B.: Ab 1. Januar 2027 steigt der Mindestlohn von 13,90 € auf 14,60 €, die Abrechnung ab Januar entsprechend.", pa_files_opt:"Dateien anhängen (optional, z. B. unterschriebene Unterweisungsliste, PDF):", pa_batch_note:"Zum Bestätigen: sofort Push; nach 3 Tagen ohne Bestätigung alle 3 Tage erneut. Nach dem Senden nicht änderbar, nur in der Akte der Person ungültig machen.", pa_batch_send:"Senden", pa_batch_q:"An {w} senden? Danach nicht mehr änderbar.", pa_batch_done:"In {n} Akten abgelegt.", pa_n_people:"{n} Personen", pa_batches_h:"Zuletzt an mehrere", pa_b_acked:"{a} / {b} bestätigt", pa_b_sent:"an {n} Personen", pa_b_open:"Noch nicht bestätigt: ", pa_b_nopush:" (keine Mitteilungen)", pa_bulk_lead:"Z. B. alle Verträge auf einmal einscannen: eine Datei = ein Dokument, max. 20. Die KI erkennt Person, Art und Daten, du prüfst jedes und speicherst; wird die Person nicht erkannt, selbst wählen.", pa_bulk_pick_files:"📥 Dateien wählen (max. 20)", pa_bulk_saved:"In der Akte von {n} abgelegt", pa_bulk_who:"Person", pa_bulk_pick:"Bitte wählen", pa_former:"ausgetreten", pa_bulk_unknown:"Die KI liest „{n}“ – nicht in der Liste, bitte selbst wählen.", pa_bulk_skip:"Verwerfen", pa_bulk_need_who:"Bitte zuerst die Person wählen.", pa_left_on:"Letzter Arbeitstag", pa_leave_hint:"Mit Austrittsdatum stoppen die Ablauf-Erinnerungen für diese Person, die Akte bleibt. Das Konto wird unter „Mitarbeitende“ separat deaktiviert.", pa_leave_undo:"Austrittsdatum zurücknehmen", pa_leave_note:"Notiz (nur für dich)", pa_leave_undo_q:"Austrittsdatum zurücknehmen? Die Erinnerungen laufen dann wieder.", pa_void:"Ungültig machen", pa_void_hint:"Die Person sieht das Dokument dann nicht mehr; bei dir bleibt es (als „ungültig“), gelöscht wird nichts.", pa_void_ph:"Warum (z. B. falsche Person, neue Fassung)", pa_print_h:"Personalakte: {n}", pa_print_at:"gedruckt {t}", pa_print_dates:"Fristen", pa_print_ack:"Bestätigung", pa_print_n:"Dateien", pa_print_foot:"Kochi Team · Die Dateien selbst sind in der App (Verwaltung → Mitarbeitende → Personalakte); unterschriebene Originale im Papierordner.",
   doc_t_ifsg:'Gesundheitsamt-Bescheinigung (§43 IfSG)', doc_t_haccp:'Hygieneschulung (HACCP-Zertifikat)', doc_s_ifsg:'§43', doc_s_haccp:'HACCP',
   doc_st_missing:'fehlt', doc_st_pending:'wartet auf Bestätigung', doc_st_ok:'bestätigt', doc_st_rejected:'zurückgegeben', doc_st_exempt:'nicht nötig', doc_st_expired:'abgelaufen',
   doc_reason:'Grund: {r}', doc_valid:'gültig bis {t}', doc_sub_at:'abgegeben {t}', doc_how:'So geht es',
@@ -2742,7 +2746,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=86'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=87'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3245,6 +3249,16 @@ const ERR_ZH = {
   DOC_FILE_BAD: '文件不对。请重新选择证书的照片或 PDF（最多 3 个）。',
   DOC_NOT_STARTED: '老板还没开始收证件，现在不用交。',
   DOC_ALREADY_OK: '这份证件已经确认了，不用再交。有变化请找老板。',
+  // v255：员工档案
+  HR_DATE_BAD: "日期不对：请用日期选择框选（不能早于 1990 年，也不能超过 10 年以后）。",
+  HR_EDIT_BAD: "这次修改的内容不对。请关掉窗口、重新打开再改。",
+  HR_CAT_BAD: "类别不对。请重新选一个类别。",
+  HR_TITLE: "请写一个标题，以后才找得到这份文件。",
+  HR_EMPTY: "请写通知的文字，或者附一个文件。",
+  HR_WHO: "没有可以发的人：请选在职的员工（老板自己和厨房账户不算）。",
+  HR_NO_ACK: "这份文件不用确认。",
+  HR_NOT_READY: "AI 读文件还不能用（服务器还没更新）。请自己填类别和日期，先保存。",
+  HR_VOID_WHY: "请写作废的原因（比如「传错了」），以后查记录时看得懂。",
   DOC_TOO_MANY: '今天交得太多了。请明天再试，着急就找老板。',
   DOC_STATE: '这份证件的状态刚刚变了。请关掉窗口、重新打开再看。',
   DOC_REASON: '请写原因，员工才知道下一步怎么办。',
@@ -3732,6 +3746,16 @@ const ERR_DE = {
   DOC_FILE_BAD: 'Die Datei passt nicht. Bitte ein Foto oder PDF des Nachweises neu auswählen (höchstens 3).',
   DOC_NOT_STARTED: 'Die Nachweise werden noch nicht eingesammelt. Du musst gerade nichts abgeben.',
   DOC_ALREADY_OK: 'Dieser Nachweis ist schon bestätigt. Bei Änderungen bitte an den Chef wenden.',
+  // v255：员工档案
+  HR_DATE_BAD: "Datum ungültig: bitte über die Datumsauswahl wählen (nicht vor 1990, nicht mehr als 10 Jahre in der Zukunft).",
+  HR_EDIT_BAD: "Die Änderung passt nicht. Bitte Fenster schließen, neu öffnen und noch einmal ändern.",
+  HR_CAT_BAD: "Art ungültig. Bitte eine Art neu wählen.",
+  HR_TITLE: "Bitte einen Titel schreiben, damit das Dokument später auffindbar ist.",
+  HR_EMPTY: "Bitte einen Text schreiben oder eine Datei anhängen.",
+  HR_WHO: "Niemand zum Senden: bitte aktive Mitarbeitende wählen (Chef-Konto und Küchenkonto zählen nicht).",
+  HR_NO_ACK: "Dieses Dokument muss nicht bestätigt werden.",
+  HR_NOT_READY: "Das Lesen per KI geht noch nicht (Server noch nicht aktualisiert). Bitte Art und Daten selbst eintragen und speichern.",
+  HR_VOID_WHY: "Bitte einen Grund angeben (z. B. „falsch hochgeladen“), damit es später nachvollziehbar ist.",
   DOC_TOO_MANY: 'Heute wurde zu oft abgegeben. Bitte morgen noch einmal versuchen oder an den Chef wenden.',
   DOC_STATE: 'Der Status hat sich gerade geändert. Bitte das Fenster schließen und neu öffnen.',
   DOC_REASON: 'Bitte einen Grund schreiben, damit die Person weiß, was zu tun ist.',
@@ -3928,7 +3952,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
 ['sd_uber', 'outside_sales_list'].forEach(f => RPC_RO.add(f));   // v238：Uber Eats、店外账单（数据库 v165，stable）
 ['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
-const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search'.split(' '));
+const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search admin_hr_list admin_hr_person'.split(' '));   // v255：档案（打开时记一笔谁看了）
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
 function rpcSlot(){ if (rpcQ.n < RPC_MAX){ rpcQ.n++; return Promise.resolve(); } return new Promise(r => rpcQ.wait.push(r)); }
 function rpcFree(){ const nx = rpcQ.wait.shift(); if (nx) nx(); else rpcQ.n--; }
@@ -4295,6 +4319,10 @@ function viewTasks(){
   (state.onb || []).forEach(x => out.push({ kind: 'onb', scope: 'personal', day: x.day, due: x.closes, status: x.status, data: x }));
   // v156：还缺的证件（老板点了「开始提醒」以后）
   if (state.myDocs && state.myDocs.started && state.myDocs.docs.some(docTodo)) out.push({ kind: 'doc', scope: 'personal', day: bt, status: state.myDocs.late ? 'overdue' : 'now', data: state.myDocs });
+  // v255：档案里要确认的文件、快到期的居留 / 学生证明
+  const paH = state.myDocs && state.myDocs.hr;
+  if (paH && +paH.ack_open) out.push({ kind: 'pa_ack', scope: 'personal', day: bt, status: 'now', data: paH });
+  if (paH && (paH.alerts || []).length) out.push({ kind: 'pa_due', scope: 'personal', day: bt, status: paH.alerts.some(a => a.days < 0) ? 'overdue' : 'now', data: paH });
   return out;
 }
 function taskCount(st){ const ts = viewTasks(); return ts.filter(x => st ? x.status === st : ['overdue', 'now'].includes(x.status)).length; }
@@ -4311,6 +4339,10 @@ function taskCardHTML(k){
     return card(cls, esc(t('doc_tk', { n: L.length })), (L.some(x => x.status === 'rejected') ? t('doc_tk_rej') + ' · ' : '') + t(d.late ? 'doc_tk_late' : 'doc_tk_sub', { t: dayLabel(d.deadline) }),
       `<button class="btn" data-act="more-docs">${esc(t('doc_tk_btn'))}</button>`);
   }
+  if (k.kind === 'pa_ack')   // v255：档案
+    return card(cls, esc(t('pa_tk_ack', { n: d.ack_open })), t('pa_tk_ack_sub'), `<button class="btn" data-act="more-docs">${esc(t('pa_tk_btn'))}</button>`);
+  if (k.kind === 'pa_due'){ const a = d.alerts[0];   // v255
+    return card(cls, esc(t('pa_my_due', { c: paCat(a.category), d: paDate(a.due), n: paDays(a.days) })), t('pa_tk_due_sub'), `<button class="btn" data-act="more-docs">${esc(t('pa_tk_btn'))}</button>`); }
   if (k.kind === 'ann')   // v115
     return card(cls, esc(t(d.kind === 'info' ? 'an_tk_info' : 'an_tk', { n: annT(d, 'title') })), d.kind === 'info' ? t('an_tk_info_sub') : t('an_tk_sub', { t: fmtDateTime(d.due_at) }),
       `<button class="btn" data-act="${state.viewAs ? 'more-ann' : 'an-open'}" data-id="${d.id}">${esc(t('an_tk_btn'))}</button>`);
@@ -8377,11 +8409,15 @@ function docCardHTML(x){
 }
 function docKeep(){ DOC_TYPES.forEach(k => { const e = $('#docNote-' + k); if (e) docF(k).note = e.value; }); }
 function viewDocs(){
-  docKeep();
+  docKeep(); paMyKeep();
   const D = state.myDocs || {}, back = `<button class="link" data-act="doc-close" style="margin:2px 0 10px">← ${esc(t('more_title'))}</button>`;
   if (!state.myDocs && state.myDocsErr){ $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2><div class="empty">${esc(t('doc_load_fail'))}<br><button class="btn ghost" data-act="more-docs" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>`; return; }
-  $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2>` + (state.viewAs ? `<div class="infobox" style="margin-bottom:10px">${esc(t('view_only_look'))}</div>` : '') + (D.started ? `<div class="small muted" style="margin-bottom:6px">${esc(t('doc_lead'))}</div>
-    ${D.docs.some(docTodo) ? `<div class="small ${D.late ? 'negc' : ''}" style="margin-bottom:12px">${esc(t(D.late ? 'doc_late' : 'doc_due', { t: dayLabel(D.deadline) }))}</div>` : ''}${D.docs.map(docCardHTML).join('')}` : `<div class="empty">${esc(t('doc_none'))}</div>`);
+  // v255：证件放进「我的档案」：还缺证件的先显示证件，否则先显示档案的文件
+  const certs = D.started ? `<h3 style="margin:16px 0 6px">${esc(t('pa_certs'))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('doc_lead'))}</div>
+    ${D.docs.some(docTodo) ? `<div class="small ${D.late ? 'negc' : ''}" style="margin-bottom:12px">${esc(t(D.late ? 'doc_late' : 'doc_due', { t: dayLabel(D.deadline) }))}</div>` : ''}${D.docs.map(docCardHTML).join('')}` : '';
+  const todo = D.started && D.docs.some(docTodo);
+  $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2>` + (state.viewAs ? `<div class="infobox" style="margin-bottom:10px">${esc(t('view_only_look'))}</div>` : '')
+    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + paMyHTML('top') + (todo ? certs : '') + paMyHTML() + (todo ? '' : certs);
   docLoadFiles();
 }
 // 老板：管理 → 证件
@@ -8440,6 +8476,292 @@ async function docDlgDo(fn){
   catch(err){ if (state.docDlg){ S.busy = false; docDlgDraw(); } toast(errText(err), true); }
 }
 
+// ============ 员工档案（v255，数据库 v183 / 文件服务 tasks v52，老板 2026-12-04「三步全部上线」）============
+// 证件（v156）扩成每个人一份档案：合同、通知、培训确认、居留 / 学生证明……；只有老板和本人能看；纸质原件照样留在文件夹里。
+// 文件和证件放在同一个存储桶（staff_docs），上传、看文件都走证件的 doc_upload_urls / doc_file_urls。
+const PA_CATS = ['contract', 'change', 'notice', 'instruction', 'permit', 'student', 'minijob', 'warning', 'reference', 'leave', 'other'];
+const PA_STAFF_CATS = ['student', 'permit', 'other'];   // 员工自己能交的
+const paDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+const paCat = c => t('pa_c_' + (PA_CATS.includes(c) ? c : 'other'));
+const paBody = f => state.lang === 'de' ? (f.body_de || f.body_zh || '') : (f.body_zh || f.body_de || '');
+const paDays = n => n < 0 ? t('pa_days_over', { n: -n }) : n === 0 ? t('pa_days_today') : t('pa_days_left', { n });
+// 一份文件的日期行（有的才写）
+function paDatesHTML(f){
+  const L = [];
+  if (f.doc_date) L.push(t('pa_doc_date') + ' ' + paDate(f.doc_date));
+  if (f.start_on) L.push(t('pa_start') + ' ' + paDate(f.start_on));
+  if (f.probation_until) L.push(t('pa_prob') + ' ' + paDate(f.probation_until));
+  if (f.valid_until) L.push(t('pa_until') + ' ' + paDate(f.valid_until));
+  return L.length ? `<div class="meta num">${esc(L.join(' · '))}</div>` : '';
+}
+// 选文件、传进 staff_docs（同证件）：返回 [{path, kind, name, bytes, preview}]
+async function paUpload(files){
+  const todo = [...files];
+  if (todo.some(f => f.type === 'application/pdf' && f.size > 10 * 1024 * 1024)) throw new Error('TASK_FILE_TOO_BIG');
+  if (todo.some(f => f.type !== 'application/pdf' && !/^image\//.test(f.type))) throw new Error('TASK_FILE_TYPE');
+  const out = [];
+  for (let i = 0; i < todo.length; i += 3){   // 文件服务一次最多 3 个
+    const prep = await Promise.all(todo.slice(i, i + 3).map(async f => { if (f.type === 'application/pdf') return { kind: 'pdf', blob: f, type: 'application/pdf', name: f.name };
+      const u = await compressImage(f, 2000, 0.85); return { kind: 'photo', blob: await (await fetch(u)).blob(), type: 'image/jpeg', name: f.name, preview: u }; }));
+    const r = await callTasks({ action: 'doc_upload_urls', files: prep.map(x => ({ type: x.type, size: x.blob.size })) });
+    for (let j = 0; j < (r.files || []).length; j++){ const u = r.files[j], x = prep[j];
+      const { error } = await sb.storage.from('staff_docs').uploadToSignedUrl(u.path, u.token, x.blob, { contentType: x.type });
+      if (error) throw new Error('TASK_UPLOAD_FAILED');
+      out.push({ path: u.path, kind: x.kind, name: (x.name || '').slice(0, 120), bytes: x.blob.size, preview: x.preview }); }
+  }
+  return out;
+}
+// 表格里的输入先存进 state（重画前）：data-pk="paForm:title"、"paBatch:body_zh"、"paBulk:2:title"
+function paKeep(){
+  document.querySelectorAll('[data-pk]').forEach(e => { const p = e.dataset.pk.split(':'); let o = state[p[0]]; if (!o) return;
+    if (p.length === 3){ o = (o.items || [])[+p[1]]; if (!o) return; }
+    o[p[p.length - 1]] = e.type === 'checkbox' ? e.checked : e.value; });
+}
+const paIn = (key, F, k, type, extra) => `<input class="input" ${type ? `type="${type}"` : ''} data-pk="${key}:${k}" value="${esc(F[k] || '')}" ${extra || ''}>`;
+const paLbl = s => `<label class="small muted" style="display:block;margin-top:8px">${esc(s)}</label>`;
+const paCatSel = (key, F, cats) => `<select class="input" data-pk="${key}:category">${(cats || PA_CATS).map(c => `<option value="${c}" ${F.category === c ? 'selected' : ''}>${esc(paCat(c))}</option>`).join('')}</select>`;
+
+// ---------- 员工：更多 → 我的档案 ----------
+function paMyFileHTML(f){
+  const ack = f.need_ack && !f.acked_at, body = paBody(f);
+  return `<div class="item" ${ack ? 'style="border-left:3px solid var(--warn, #d08a00)"' : ''}><div class="top"><div><strong>${esc(f.title)}</strong><span class="tag off">${esc(paCat(f.category))}</span>${f.source === 'staff' ? `<span class="tag off">${esc(t('pa_by_me'))}</span>` : ''}</div></div>
+    ${paDatesHTML(f)}${body ? `<div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(body)}</div>` : ''}${docFilesHTML(f.files)}
+    ${f.need_ack ? (f.acked_at ? `<div class="meta num">${esc(t('pa_acked_at', { t: fmtDateTime(f.acked_at) }))}</div>`
+      : state.viewAs ? `<div class="small muted">${esc(t('pa_ack_open'))}</div>` : `<button class="btn" data-act="pa-ack" data-id="${f.id}" style="margin-top:8px">${esc(t('pa_ack_btn'))}</button>`) : ''}</div>`;
+}
+function paMyHTML(part){   // part：top = 快到期 + 要确认的（放最上面），其余 = 我的文件 + 交文件
+  const D = state.myDocs || {}, H = D.hr || { files: [], alerts: [] }, F = docF('hr'), open = (H.files || []).filter(f => f.need_ack && !f.acked_at);
+  if (!F.category) F.category = (H.alerts || [])[0] ? H.alerts[0].category : 'student';
+  const rest = (H.files || []).filter(f => !(f.need_ack && !f.acked_at));
+  const form = state.viewAs ? '' : `<details ${F.open || (H.alerts || []).length ? 'open' : ''} style="margin-top:14px"><summary style="font-weight:600;cursor:pointer">${esc(t('pa_give'))}</summary>
+    <div class="small muted" style="margin:6px 0">${esc(t('pa_give_hint'))}</div>
+    <select class="input" id="paMyCat">${PA_STAFF_CATS.map(c => `<option value="${c}" ${F.category === c ? 'selected' : ''}>${esc(paCat(c))}</option>`).join('')}</select>
+    ${docPickHTML('hr', F)}
+    ${paLbl(t('pa_until_opt'))}<input class="input" type="date" id="paMyUntil" value="${esc(F.until || '')}">
+    <input class="input" id="paMyNote" maxlength="500" placeholder="${esc(t('doc_note_ph'))}" value="${esc(F.note || '')}" style="margin:8px 0">
+    <button class="btn" data-act="pa-my-send" ${F.busy || F.up ? 'disabled' : ''}>${esc(t(F.busy ? 'doc_busy' : 'doc_send'))}</button></details>`;
+  if (part === 'top') return `${(H.alerts || []).map(a => `<div class="infobox" style="text-align:left;margin-bottom:10px">${esc(t('pa_my_due', { c: paCat(a.category), d: paDate(a.due), n: paDays(a.days) }))}</div>`).join('')}
+    ${open.length ? `<h3 style="margin:12px 0 6px">${esc(t('pa_my_open', { n: open.length }))}</h3><div class="list">${open.map(paMyFileHTML).join('')}</div>` : ''}`;
+  return `<h3 style="margin:16px 0 6px">${esc(t('pa_my_files'))}</h3>${rest.length ? `<div class="list">${rest.map(paMyFileHTML).join('')}</div>` : `<div class="small muted">${esc(t('pa_my_none'))}</div>`}${form}`;
+}
+function paMyKeep(){ const F = docF('hr'), c = $('#paMyCat'), u = $('#paMyUntil'), n = $('#paMyNote'); if (c) F.category = c.value; if (u) F.until = u.value; if (n) F.note = n.value; }
+
+// ---------- 老板：管理 → 员工 → 档案 ----------
+async function paAdminLoad(){
+  const tab = state.paTab || 'people';
+  if (state.paPid){ state.paP = await rpc('admin_hr_person', { ...tok(), p_staff: state.paPid }); return paPersonHTML(); }
+  if (tab === 'certs'){ state.docAdm = await rpc('admin_docs', tok()); return paTabsHTML() + docsAdminHTML(); }
+  state.paL = await rpc('admin_hr_list', tok());
+  return paTabsHTML() + (tab === 'batch' ? paBatchHTML() : tab === 'bulk' ? paBulkHTML() : paPeopleHTML());
+}
+function paTabsHTML(){
+  const tab = state.paTab || 'people', L = state.paL || {};
+  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'certs', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
+}
+async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); }
+function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
+  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, certs: docsAdminHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); }
+function paPeopleHTML(){
+  const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
+  const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
+  const con = r => { const c = r.contract; if (!c) return t('pa_no_contract');
+    return t('pa_contract_ok') + (c.valid_until ? ' · ' + t('pa_until') + ' ' + paDate(c.valid_until) : ' · ' + t('pa_unlimited')) + (c.probation_until && c.probation_until >= ymd(new Date()) ? ' · ' + t('pa_prob') + ' ' + paDate(c.probation_until) : ''); };
+  const row = r => `<button class="item" data-act="pa-person" data-id="${r.id}" style="display:block;width:100%;text-align:left;cursor:pointer">
+    <div class="top"><div><strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
+    <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs ? `<div class="meta">${esc(certTxt(r.certs))}</div>` : ''}</button>`;
+  const al = (L.alerts || []).map(a => `<div class="item"><button class="link" data-act="pa-person" data-id="${a.staff_id}" style="text-align:left"><strong>${esc(a.name)}</strong> · ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(a.category), d: paDate(a.due) }))}</button>
+    <div class="meta ${a.days <= 7 ? 'negc' : ''}">${esc(paDays(a.days))}${a.kind === 'probation' ? ' · ' + esc(t('pa_al_prob_hint')) : ''}</div></div>`).join('');
+  const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
+  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>
+    ${nw ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
+    ${al ? `<h3 style="margin:14px 0 6px">${esc(t('pa_al_h', { n: (L.alerts || []).length }))}</h3><div class="list">${al}</div>` : ''}
+    <h3 style="margin:14px 0 6px">${esc(t('pa_people_h', { n: act.length }))}</h3><div class="list">${act.map(row).join('')}</div>
+    ${old.length ? `<details style="margin-top:14px"><summary style="font-weight:600;cursor:pointer">${esc(t('pa_old_h', { n: old.length }))}</summary><div class="small muted" style="margin:6px 0">${esc(t('pa_keep_hint'))}</div><div class="list" style="margin-top:8px">${old.map(row).join('')}</div></details>` : ''}`;
+}
+// 一个人的档案
+function paFileAdminHTML(f){
+  const A = f.ai || {}, body = paBody(f);
+  return `<div class="item" ${f.voided ? 'style="opacity:.55"' : ''}><div class="top"><div><strong>${esc(f.title)}</strong><span class="tag off">${esc(paCat(f.category))}</span>${f.source === 'staff' ? `<span class="tag ${f.seen ? 'off' : 'pend'}">${esc(t('pa_by_staff'))}</span>` : ''}${f.voided ? `<span class="tag bad">${esc(t('pa_voided'))}</span>` : ''}</div>
+      ${f.voided ? '' : `<button class="link" data-act="pa-edit" data-id="${f.id}">${esc(t('edit'))}</button>`}</div>
+    ${paDatesHTML(f)}
+    ${f.need_ack ? `<div class="meta num ${f.acked_at ? '' : 'negc'}">${esc(f.acked_at ? t('pa_acked_at', { t: fmtDateTime(f.acked_at) }) : t('pa_not_acked'))}</div>` : ''}
+    ${body ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">${esc(t('pa_text'))}</summary><div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(f.body_zh || '')}${f.body_zh && f.body_de ? '\n\n' : ''}${esc(f.body_de || '')}</div></details>` : ''}
+    ${docFilesHTML(f.files)}${f.note ? `<div class="small" style="margin-top:6px">${esc(f.note)}</div>` : ''}
+    ${A.say_zh || A.say_de ? `<div class="small muted" style="margin-top:6px">${esc(t('da_ai'))}${esc(state.lang === 'de' ? A.say_de : A.say_zh)}</div>` : ''}
+    ${f.voided ? `<div class="small muted">${esc(t('pa_void_why', { r: f.void_reason || '', n: f.voided_by || '' }))}</div>` : ''}
+    <div class="meta num">${esc(t('pa_added', { n: f.by || '', t: fmtDateTime(f.created_at) }))}</div>
+    ${f.source === 'staff' && !f.seen && !f.voided ? `<button class="btn ghost" data-act="pa-seen" data-id="${f.id}" style="margin-top:8px">${esc(t('pa_seen_btn'))}</button>` : ''}</div>`;
+}
+function paPersonHTML(){
+  const P = state.paP || {}, files = P.files || [], live = files.filter(f => !f.voided), dead = files.filter(f => f.voided), F = state.paForm && state.paForm.staff_id === P.id ? state.paForm : null;
+  const groups = PA_CATS.map(c => [c, live.filter(f => f.category === c)]).filter(g => g[1].length);
+  const al = (P.alerts || []).map(a => { const f = files.find(x => x.id === a.file_id) || {};
+    return `<div class="small ${a.days <= 7 ? 'negc' : ''}">⏰ ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(f.category), d: paDate(a.due) }))} · ${esc(paDays(a.days))}</div>`; }).join('');
+  const certs = (P.certs || []).map(x => `<span class="tag ${docCls(x.status) === 'ok' ? 'm' : docCls(x.status) || 'off'}" style="margin-left:0;margin-right:6px">${esc(t('doc_s_' + x.type))} · ${esc(t('doc_st_' + x.status))}</span>`).join('');
+  return `<button class="link" data-act="pa-back" style="margin:2px 0 10px">← ${esc(t('pa_back'))}</button>
+    <h2 style="margin:4px 0">${esc(P.name || '')}</h2>
+    <div class="small muted">${P.left_on ? esc(t('pa_left_full', { d: paDate(P.left_on) })) + (P.left_note ? ' · ' + esc(P.left_note) : '') : esc(t(P.active ? 'pa_active' : 'pa_inactive'))}</div>
+    ${P.left_on ? `<div class="infobox" style="text-align:left;margin:8px 0">${esc(t('pa_keep_hint'))}</div>` : ''}
+    ${al ? `<div style="margin:8px 0">${al}</div>` : ''}
+    ${certs ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_certs'))}</div>${certs}<button class="link" data-act="pa-tab" data-k="certs">${esc(t('pa_certs_go'))}</button></div>` : ''}
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">
+      ${F ? '' : `<button class="btn" data-act="pa-add" data-id="${P.id}" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t('pa_add'))}</button>`}
+      <button class="btn ghost" data-act="pa-leave" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t(P.left_on ? 'pa_leave_edit' : 'pa_leave'))}</button>
+      <button class="btn ghost" data-act="pa-print" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t('pa_print'))}</button></div>
+    ${F ? paFormHTML(F) : ''}
+    ${groups.length ? groups.map(([c, L]) => `<h3 style="margin:16px 0 6px">${esc(paCat(c))} <span class="small muted">(${L.length})</span></h3><div class="list">${L.map(paFileAdminHTML).join('')}</div>`).join('') : `<div class="empty">${esc(t('pa_empty'))}</div>`}
+    ${dead.length ? `<details style="margin-top:14px"><summary style="cursor:pointer" class="small">${esc(t('pa_dead_h', { n: dead.length }))}</summary><div class="list" style="margin-top:8px">${dead.map(paFileAdminHTML).join('')}</div></details>` : ''}`;
+}
+// 加文件（一个人）的表格；AI 读完填好，老板改
+function paFieldsHTML(key, F, opts){
+  const con = F.category === 'contract';
+  return `${paLbl(t('pa_f_cat'))}${paCatSel(key, F, opts && opts.cats)}
+    ${paLbl(t('pa_f_title'))}${paIn(key, F, 'title', '', 'maxlength="120"')}
+    ${paLbl(t('pa_doc_date'))}${paIn(key, F, 'doc_date', 'date')}
+    ${con ? paLbl(t('pa_start')) + paIn(key, F, 'start_on', 'date') + paLbl(t('pa_prob')) + paIn(key, F, 'probation_until', 'date') : ''}
+    ${paLbl(t(con ? 'pa_until_con' : 'pa_until_opt'))}${paIn(key, F, 'valid_until', 'date')}`;
+}
+function paFilesPickHTML(key, F, max){
+  return `${(F.files || []).map((f, i) => `<div class="small" style="margin:6px 0">${f.preview ? `<img src="${esc(f.preview)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px">` : '📄 '}${esc(f.name || '')} <button type="button" class="link danger" data-act="pa-rm" data-k="${key}" data-i="${i}">${esc(t('doc_rm'))}</button></div>`).join('')}
+    ${(F.files || []).length < max ? `<label class="btn ghost" style="margin:8px 0;display:flex;align-items:center;justify-content:center">${esc(F.up ? t('doc_up') : t('pa_pick'))}<input type="file" accept="image/*,application/pdf" multiple hidden data-pafile="${key}" ${F.up ? 'disabled' : ''}></label>` : ''}`;
+}
+function paFormHTML(F){
+  return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pa_add_h'))}</div><div class="small muted" style="margin:4px 0">${esc(t('pa_add_hint'))}</div>
+    ${paFilesPickHTML('paForm', F, 10)}
+    ${F.aiBusy ? `<div class="loading">${esc(t('pa_ai_busy'))}</div>` : (F.files || []).length ? `<button class="btn ghost" data-act="pa-ai" style="margin:4px 0">${esc(t('pa_ai_go'))}</button>` : ''}
+    ${F.ai && (F.ai.say_zh || F.ai.say_de) ? `<div class="infobox" style="text-align:left;margin:8px 0"><div class="small">${esc(t('da_ai'))}${esc(state.lang === 'de' ? F.ai.say_de : F.ai.say_zh)}</div>${F.ai.holder && F.ai.staff_id !== F.staff_id ? `<div class="small negc">${esc(t('pa_ai_other', { n: F.ai.holder }))}</div>` : ''}</div>` : ''}
+    ${paFieldsHTML('paForm', F)}
+    <details ${F.body_zh || F.body_de ? 'open' : ''} style="margin-top:10px"><summary class="small" style="cursor:pointer">${esc(t('pa_body_h'))}</summary>
+      ${paLbl(t('an_b_zh'))}<textarea class="input" rows="4" data-pk="paForm:body_zh">${esc(F.body_zh || '')}</textarea>${paLbl(t('an_b_de'))}<textarea class="input" rows="4" data-pk="paForm:body_de">${esc(F.body_de || '')}</textarea></details>
+    ${paLbl(t('pa_note'))}<input class="input" maxlength="500" data-pk="paForm:note" value="${esc(F.note || '')}">
+    <label class="check small" style="margin-top:10px"><input type="checkbox" data-pk="paForm:need_ack" ${F.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="pa-add-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="pa-add-save" ${F.busy || F.up || F.aiBusy ? 'disabled' : ''}>${esc(t(F.busy ? 'doc_busy' : 'save'))}</button></div></div>`;
+}
+const paDocOut = F => ({ category: F.category, title: (F.title || '').trim(), body_zh: F.body_zh || null, body_de: F.body_de || null, doc_date: F.doc_date || null,
+  start_on: F.category === 'contract' ? F.start_on || null : null, probation_until: F.category === 'contract' ? F.probation_until || null : null, valid_until: F.valid_until || null,
+  need_ack: !!F.need_ack, note: F.note || null, files: (F.files || []).map(docFileOut), ai: F.ai || null });
+// AI 读文件 → 填表（只填空着的；类别、标题以 AI 为准，除非老板改过）
+async function paAiFill(F, paths){
+  const r = await callTasks({ action: 'hr_ai_read', paths: paths.slice(0, 3), staff_id: F.staff_id || null });
+  paKeep();   // AI 读的时候老板可能已经在填：先存下来，再只填空着的
+  const A = r.ai || {}; F.ai = A;
+  if (!F.touched){ F.category = A.category || F.category; F.title = (state.lang === 'de' ? A.title_de || A.title_zh : A.title_zh && A.title_de ? A.title_zh + ' / ' + A.title_de : A.title_zh || A.title_de) || F.title; }
+  ['doc_date', 'start_on', 'probation_until', 'valid_until'].forEach(k => { if (!F[k] && A[k]) F[k] = A[k]; });
+  if (A.need_ack && F.need_ack === undefined) F.need_ack = true;
+  return A;
+}
+// 发给多人：通知、培训确认……（文字可以 AI 起草：同公告的 announce_draft）
+function paBatchHTML(){
+  const F = state.paBatch = state.paBatch || { audience: 'all', category: 'notice', need_ack: true, files: [] }, L = state.paL || {};
+  const people = (state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin);
+  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_batch_lead'))}</div>
+    <div class="sheet"><div class="grp-t">${esc(t('an_ai'))}</div><div class="small muted" style="margin:4px 0 8px">${esc(t('pa_batch_ai_hint'))}</div>
+      <textarea class="input" rows="3" data-pk="paBatch:req" placeholder="${esc(t('pa_batch_req_ph'))}">${esc(F.req || '')}</textarea>
+      ${F.aiBusy ? `<div class="loading">${esc(t('an_ai_busy'))}</div>` : `<button class="btn ghost" style="margin-top:8px" data-act="pa-batch-ai">${esc(t('an_ai_go'))}</button>`}</div>
+    <div class="sheet">${paLbl(t('pa_f_cat'))}${paCatSel('paBatch', F, ['notice', 'instruction', 'change', 'other'])}
+      ${paLbl(t('pa_f_title'))}${paIn('paBatch', F, 'title', '', 'maxlength="120"')}
+      ${paLbl(t('an_b_zh'))}<textarea class="input" rows="5" data-pk="paBatch:body_zh">${esc(F.body_zh || '')}</textarea>
+      ${paLbl(t('an_b_de'))}<textarea class="input" rows="5" data-pk="paBatch:body_de">${esc(F.body_de || '')}</textarea>
+      ${paLbl(t('pa_doc_date'))}${paIn('paBatch', F, 'doc_date', 'date')}${paLbl(t('pa_until_opt'))}${paIn('paBatch', F, 'valid_until', 'date')}
+      <div class="small muted" style="margin-top:10px">${esc(t('pa_files_opt'))}</div>${paFilesPickHTML('paBatch', F, 10)}
+      <div class="grp-t" style="margin-top:10px">${esc(t('an_aud'))}</div>
+      <div class="seg sm" style="margin:6px 0">${['front', 'kitchen', 'all', 'pick'].map(k => `<button data-act="pa-aud" data-k="${k}" class="${F.audience === k ? 'on' : ''}">${esc(t('an_aud_' + (k === 'pick' ? 'custom' : k)))}</button>`).join('')}</div>
+      ${F.audience === 'pick' ? `<div class="small" id="pa-who-box" style="margin:6px 0">${people.map(x => `<label class="check" style="display:inline-flex;margin:0 12px 6px 0"><input type="checkbox" class="pa-who" value="${x.id}" ${(F.ids || []).includes(x.id) ? 'checked' : ''}> ${esc(x.name)}</label>`).join('')}</div>` : ''}
+      <label class="check small" style="margin-top:8px"><input type="checkbox" data-pk="paBatch:need_ack" ${F.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
+      <div class="small muted" style="margin:6px 0">${esc(t('pa_batch_note'))}</div>
+      <button class="btn" data-act="pa-batch-send" ${F.busy || F.up ? 'disabled' : ''} style="margin-top:8px">${esc(t(F.busy ? 'doc_busy' : 'pa_batch_send'))}</button></div>
+    ${(L.batches || []).length ? `<h3 style="margin:16px 0 6px">${esc(t('pa_batches_h'))}</h3><div class="list">${L.batches.map(b => `<div class="item"><div class="top"><div><strong>${esc(b.title)}</strong><span class="tag off">${esc(paCat(b.category))}</span></div><span class="small muted num">${esc(fmtDateTime(b.at))}</span></div>
+      <div class="meta">${b.need_ack ? esc(t('pa_b_acked', { a: b.acked, b: b.n })) : esc(t('pa_b_sent', { n: b.n }))}</div>
+      ${(b.open || []).length ? `<div class="small" style="margin-top:4px">${esc(t('pa_b_open'))}${b.open.map(o => esc(o.name) + (o.push ? '' : esc(t('pa_b_nopush')))).join('、')}</div>` : ''}</div>`).join('')}</div>` : ''}`;
+}
+// 一次传很多份（第 2 步）：每个文件一份，AI 认是谁的、什么文件，老板一份一份看过再存
+function paBulkHTML(){
+  const B = state.paBulk = state.paBulk || { items: [] }, staff = ((state.paL || {}).rows || []);
+  const item = (x, i) => {
+    if (x.st === 'saved') return `<div class="item"><strong>✓ ${esc(x.title || '')}</strong><div class="meta">${esc(t('pa_bulk_saved', { n: (staff.find(s => s.id === x.staff_id) || {}).name || '' }))}</div></div>`;
+    if (x.st === 'skip') return '';
+    return `<div class="item">${docFilesHTML(x.files)}
+      ${x.st === 'ai' ? `<div class="loading">${esc(t('pa_ai_busy'))}</div>` : ''}${x.err ? `<div class="small negc">${esc(x.err)}</div>` : ''}
+      ${x.ai && (x.ai.say_zh || x.ai.say_de) ? `<div class="small muted" style="margin-top:6px">${esc(t('da_ai'))}${esc(state.lang === 'de' ? x.ai.say_de : x.ai.say_zh)}</div>` : ''}
+      ${paLbl(t('pa_bulk_who'))}<select class="input" data-pk="paBulk:${i}:staff_id"><option value="">${esc(t('pa_bulk_pick'))}</option>${staff.map(s => `<option value="${s.id}" ${x.staff_id === s.id ? 'selected' : ''}>${esc(s.name)}${s.active && !s.left_on ? '' : ' · ' + esc(t('pa_former'))}</option>`).join('')}</select>
+      ${x.ai && x.ai.holder && !x.ai.staff_id ? `<div class="small negc">${esc(t('pa_bulk_unknown', { n: x.ai.holder }))}</div>` : ''}
+      ${paFieldsHTML('paBulk:' + i, x)}
+      <label class="check small" style="margin-top:8px"><input type="checkbox" data-pk="paBulk:${i}:need_ack" ${x.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" data-act="pa-bulk-skip" data-i="${i}">${esc(t('pa_bulk_skip'))}</button><button class="btn" data-act="pa-bulk-save" data-i="${i}" ${x.st === 'ai' || x.busy ? 'disabled' : ''}>${esc(t('save'))}</button></div></div>`;
+  };
+  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_bulk_lead'))}</div>
+    ${B.up ? `<div class="loading">${esc(t('doc_up'))}</div>` : `<label class="btn" style="display:flex;align-items:center;justify-content:center">${esc(t('pa_bulk_pick_files'))}<input type="file" accept="image/*,application/pdf" multiple hidden data-pafile="paBulk"></label>`}
+    ${B.items.length ? `<div class="list" style="margin-top:12px">${B.items.map(item).join('')}</div>` : ''}`;
+}
+// 改一份文件 / 作废 / 离职日期：弹窗
+function paDlgDraw(){
+  const S = state.paDlg, dlg = $('#photoDlg'); if (!S) return;
+  const P = state.paP || {}, f = (P.files || []).find(x => x.id === S.id);
+  let html;
+  if (S.mode === 'leave') html = `<h3 style="margin-top:0">${esc(P.name || '')} · ${esc(t('pa_leave'))}</h3><div class="small muted">${esc(t('pa_leave_hint'))}</div>
+    ${paLbl(t('pa_left_on'))}<input class="input" type="date" id="paLeaveOn" value="${esc(S.left_on || '')}">${paLbl(t('pa_leave_note'))}<input class="input" id="paLeaveNote" maxlength="300" value="${esc(S.note || '')}">
+    <button class="btn" data-act="pa-leave-save" style="margin-top:10px" ${S.busy ? 'disabled' : ''}>${esc(t('save'))}</button>${P.left_on ? `<button class="btn ghost" data-act="pa-leave-undo" style="margin-top:8px">${esc(t('pa_leave_undo'))}</button>` : ''}`;
+  else if (!f){ state.paDlg = null; if (dlg.open) dlg.close(); return; }
+  else if (S.mode === 'void') html = `<h3 style="margin-top:0">${esc(f.title)} · ${esc(t('pa_void'))}</h3><div class="small muted">${esc(t('pa_void_hint'))}</div>
+    <textarea class="input" id="paVoidWhy" rows="2" maxlength="300" placeholder="${esc(t('pa_void_ph'))}" style="margin-top:8px">${esc(S.why || '')}</textarea>
+    <button class="btn danger" data-act="pa-void-save" style="margin-top:10px" ${S.busy ? 'disabled' : ''}>${esc(t('pa_void'))}</button><button class="btn ghost" data-act="pa-dlg-mode" data-m="edit" style="margin-top:8px">${esc(t('cancel'))}</button>`;
+  else { const E = S.E = S.E || { category: f.category, title: f.title, doc_date: f.doc_date || '', start_on: f.start_on || '', probation_until: f.probation_until || '', valid_until: f.valid_until || '', note: f.note || '' };
+    html = `<h3 style="margin-top:0">${esc(P.name || '')} · ${esc(t('edit'))}</h3>${paFieldsHTML('paDlg.E', E).replace(/data-pk="paDlg\.E:/g, 'data-pe="')}
+      ${paLbl(t('pa_note'))}<input class="input" maxlength="500" data-pe="note" value="${esc(E.note || '')}">
+      <button class="btn" data-act="pa-edit-save" style="margin-top:10px" ${S.busy ? 'disabled' : ''}>${esc(t('save'))}</button>
+      <button class="btn ghost" data-act="pa-dlg-mode" data-m="void" style="margin-top:8px">${esc(t('pa_void'))}</button>`; }
+  dlg.innerHTML = html + `<button class="btn ghost" data-act="pa-dlg-close" style="margin-top:12px">${esc(t('close'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+}
+function paDlgKeep(){ const S = state.paDlg; if (!S) return; if (S.E) document.querySelectorAll('[data-pe]').forEach(e => { S.E[e.dataset.pe] = e.value; });
+  const w = $('#paVoidWhy'); if (w) S.why = w.value; const a = $('#paLeaveOn'), b = $('#paLeaveNote'); if (a) S.left_on = a.value; if (b) S.note = b.value; }
+async function paDlgDo(fn){
+  const S = state.paDlg; if (!S || S.busy) return; paDlgKeep(); S.busy = true; paDlgDraw();
+  try { await fn(S); state.paDlg = null; $('#photoDlg').close(); toast(t('da_saved')); await paRedraw(); }
+  catch(err){ if (state.paDlg){ S.busy = false; paDlgDraw(); } toast(errText(err), true); }
+}
+// 打印 / PDF：这个人的档案清单（检查、交给税务师时用；文件本身在 App 里一份一份打开）
+function paPrint(){
+  const P = state.paP || {}, files = (P.files || []).filter(f => !f.voided);
+  const rows = PA_CATS.flatMap(c => files.filter(f => f.category === c)).map(f => `<tr><td>${esc(paCat(f.category))}</td><td>${esc(f.title)}</td><td>${esc(paDate(f.doc_date))}</td>
+    <td>${esc([f.start_on ? t('pa_start') + ' ' + paDate(f.start_on) : '', f.probation_until ? t('pa_prob') + ' ' + paDate(f.probation_until) : '', f.valid_until ? t('pa_until') + ' ' + paDate(f.valid_until) : ''].filter(Boolean).join(' · '))}</td>
+    <td>${f.need_ack ? esc(f.acked_at ? fmtDateTime(f.acked_at) : t('pa_not_acked')) : ''}</td><td>${(f.files || []).length}</td></tr>`).join('');
+  const certs = (P.certs || []).map(x => `<tr><td>${esc(t('pa_certs'))}</td><td>${esc(t('doc_t_' + x.type))}</td><td>${esc(paDate(x.issued_on))}</td><td>${x.valid_until ? esc(t('pa_until') + ' ' + paDate(x.valid_until)) : ''}</td><td>${esc(t('doc_st_' + x.status))}</td><td>${(x.files || []).length}</td></tr>`).join('');
+  printView(`<html><body><h2>${esc(t('pa_print_h', { n: P.name || '' }))}</h2><p>${esc(P.left_on ? t('pa_left_full', { d: paDate(P.left_on) }) : t(P.active ? 'pa_active' : 'pa_inactive'))} · ${esc(t('pa_print_at', { t: fmtDateTime(new Date().toISOString()) }))}</p>
+    <table><thead><tr><th>${esc(t('pa_f_cat'))}</th><th>${esc(t('pa_f_title'))}</th><th>${esc(t('pa_doc_date'))}</th><th>${esc(t('pa_print_dates'))}</th><th>${esc(t('pa_print_ack'))}</th><th>${esc(t('pa_print_n'))}</th></tr></thead><tbody>${certs}${rows}</tbody></table>
+    <p style="font-size:12px">${esc(t('pa_print_foot'))}</p></body></html>`);
+}
+// 选好文件：一个人的表格 / 发给多人 → 加进去（一个人的：传完自动叫 AI 读）；一次传很多份 → 每个文件一份，挨个让 AI 读
+async function paChosen(key, files){
+  const who = state.token; paKeep();
+  if (key === 'paBulk'){
+    const B = state.paBulk = state.paBulk || { items: [] }; if (B.up) return;
+    const todo = [...files].slice(0, 20); B.up = true; paRedrawLocal(); const fresh = [];
+    for (const f of todo){
+      try { const [u] = await paUpload([f]); if (state.token !== who) return; const x = { files: [u], st: 'ai', category: 'other', title: (f.name || '').replace(/\.[a-z0-9]+$/i, '').slice(0, 120), staff_id: '' }; B.items.push(x); fresh.push(x); }
+      catch(err){ toast((f.name || '') + ': ' + errText(err), true); }
+    }
+    B.up = false; paRedrawLocal();
+    for (const x of fresh){
+      try { const A = await paAiFill(x, x.files.map(f => f.path)); if (!x.staff_id && A.staff_id) x.staff_id = A.staff_id; }
+      catch(err){ x.err = errText(err); }
+      x.st = 'ready'; if (state.token !== who) return; paRedrawLocal(true);
+    }
+    return;
+  }
+  const F = state[key]; if (!F || F.up) return; F.files = F.files || [];
+  const todo = [...files].slice(0, 10 - F.files.length); if (!todo.length) return toast(t('pa_max'), true);
+  F.up = true; paRedrawLocal();
+  try { const out = await paUpload(todo); if (state.token !== who) return; F.files.push(...out); }
+  catch(err){ toast(errText(err), true); }
+  F.up = false; paRedrawLocal();
+  if (key === 'paForm' && state.paForm === F && F.files.length && !F.ai && !F.aiBusy){   // 一个人的：传完马上让 AI 读（老板还能改）
+    F.aiBusy = true; paRedrawLocal();
+    try { await paAiFill(F, F.files.map(f => f.path)); } catch(err){ toast(errText(err), true); }
+    F.aiBusy = false; if (state.paForm === F) paRedrawLocal(true);
+  }
+}
+
 // v206：从别处进「更多」的一个子页：先把别的子页关掉（以前公告、垫付不是页面状态，一重画就跳回「更多」）
 function morePage(k){
   state.tab = 'more'; state.libView = null; state.docPage = false; state.taskPage = false; state.taRec = null; state.cdPage = null; state.annPage = false; state.expPage = false; state.lfPage = false; state.salesPage = false;   // v240：销售
@@ -8461,7 +8783,7 @@ function viewMore(){
     ${tabs().includes('inv') && !navTabs().includes('inv') ? b('more-inv', t('inv_more')) : ''}${tabs().includes('week') && !navTabs().includes('week') ? b('tab', t('more_week'), 'data-tab="week"') : ''}${tabs().includes('entry') ? b('more-bon', t('more_bon')) : ''}
     ${sdCan() ? b('more-sales', t('sd_more')) : ''}${state.me.is_admin ? '' : b('more-lf', t('lf_more'))}${state.me.is_admin || state.me.is_kitchen ? '' : b('more-sup', t('sup_more'))}
     ${state.viewAs ? '' : state.pushOn ? b('push-test', t('push_test')) + b('push-off', t('push_off')) : b('push-on', t('push_on'))}
-    ${!state.me.is_admin && taskRight(state.me) ? b('more-task', t('tp_more')) : ''}${!state.me.is_admin && state.myDocs && state.myDocs.started ? b('more-docs', t('doc_more')) : ''}${state.me.is_admin ? '' : b('ta-rec', t('ta_rec_more'))}${state.me.is_admin ? '' : b('cd-mine', t('cd_more'))}${!state.me.is_admin && cdCanRecord() ? b('cd-rec', t('cd_page_more')) : ''}${state.me.is_admin ? '' : b('more-ann', t('an_more')) + b('more-lib', t('lib_more')) + b('more-sop', t('sop_more'))}${state.exp && (state.exp.allowed || (state.exp.items || []).length) ? b('more-exp', t('ex_more')) : ''}${state.viewAs ? b('view-exit', t('exit_view')) : b('pin-open', t('change_pin')) + b('logout', t('logout'))}</div>`;   // v206：查看模式下不能改 PIN、不能退出老板自己的登录，只有「退出查看」
+    ${!state.me.is_admin && taskRight(state.me) ? b('more-task', t('tp_more')) : ''}${!state.me.is_admin && state.myDocs && (state.myDocs.started || !state.me.is_kitchen) ? b('more-docs', t('doc_more')) : ''}${state.me.is_admin ? '' : b('ta-rec', t('ta_rec_more'))}${state.me.is_admin ? '' : b('cd-mine', t('cd_more'))}${!state.me.is_admin && cdCanRecord() ? b('cd-rec', t('cd_page_more')) : ''}${state.me.is_admin ? '' : b('more-ann', t('an_more')) + b('more-lib', t('lib_more')) + b('more-sop', t('sop_more'))}${state.exp && (state.exp.allowed || (state.exp.items || []).length) ? b('more-exp', t('ex_more')) : ''}${state.viewAs ? b('view-exit', t('exit_view')) : b('pin-open', t('change_pin')) + b('logout', t('logout'))}</div>`;   // v206：查看模式下不能改 PIN、不能退出老板自己的登录，只有「退出查看」
 }
 function staffName(id){ const s = state.staff.find(x => x.id === id); return s ? s.name : '?'; }
 function staffIdByName(n){ const s = state.staff.find(x => x.name === n); return s ? s.id : null; }
@@ -16394,8 +16716,8 @@ async function viewAdmin(){
       await viewSop();
     } else if (state.adminSub === 'conduct'){   // v194：行为记录
       el().innerHTML = await cdRecLoad();
-    } else if (state.adminSub === 'docs'){   // v156：证件
-      state.docAdm = await rpc('admin_docs', tok()); if (state.tab !== 'admin' || state.adminSub !== 'docs' || !el()) return; el().innerHTML = docsAdminHTML(); if (state.docDlg) docDlgDraw();   // v206：每次进来 / 做完都重新读（以前在 adminCounts 里顺带读）
+    } else if (state.adminSub === 'docs'){   // v156：证件；v255：员工档案（证件是里面的一个标签）
+      const h = await paAdminLoad(); if (state.tab !== 'admin' || state.adminSub !== 'docs' || !el()) return; el().innerHTML = h; docLoadFiles(); if (state.docDlg) docDlgDraw(); if (state.paDlg) paDlgDraw();
     } else if (state.adminSub === 'onb'){   // v107：新人带教
       el().innerHTML = await onbAdminLoad();
     } else if (state.adminSub === 'bonfails'){   // v154：员工交 Bon 的报错
@@ -20483,6 +20805,93 @@ document.addEventListener('click', async ev => {
     }
     // v111：SOP
     case 'more-sop': state.sop = { view: 'list', q: '' }; render(); window.scrollTo(0, 0); break;
+    // v255：员工档案（数据库 v183 / tasks v52）
+    case 'pa-tab': paKeep(); state.paTab = el.dataset.k; state.paPid = null; state.paForm = null; await paRedraw(); break;
+    case 'pa-person': paKeep(); state.paPid = el.dataset.id; state.paForm = null; await paRedraw(); window.scrollTo(0, 0); break;
+    case 'pa-back': state.paPid = null; state.paForm = null; state.paP = null; await paRedraw(); break;
+    case 'pa-add': paKeep(); state.paForm = { staff_id: el.dataset.id, files: [], category: 'contract' }; paRedrawLocal(); break;
+    case 'pa-add-cancel': state.paForm = null; paRedrawLocal(); break;
+    case 'pa-rm': { paKeep(); const F = state[el.dataset.k]; if (F && F.files) F.files.splice(+el.dataset.i, 1); paRedrawLocal(); break; }
+    case 'pa-ai': {
+      paKeep(); const F = state.paForm; if (!F || F.aiBusy || !(F.files || []).length) break;
+      F.aiBusy = true; paRedrawLocal();
+      try { await paAiFill(F, F.files.map(f => f.path)); } catch(e){ toast(errText(e), true); }
+      F.aiBusy = false; if (state.paForm === F) paRedrawLocal(true); break;
+    }
+    case 'pa-add-save': {
+      paKeep(); const F = state.paForm; if (!F || F.busy) break;
+      if (!(F.title || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
+      F.busy = true; paRedrawLocal();
+      try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [F.staff_id], p_audience: null, p_doc: paDocOut(F) });
+        state.paForm = null; toast(t('da_saved')); if (F.need_ack) callPush('doc_due'); await paRedraw(); }
+      catch(e){ F.busy = false; paRedrawLocal(); toast(errText(e), true); }
+      break;
+    }
+    case 'pa-seen': el.disabled = true;
+      try { await rpc('admin_hr_edit', { ...tok(), p_file: el.dataset.id, p_fields: { seen: true } }); const c = await adminCounts(true); if (c) state.adminCounts = c; render(); } catch(e){ el.disabled = false; toast(errText(e), true); }
+      break;
+    case 'pa-edit': $('#photoDlg').innerHTML = ''; state.paDlg = { id: el.dataset.id, mode: 'edit' }; paDlgDraw(); break;
+    case 'pa-dlg-mode': { const S = state.paDlg; if (!S) break; paDlgKeep(); S.mode = el.dataset.m; paDlgDraw(); break; }
+    case 'pa-dlg-close': state.paDlg = null; $('#photoDlg').close(); break;
+    case 'pa-edit-save': paDlgDo(S => { const f = ((state.paP || {}).files || []).find(x => x.id === S.id) || {}, E = S.E || {}, ch = {};
+      ['category', 'title', 'doc_date', 'start_on', 'probation_until', 'valid_until', 'note'].forEach(k => { if ((E[k] || '') !== (f[k] || '')) ch[k] = E[k] || null; });
+      if (ch.title === null) throw new Error('HR_TITLE');
+      return Object.keys(ch).length ? rpc('admin_hr_edit', { ...tok(), p_file: S.id, p_fields: ch }) : null; }); break;
+    case 'pa-void-save': paDlgDo(S => rpc('admin_hr_edit', { ...tok(), p_file: S.id, p_fields: { voided: true, void_reason: S.why || '' } })); break;
+    case 'pa-leave': { const P = state.paP || {}; $('#photoDlg').innerHTML = ''; state.paDlg = { mode: 'leave', left_on: P.left_on || ymd(new Date()), note: P.left_note || '' }; paDlgDraw(); break; }
+    case 'pa-leave-save': paDlgDo(S => { if (!S.left_on) throw new Error('HR_DATE_BAD'); return rpc('admin_hr_leave', { ...tok(), p_staff: state.paP.id, p_left_on: S.left_on, p_note: S.note || null }); }); break;
+    case 'pa-leave-undo': if (confirm(t('pa_leave_undo_q'))) paDlgDo(() => rpc('admin_hr_leave', { ...tok(), p_staff: state.paP.id, p_left_on: null, p_note: null })); break;
+    case 'pa-print': paPrint(); break;
+    case 'pa-aud': { paKeep(); const F = state.paBatch; if (!F) break; if (F.audience === 'pick') F.ids = [...document.querySelectorAll('.pa-who:checked')].map(x => x.value); F.audience = el.dataset.k; paRedrawLocal(); break; }
+    case 'pa-batch-ai': {
+      paKeep(); const F = state.paBatch; if (!F || F.aiBusy) break;
+      if (!(F.req || '').trim()) { toast(t('err_ANNOUNCE_EMPTY'), true); break; }
+      F.aiBusy = true; paRedrawLocal();
+      try { const r = await callFn({ action: 'announce_draft', request: F.req, image: null });
+        paKeep(); F.title = ((r.title_zh && r.title_de ? r.title_zh + ' / ' + r.title_de : r.title_zh || r.title_de) || F.title || '').slice(0, 120); F.body_zh = r.body_zh || F.body_zh; F.body_de = r.body_de || F.body_de; }
+      catch(e){ toast(errText(e), true); }
+      F.aiBusy = false; paRedrawLocal(true); break;
+    }
+    case 'pa-batch-send': {
+      paKeep(); const F = state.paBatch; if (!F || F.busy) break;
+      if (F.audience === 'pick') F.ids = [...document.querySelectorAll('.pa-who:checked')].map(x => x.value);
+      if (!(F.title || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
+      if (!(F.body_zh || '').trim() && !(F.body_de || '').trim() && !(F.files || []).length) { toast(t('err_HR_EMPTY'), true); break; }
+      if (F.audience === 'pick' && !(F.ids || []).length) { toast(t('err_HR_WHO'), true); break; }
+      if (!confirm(t('pa_batch_q', { w: F.audience === 'pick' ? t('pa_n_people', { n: F.ids.length }) : t('an_aud_' + F.audience) }))) break;
+      F.busy = true; paRedrawLocal();
+      try { const r = await rpc('admin_hr_add', { ...tok(), p_staff_ids: F.audience === 'pick' ? F.ids : null, p_audience: F.audience, p_doc: paDocOut({ ...F, ai: null }) });
+        state.paBatch = null; toast(t('pa_batch_done', { n: r.n })); if (F.need_ack) callPush('doc_due'); await paRedraw(); }
+      catch(e){ F.busy = false; paRedrawLocal(); toast(errText(e), true); }
+      break;
+    }
+    case 'pa-bulk-skip': { const x = ((state.paBulk || {}).items || [])[+el.dataset.i]; if (x) x.st = 'skip'; paRedrawLocal(); break; }
+    case 'pa-bulk-save': {
+      paKeep(); const x = ((state.paBulk || {}).items || [])[+el.dataset.i]; if (!x || x.busy) break;
+      if (!x.staff_id) { toast(t('pa_bulk_need_who'), true); break; }
+      if (!(x.title || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
+      x.busy = true; paRedrawLocal();
+      try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [x.staff_id], p_audience: null, p_doc: paDocOut(x) }); x.st = 'saved'; if (x.need_ack) callPush('doc_due'); }
+      catch(e){ toast(errText(e), true); }
+      x.busy = false; paRedrawLocal(); break;
+    }
+    case 'pa-ack': {
+      if (state.viewAs) break;
+      if (!confirm(t('pa_ack_q'))) break;
+      el.disabled = true;
+      try { await rpc('hr_ack', { ...tok(), p_file: el.dataset.id }); state.myDocs = await rpc('my_docs', tok()); toast(t('pa_ack_done')); viewDocs(); }
+      catch(e){ el.disabled = false; toast(errText(e), true); }
+      break;
+    }
+    case 'pa-my-send': {
+      paMyKeep(); docKeep(); const F = docF('hr'); if (F.busy || F.up) break;
+      if (!(F.files || []).length) { toast(t('pa_need_file'), true); break; }
+      F.busy = true; viewDocs();
+      try { await rpc('hr_staff_submit', { ...tok(), p_doc: { category: F.category || 'student', valid_until: F.until || null, note: F.note || null, files: F.files.map(docFileOut) } });
+        delete state.docForm.hr; state.myDocs = await rpc('my_docs', tok()); toast(t('doc_sent')); callPush('doc_due'); viewDocs(); window.scrollTo(0, 0); }
+      catch(e){ F.busy = false; viewDocs(); toast(errText(e), true); }
+      break;
+    }
     case 'more-docs': state.tab = 'more'; state.docPage = true; state.libView = null; state.sop = null; state.taskPage = false; state.taRec = null; try { state.myDocs = await rpc('my_docs', tok()); state.myDocsErr = false; } catch(err){ state.myDocsErr = true; if (state.myDocs) toast(errText(err), true); } render(); window.scrollTo(0, 0); break;   // v156：证件
     case 'doc-close': docKeep(); state.docPage = false; render(); window.scrollTo(0, 0); break;
     case 'doc-again': docKeep(); docF(el.dataset.type).open = true; viewDocs(); break;
@@ -23075,6 +23484,11 @@ document.addEventListener('change', async ev => {
   if (ev.target.id === 'tf-ask-yes' || ev.target.id === 'tf-ask-no'){ tfSync(); tfRedraw(); return; }   // v231：回答的名字改了，对照图的「回答…时」跟着变
   if (ev.target.dataset && ev.target.dataset.audphoto){ audPhoto(ev.target); return; }   // v149：抽查的照片
   if (ev.target.dataset && ev.target.dataset.tfatt && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files]; ev.target.value = ''; tfAttChosen(fs); return; }   // v128：附照片
+  if (ev.target.dataset && ev.target.dataset.pafile && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files], k = ev.target.dataset.pafile; ev.target.value = ''; paChosen(k, fs); return; }   // v255：档案
+  if (ev.target.dataset && ev.target.dataset.pk && /:(category|title)$/.test(ev.target.dataset.pk)){   // v255：老板改了类别 / 标题：AI 再读也不盖掉；类别变了（合同多两个日期）重画
+    const o = state[ev.target.dataset.pk.split(':')[0]]; if (o && !o.items) o.touched = true;
+    if (/:category$/.test(ev.target.dataset.pk)){ paRedrawLocal(); return; } }
+  if (ev.target.dataset && ev.target.dataset.pe === 'category'){ paDlgKeep(); paDlgDraw(); return; }   // v255：改文件的窗口
   if (ev.target.dataset && ev.target.dataset.docfile && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files], k = ev.target.dataset.docfile; ev.target.value = ''; docChosen(k, fs); return; }   // v156
   if (ev.target.dataset && ev.target.dataset.tkres && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files]; ev.target.value = ''; tkResChosen(fs); return; }   // v128：交回结果
   if (ev.target.dataset && ev.target.dataset.expimg && ev.target.files && ev.target.files[0]){   // v67：垫付照片
