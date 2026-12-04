@@ -824,7 +824,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v256';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v258';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2726,6 +2726,8 @@ Object.assign(I18N.zh, {"__v249": 1, "rc_btn": "❓ 我要做什么？", "rc_go_
 Object.assign(I18N.de, {"__v249": 1, "rc_btn": "❓ Was muss ich tun?", "rc_go_lbl": "Los", "rc_today": "Jetzt", "hint_rc_any": "Oben rechts auf jeder Seite gibt es „❓ Was muss ich tun?“: zeigt nur die paar Dinge, die du auf dieser Seite tun musst; antippen führt direkt hin. Markiert = jetzt zu tun.", "rc_t_service": "🧾 Service", "rc_t_helper": "🏃 Runner / Bar", "rc_t_tip": "💶 Trinkgeld-Verwaltung", "rc_t_all": "👥 Mitarbeiter (Service, Küche)", "rc_t_lead": "🧭 Leitung", "rc_t_sched": "🗓 Dienstplanung (Leitung, Chef)", "rc_bon_staff": "Vor Feierabend „Bon einreichen“: Bon fotografieren, die von der KI gelesenen Zahlen prüfen, absenden.\nUnsicher beim Foto → „Wie fotografieren?“ zeigt Beispiele.\nGast hat einen Gutschein benutzt → beim Bon den Gutschein mitfotografieren.\nJede Woche das „Konto“ ansehen; stimmt etwas nicht → „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_helper": "Normalerweise reichst du keinen Bon ein – nur an Tagen, an denen du als Service eingeplant bist.\nJede Woche das „Konto“ ansehen: dein Trinkgeld wird nach den Bons der Servicekräfte verteilt.\nStimmt eine Zeile nicht → in der Zeile „Frage melden“.\nDu stehst auf einem Trinkgeld außer Kasse → im Konto „Stimmt“ oder „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_tip": "Jeden Montag die Vorwoche abschließen: „Abschluss“ → „Woche abschließen und Abrechnung erstellen“.\nVorher die „Fragen“ der Mitarbeiter klären.\nTrinkgeld auszahlen → im „Abschluss“; danach quittieren die Mitarbeiter.", "rc_bon_boss": "Jeden Tag „💵 Umschläge zählen“.\nFehlende Bons, Tage die nicht stimmen → im Abgleich auf der Seite „Heute“.\nJede Woche „Abschluss“: abschließen, auszahlen.\nTrinkgeld außer Kasse → im „Abschluss“ „＋ Trinkgeld außer Kasse“.", "rc_task_staff": "„Heute zu erledigen“ von oben nach unten abarbeiten; Fotos scharf machen.\nFeierabend-Aufgaben vor dem Gehen erledigen (Service wird vor dem Bon erinnert).\nEtwas vergessen → „Jetzt nachholen“.\nNicht deine Schuld → innerhalb von 48 Stunden „Nicht meine Schuld“ und kurz begründen.", "rc_task_lead": "Jeden Tag „Mein Bereich heute“ ansehen: wer hat was nicht erledigt.\nEtwas anordnen → „＋ Neue Aufgabe“, drei Fragen beantworten, fertig.\nEinspruch wartet auf dich → innerhalb von 48 Stunden entscheiden.\nGeplante Aufgaben ändern oder beenden → „📝 Geplant / Wiederkehrend“.", "rc_task_boss": "„Aufgaben-Hinweise“ ansehen: Einsprüche, Fotos mit KI-Zweifel, Vergessenes.\nRundgang → „📷 Rundgang“: Problem fotografieren, die KI findet die passende Aufgabe.\nNeue Aufgabe, Aufgabenliste, Statistik → „Verwaltung → Aufgaben“.", "rc_plan_staff": "Unter „Meins“ deine Schichten dieser und nächster Woche.\nJede Woche vor dem Stichtag markieren, wann du nächste Woche nicht kannst.\nNächste Woche geht alles → auf „Heute“ „Nächste Woche alles ok“.\nDienstplan geändert → du bekommst Bescheid; auf „Heute“ bestätigen.", "rc_plan_sched": "Nächste Woche planen: „Planen“ → „✨ KI plant diese Woche“ füllt die leeren Schichten.\nZelle antippen: Person tauschen, Zeit ändern.\nFertig → „Dienstplan veröffentlichen“; alle bekommen Bescheid.\nNach dem Veröffentlichen geändert → „Erneut veröffentlichen“, sehen wer noch nicht bestätigt hat, „WhatsApp-Erinnerung“."});
 Object.assign(I18N.zh, {"__v256": 1, "pa_mode_notice": "通知（点确认）", "pa_mode_sign": "要签字的协议", "pa_sign_lead": "每人一份协议：写这个人的全名、员工编号和新工资，员工在 App 里用手指签名，自动生成 PDF 放进他的档案，你可以一次下载这一批。签的是德文，中文只是翻译。手机上签的名不等于纸上的亲笔签名：续签有期限的合同、辞退、解除合同不能用这个，要纸上签。", "pa_sign_tpl": "模板", "pa_tpl_hourly": "时薪", "pa_tpl_monthly": "固定月薪", "pa_tpl_none": "自己写", "pa_sign_title_de": "PDF 上的标题（德文）", "pa_sign_tpl_de": "协议正文（德文，签的是这个）", "pa_sign_tpl_zh": "中文翻译（只在 App 里给员工看）", "pa_sign_ph_hint": "可以用：{name} 全名、{nr} 员工编号、{wage} 时薪、{salary} 月薪、{hours} 小时、{from} 生效日。发出时每个人自动填好。", "pa_sign_wage": "时薪（€）", "pa_sign_salary": "月薪（€）", "pa_sign_hours": "每月小时", "pa_sign_from": "生效日", "pa_sign_deadline": "签字截止", "pa_sign_company": "公司抬头", "pa_sign_co_name": "公司名", "pa_sign_co_street": "街道、门牌", "pa_sign_co_city": "邮编、城市", "pa_sign_people": "签的人（{n}）", "pa_sign_paste": "把名单贴进来（例如工资单上的那一组），AI 认出 App 里是谁、全名和员工编号；你再一个一个看一下。也可以一个一个加。", "pa_sign_paste_ph": "例如：00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ AI 读名单", "pa_sign_paste_busy": "AI 在读名单…", "pa_sign_paste_need": "请先把名单贴进来。", "pa_sign_paste_done": "AI 填了 {n} 个人，请一个一个看一下（特别是 App 里是谁）。", "pa_sign_pick_who": "App 里是谁？", "pa_sign_legal": "全名（和合同上一样）", "pa_sign_nr": "员工编号", "pa_sign_add_row": "＋ 加一个人", "pa_sign_need_who": "第 {i} 行：请选 App 里是谁。", "pa_sign_need_name": "第 {i} 行：请写全名。", "pa_sign_preview": "预览（第一个人的）", "pa_sign_boss": "你的签名（这一批每份都用这个）", "pa_sign_boss_name": "签名下面写的名字", "pa_sig_clear": "清除", "pa_sig_use": "用这个签名", "pa_sig_redo": "重签", "pa_sig_empty": "请先用手指签名。", "pa_sign_note": "发出后马上推送给每个人；3 天没签，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废再重发。", "pa_sign_send": "发给 {n} 个人签字", "pa_sign_send_q": "发 {n} 份协议签字？截止 {d}。发出后不能改，只能作废重发。", "pa_sign_sent": "已发出 {n} 份协议。", "pa_b_signed": "已签 {a} / {b} 人 · 截止 {d}", "pa_b_unsigned": "还没签：", "pa_sign_bundle": "⬇ 下载签好的（一个 PDF，打印放文件夹）", "pa_sign_bundle_busy": "正在合成 PDF…", "pa_sign_bundle_done": "{n} 份合成了一个 PDF。", "pa_sign_btn": "✍️ 看协议并签字", "pa_sign_wait": "等你签字 · 截止 {d}", "pa_signed_at": "已签 {t} · PDF 在下面", "pa_sign_h": "签协议", "pa_sign_de_h": "德文（签的是这个）", "pa_sign_zh_h": "中文翻译（帮你看懂）", "pa_sign_here": "看完后在下面用手指签名：", "pa_sign_go": "签字", "pa_sign_q": "确定签字？签了就不能改。有问题先别签，去找老板。", "pa_sign_busy": "正在生成 PDF…", "pa_signed_ok": "签好了。PDF 在「我的档案」里，你随时能打开。"});
 Object.assign(I18N.de, {"__v256": 1, "pa_mode_notice": "Mitteilung (bestätigen)", "pa_mode_sign": "Vereinbarung zum Unterschreiben", "pa_sign_lead": "Eine Vereinbarung pro Person mit vollem Namen, Personalnummer und neuer Vergütung. Die Person unterschreibt in der App mit dem Finger, daraus wird automatisch ein PDF in ihrer Akte; du kannst alle auf einmal herunterladen. Verbindlich ist der deutsche Text, Chinesisch ist nur eine Übersetzung. Eine Unterschrift am Handy ersetzt keine eigenhändige Unterschrift auf Papier: Befristungen, Kündigungen und Aufhebungsverträge nicht hierüber, sondern auf Papier.", "pa_sign_tpl": "Vorlage", "pa_tpl_hourly": "Stundenlohn", "pa_tpl_monthly": "Festes Monatsgehalt", "pa_tpl_none": "Eigener Text", "pa_sign_title_de": "Titel im PDF (Deutsch)", "pa_sign_tpl_de": "Text der Vereinbarung (Deutsch, verbindlich)", "pa_sign_tpl_zh": "Chinesische Übersetzung (nur in der App)", "pa_sign_ph_hint": "Platzhalter: {name} voller Name, {nr} Personalnummer, {wage} Stundenlohn, {salary} Monatsgehalt, {hours} Stunden, {from} gültig ab. Werden beim Senden pro Person ausgefüllt.", "pa_sign_wage": "Stundenlohn (€)", "pa_sign_salary": "Monatsgehalt (€)", "pa_sign_hours": "Stunden pro Monat", "pa_sign_from": "Gültig ab", "pa_sign_deadline": "Unterschreiben bis", "pa_sign_company": "Firmenangabe", "pa_sign_co_name": "Firma", "pa_sign_co_street": "Straße, Nr.", "pa_sign_co_city": "PLZ, Ort", "pa_sign_people": "Wer unterschreibt ({n})", "pa_sign_paste": "Liste einfügen (z. B. die Gruppe aus der Lohnabrechnung): die KI erkennt, wer in der App gemeint ist, vollen Namen und Personalnummer; danach jede Zeile prüfen. Oder einzeln hinzufügen.", "pa_sign_paste_ph": "z. B.: 00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ KI liest die Liste", "pa_sign_paste_busy": "KI liest die Liste …", "pa_sign_paste_need": "Bitte zuerst die Liste einfügen.", "pa_sign_paste_done": "KI hat {n} Personen eingetragen – bitte jede prüfen (vor allem, wer in der App gemeint ist).", "pa_sign_pick_who": "Wer in der App?", "pa_sign_legal": "Voller Name (wie im Vertrag)", "pa_sign_nr": "Personalnummer", "pa_sign_add_row": "＋ Person hinzufügen", "pa_sign_need_who": "Zeile {i}: bitte wählen, wer in der App gemeint ist.", "pa_sign_need_name": "Zeile {i}: bitte den vollen Namen eintragen.", "pa_sign_preview": "Vorschau (erste Person)", "pa_sign_boss": "Deine Unterschrift (gilt für alle dieser Runde)", "pa_sign_boss_name": "Name unter der Unterschrift", "pa_sig_clear": "Löschen", "pa_sig_use": "Diese Unterschrift verwenden", "pa_sig_redo": "Neu unterschreiben", "pa_sig_empty": "Bitte zuerst mit dem Finger unterschreiben.", "pa_sign_note": "Nach dem Senden bekommt jede Person sofort eine Mitteilung; ohne Unterschrift alle 3 Tage erneut. Danach nicht änderbar – nur in der Akte der Person ungültig machen und neu senden.", "pa_sign_send": "An {n} Personen zum Unterschreiben senden", "pa_sign_send_q": "{n} Vereinbarungen zum Unterschreiben senden? Frist {d}. Danach nicht änderbar, nur ungültig machen und neu senden.", "pa_sign_sent": "{n} Vereinbarungen gesendet.", "pa_b_signed": "{a} / {b} unterschrieben · Frist {d}", "pa_b_unsigned": "Noch nicht unterschrieben: ", "pa_sign_bundle": "⬇ Unterschriebene herunterladen (ein PDF zum Drucken)", "pa_sign_bundle_busy": "PDF wird erstellt …", "pa_sign_bundle_done": "{n} Vereinbarungen in einem PDF.", "pa_sign_btn": "✍️ Vereinbarung lesen und unterschreiben", "pa_sign_wait": "Wartet auf deine Unterschrift · bis {d}", "pa_signed_at": "Unterschrieben {t} · PDF unten", "pa_sign_h": "Vereinbarung unterschreiben", "pa_sign_de_h": "Deutsch (verbindlich)", "pa_sign_zh_h": "Chinesische Übersetzung (zum Verständnis)", "pa_sign_here": "Nach dem Lesen hier mit dem Finger unterschreiben:", "pa_sign_go": "Unterschreiben", "pa_sign_q": "Jetzt unterschreiben? Danach nicht mehr änderbar. Bei Fragen erst mit dem Chef sprechen.", "pa_sign_busy": "PDF wird erstellt …", "pa_signed_ok": "Unterschrieben. Das PDF liegt in „Meine Personalakte“."});
+Object.assign(I18N.zh, {"__v258": 1, "pa_cert_pend_h": "卫生证件等你确认（{n}）", "pa_cert_miss_h": "卫生证件还缺（{n} 人）", "pa_instr_h": "Unterweisung 缺 / 快到期（{n} 人）", "pa_instr_hint": "每个员工上班前做一次，以后至少一年一次（Arbeitsschutzgesetz）。做完把签了字的单子放进他的档案（类别「培训确认」，写上日期），一年内有效。每周一推一次给你。点名字进他的档案。", "pa_instr_none": "没有 Unterweisung", "pa_instr_exp": "Unterweisung {d} 过期了", "pa_instr_soon": "Unterweisung 到 {d}（快到期）", "pa_instr_ok": "Unterweisung ✓ 到 {d}", "pa_instr_need": "请给他做一次，签字的单子放进档案", "pa_instr_add": "＋ 加培训确认", "dg_head": "卫生证件", "dg_title": "期限 {d} 已经过了，你还缺：", "dg_body": "§43 和 HACCP 证件缺一份，法律上就不能在厨房和餐厅工作；检查时查到，店里要罚款。请现在拍照或选 PDF 上传，交了以后这一页就不出现了（等老板确认时也照常用 App）。", "dg_go": "现在去交", "dg_later": "稍后（今天不再显示）", "dg_later_hint": "「稍后」每天只能点一次，明天打开 App 还会先看到这一页。"});
+Object.assign(I18N.de, {"__v258": 1, "pa_cert_pend_h": "Hygiene-Nachweise zu prüfen ({n})", "pa_cert_miss_h": "Hygiene-Nachweise fehlen ({n})", "pa_instr_h": "Unterweisung fehlt / läuft ab ({n})", "pa_instr_hint": "Jede Person vor Arbeitsbeginn und danach mindestens einmal im Jahr unterweisen (Arbeitsschutzgesetz). Danach das unterschriebene Blatt in die Akte legen (Art „Unterweisung“, mit Datum) – gilt ein Jahr. Jeden Montag kommt eine Erinnerung. Name antippen öffnet die Akte.", "pa_instr_none": "Keine Unterweisung", "pa_instr_exp": "Unterweisung abgelaufen am {d}", "pa_instr_soon": "Unterweisung bis {d} (läuft bald ab)", "pa_instr_ok": "Unterweisung ✓ bis {d}", "pa_instr_need": "bitte unterweisen und das unterschriebene Blatt ablegen", "pa_instr_add": "＋ Unterweisung ablegen", "dg_head": "Hygiene-Nachweise", "dg_title": "Die Frist ({d}) ist abgelaufen. Es fehlt noch:", "dg_body": "Ohne §43- und HACCP-Nachweis darfst du laut Gesetz nicht in Küche und Service arbeiten; bei einer Kontrolle muss das Restaurant Bußgeld zahlen. Bitte jetzt Foto oder PDF hochladen – danach erscheint diese Seite nicht mehr (auch während der Chef prüft, kannst du die App normal nutzen).", "dg_go": "Jetzt hochladen", "dg_later": "Später (heute nicht mehr zeigen)", "dg_later_hint": "„Später“ geht nur einmal pro Tag – morgen erscheint diese Seite wieder zuerst."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2748,7 +2750,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=88'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=90'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -8451,7 +8453,7 @@ function viewDocs(){
 // 老板：管理 → 证件
 const docCls = s => ({ ok: 'ok', exempt: 'ok', pending: 'pend', rejected: 'bad', expired: 'bad' }[s] || '');
 const docChip = (r, k) => `<button class="dchip ${docCls(r[k].status)}" data-act="doc-open" data-id="${r.id}" data-type="${k}">${esc(t('doc_s_' + k))} · ${esc(t('doc_st_' + r[k].status))}</button>`;
-function docsAdminHTML(){
+function docsAdminHTML(o){   // v258：o.inPa = 放在「档案 → 员工」最上面（不列齐了的人，标题写「卫生证件」）
   const D = state.docAdm || {}, R = D.rows || [], P = [], M = [], OK = [];
   R.forEach(r => { DOC_TYPES.forEach(k => { if (r[k].status === 'pending') P.push({ r, k }); });
     if (DOC_TYPES.some(k => docTodo(r[k]))) M.push(r); else if (DOC_TYPES.every(k => ['ok', 'exempt'].includes(r[k].status))) OK.push(r); });
@@ -8459,11 +8461,14 @@ function docsAdminHTML(){
   M.sort((a, b) => (b.past_due ? 1 : 0) - (a.past_due ? 1 : 0) || String(a.deadline).localeCompare(String(b.deadline)));
   const row = (r, due) => `<div class="item"><strong>${esc(r.name)}</strong><div class="chips" style="gap:6px;margin-top:6px">${DOC_TYPES.map(k => docChip(r, k)).join('')}</div>
     ${due && D.started_at && !r.is_admin ? `<div class="meta num ${r.past_due ? 'negc' : ''}" style="margin-top:6px">${esc(t(r.past_due ? 'da_late' : 'da_due', { t: dayLabel(r.deadline) }))}${r.push ? '' : ' · ' + esc(t('da_nopush'))}</div>` : ''}</div>`;
-  return `${D.started_at ? `<div class="small muted" style="margin-bottom:10px">${esc(t('da_sum', { a: P.length, b: M.length, c: OK.length }))}</div>`
+  if (!state.docAdm) return '';   // v258：读不到证件（网络）时员工列表照样显示
+  return `${D.started_at ? (o && o.inPa ? '' : `<div class="small muted" style="margin-bottom:10px">${esc(t('da_sum', { a: P.length, b: M.length, c: OK.length }))}</div>`)
       : `<div class="infobox" style="text-align:left">${esc(t('da_nostart'))}<button class="btn" data-act="doc-start" data-n="${M.length}" style="margin-top:10px">${esc(t('da_start', { n: M.length }))}</button></div>`}
-    ${P.length ? `<h3 style="margin:14px 0 6px">${esc(t('da_pending', { n: P.length }))}</h3><div class="list">${P.map(({ r, k }) => `<div class="item"><div class="top"><div><strong>${esc(r.name)}</strong> · ${esc(t('doc_s_' + k))}</div><button class="link" data-act="doc-open" data-id="${r.id}" data-type="${k}">${esc(t('da_view'))}</button></div><div class="meta num">${esc(fmtDateTime(r[k].submitted_at))}</div></div>`).join('')}</div>` : ''}
-    ${M.length ? `<h3 style="margin:14px 0 6px">${esc(t('da_missing', { n: M.length }))}</h3><div class="list">${M.map(r => row(r, true)).join('')}</div>` : ''}
-    ${OK.length ? `<details style="margin-top:14px"><summary style="font-weight:600;cursor:pointer">${esc(t('da_done', { n: OK.length }))}</summary><div class="list" style="margin-top:8px">${OK.map(r => row(r, false)).join('')}</div></details>` : ''}`;
+    ${P.length ? `<h3 style="margin:14px 0 6px">${esc(t(o && o.inPa ? 'pa_cert_pend_h' : 'da_pending', { n: P.length }))}</h3><div class="list">${P.map(({ r, k }) => `<div class="item"><div class="top"><div><strong>${esc(r.name)}</strong> · ${esc(t('doc_s_' + k))}</div><button class="link" data-act="doc-open" data-id="${r.id}" data-type="${k}">${esc(t('da_view'))}</button></div><div class="meta num">${esc(fmtDateTime(r[k].submitted_at))}</div></div>`).join('')}</div>` : ''}
+    ${M.length ? (o && o.inPa && M.length > 5   // v258：在员工页里，多于 5 个人就先收起来（下面每个人那一行也写着 §43 / HACCP）
+      ? `<details style="margin:14px 0 0"><summary style="font-weight:600;cursor:pointer">${esc(t('pa_cert_miss_h', { n: M.length }))}</summary><div class="list" style="margin-top:8px">${M.map(r => row(r, true)).join('')}</div></details>`
+      : `<h3 style="margin:14px 0 6px">${esc(t(o && o.inPa ? 'pa_cert_miss_h' : 'da_missing', { n: M.length }))}</h3><div class="list">${M.map(r => row(r, true)).join('')}</div>`) : ''}
+    ${OK.length && !(o && o.inPa) ? `<details style="margin-top:14px"><summary style="font-weight:600;cursor:pointer">${esc(t('da_done', { n: OK.length }))}</summary><div class="list" style="margin-top:8px">${OK.map(r => row(r, false)).join('')}</div></details>` : ''}`;
 }
 function docDlgKeep(){ const S = state.docDlg; if (!S) return; const d = $('#docDate'), x = $('#docTxt'); if (d) S.date = d.value; if (x) S.txt = x.value; }
 function docDlgDraw(){
@@ -8577,35 +8582,54 @@ function paMyHTML(part){   // part：top = 快到期 + 要确认的（放最上�
 }
 function paMyKeep(){ const F = docF('hr'), c = $('#paMyCat'), u = $('#paMyUntil'), n = $('#paMyNote'); if (c) F.category = c.value; if (u) F.until = u.value; if (n) F.note = n.value; }
 
+// v258（数据库 v186）：Unterweisung 状态的一句话。long = 个人页 / 汇总里（写「没有」「过期了」），否则列表里短的
+function paInstrTxt(I, long){
+  if (!I) return '';
+  const d = I.until ? paDate(I.until) : '';
+  if (I.st === 'none') return long ? t('pa_instr_none') : 'Unterweisung ✗';
+  if (I.st === 'expired') return long ? t('pa_instr_exp', { d }) : 'Unterweisung ✗ ' + d;
+  if (I.st === 'soon') return long ? t('pa_instr_soon', { d }) : 'Unterweisung ⏰ ' + d;
+  return long ? t('pa_instr_ok', { d }) : 'Unterweisung ✓';
+}
 // ---------- 老板：管理 → 员工 → 档案 ----------
 async function paAdminLoad(){
+  if (state.paTab === 'certs') state.paTab = 'people';   // v258：「卫生证件」一栏没有了
   const tab = state.paTab || 'people';
-  if (state.paPid){ state.paP = await rpc('admin_hr_person', { ...tok(), p_staff: state.paPid }); return paPersonHTML(); }
-  if (tab === 'certs'){ state.docAdm = await rpc('admin_docs', tok()); return paTabsHTML() + docsAdminHTML(); }
-  state.paL = await rpc('admin_hr_list', tok());
+  if (state.paPid){ const [p, D] = await Promise.all([rpc('admin_hr_person', { ...tok(), p_staff: state.paPid }), rpc('admin_docs', tok()).catch(() => state.docAdm || null)]);
+    state.paP = p; state.docAdm = D; return paPersonHTML(); }
+  // v258：卫生证件不再单独一栏，员工列表和个人页都要用（点 §43 / HACCP 直接打开处理窗口）
+  const [L, D] = await Promise.all([rpc('admin_hr_list', tok()), rpc('admin_docs', tok()).catch(() => state.docAdm || null)]);
+  state.paL = L; state.docAdm = D;
   return paTabsHTML() + (tab === 'batch' ? paBatchHTML() : tab === 'bulk' ? paBulkHTML() : paPeopleHTML());
 }
 function paTabsHTML(){
   const tab = state.paTab || 'people', L = state.paL || {};
-  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'certs', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
 }
 async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); }
 function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
-  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, certs: docsAdminHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); }
+  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); }
 function paPeopleHTML(){
   const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
   const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
+  const instrTxt = r => paInstrTxt(r.instr), instrBad = r => r.instr && ['none', 'expired'].includes(r.instr.st);
   const con = r => { const c = r.contract; if (!c) return t('pa_no_contract');
     return t('pa_contract_ok') + (c.valid_until ? ' · ' + t('pa_until') + ' ' + paDate(c.valid_until) : ' · ' + t('pa_unlimited')) + (c.probation_until && c.probation_until >= ymd(new Date()) ? ' · ' + t('pa_prob') + ' ' + paDate(c.probation_until) : ''); };
   const row = r => `<button class="item" data-act="pa-person" data-id="${r.id}" style="display:block;width:100%;text-align:left;cursor:pointer">
     <div class="top"><div><strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
-    <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs ? `<div class="meta">${esc(certTxt(r.certs))}</div>` : ''}</button>`;
-  const al = (L.alerts || []).map(a => `<div class="item"><button class="link" data-act="pa-person" data-id="${a.staff_id}" style="text-align:left"><strong>${esc(a.name)}</strong> · ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(a.category), d: paDate(a.due) }))}</button>
+    <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs || r.instr ? `<div class="meta">${esc(certTxt(r.certs))}${r.certs && r.instr ? ' · ' : ''}${r.instr ? `<span class="${instrBad(r) ? 'negc' : ''}">${esc(instrTxt(r))}</span>` : ''}</div>` : ''}</button>`;
+  const IA = (L.alerts || []).filter(a => a.kind === 'instr').sort((a, b) => (a.due ? 1 : 0) - (b.due ? 1 : 0) || String(a.due).localeCompare(String(b.due)));   // v258：Unterweisung 合成一块
+  const ia = IA.length ? `<div class="item"><div class="small muted" style="margin-bottom:6px">${esc(t('pa_instr_hint'))}</div><div class="chips" style="gap:6px">${IA.map(a =>
+    `<button class="dchip ${a.days == null || a.days < 0 ? 'bad' : 'pend'}" data-act="pa-person" data-id="${a.staff_id}">${esc(a.name)} · ${esc(paInstrTxt({ st: a.days == null ? 'none' : a.days < 0 ? 'expired' : 'soon', until: a.due }, true))}</button>`).join('')}</div></div>` : '';
+  const al = (L.alerts || []).filter(a => a.kind !== 'instr').map(a => `<div class="item"><button class="link" data-act="pa-person" data-id="${a.staff_id}" style="text-align:left"><strong>${esc(a.name)}</strong> · ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(a.category), d: paDate(a.due) }))}</button>
     <div class="meta ${a.days <= 7 ? 'negc' : ''}">${esc(paDays(a.days))}${a.kind === 'probation' ? ' · ' + esc(t('pa_al_prob_hint')) : ''}</div></div>`).join('');
   const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
+  const nAl = (L.alerts || []).filter(a => a.kind !== 'instr').length;
   return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>
+    ${docsAdminHTML({ inPa: true })}
     ${nw ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
-    ${al ? `<h3 style="margin:14px 0 6px">${esc(t('pa_al_h', { n: (L.alerts || []).length }))}</h3><div class="list">${al}</div>` : ''}
+    ${ia ? `<h3 style="margin:14px 0 6px">${esc(t('pa_instr_h', { n: IA.length }))}</h3><div class="list">${ia}</div>` : ''}
+    ${al ? `<h3 style="margin:14px 0 6px">${esc(t('pa_al_h', { n: nAl }))}</h3><div class="list">${al}</div>` : ''}
     <h3 style="margin:14px 0 6px">${esc(t('pa_people_h', { n: act.length }))}</h3><div class="list">${act.map(row).join('')}</div>
     ${old.length ? `<details style="margin-top:14px"><summary style="font-weight:600;cursor:pointer">${esc(t('pa_old_h', { n: old.length }))}</summary><div class="small muted" style="margin:6px 0">${esc(t('pa_keep_hint'))}</div><div class="list" style="margin-top:8px">${old.map(row).join('')}</div></details>` : ''}`;
 }
@@ -8627,15 +8651,19 @@ function paFileAdminHTML(f){
 function paPersonHTML(){
   const P = state.paP || {}, files = P.files || [], live = files.filter(f => !f.voided), dead = files.filter(f => f.voided), F = state.paForm && state.paForm.staff_id === P.id ? state.paForm : null;
   const groups = PA_CATS.map(c => [c, live.filter(f => f.category === c)]).filter(g => g[1].length);
-  const al = (P.alerts || []).map(a => { const f = files.find(x => x.id === a.file_id) || {};
+  const al = (P.alerts || []).filter(a => a.kind !== 'instr').map(a => { const f = files.find(x => x.id === a.file_id) || {};
     return `<div class="small ${a.days <= 7 ? 'negc' : ''}">⏰ ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(f.category), d: paDate(a.due) }))} · ${esc(paDays(a.days))}</div>`; }).join('');
-  const certs = (P.certs || []).map(x => `<span class="tag ${docCls(x.status) === 'ok' ? 'm' : docCls(x.status) || 'off'}" style="margin-left:0;margin-right:6px">${esc(t('doc_s_' + x.type))} · ${esc(t('doc_st_' + x.status))}</span>`).join('');
+  const dr = ((state.docAdm || {}).rows || []).find(r => r.id === P.id);   // v258：有证件页的那一行就能直接打开处理窗口
+  const certs = (P.certs || []).map(x => dr && dr[x.type] ? docChip(dr, x.type) : `<span class="tag ${docCls(x.status) === 'ok' ? 'm' : docCls(x.status) || 'off'}" style="margin-left:0;margin-right:6px">${esc(t('doc_s_' + x.type))} · ${esc(t('doc_st_' + x.status))}</span>`).join('');
+  const I = P.instr, iBad = I && ['none', 'expired'].includes(I.st);
   return `<button class="link" data-act="pa-back" style="margin:2px 0 10px">← ${esc(t('pa_back'))}</button>
     <h2 style="margin:4px 0">${esc(P.name || '')}</h2>
     <div class="small muted">${P.left_on ? esc(t('pa_left_full', { d: paDate(P.left_on) })) + (P.left_note ? ' · ' + esc(P.left_note) : '') : esc(t(P.active ? 'pa_active' : 'pa_inactive'))}</div>
     ${P.left_on ? `<div class="infobox" style="text-align:left;margin:8px 0">${esc(t('pa_keep_hint'))}</div>` : ''}
     ${al ? `<div style="margin:8px 0">${al}</div>` : ''}
-    ${certs ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_certs'))}</div>${certs}<button class="link" data-act="pa-tab" data-k="certs">${esc(t('pa_certs_go'))}</button></div>` : ''}
+    ${certs ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_certs'))}</div><div class="chips" style="gap:6px">${certs}</div></div>` : ''}
+    ${I ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">Unterweisung</div><div class="small ${iBad ? 'negc' : ''}">${esc(paInstrTxt(I, true))}${I.st !== 'ok' ? ' · ' + esc(t('pa_instr_need')) : ''}</div>
+      ${I.st !== 'ok' && !F ? `<button class="link" data-act="pa-add" data-id="${P.id}" data-cat="instruction" style="margin-top:4px">${esc(t('pa_instr_add'))}</button>` : ''}</div>` : ''}
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">
       ${F ? '' : `<button class="btn" data-act="pa-add" data-id="${P.id}" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t('pa_add'))}</button>`}
       <button class="btn ghost" data-act="pa-leave" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t(P.left_on ? 'pa_leave_edit' : 'pa_leave'))}</button>
@@ -14274,6 +14302,7 @@ function render(){
   if (state.me && state.me.must_change_pin && !state.viewAs){ renderSetPin(); return; }
   if (state.annOpen && !annQueue().length) state.annOpen = false;
   if (annQueue().length && !state.viewAs){ renderAnnounce(); return; }   // v64：没确认的公告先看；v115：只挡过了期限的新义务，或员工自己点开的
+  if (docGate()){ renderDocGate(); return; }   // v258（老板 2026-12-04 选 B）：卫生证件过了期限还没交
   if (!tabs().includes(state.tab)) state.tab = navTabs()[0];
   // v241：v238 记下的「周结」：前场主管的底部没有周结了，打开 App 时回到第一个标签（从「更多」进周结不记，所以只改一次）
   if (state.me && state.tab === 'week' && LS.get('tab', '') === 'week' && !navTabs().includes('week')){ state.tab = navTabs()[0]; LS.set('tab', state.tab); }
@@ -18484,6 +18513,22 @@ function renderAnnounce(){
   annGuardCheck();
   if (a.has_image && !a.image && !(state.annImg || {})[a.id]) annImgLoad(a);   // v192
 }
+// v258：卫生证件过了期限还缺（还没交 / 退回了 / 过期了；交了等老板确认的不算）→ 打开 App 先看到这一页。
+// 「现在去交」进「我的档案」；「稍后」每个营业日一次（记在这台手机上）。查看模式、在「我的档案」页里不挡。
+function docGateList(){ const D = state.myDocs; return D && D.started && D.late ? (D.docs || []).filter(docTodo) : []; }
+function docGate(){ return !state.viewAs && !state.docPage && docGateList().length > 0 && LS.get('docGateLater', '') !== bizToday(); }
+function renderDocGate(){
+  const L = docGateList(), D = state.myDocs || {};
+  const w = L.map(x => `<li style="margin:4px 0"><strong>${esc(t('doc_t_' + x.type))}</strong> · <span class="negc">${esc(t('doc_st_' + x.status))}</span></li>`).join('');
+  $('#app').innerHTML = `<div class="login" style="max-width:640px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>⚠️ ${esc(t('dg_head'))}</strong><span>${langBtn()}</span></div>
+    <h1 style="margin-top:14px">${esc(t('dg_title', { d: dayLabel(D.deadline) }))}</h1>
+    <ul style="margin:10px 0 0 18px;padding:0;font-size:17px">${w}</ul>
+    <div style="font-size:16px;line-height:1.6;margin:12px 0">${esc(t('dg_body'))}</div>
+    <button class="btn" data-act="dg-go">${esc(t('dg_go'))}</button>
+    <button class="btn ghost" data-act="dg-later" style="margin-top:10px">${esc(t('dg_later'))}</button>
+    <div class="small" style="opacity:.75;margin-top:8px">${esc(t('dg_later_hint'))}</div></div>`;
+}
 // 员工：更多 → 公告
 // v206：「更多 → 公告」是一个页面状态（state.annPage）：重画、切语言、回到前台都还在这一页；先显示「加载中」，读失败说原因 + 重试
 async function viewAnnounceList(){
@@ -20947,7 +20992,7 @@ document.addEventListener('click', async ev => {
     case 'pa-tab': paKeep(); state.paTab = el.dataset.k; state.paPid = null; state.paForm = null; await paRedraw(); break;
     case 'pa-person': paKeep(); state.paPid = el.dataset.id; state.paForm = null; await paRedraw(); window.scrollTo(0, 0); break;
     case 'pa-back': state.paPid = null; state.paForm = null; state.paP = null; await paRedraw(); break;
-    case 'pa-add': paKeep(); state.paForm = { staff_id: el.dataset.id, files: [], category: 'contract' }; paRedrawLocal(); break;
+    case 'pa-add': paKeep(); state.paForm = { staff_id: el.dataset.id, files: [], category: el.dataset.cat || 'contract' }; paRedrawLocal(); break;   // v258：「＋ 加培训确认」先选好类别
     case 'pa-add-cancel': state.paForm = null; paRedrawLocal(); break;
     case 'pa-rm': { paKeep(); const F = state[el.dataset.k]; if (F && F.files) F.files.splice(+el.dataset.i, 1); paRedrawLocal(); break; }
     case 'pa-ai': {
@@ -21108,6 +21153,9 @@ document.addEventListener('click', async ev => {
       try { await rpc('admin_doc_start', tok()); callPush('doc_due'); toast(t('da_started')); await keepScroll(render); } catch(err){ toast(errText(err), true); }
       break;
     }
+    case 'dg-go': state.tab = 'more'; state.docPage = true; state.libView = null; state.sop = null; state.taskPage = false; state.taRec = null; render(); window.scrollTo(0, 0);
+      rpc('my_docs', tok()).then(d => { state.myDocs = d; if (state.docPage) viewDocs(); }).catch(() => {}); break;   // v258
+    case 'dg-later': LS.set('docGateLater', bizToday()); render(); break;
     case 'doc-open': $('#photoDlg').innerHTML = ''; state.docDlg = { id: el.dataset.id, type: el.dataset.type, files: [] }; docDlgDraw(); break;   // 先清空：上一个窗口留下的输入框会被当成这一个的
     case 'doc-dlg-close': state.docDlg = null; $('#photoDlg').close(); break;
     case 'doc-mode': { const S = state.docDlg; if (!S) break; docDlgKeep(); S.mode = el.dataset.m || null; S.txt = ''; docDlgDraw(); break; }
