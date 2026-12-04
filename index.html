@@ -824,7 +824,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v255';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v256';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1406,7 +1406,7 @@ zh: {
   prob_NO_REPORT_ID:'没读到报告编号', prob_NO_USER_ID:'没读到工号', prob_NO_DATE:'没读到日期', prob_NO_STORE:'没读到门店', prob_REPORT_OPEN:'报告还开着（没有 Entstempeln）', prob_DATE_ODD:'日期不在最近 14 天里', prob_BLOCK_MISMATCH:'刷卡区块的数字对不上', prob_PAYMENTS_MISMATCH:'收款合计对不上', prob_NO_PAYMENTS:'没读到收款', prob_NOT_SHIFT_REPORT:'拍的不是收银机报告', prob_NOT_USER_REPORT:'拍的不是员工报告（Nutzerbericht）', prob_USER_ID_ODD:'工号读出来不像工号，可能读错了', prob_RID_DUP:'报告编号和 {a} {b} 的 Bon 一样，可能是同一张交了两次（老板确认后存的）：对照两张照片，真的重复就删掉一张，不是就改编号',
   admin_docs:'档案', doc_more:'🗂 我的档案', doc_title:'我的档案', doc_lead:'在餐饮行业工作，这两份证件必须交给店里。', doc_due:'请在 {t} 前交齐。', doc_late:'期限（{t}）已经过了，请尽快交。', doc_none:'现在不用交证件。',
   // v255：员工档案
-  pa_c_contract:"劳动合同", pa_c_change:"合同变更", pa_c_notice:"通知", pa_c_instruction:"培训确认", pa_c_permit:"居留 / 工作许可", pa_c_student:"学生证明", pa_c_minijob:"Minijob 文件", pa_c_warning:"警告", pa_c_reference:"证明信", pa_c_leave:"离职文件", pa_c_other:"其他", pa_days_over:"已经过了 {n} 天", pa_days_today:"就是今天", pa_days_left:"还有 {n} 天", pa_doc_date:"日期", pa_start:"开始", pa_prob:"试用期到", pa_until:"有效到", pa_by_me:"我交的", pa_acked_at:"已确认 {t}", pa_ack_open:"还没确认", pa_ack_btn:"我已阅读并知晓", pa_ack_q:"确认你已经看完这份文件、知道了里面的内容？", pa_ack_done:"已确认。", pa_give:"交文件给老板", pa_give_hint:"新的学生证明、居留 / 工作许可，或者老板让你交的文件：拍照或选 PDF，老板会看到。", pa_until_opt:"有效到（没有就空着）", pa_until_con:"合同到期（没有期限就空着）", pa_my_due:"你的{c}有效到 {d}（{n}）。请尽快交新的。", pa_my_open:"要你确认的（{n}）", pa_my_files:"我的文件", pa_my_none:"还没有文件。", pa_my_lead:"你在店里的文件都在这里：合同、通知、培训确认、证件。只有你和老板能看。", pa_need_file:"请先选文件（照片或 PDF）。", pa_tk_ack:"老板发给你 {n} 份文件要确认", pa_tk_ack_sub:"有空时看完，点「我已阅读并知晓」", pa_tk_btn:"去看", pa_tk_due_sub:"在「更多 → 我的档案」交新的", pa_tab_people:"员工", pa_tab_certs:"卫生证件", pa_tab_batch:"发给多人", pa_tab_bulk:"一次传很多份", pa_lead:"每个人一份档案：合同、通知、培训确认、居留、学生证明……只有你和员工本人能看。纸质原件照样放文件夹。", pa_no_contract:"还没有合同", pa_contract_ok:"合同 ✓", pa_unlimited:"没有期限", pa_boss:"老板", pa_left:"离职 {d}", pa_n_files:"{n} 份", pa_ack_n:"{n} 份没确认", pa_al_prob:"试用期 {d} 结束", pa_al_exp:"{c}有效到 {d}", pa_al_prob_hint:"要不要留，试用期结束前想好（试用期里两周就能解约）", pa_new_line:"交了{c}", pa_new_h:"员工新交的（{n}）", pa_al_h:"快到期 / 要注意（{n}）", pa_people_h:"在职（{n}）", pa_old_h:"离职 / 停用（{n}）", pa_keep_hint:"离职的人的档案照样留着、找得到。保存多久、什么时候销毁，等你和税务师定了再做，现在什么都不删。", pa_by_staff:"员工自己交的", pa_voided:"已作废", pa_not_acked:"还没确认", pa_text:"通知的文字", pa_void_why:"作废原因：{r}（{n}）", pa_added:"{n} 加的 · {t}", pa_seen_btn:"看过了", pa_back:"全部员工", pa_left_full:"离职日期：{d}", pa_active:"在职", pa_inactive:"账号已停用", pa_certs:"卫生证件", pa_certs_go:"去证件页处理", pa_add:"＋ 加文件", pa_leave_edit:"改离职日期", pa_leave:"离职日期", pa_print:"🖨 打印清单", pa_empty:"档案里还没有文件。", pa_dead_h:"已作废的（{n}）", pa_f_cat:"类别", pa_f_title:"标题", pa_pick:"选文件（照片或 PDF，最多 10 个）", pa_max:"最多 10 个文件。", pa_add_h:"加一份文件", pa_add_hint:"一份文件可以有几页（几张照片或一个 PDF）。传完 AI 会读出类别、日期，你看一下再存。", pa_ai_busy:"AI 正在读…", pa_ai_go:"✨ AI 再读一次", pa_ai_other:"AI 看到文件上的名字是「{n}」，不像这个人，请看一下。", pa_body_h:"通知的文字（可以不写）", pa_note:"备注（员工也看得到）", pa_need_ack:"要员工点「我已阅读并知晓」", pa_batch_lead:"同一份通知或培训确认，一次放进很多人的档案（例如最低工资通知）。每个人的档案里各有一份，你能看到谁确认了。", pa_batch_ai_hint:"写几句要说什么（任何语言），AI 写出中文、德文的标题和文字，你改好再发。", pa_batch_req_ph:"例如：从 2027 年 1 月 1 日起最低工资从 13,90 € 涨到 14,60 €，工资单从 1 月开始按新的算。", pa_files_opt:"附文件（可以不附，例如签字的培训单、PDF）：", pa_batch_note:"要确认的：发出后马上推送；3 天还没确认，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废。", pa_batch_send:"发出去", pa_batch_q:"发给 {w}？发出后不能改。", pa_batch_done:"已经放进 {n} 个人的档案。", pa_n_people:"{n} 个人", pa_batches_h:"最近发给多人的", pa_b_acked:"已确认 {a} / {b} 人", pa_b_sent:"发给 {n} 人", pa_b_open:"还没确认：", pa_b_nopush:"（没开通知）", pa_bulk_lead:"例如把合同一起扫描好：每个文件 = 一份，最多 20 个。AI 读出是谁的、什么文件、日期，你一份一份看过再存；认不出是谁的就自己选。", pa_bulk_pick_files:"📥 选文件（最多 20 个）", pa_bulk_saved:"已存进 {n} 的档案", pa_bulk_who:"是谁的", pa_bulk_pick:"请选人", pa_former:"已离职", pa_bulk_unknown:"AI 看到的名字是「{n}」，名单里找不到，请自己选。", pa_bulk_skip:"不要这份", pa_bulk_need_who:"请先选是谁的。", pa_left_on:"最后一天上班", pa_leave_hint:"写了离职日期以后，这个人的到期提醒就停了，档案照样留着。账号要另外在「员工」里停用。", pa_leave_undo:"撤销离职日期", pa_leave_note:"备注（只有你看得到）", pa_leave_undo_q:"撤销离职日期？到期提醒会重新开始。", pa_void:"作废", pa_void_hint:"作废的文件员工就看不到了，你这里还留着（标「已作废」），不会删掉。", pa_void_ph:"为什么作废（例如：传错了人、有新的一版）", pa_print_h:"员工档案：{n}", pa_print_at:"打印时间 {t}", pa_print_dates:"期限", pa_print_ack:"确认", pa_print_n:"文件数", pa_print_foot:"Kochi Team · 文件本身在 App 里（管理 → 员工 → 档案）；签字的原件在纸质文件夹里。",
+  pa_c_contract:"劳动合同", pa_c_change:"合同变更", pa_c_notice:"通知", pa_c_instruction:"培训确认", pa_c_permit:"居留 / 工作许可", pa_c_student:"学生证明", pa_c_minijob:"Minijob 文件", pa_c_warning:"警告", pa_c_reference:"证明信", pa_c_leave:"离职文件", pa_c_other:"其他", pa_days_over:"已经过了 {n} 天", pa_days_today:"就是今天", pa_days_left:"还有 {n} 天", pa_doc_date:"日期", pa_start:"开始", pa_prob:"试用期到", pa_until:"有效到", pa_by_me:"我交的", pa_acked_at:"已确认 {t}", pa_ack_open:"还没确认", pa_ack_btn:"我已阅读并知晓", pa_ack_q:"确认你已经看完这份文件、知道了里面的内容？", pa_ack_done:"已确认。", pa_give:"交文件给老板", pa_give_hint:"新的学生证明、居留 / 工作许可，或者老板让你交的文件：拍照或选 PDF，老板会看到。", pa_until_opt:"有效到（没有就空着）", pa_until_con:"合同到期（没有期限就空着）", pa_my_due:"你的{c}有效到 {d}（{n}）。请尽快交新的。", pa_my_open:"要你确认或签字的（{n}）", pa_my_files:"我的文件", pa_my_none:"还没有文件。", pa_my_lead:"你在店里的文件都在这里：合同、通知、培训确认、证件。只有你和老板能看。", pa_need_file:"请先选文件（照片或 PDF）。", pa_tk_ack:"老板发给你 {n} 份文件要确认或签字", pa_tk_ack_sub:"有空时看完，点「我已阅读并知晓」或签字", pa_tk_btn:"去看", pa_tk_due_sub:"在「更多 → 我的档案」交新的", pa_tab_people:"员工", pa_tab_certs:"卫生证件", pa_tab_batch:"发给多人", pa_tab_bulk:"一次传很多份", pa_lead:"每个人一份档案：合同、通知、培训确认、居留、学生证明……只有你和员工本人能看。纸质原件照样放文件夹。", pa_no_contract:"还没有合同", pa_contract_ok:"合同 ✓", pa_unlimited:"没有期限", pa_boss:"老板", pa_left:"离职 {d}", pa_n_files:"{n} 份", pa_ack_n:"{n} 份没确认", pa_al_prob:"试用期 {d} 结束", pa_al_exp:"{c}有效到 {d}", pa_al_prob_hint:"要不要留，试用期结束前想好（试用期里两周就能解约）", pa_new_line:"交了{c}", pa_new_h:"员工新交的（{n}）", pa_al_h:"快到期 / 要注意（{n}）", pa_people_h:"在职（{n}）", pa_old_h:"离职 / 停用（{n}）", pa_keep_hint:"离职的人的档案照样留着、找得到。保存多久、什么时候销毁，等你和税务师定了再做，现在什么都不删。", pa_by_staff:"员工自己交的", pa_voided:"已作废", pa_not_acked:"还没确认", pa_text:"通知的文字", pa_void_why:"作废原因：{r}（{n}）", pa_added:"{n} 加的 · {t}", pa_seen_btn:"看过了", pa_back:"全部员工", pa_left_full:"离职日期：{d}", pa_active:"在职", pa_inactive:"账号已停用", pa_certs:"卫生证件", pa_certs_go:"去证件页处理", pa_add:"＋ 加文件", pa_leave_edit:"改离职日期", pa_leave:"离职日期", pa_print:"🖨 打印清单", pa_empty:"档案里还没有文件。", pa_dead_h:"已作废的（{n}）", pa_f_cat:"类别", pa_f_title:"标题", pa_pick:"选文件（照片或 PDF，最多 10 个）", pa_max:"最多 10 个文件。", pa_add_h:"加一份文件", pa_add_hint:"一份文件可以有几页（几张照片或一个 PDF）。传完 AI 会读出类别、日期，你看一下再存。", pa_ai_busy:"AI 正在读…", pa_ai_go:"✨ AI 再读一次", pa_ai_other:"AI 看到文件上的名字是「{n}」，不像这个人，请看一下。", pa_body_h:"通知的文字（可以不写）", pa_note:"备注（员工也看得到）", pa_need_ack:"要员工点「我已阅读并知晓」", pa_batch_lead:"同一份通知或培训确认，一次放进很多人的档案（例如最低工资通知）。每个人的档案里各有一份，你能看到谁确认了。", pa_batch_ai_hint:"写几句要说什么（任何语言），AI 写出中文、德文的标题和文字，你改好再发。", pa_batch_req_ph:"例如：从 2027 年 1 月 1 日起最低工资从 13,90 € 涨到 14,60 €，工资单从 1 月开始按新的算。", pa_files_opt:"附文件（可以不附，例如签字的培训单、PDF）：", pa_batch_note:"要确认的：发出后马上推送；3 天还没确认，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废。", pa_batch_send:"发出去", pa_batch_q:"发给 {w}？发出后不能改。", pa_batch_done:"已经放进 {n} 个人的档案。", pa_n_people:"{n} 个人", pa_batches_h:"最近发给多人的", pa_b_acked:"已确认 {a} / {b} 人", pa_b_sent:"发给 {n} 人", pa_b_open:"还没确认：", pa_b_nopush:"（没开通知）", pa_bulk_lead:"例如把合同一起扫描好：每个文件 = 一份，最多 20 个。AI 读出是谁的、什么文件、日期，你一份一份看过再存；认不出是谁的就自己选。", pa_bulk_pick_files:"📥 选文件（最多 20 个）", pa_bulk_saved:"已存进 {n} 的档案", pa_bulk_who:"是谁的", pa_bulk_pick:"请选人", pa_former:"已离职", pa_bulk_unknown:"AI 看到的名字是「{n}」，名单里找不到，请自己选。", pa_bulk_skip:"不要这份", pa_bulk_need_who:"请先选是谁的。", pa_left_on:"最后一天上班", pa_leave_hint:"写了离职日期以后，这个人的到期提醒就停了，档案照样留着。账号要另外在「员工」里停用。", pa_leave_undo:"撤销离职日期", pa_leave_note:"备注（只有你看得到）", pa_leave_undo_q:"撤销离职日期？到期提醒会重新开始。", pa_void:"作废", pa_void_hint:"作废的文件员工就看不到了，你这里还留着（标「已作废」），不会删掉。", pa_void_ph:"为什么作废（例如：传错了人、有新的一版）", pa_print_h:"员工档案：{n}", pa_print_at:"打印时间 {t}", pa_print_dates:"期限", pa_print_ack:"确认", pa_print_n:"文件数", pa_print_foot:"Kochi Team · 文件本身在 App 里（管理 → 员工 → 档案）；签字的原件在纸质文件夹里。",
   doc_t_ifsg:'Gesundheitsamt 证书（§43 IfSG）', doc_t_haccp:'Hygieneschulung（HACCP 证书）', doc_s_ifsg:'§43', doc_s_haccp:'HACCP',
   doc_st_missing:'还没交', doc_st_pending:'等老板确认', doc_st_ok:'已确认', doc_st_rejected:'退回了', doc_st_exempt:'不用交', doc_st_expired:'过期了',
   doc_reason:'退回原因：{r}', doc_valid:'有效到 {t}', doc_sub_at:'{t} 交的', doc_how:'怎么办',
@@ -2218,7 +2218,7 @@ de: {
   prob_NO_REPORT_ID:'Berichtsnummer nicht gelesen', prob_NO_USER_ID:'Mitarbeiternummer nicht gelesen', prob_NO_DATE:'Datum nicht gelesen', prob_NO_STORE:'Filiale nicht gelesen', prob_REPORT_OPEN:'Bericht noch offen (nicht ausgestempelt)', prob_DATE_ODD:'Datum nicht in den letzten 14 Tagen', prob_BLOCK_MISMATCH:'Zahlen im Kartenblock passen nicht', prob_PAYMENTS_MISMATCH:'Summe der Zahlungen passt nicht', prob_NO_PAYMENTS:'Zahlungen nicht gelesen', prob_NOT_SHIFT_REPORT:'Kein Kassenbericht fotografiert', prob_NOT_USER_REPORT:'Kein Nutzerbericht fotografiert', prob_USER_ID_ODD:'Mitarbeiternummer sieht falsch aus, wahrscheinlich falsch gelesen', prob_RID_DUP:'Gleiche Berichtsnummer wie der Bon von {b} vom {a} – vielleicht wurde er zweimal abgegeben (vom Chef bestätigt): bitte beide Fotos vergleichen; wirklich doppelt → einen löschen, sonst die Nummer ändern',
   admin_docs:'Personalakte', doc_more:'🗂 Meine Personalakte', doc_title:'Meine Personalakte', doc_lead:'Wer in der Gastronomie arbeitet, muss diese zwei Nachweise im Restaurant abgeben.', doc_due:'Bitte bis {t} abgeben.', doc_late:'Die Frist ({t}) ist vorbei. Bitte so schnell wie möglich abgeben.', doc_none:'Du musst gerade keine Nachweise abgeben.',
   // v255：员工档案
-  pa_c_contract:"Arbeitsvertrag", pa_c_change:"Vertragsänderung", pa_c_notice:"Mitteilung", pa_c_instruction:"Unterweisung", pa_c_permit:"Aufenthaltstitel / Arbeitserlaubnis", pa_c_student:"Immatrikulationsbescheinigung", pa_c_minijob:"Minijob-Unterlage", pa_c_warning:"Abmahnung", pa_c_reference:"Zeugnis", pa_c_leave:"Austritt", pa_c_other:"Sonstiges", pa_days_over:"seit {n} Tagen abgelaufen", pa_days_today:"heute", pa_days_left:"noch {n} Tage", pa_doc_date:"Datum", pa_start:"Beginn", pa_prob:"Probezeit bis", pa_until:"Gültig bis", pa_by_me:"von mir", pa_acked_at:"Bestätigt {t}", pa_ack_open:"Noch nicht bestätigt", pa_ack_btn:"Gelesen und verstanden", pa_ack_q:"Hast du das Dokument gelesen und den Inhalt verstanden?", pa_ack_done:"Bestätigt.", pa_give:"Dokument beim Chef abgeben", pa_give_hint:"Neue Immatrikulationsbescheinigung, Aufenthaltstitel / Arbeitserlaubnis oder ein Dokument, um das der Chef gebeten hat: Foto oder PDF – der Chef sieht es.", pa_until_opt:"Gültig bis (leer lassen, wenn keins)", pa_until_con:"Vertrag endet am (leer bei unbefristet)", pa_my_due:"Deine {c} ist gültig bis {d} ({n}). Bitte bald eine neue abgeben.", pa_my_open:"Zum Bestätigen ({n})", pa_my_files:"Meine Dokumente", pa_my_none:"Noch keine Dokumente.", pa_my_lead:"Hier sind deine Unterlagen im Restaurant: Vertrag, Mitteilungen, Unterweisungen, Nachweise. Nur du und der Chef sehen sie.", pa_need_file:"Bitte zuerst eine Datei wählen (Foto oder PDF).", pa_tk_ack:"{n} Dokument(e) vom Chef zum Bestätigen", pa_tk_ack_sub:"Wenn du Zeit hast: lesen und „Gelesen und verstanden“ tippen", pa_tk_btn:"Ansehen", pa_tk_due_sub:"Neue Unterlage unter „Mehr → Meine Personalakte“ abgeben", pa_tab_people:"Mitarbeitende", pa_tab_certs:"Hygiene-Nachweise", pa_tab_batch:"An mehrere", pa_tab_bulk:"Viele auf einmal", pa_lead:"Eine Akte pro Person: Vertrag, Mitteilungen, Unterweisungen, Aufenthaltstitel, Studienbescheinigung … Nur du und die Person selbst sehen sie. Die Originale bleiben im Ordner.", pa_no_contract:"Noch kein Vertrag", pa_contract_ok:"Vertrag ✓", pa_unlimited:"unbefristet", pa_boss:"Chef", pa_left:"ausgetreten {d}", pa_n_files:"{n} Dok.", pa_ack_n:"{n} nicht bestätigt", pa_al_prob:"Probezeit endet {d}", pa_al_exp:"{c} gültig bis {d}", pa_al_prob_hint:"Vor Ende der Probezeit entscheiden (in der Probezeit 2 Wochen Kündigungsfrist)", pa_new_line:"hat abgegeben: {c}", pa_new_h:"Neu abgegeben ({n})", pa_al_h:"Läuft bald ab / beachten ({n})", pa_people_h:"Aktiv ({n})", pa_old_h:"Ausgetreten / deaktiviert ({n})", pa_keep_hint:"Die Akten Ausgetretener bleiben erhalten und auffindbar. Wie lange aufbewahrt und wann vernichtet wird, entscheidest du mit der Steuerberaterin – bis dahin wird nichts gelöscht.", pa_by_staff:"selbst abgegeben", pa_voided:"ungültig", pa_not_acked:"Noch nicht bestätigt", pa_text:"Text der Mitteilung", pa_void_why:"Ungültig: {r} ({n})", pa_added:"hinzugefügt von {n} · {t}", pa_seen_btn:"Gesehen", pa_back:"Alle Mitarbeitenden", pa_left_full:"Austritt: {d}", pa_active:"aktiv", pa_inactive:"Konto deaktiviert", pa_certs:"Hygiene-Nachweise", pa_certs_go:"Zur Nachweis-Seite", pa_add:"＋ Dokument", pa_leave_edit:"Austrittsdatum ändern", pa_leave:"Austrittsdatum", pa_print:"🖨 Liste drucken", pa_empty:"Noch keine Dokumente in der Akte.", pa_dead_h:"Ungültig gemacht ({n})", pa_f_cat:"Art", pa_f_title:"Titel", pa_pick:"Dateien wählen (Foto oder PDF, max. 10)", pa_max:"Höchstens 10 Dateien.", pa_add_h:"Dokument hinzufügen", pa_add_hint:"Ein Dokument kann mehrere Seiten haben (mehrere Fotos oder ein PDF). Danach liest die KI Art und Daten – bitte kurz prüfen und speichern.", pa_ai_busy:"KI liest …", pa_ai_go:"✨ KI noch einmal lesen", pa_ai_other:"Auf dem Dokument steht „{n}“ – passt nicht zu dieser Person, bitte prüfen.", pa_body_h:"Text der Mitteilung (optional)", pa_note:"Notiz (die Person sieht sie auch)", pa_need_ack:"Person soll „Gelesen und verstanden“ tippen", pa_batch_lead:"Dieselbe Mitteilung oder Unterweisung auf einmal in viele Akten legen (z. B. Mindestlohn). Jede Person hat eine eigene Kopie, du siehst, wer bestätigt hat.", pa_batch_ai_hint:"Ein paar Sätze schreiben (beliebige Sprache), die KI schreibt Titel und Text auf Chinesisch und Deutsch, du prüfst und sendest.", pa_batch_req_ph:"z. B.: Ab 1. Januar 2027 steigt der Mindestlohn von 13,90 € auf 14,60 €, die Abrechnung ab Januar entsprechend.", pa_files_opt:"Dateien anhängen (optional, z. B. unterschriebene Unterweisungsliste, PDF):", pa_batch_note:"Zum Bestätigen: sofort Push; nach 3 Tagen ohne Bestätigung alle 3 Tage erneut. Nach dem Senden nicht änderbar, nur in der Akte der Person ungültig machen.", pa_batch_send:"Senden", pa_batch_q:"An {w} senden? Danach nicht mehr änderbar.", pa_batch_done:"In {n} Akten abgelegt.", pa_n_people:"{n} Personen", pa_batches_h:"Zuletzt an mehrere", pa_b_acked:"{a} / {b} bestätigt", pa_b_sent:"an {n} Personen", pa_b_open:"Noch nicht bestätigt: ", pa_b_nopush:" (keine Mitteilungen)", pa_bulk_lead:"Z. B. alle Verträge auf einmal einscannen: eine Datei = ein Dokument, max. 20. Die KI erkennt Person, Art und Daten, du prüfst jedes und speicherst; wird die Person nicht erkannt, selbst wählen.", pa_bulk_pick_files:"📥 Dateien wählen (max. 20)", pa_bulk_saved:"In der Akte von {n} abgelegt", pa_bulk_who:"Person", pa_bulk_pick:"Bitte wählen", pa_former:"ausgetreten", pa_bulk_unknown:"Die KI liest „{n}“ – nicht in der Liste, bitte selbst wählen.", pa_bulk_skip:"Verwerfen", pa_bulk_need_who:"Bitte zuerst die Person wählen.", pa_left_on:"Letzter Arbeitstag", pa_leave_hint:"Mit Austrittsdatum stoppen die Ablauf-Erinnerungen für diese Person, die Akte bleibt. Das Konto wird unter „Mitarbeitende“ separat deaktiviert.", pa_leave_undo:"Austrittsdatum zurücknehmen", pa_leave_note:"Notiz (nur für dich)", pa_leave_undo_q:"Austrittsdatum zurücknehmen? Die Erinnerungen laufen dann wieder.", pa_void:"Ungültig machen", pa_void_hint:"Die Person sieht das Dokument dann nicht mehr; bei dir bleibt es (als „ungültig“), gelöscht wird nichts.", pa_void_ph:"Warum (z. B. falsche Person, neue Fassung)", pa_print_h:"Personalakte: {n}", pa_print_at:"gedruckt {t}", pa_print_dates:"Fristen", pa_print_ack:"Bestätigung", pa_print_n:"Dateien", pa_print_foot:"Kochi Team · Die Dateien selbst sind in der App (Verwaltung → Mitarbeitende → Personalakte); unterschriebene Originale im Papierordner.",
+  pa_c_contract:"Arbeitsvertrag", pa_c_change:"Vertragsänderung", pa_c_notice:"Mitteilung", pa_c_instruction:"Unterweisung", pa_c_permit:"Aufenthaltstitel / Arbeitserlaubnis", pa_c_student:"Immatrikulationsbescheinigung", pa_c_minijob:"Minijob-Unterlage", pa_c_warning:"Abmahnung", pa_c_reference:"Zeugnis", pa_c_leave:"Austritt", pa_c_other:"Sonstiges", pa_days_over:"seit {n} Tagen abgelaufen", pa_days_today:"heute", pa_days_left:"noch {n} Tage", pa_doc_date:"Datum", pa_start:"Beginn", pa_prob:"Probezeit bis", pa_until:"Gültig bis", pa_by_me:"von mir", pa_acked_at:"Bestätigt {t}", pa_ack_open:"Noch nicht bestätigt", pa_ack_btn:"Gelesen und verstanden", pa_ack_q:"Hast du das Dokument gelesen und den Inhalt verstanden?", pa_ack_done:"Bestätigt.", pa_give:"Dokument beim Chef abgeben", pa_give_hint:"Neue Immatrikulationsbescheinigung, Aufenthaltstitel / Arbeitserlaubnis oder ein Dokument, um das der Chef gebeten hat: Foto oder PDF – der Chef sieht es.", pa_until_opt:"Gültig bis (leer lassen, wenn keins)", pa_until_con:"Vertrag endet am (leer bei unbefristet)", pa_my_due:"Deine {c} ist gültig bis {d} ({n}). Bitte bald eine neue abgeben.", pa_my_open:"Zum Bestätigen oder Unterschreiben ({n})", pa_my_files:"Meine Dokumente", pa_my_none:"Noch keine Dokumente.", pa_my_lead:"Hier sind deine Unterlagen im Restaurant: Vertrag, Mitteilungen, Unterweisungen, Nachweise. Nur du und der Chef sehen sie.", pa_need_file:"Bitte zuerst eine Datei wählen (Foto oder PDF).", pa_tk_ack:"{n} Dokument(e) vom Chef zum Bestätigen oder Unterschreiben", pa_tk_ack_sub:"Wenn du Zeit hast: lesen und „Gelesen und verstanden“ tippen oder unterschreiben", pa_tk_btn:"Ansehen", pa_tk_due_sub:"Neue Unterlage unter „Mehr → Meine Personalakte“ abgeben", pa_tab_people:"Mitarbeitende", pa_tab_certs:"Hygiene-Nachweise", pa_tab_batch:"An mehrere", pa_tab_bulk:"Viele auf einmal", pa_lead:"Eine Akte pro Person: Vertrag, Mitteilungen, Unterweisungen, Aufenthaltstitel, Studienbescheinigung … Nur du und die Person selbst sehen sie. Die Originale bleiben im Ordner.", pa_no_contract:"Noch kein Vertrag", pa_contract_ok:"Vertrag ✓", pa_unlimited:"unbefristet", pa_boss:"Chef", pa_left:"ausgetreten {d}", pa_n_files:"{n} Dok.", pa_ack_n:"{n} nicht bestätigt", pa_al_prob:"Probezeit endet {d}", pa_al_exp:"{c} gültig bis {d}", pa_al_prob_hint:"Vor Ende der Probezeit entscheiden (in der Probezeit 2 Wochen Kündigungsfrist)", pa_new_line:"hat abgegeben: {c}", pa_new_h:"Neu abgegeben ({n})", pa_al_h:"Läuft bald ab / beachten ({n})", pa_people_h:"Aktiv ({n})", pa_old_h:"Ausgetreten / deaktiviert ({n})", pa_keep_hint:"Die Akten Ausgetretener bleiben erhalten und auffindbar. Wie lange aufbewahrt und wann vernichtet wird, entscheidest du mit der Steuerberaterin – bis dahin wird nichts gelöscht.", pa_by_staff:"selbst abgegeben", pa_voided:"ungültig", pa_not_acked:"Noch nicht bestätigt", pa_text:"Text der Mitteilung", pa_void_why:"Ungültig: {r} ({n})", pa_added:"hinzugefügt von {n} · {t}", pa_seen_btn:"Gesehen", pa_back:"Alle Mitarbeitenden", pa_left_full:"Austritt: {d}", pa_active:"aktiv", pa_inactive:"Konto deaktiviert", pa_certs:"Hygiene-Nachweise", pa_certs_go:"Zur Nachweis-Seite", pa_add:"＋ Dokument", pa_leave_edit:"Austrittsdatum ändern", pa_leave:"Austrittsdatum", pa_print:"🖨 Liste drucken", pa_empty:"Noch keine Dokumente in der Akte.", pa_dead_h:"Ungültig gemacht ({n})", pa_f_cat:"Art", pa_f_title:"Titel", pa_pick:"Dateien wählen (Foto oder PDF, max. 10)", pa_max:"Höchstens 10 Dateien.", pa_add_h:"Dokument hinzufügen", pa_add_hint:"Ein Dokument kann mehrere Seiten haben (mehrere Fotos oder ein PDF). Danach liest die KI Art und Daten – bitte kurz prüfen und speichern.", pa_ai_busy:"KI liest …", pa_ai_go:"✨ KI noch einmal lesen", pa_ai_other:"Auf dem Dokument steht „{n}“ – passt nicht zu dieser Person, bitte prüfen.", pa_body_h:"Text der Mitteilung (optional)", pa_note:"Notiz (die Person sieht sie auch)", pa_need_ack:"Person soll „Gelesen und verstanden“ tippen", pa_batch_lead:"Dieselbe Mitteilung oder Unterweisung auf einmal in viele Akten legen (z. B. Mindestlohn). Jede Person hat eine eigene Kopie, du siehst, wer bestätigt hat.", pa_batch_ai_hint:"Ein paar Sätze schreiben (beliebige Sprache), die KI schreibt Titel und Text auf Chinesisch und Deutsch, du prüfst und sendest.", pa_batch_req_ph:"z. B.: Ab 1. Januar 2027 steigt der Mindestlohn von 13,90 € auf 14,60 €, die Abrechnung ab Januar entsprechend.", pa_files_opt:"Dateien anhängen (optional, z. B. unterschriebene Unterweisungsliste, PDF):", pa_batch_note:"Zum Bestätigen: sofort Push; nach 3 Tagen ohne Bestätigung alle 3 Tage erneut. Nach dem Senden nicht änderbar, nur in der Akte der Person ungültig machen.", pa_batch_send:"Senden", pa_batch_q:"An {w} senden? Danach nicht mehr änderbar.", pa_batch_done:"In {n} Akten abgelegt.", pa_n_people:"{n} Personen", pa_batches_h:"Zuletzt an mehrere", pa_b_acked:"{a} / {b} bestätigt", pa_b_sent:"an {n} Personen", pa_b_open:"Noch nicht bestätigt: ", pa_b_nopush:" (keine Mitteilungen)", pa_bulk_lead:"Z. B. alle Verträge auf einmal einscannen: eine Datei = ein Dokument, max. 20. Die KI erkennt Person, Art und Daten, du prüfst jedes und speicherst; wird die Person nicht erkannt, selbst wählen.", pa_bulk_pick_files:"📥 Dateien wählen (max. 20)", pa_bulk_saved:"In der Akte von {n} abgelegt", pa_bulk_who:"Person", pa_bulk_pick:"Bitte wählen", pa_former:"ausgetreten", pa_bulk_unknown:"Die KI liest „{n}“ – nicht in der Liste, bitte selbst wählen.", pa_bulk_skip:"Verwerfen", pa_bulk_need_who:"Bitte zuerst die Person wählen.", pa_left_on:"Letzter Arbeitstag", pa_leave_hint:"Mit Austrittsdatum stoppen die Ablauf-Erinnerungen für diese Person, die Akte bleibt. Das Konto wird unter „Mitarbeitende“ separat deaktiviert.", pa_leave_undo:"Austrittsdatum zurücknehmen", pa_leave_note:"Notiz (nur für dich)", pa_leave_undo_q:"Austrittsdatum zurücknehmen? Die Erinnerungen laufen dann wieder.", pa_void:"Ungültig machen", pa_void_hint:"Die Person sieht das Dokument dann nicht mehr; bei dir bleibt es (als „ungültig“), gelöscht wird nichts.", pa_void_ph:"Warum (z. B. falsche Person, neue Fassung)", pa_print_h:"Personalakte: {n}", pa_print_at:"gedruckt {t}", pa_print_dates:"Fristen", pa_print_ack:"Bestätigung", pa_print_n:"Dateien", pa_print_foot:"Kochi Team · Die Dateien selbst sind in der App (Verwaltung → Mitarbeitende → Personalakte); unterschriebene Originale im Papierordner.",
   doc_t_ifsg:'Gesundheitsamt-Bescheinigung (§43 IfSG)', doc_t_haccp:'Hygieneschulung (HACCP-Zertifikat)', doc_s_ifsg:'§43', doc_s_haccp:'HACCP',
   doc_st_missing:'fehlt', doc_st_pending:'wartet auf Bestätigung', doc_st_ok:'bestätigt', doc_st_rejected:'zurückgegeben', doc_st_exempt:'nicht nötig', doc_st_expired:'abgelaufen',
   doc_reason:'Grund: {r}', doc_valid:'gültig bis {t}', doc_sub_at:'abgegeben {t}', doc_how:'So geht es',
@@ -2724,6 +2724,8 @@ Object.assign(I18N.zh, {"__v247": 1, "ih_role_btn": "❓ 我要做什么？", "i
 Object.assign(I18N.de, {"__v247": 1, "ih_role_btn": "❓ Was muss ich tun?", "ih_role_close": "Schließen", "ih_role_other": "Karten der anderen:", "hint_inv_role": "Neu auf der Lager-Seite: „❓ Was muss ich tun?“ – zeigt nur die paar Dinge, die du selbst erledigen musst.", "rc_t_staff": "🧑‍🍳 Service / Runner / Bar", "rc_t_kitchen": "🔪 Küche", "rc_t_keep": "📦 Lagerverwaltung Service / Serviceleitung", "rc_t_klead": "🧑‍🍳 Küchenleitung", "rc_t_boss": "👔 Chef (nur du)", "rc_staff": "Etwas ist ausverkauft → „🚫 Heute ausverkauft“.\nZerbrochen, abgelaufen oder selbst getrunken → „🗑 Schwund“. Selbst Getrunkenes nicht in Lightspeed buchen.\nGetränke aus dem anderen Laden geholt → „🔁 Umlagerung“.\nAufgabe „Ware annehmen“ bekommen → „📷 Lieferung“: Lieferschein fotografieren → alles zählen → einräumen.\nWo liegt etwas? → Namen im Suchfeld suchen oder den Code am Regal scannen.", "rc_kitchen": "Ausverkauft → „🚫 Heute ausverkauft“; verdorben, weggeworfen → „🗑 Schwund“.\nEtwas aus dem anderen Laden geholt → „🔁 Umlagerung“.\nWer kocht (warm, kalt, Spieße), macht vor dem Öffnen gemeinsam den Ausverkauft-Check – Reinigung nicht.\nSpieße in Flingern: abends „Rest zählen“, am nächsten Tag nach „Heute aufspießen“ arbeiten.\nReiniger, Handschuhe, Müllbeutel, Papier fast leer → „🧴 Was fehlt“ melden (mit dem eigenen Konto, das gemeinsame Küchen-Konto geht hier nicht).", "rc_keep": "Jeden Tag zuerst „Zu erledigen“ auf der Lager-Seite von oben nach unten abarbeiten.\nLieferschein wartet auf Bestätigung → Differenzen ansehen → „✓ Einbuchen“.\nGetränkezeile auf dem Lieferschein steht auf „Nicht in den Bestand“ → in der Zeile das richtige Getränk wählen.\nBestelltag → „🛒 Bestellen“ → bestätigen → Liste kopieren und beim Lieferanten bestellen.\nMontag vor dem Öffnen die Getränke zählen (Inventur).", "rc_klead": "Jeden Tag bis 10:00 den „📝 Spieß-Plan“ festlegen (Flingern).\nGetränk wird im eigenen Laden nicht mehr verkauft → auf der Artikelkarte „In dieser Filiale nicht mehr verkauft“.\nNeue Sachen → Artikel anlegen und einen Platz geben.", "rc_boss": "Neues Getränk soll in die Bestellung → bei den Artikeln des Lieferanten verknüpfen. Ohne Verknüpfung steht es nicht in der Bestellung, und beim Wareneingang wird seine Artikelnummer nicht erkannt.\nNeuer Artikel in Lightspeed → „🔗 Kassenartikel zuordnen“. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
 Object.assign(I18N.zh, {"__v249": 1, "rc_btn": "❓ 我要做什么？", "rc_go_lbl": "去", "rc_today": "现在", "hint_rc_any": "每个页面右上角都有「❓ 我要做什么？」：点开只看你在这一页要做的几件事，点一条直接过去；亮着的是现在就要做的。", "rc_t_service": "🧾 服务员", "rc_t_helper": "🏃 Runner / 吧台", "rc_t_tip": "💶 小费管理员", "rc_t_all": "👥 员工（前场、后厨）", "rc_t_lead": "🧭 主管", "rc_t_sched": "🗓 排班的人（主管、老板）", "rc_bon_staff": "下班前「交 Bon」：拍 Bon，核对 AI 读的数，提交。\n不会拍 → 「怎么拍？」看例子。\n客人用了 Gutschein 券 → 交 Bon 时把券也拍上。\n每周看「账本」，哪条不对就点「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_helper": "你平时不用交 Bon；排成服务员的那天才要交。\n每周看「账本」：你的小费按服务员交的 Bon 分。\n哪条不对 → 在账本那一行点「有疑问」。\n店外小费上写了你 → 在账本里点「没问题」或「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_tip": "每周一把上周锁定：「周结」→「锁定本周，生成结算单」。\n锁定前先处理员工的「有疑问」。\n发小费 → 「周结」里发放，发完员工签收。", "rc_bon_boss": "每天「💵 点信封」：数信封里的钱。\n谁没交 Bon、哪天对不上 → 「今天」页的对账里看。\n每周「周结」：锁定、发放。\n店外小费 → 「周结」里「＋ 店外小费」。", "rc_task_staff": "「今天的任务」从上往下做；要拍照的拍清楚。\n收店的任务下班前做完（服务员交 Bon 前会被提醒）。\n漏做了 → 「现在补做」。\n不是你的问题 → 48 小时内点「不是我的问题」，写一句原因。", "rc_task_lead": "每天看「我区域今天」：谁的任务没做完。\n要安排事情 → 「＋ 新任务」，三个问题填完就好。\n有申诉等你判定 → 48 小时内判。\n改或停你安排的任务 → 「📝 我安排的 / 重复的」。", "rc_task_boss": "看「任务提醒」：申诉、AI 有疑问的照片、漏做。\n巡店 → 「📷 巡店」：拍下问题，AI 找到对应的任务。\n新任务、任务清单、统计 → 「管理 → 任务」。", "rc_plan_staff": "「我的」看这周和下周的班。\n每周标下周哪些班不能上（截止前）。\n下周都能上 → 在「今天」页点「下周都能上」。\n排班改了会通知你 → 在「今天」页点确认。", "rc_plan_sched": "排下周：「排班」→「✨ AI 排这一周」先把空着的班排上。\n点格子换人、改时间。\n排好 → 「发布排班」，员工会收到通知。\n发布后又改了 → 「重新发布」，看谁还没确认，点「WhatsApp 提醒」。"});
 Object.assign(I18N.de, {"__v249": 1, "rc_btn": "❓ Was muss ich tun?", "rc_go_lbl": "Los", "rc_today": "Jetzt", "hint_rc_any": "Oben rechts auf jeder Seite gibt es „❓ Was muss ich tun?“: zeigt nur die paar Dinge, die du auf dieser Seite tun musst; antippen führt direkt hin. Markiert = jetzt zu tun.", "rc_t_service": "🧾 Service", "rc_t_helper": "🏃 Runner / Bar", "rc_t_tip": "💶 Trinkgeld-Verwaltung", "rc_t_all": "👥 Mitarbeiter (Service, Küche)", "rc_t_lead": "🧭 Leitung", "rc_t_sched": "🗓 Dienstplanung (Leitung, Chef)", "rc_bon_staff": "Vor Feierabend „Bon einreichen“: Bon fotografieren, die von der KI gelesenen Zahlen prüfen, absenden.\nUnsicher beim Foto → „Wie fotografieren?“ zeigt Beispiele.\nGast hat einen Gutschein benutzt → beim Bon den Gutschein mitfotografieren.\nJede Woche das „Konto“ ansehen; stimmt etwas nicht → „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_helper": "Normalerweise reichst du keinen Bon ein – nur an Tagen, an denen du als Service eingeplant bist.\nJede Woche das „Konto“ ansehen: dein Trinkgeld wird nach den Bons der Servicekräfte verteilt.\nStimmt eine Zeile nicht → in der Zeile „Frage melden“.\nDu stehst auf einem Trinkgeld außer Kasse → im Konto „Stimmt“ oder „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_tip": "Jeden Montag die Vorwoche abschließen: „Abschluss“ → „Woche abschließen und Abrechnung erstellen“.\nVorher die „Fragen“ der Mitarbeiter klären.\nTrinkgeld auszahlen → im „Abschluss“; danach quittieren die Mitarbeiter.", "rc_bon_boss": "Jeden Tag „💵 Umschläge zählen“.\nFehlende Bons, Tage die nicht stimmen → im Abgleich auf der Seite „Heute“.\nJede Woche „Abschluss“: abschließen, auszahlen.\nTrinkgeld außer Kasse → im „Abschluss“ „＋ Trinkgeld außer Kasse“.", "rc_task_staff": "„Heute zu erledigen“ von oben nach unten abarbeiten; Fotos scharf machen.\nFeierabend-Aufgaben vor dem Gehen erledigen (Service wird vor dem Bon erinnert).\nEtwas vergessen → „Jetzt nachholen“.\nNicht deine Schuld → innerhalb von 48 Stunden „Nicht meine Schuld“ und kurz begründen.", "rc_task_lead": "Jeden Tag „Mein Bereich heute“ ansehen: wer hat was nicht erledigt.\nEtwas anordnen → „＋ Neue Aufgabe“, drei Fragen beantworten, fertig.\nEinspruch wartet auf dich → innerhalb von 48 Stunden entscheiden.\nGeplante Aufgaben ändern oder beenden → „📝 Geplant / Wiederkehrend“.", "rc_task_boss": "„Aufgaben-Hinweise“ ansehen: Einsprüche, Fotos mit KI-Zweifel, Vergessenes.\nRundgang → „📷 Rundgang“: Problem fotografieren, die KI findet die passende Aufgabe.\nNeue Aufgabe, Aufgabenliste, Statistik → „Verwaltung → Aufgaben“.", "rc_plan_staff": "Unter „Meins“ deine Schichten dieser und nächster Woche.\nJede Woche vor dem Stichtag markieren, wann du nächste Woche nicht kannst.\nNächste Woche geht alles → auf „Heute“ „Nächste Woche alles ok“.\nDienstplan geändert → du bekommst Bescheid; auf „Heute“ bestätigen.", "rc_plan_sched": "Nächste Woche planen: „Planen“ → „✨ KI plant diese Woche“ füllt die leeren Schichten.\nZelle antippen: Person tauschen, Zeit ändern.\nFertig → „Dienstplan veröffentlichen“; alle bekommen Bescheid.\nNach dem Veröffentlichen geändert → „Erneut veröffentlichen“, sehen wer noch nicht bestätigt hat, „WhatsApp-Erinnerung“."});
+Object.assign(I18N.zh, {"__v256": 1, "pa_mode_notice": "通知（点确认）", "pa_mode_sign": "要签字的协议", "pa_sign_lead": "每人一份协议：写这个人的全名、员工编号和新工资，员工在 App 里用手指签名，自动生成 PDF 放进他的档案，你可以一次下载这一批。签的是德文，中文只是翻译。手机上签的名不等于纸上的亲笔签名：续签有期限的合同、辞退、解除合同不能用这个，要纸上签。", "pa_sign_tpl": "模板", "pa_tpl_hourly": "时薪", "pa_tpl_monthly": "固定月薪", "pa_tpl_none": "自己写", "pa_sign_title_de": "PDF 上的标题（德文）", "pa_sign_tpl_de": "协议正文（德文，签的是这个）", "pa_sign_tpl_zh": "中文翻译（只在 App 里给员工看）", "pa_sign_ph_hint": "可以用：{name} 全名、{nr} 员工编号、{wage} 时薪、{salary} 月薪、{hours} 小时、{from} 生效日。发出时每个人自动填好。", "pa_sign_wage": "时薪（€）", "pa_sign_salary": "月薪（€）", "pa_sign_hours": "每月小时", "pa_sign_from": "生效日", "pa_sign_deadline": "签字截止", "pa_sign_company": "公司抬头", "pa_sign_co_name": "公司名", "pa_sign_co_street": "街道、门牌", "pa_sign_co_city": "邮编、城市", "pa_sign_people": "签的人（{n}）", "pa_sign_paste": "把名单贴进来（例如工资单上的那一组），AI 认出 App 里是谁、全名和员工编号；你再一个一个看一下。也可以一个一个加。", "pa_sign_paste_ph": "例如：00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ AI 读名单", "pa_sign_paste_busy": "AI 在读名单…", "pa_sign_paste_need": "请先把名单贴进来。", "pa_sign_paste_done": "AI 填了 {n} 个人，请一个一个看一下（特别是 App 里是谁）。", "pa_sign_pick_who": "App 里是谁？", "pa_sign_legal": "全名（和合同上一样）", "pa_sign_nr": "员工编号", "pa_sign_add_row": "＋ 加一个人", "pa_sign_need_who": "第 {i} 行：请选 App 里是谁。", "pa_sign_need_name": "第 {i} 行：请写全名。", "pa_sign_preview": "预览（第一个人的）", "pa_sign_boss": "你的签名（这一批每份都用这个）", "pa_sign_boss_name": "签名下面写的名字", "pa_sig_clear": "清除", "pa_sig_use": "用这个签名", "pa_sig_redo": "重签", "pa_sig_empty": "请先用手指签名。", "pa_sign_note": "发出后马上推送给每个人；3 天没签，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废再重发。", "pa_sign_send": "发给 {n} 个人签字", "pa_sign_send_q": "发 {n} 份协议签字？截止 {d}。发出后不能改，只能作废重发。", "pa_sign_sent": "已发出 {n} 份协议。", "pa_b_signed": "已签 {a} / {b} 人 · 截止 {d}", "pa_b_unsigned": "还没签：", "pa_sign_bundle": "⬇ 下载签好的（一个 PDF，打印放文件夹）", "pa_sign_bundle_busy": "正在合成 PDF…", "pa_sign_bundle_done": "{n} 份合成了一个 PDF。", "pa_sign_btn": "✍️ 看协议并签字", "pa_sign_wait": "等你签字 · 截止 {d}", "pa_signed_at": "已签 {t} · PDF 在下面", "pa_sign_h": "签协议", "pa_sign_de_h": "德文（签的是这个）", "pa_sign_zh_h": "中文翻译（帮你看懂）", "pa_sign_here": "看完后在下面用手指签名：", "pa_sign_go": "签字", "pa_sign_q": "确定签字？签了就不能改。有问题先别签，去找老板。", "pa_sign_busy": "正在生成 PDF…", "pa_signed_ok": "签好了。PDF 在「我的档案」里，你随时能打开。"});
+Object.assign(I18N.de, {"__v256": 1, "pa_mode_notice": "Mitteilung (bestätigen)", "pa_mode_sign": "Vereinbarung zum Unterschreiben", "pa_sign_lead": "Eine Vereinbarung pro Person mit vollem Namen, Personalnummer und neuer Vergütung. Die Person unterschreibt in der App mit dem Finger, daraus wird automatisch ein PDF in ihrer Akte; du kannst alle auf einmal herunterladen. Verbindlich ist der deutsche Text, Chinesisch ist nur eine Übersetzung. Eine Unterschrift am Handy ersetzt keine eigenhändige Unterschrift auf Papier: Befristungen, Kündigungen und Aufhebungsverträge nicht hierüber, sondern auf Papier.", "pa_sign_tpl": "Vorlage", "pa_tpl_hourly": "Stundenlohn", "pa_tpl_monthly": "Festes Monatsgehalt", "pa_tpl_none": "Eigener Text", "pa_sign_title_de": "Titel im PDF (Deutsch)", "pa_sign_tpl_de": "Text der Vereinbarung (Deutsch, verbindlich)", "pa_sign_tpl_zh": "Chinesische Übersetzung (nur in der App)", "pa_sign_ph_hint": "Platzhalter: {name} voller Name, {nr} Personalnummer, {wage} Stundenlohn, {salary} Monatsgehalt, {hours} Stunden, {from} gültig ab. Werden beim Senden pro Person ausgefüllt.", "pa_sign_wage": "Stundenlohn (€)", "pa_sign_salary": "Monatsgehalt (€)", "pa_sign_hours": "Stunden pro Monat", "pa_sign_from": "Gültig ab", "pa_sign_deadline": "Unterschreiben bis", "pa_sign_company": "Firmenangabe", "pa_sign_co_name": "Firma", "pa_sign_co_street": "Straße, Nr.", "pa_sign_co_city": "PLZ, Ort", "pa_sign_people": "Wer unterschreibt ({n})", "pa_sign_paste": "Liste einfügen (z. B. die Gruppe aus der Lohnabrechnung): die KI erkennt, wer in der App gemeint ist, vollen Namen und Personalnummer; danach jede Zeile prüfen. Oder einzeln hinzufügen.", "pa_sign_paste_ph": "z. B.: 00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ KI liest die Liste", "pa_sign_paste_busy": "KI liest die Liste …", "pa_sign_paste_need": "Bitte zuerst die Liste einfügen.", "pa_sign_paste_done": "KI hat {n} Personen eingetragen – bitte jede prüfen (vor allem, wer in der App gemeint ist).", "pa_sign_pick_who": "Wer in der App?", "pa_sign_legal": "Voller Name (wie im Vertrag)", "pa_sign_nr": "Personalnummer", "pa_sign_add_row": "＋ Person hinzufügen", "pa_sign_need_who": "Zeile {i}: bitte wählen, wer in der App gemeint ist.", "pa_sign_need_name": "Zeile {i}: bitte den vollen Namen eintragen.", "pa_sign_preview": "Vorschau (erste Person)", "pa_sign_boss": "Deine Unterschrift (gilt für alle dieser Runde)", "pa_sign_boss_name": "Name unter der Unterschrift", "pa_sig_clear": "Löschen", "pa_sig_use": "Diese Unterschrift verwenden", "pa_sig_redo": "Neu unterschreiben", "pa_sig_empty": "Bitte zuerst mit dem Finger unterschreiben.", "pa_sign_note": "Nach dem Senden bekommt jede Person sofort eine Mitteilung; ohne Unterschrift alle 3 Tage erneut. Danach nicht änderbar – nur in der Akte der Person ungültig machen und neu senden.", "pa_sign_send": "An {n} Personen zum Unterschreiben senden", "pa_sign_send_q": "{n} Vereinbarungen zum Unterschreiben senden? Frist {d}. Danach nicht änderbar, nur ungültig machen und neu senden.", "pa_sign_sent": "{n} Vereinbarungen gesendet.", "pa_b_signed": "{a} / {b} unterschrieben · Frist {d}", "pa_b_unsigned": "Noch nicht unterschrieben: ", "pa_sign_bundle": "⬇ Unterschriebene herunterladen (ein PDF zum Drucken)", "pa_sign_bundle_busy": "PDF wird erstellt …", "pa_sign_bundle_done": "{n} Vereinbarungen in einem PDF.", "pa_sign_btn": "✍️ Vereinbarung lesen und unterschreiben", "pa_sign_wait": "Wartet auf deine Unterschrift · bis {d}", "pa_signed_at": "Unterschrieben {t} · PDF unten", "pa_sign_h": "Vereinbarung unterschreiben", "pa_sign_de_h": "Deutsch (verbindlich)", "pa_sign_zh_h": "Chinesische Übersetzung (zum Verständnis)", "pa_sign_here": "Nach dem Lesen hier mit dem Finger unterschreiben:", "pa_sign_go": "Unterschreiben", "pa_sign_q": "Jetzt unterschreiben? Danach nicht mehr änderbar. Bei Fragen erst mit dem Chef sprechen.", "pa_sign_busy": "PDF wird erstellt …", "pa_signed_ok": "Unterschrieben. Das PDF liegt in „Meine Personalakte“."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2746,7 +2748,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=87'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=88'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3259,6 +3261,19 @@ const ERR_ZH = {
   HR_NO_ACK: "这份文件不用确认。",
   HR_NOT_READY: "AI 读文件还不能用（服务器还没更新）。请自己填类别和日期，先保存。",
   HR_VOID_WHY: "请写作废的原因（比如「传错了」），以后查记录时看得懂。",
+  HR_SIGN_NEEDED: "这份协议要签字，不能只点确认。请点「看协议并签字」。",
+  HR_SIGNED: "这份协议已经签过了。PDF 在你的档案里。",
+  HR_SIG_BAD: "签名没传上来（格式不对或太大）。请清除，重新签一次。",
+  HR_SIGN_VAL: "工资或小时数不对。请填数字（例如 14,60 或 42）。",
+  HR_SIGN_CHARS: "有 PDF 打不出来的字（例如中文、越南文声调、全角括号）。全名请按合同用拉丁字母写，编号只写数字和字母。",
+  HR_SIGN_DUP: "同一个人出现了两次。请删掉一行。",
+  HR_SIGN_NAME: "有一行没有全名。请写全名（和合同上一样）。",
+  HR_SIGN_COMPANY: "公司抬头不完整。请填公司名、街道、邮编城市。",
+  HR_SIGN_BOSS: "请写签名下面的名字。",
+  HR_SIGN_BAD: "协议的模板不对。请重新选模板。",
+  HR_SIGN_TOO_MANY: "一次最多 60 个人。请分两批发。",
+  HR_SIGN_NONE: "这一批还没有人签。等有人签了再下载。",
+  HR_PDF_FAILED: "PDF 没生成出来（服务器出错），什么都没记。请过一会儿再试；还不行就告诉老板。",
   DOC_TOO_MANY: '今天交得太多了。请明天再试，着急就找老板。',
   DOC_STATE: '这份证件的状态刚刚变了。请关掉窗口、重新打开再看。',
   DOC_REASON: '请写原因，员工才知道下一步怎么办。',
@@ -3756,6 +3771,19 @@ const ERR_DE = {
   HR_NO_ACK: "Dieses Dokument muss nicht bestätigt werden.",
   HR_NOT_READY: "Das Lesen per KI geht noch nicht (Server noch nicht aktualisiert). Bitte Art und Daten selbst eintragen und speichern.",
   HR_VOID_WHY: "Bitte einen Grund angeben (z. B. „falsch hochgeladen“), damit es später nachvollziehbar ist.",
+  HR_SIGN_NEEDED: "Diese Vereinbarung muss unterschrieben werden, Bestätigen reicht nicht. Bitte „Vereinbarung lesen und unterschreiben“ tippen.",
+  HR_SIGNED: "Diese Vereinbarung ist schon unterschrieben. Das PDF liegt in deiner Akte.",
+  HR_SIG_BAD: "Die Unterschrift kam nicht an (Format oder Größe). Bitte löschen und neu unterschreiben.",
+  HR_SIGN_VAL: "Lohn oder Stunden stimmen nicht. Bitte Zahlen eintragen (z. B. 14,60 oder 42).",
+  HR_SIGN_CHARS: "Es gibt Zeichen, die im PDF nicht gehen (z. B. Chinesisch, vietnamesische Akzente, breite Klammern). Namen bitte wie im Vertrag in lateinischen Buchstaben, Personalnummer nur Ziffern und Buchstaben.",
+  HR_SIGN_DUP: "Eine Person steht zweimal in der Liste. Bitte eine Zeile löschen.",
+  HR_SIGN_NAME: "In einer Zeile fehlt der volle Name. Bitte wie im Vertrag eintragen.",
+  HR_SIGN_COMPANY: "Firmenangabe unvollständig. Bitte Firma, Straße und PLZ/Ort eintragen.",
+  HR_SIGN_BOSS: "Bitte den Namen unter der Unterschrift eintragen.",
+  HR_SIGN_BAD: "Die Vorlage passt nicht. Bitte die Vorlage neu wählen.",
+  HR_SIGN_TOO_MANY: "Höchstens 60 Personen auf einmal. Bitte in zwei Runden senden.",
+  HR_SIGN_NONE: "In dieser Runde hat noch niemand unterschrieben. Später herunterladen.",
+  HR_PDF_FAILED: "Das PDF konnte nicht erstellt werden (Serverfehler), es wurde nichts gespeichert. Bitte später noch einmal; sonst dem Chef Bescheid geben.",
   DOC_TOO_MANY: 'Heute wurde zu oft abgegeben. Bitte morgen noch einmal versuchen oder an den Chef wenden.',
   DOC_STATE: 'Der Status hat sich gerade geändert. Bitte das Fenster schließen und neu öffnen.',
   DOC_REASON: 'Bitte einen Grund schreiben, damit die Person weiß, was zu tun ist.',
@@ -8514,8 +8542,9 @@ async function paUpload(files){
 // 表格里的输入先存进 state（重画前）：data-pk="paForm:title"、"paBatch:body_zh"、"paBulk:2:title"
 function paKeep(){
   document.querySelectorAll('[data-pk]').forEach(e => { const p = e.dataset.pk.split(':'); let o = state[p[0]]; if (!o) return;
-    if (p.length === 3){ o = (o.items || [])[+p[1]]; if (!o) return; }
+    if (p.length === 3){ o = (o.items || o.rows || [])[+p[1]]; if (!o) return; }
     o[p[p.length - 1]] = e.type === 'checkbox' ? e.checked : e.value; });
+  const S = state.paSign; if (S && !S.sigData && $('#paSig') && (state.sigInk || 0) > 4) S.sigData = sigExport('paSig');   // v256：重画前留住老板刚签的名
 }
 const paIn = (key, F, k, type, extra) => `<input class="input" ${type ? `type="${type}"` : ''} data-pk="${key}:${k}" value="${esc(F[k] || '')}" ${extra || ''}>`;
 const paLbl = s => `<label class="small muted" style="display:block;margin-top:8px">${esc(s)}</label>`;
@@ -8526,7 +8555,9 @@ function paMyFileHTML(f){
   const ack = f.need_ack && !f.acked_at, body = paBody(f);
   return `<div class="item" ${ack ? 'style="border-left:3px solid var(--warn, #d08a00)"' : ''}><div class="top"><div><strong>${esc(f.title)}</strong><span class="tag off">${esc(paCat(f.category))}</span>${f.source === 'staff' ? `<span class="tag off">${esc(t('pa_by_me'))}</span>` : ''}</div></div>
     ${paDatesHTML(f)}${body ? `<div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(body)}</div>` : ''}${docFilesHTML(f.files)}
-    ${f.need_ack ? (f.acked_at ? `<div class="meta num">${esc(t('pa_acked_at', { t: fmtDateTime(f.acked_at) }))}</div>`
+    ${f.sign ? (f.sign.signed_at ? `<div class="meta num">${esc(t('pa_signed_at', { t: fmtDateTime(f.sign.signed_at) }))}</div>`
+      : `<div class="small negc" style="margin-top:6px">${esc(t('pa_sign_wait', { d: paDate(f.sign.deadline) }))}</div>${state.viewAs ? '' : `<button class="btn" data-act="pa-sign-open" data-id="${f.id}" style="margin-top:8px">${esc(t('pa_sign_btn'))}</button>`}`)
+    : f.need_ack ? (f.acked_at ? `<div class="meta num">${esc(t('pa_acked_at', { t: fmtDateTime(f.acked_at) }))}</div>`
       : state.viewAs ? `<div class="small muted">${esc(t('pa_ack_open'))}</div>` : `<button class="btn" data-act="pa-ack" data-id="${f.id}" style="margin-top:8px">${esc(t('pa_ack_btn'))}</button>`) : ''}</div>`;
 }
 function paMyHTML(part){   // part：top = 快到期 + 要确认的（放最上面），其余 = 我的文件 + 交文件
@@ -8558,9 +8589,9 @@ function paTabsHTML(){
   const tab = state.paTab || 'people', L = state.paL || {};
   return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'certs', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
 }
-async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); }
+async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); }
 function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
-  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, certs: docsAdminHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); }
+  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, certs: docsAdminHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); }
 function paPeopleHTML(){
   const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
   const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
@@ -8584,7 +8615,8 @@ function paFileAdminHTML(f){
   return `<div class="item" ${f.voided ? 'style="opacity:.55"' : ''}><div class="top"><div><strong>${esc(f.title)}</strong><span class="tag off">${esc(paCat(f.category))}</span>${f.source === 'staff' ? `<span class="tag ${f.seen ? 'off' : 'pend'}">${esc(t('pa_by_staff'))}</span>` : ''}${f.voided ? `<span class="tag bad">${esc(t('pa_voided'))}</span>` : ''}</div>
       ${f.voided ? '' : `<button class="link" data-act="pa-edit" data-id="${f.id}">${esc(t('edit'))}</button>`}</div>
     ${paDatesHTML(f)}
-    ${f.need_ack ? `<div class="meta num ${f.acked_at ? '' : 'negc'}">${esc(f.acked_at ? t('pa_acked_at', { t: fmtDateTime(f.acked_at) }) : t('pa_not_acked'))}</div>` : ''}
+    ${f.sign ? `<div class="meta">${esc(f.sign.legal_name || '')}${f.sign.staff_no ? ' · ' + esc(t('pa_sign_nr')) + ' ' + esc(f.sign.staff_no) : ''}</div><div class="meta num ${f.sign.signed_at ? '' : 'negc'}">${esc(f.sign.signed_at ? t('pa_signed_at', { t: fmtDateTime(f.sign.signed_at) }) : t('pa_sign_wait', { d: paDate(f.sign.deadline) }))}</div>`
+      : f.need_ack ? `<div class="meta num ${f.acked_at ? '' : 'negc'}">${esc(f.acked_at ? t('pa_acked_at', { t: fmtDateTime(f.acked_at) }) : t('pa_not_acked'))}</div>` : ''}
     ${body ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">${esc(t('pa_text'))}</summary><div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(f.body_zh || '')}${f.body_zh && f.body_de ? '\n\n' : ''}${esc(f.body_de || '')}</div></details>` : ''}
     ${docFilesHTML(f.files)}${f.note ? `<div class="small" style="margin-top:6px">${esc(f.note)}</div>` : ''}
     ${A.say_zh || A.say_de ? `<div class="small muted" style="margin-top:6px">${esc(t('da_ai'))}${esc(state.lang === 'de' ? A.say_de : A.say_zh)}</div>` : ''}
@@ -8653,8 +8685,10 @@ async function paAiFill(F, paths){
 // 发给多人：通知、培训确认……（文字可以 AI 起草：同公告的 announce_draft）
 function paBatchHTML(){
   const F = state.paBatch = state.paBatch || { audience: 'all', category: 'notice', need_ack: true, files: [] }, L = state.paL || {};
-  const people = (state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin);
-  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_batch_lead'))}</div>
+  const people = (state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin), mode = state.paBatchMode || 'notice';
+  const seg = `<div class="seg sm" style="margin:0 0 12px">${['notice', 'sign'].map(k => `<button data-act="pa-bmode" data-k="${k}" class="${mode === k ? 'on' : ''}">${esc(t('pa_mode_' + k))}</button>`).join('')}</div>`;
+  if (mode === 'sign') return seg + paSignHTML() + paBatchListHTML();
+  return `${seg}<div class="small muted" style="margin-bottom:10px">${esc(t('pa_batch_lead'))}</div>
     <div class="sheet"><div class="grp-t">${esc(t('an_ai'))}</div><div class="small muted" style="margin:4px 0 8px">${esc(t('pa_batch_ai_hint'))}</div>
       <textarea class="input" rows="3" data-pk="paBatch:req" placeholder="${esc(t('pa_batch_req_ph'))}">${esc(F.req || '')}</textarea>
       ${F.aiBusy ? `<div class="loading">${esc(t('an_ai_busy'))}</div>` : `<button class="btn ghost" style="margin-top:8px" data-act="pa-batch-ai">${esc(t('an_ai_go'))}</button>`}</div>
@@ -8670,9 +8704,7 @@ function paBatchHTML(){
       <label class="check small" style="margin-top:8px"><input type="checkbox" data-pk="paBatch:need_ack" ${F.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
       <div class="small muted" style="margin:6px 0">${esc(t('pa_batch_note'))}</div>
       <button class="btn" data-act="pa-batch-send" ${F.busy || F.up ? 'disabled' : ''} style="margin-top:8px">${esc(t(F.busy ? 'doc_busy' : 'pa_batch_send'))}</button></div>
-    ${(L.batches || []).length ? `<h3 style="margin:16px 0 6px">${esc(t('pa_batches_h'))}</h3><div class="list">${L.batches.map(b => `<div class="item"><div class="top"><div><strong>${esc(b.title)}</strong><span class="tag off">${esc(paCat(b.category))}</span></div><span class="small muted num">${esc(fmtDateTime(b.at))}</span></div>
-      <div class="meta">${b.need_ack ? esc(t('pa_b_acked', { a: b.acked, b: b.n })) : esc(t('pa_b_sent', { n: b.n }))}</div>
-      ${(b.open || []).length ? `<div class="small" style="margin-top:4px">${esc(t('pa_b_open'))}${b.open.map(o => esc(o.name) + (o.push ? '' : esc(t('pa_b_nopush')))).join('、')}</div>` : ''}</div>`).join('')}</div>` : ''}`;
+    ${paBatchListHTML()}`;
 }
 // 一次传很多份（第 2 步）：每个文件一份，AI 认是谁的、什么文件，老板一份一份看过再存
 function paBulkHTML(){
@@ -8692,6 +8724,112 @@ function paBulkHTML(){
   return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_bulk_lead'))}</div>
     ${B.up ? `<div class="loading">${esc(t('doc_up'))}</div>` : `<label class="btn" style="display:flex;align-items:center;justify-content:center">${esc(t('pa_bulk_pick_files'))}<input type="file" accept="image/*,application/pdf" multiple hidden data-pafile="paBulk"></label>`}
     ${B.items.length ? `<div class="list" style="margin-top:12px">${B.items.map(item).join('')}</div>` : ''}`;
+}
+// ---------- v256：要签字的协议（数据库 v184 / tasks v53） ----------
+// 模板：德文有效（进 PDF），中文只是翻译（只在 App 里）。{name} {nr} {wage} {salary} {hours} {from} 发出时按每个人填好
+const PA_SIGN_TPL = {
+  hourly: { title_de: 'Vereinbarung zur Anpassung der Vergütung',
+    de: '1. Ab dem {from} beträgt der Stundenlohn {wage} brutto.\n2. Die Anpassung erfolgt aufgrund der Erhöhung des gesetzlichen Mindestlohns.\n3. Alle übrigen Bestimmungen des Arbeitsvertrags bleiben unverändert.',
+    zh: '1. 从 {from} 起，时薪为 {wage}（税前）。\n2. 这次调整是因为法定最低工资提高。\n3. 劳动合同的其他约定都不变。' },
+  monthly: { title_de: 'Vereinbarung zur Anpassung der Vergütung',
+    de: '1. Ab dem {from} beträgt das monatliche Bruttogehalt {salary} bei einer monatlichen Arbeitszeit von {hours} Stunden.\n2. Die Anpassung erfolgt aufgrund der Erhöhung des gesetzlichen Mindestlohns.\n3. Alle übrigen Bestimmungen des Arbeitsvertrags bleiben unverändert.',
+    zh: '1. 从 {from} 起，月薪为 {salary}（税前），每月工作 {hours} 小时。\n2. 这次调整是因为法定最低工资提高。\n3. 劳动合同的其他约定都不变。' },
+  none: { title_de: 'Vereinbarung zum Arbeitsvertrag', de: '', zh: '' },
+};
+const PA_CO = { name: 'GLL International GmbH', street: 'Wetterstraße 4', city: '40233 Düsseldorf' };   // 收银机 DSFinV-K 导出里的公司地址
+const paNum = v => { const x = parseFloat(String(v || '').replace(/\s|€/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(x) ? x : null; };
+const paEur = x => x == null ? '' : x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+// 和数据库 _hr_sign_render 一样（只用来预览；发出时数据库填）
+const paRender = (tpl, r, S) => String(tpl || '').split('{name}').join(r.legal_name || '…').split('{nr}').join(r.staff_no || '')
+  .split('{wage}').join(paEur(paNum(S.wage))).split('{salary}').join(paEur(paNum(S.salary)))
+  .split('{hours}').join(paNum(S.hours) == null ? '' : String(paNum(S.hours)).replace('.', ',')).split('{from}').join(paDate(S.effective_on));
+function paSignNew(){
+  const y = new Date().getFullYear(), d = new Date(); d.setDate(d.getDate() + 14);
+  const S = { kind: 'hourly', wage: '14,60', salary: '613,20', hours: '42', effective_on: `${y + 1}-01-01`, deadline: ymd(d),
+    co_name: PA_CO.name, co_street: PA_CO.street, co_city: PA_CO.city, boss_name: (state.me || {}).name || '', rows: [] };
+  paSignTpl(S, 'hourly'); return S;
+}
+function paSignTpl(S, k){
+  const T = PA_SIGN_TPL[k] || PA_SIGN_TPL.none, y = (S.effective_on || '').slice(0, 4);
+  S.kind = k; S.title_de = T.title_de; S.tpl_de = T.de; S.tpl_zh = T.zh;
+  S.title = k === 'none' ? '' : `工资调整 / Lohnanpassung ${y}`.trim();
+}
+const paSignPeople = () => (state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin);
+function paSignHTML(){
+  const S = state.paSign = state.paSign || paSignNew(), people = paSignPeople(), has = k => (S.tpl_de || '').includes('{' + k + '}');
+  const first = S.rows[0] || { legal_name: '', staff_no: '' };
+  const row = (r, i) => `<div class="item" style="padding:10px">
+      <div class="row" style="gap:6px;align-items:center"><span class="small muted num" style="flex:0 0 auto">${i + 1}.</span>
+        <select class="input" data-pk="paSign:${i}:staff_id" style="flex:1"><option value="">${esc(t('pa_sign_pick_who'))}</option>${people.map(x => `<option value="${x.id}" ${r.staff_id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+        <button class="link danger" data-act="pa-sign-rm" data-i="${i}" style="flex:0 0 auto">✕</button></div>
+      <div class="row" style="gap:6px;margin-top:6px"><input class="input" data-pk="paSign:${i}:legal_name" maxlength="80" placeholder="${esc(t('pa_sign_legal'))}" value="${esc(r.legal_name || '')}" style="flex:2">
+        <input class="input" data-pk="paSign:${i}:staff_no" maxlength="20" placeholder="${esc(t('pa_sign_nr'))}" value="${esc(r.staff_no || '')}" style="flex:1"></div></div>`;
+  const sig = S.sigData ? `<img src="${esc(S.sigData)}" alt="" style="display:block;max-width:100%;height:80px;background:#fff;border:1px solid var(--line, #ddd);border-radius:8px"><button class="btn ghost" data-act="pa-sig-redo" style="margin-top:6px">${esc(t('pa_sig_redo'))}</button>`
+    : `<canvas class="sig" id="paSig"></canvas><div class="row" style="margin-top:6px"><button class="btn ghost" data-act="pa-sig-clear" data-c="paSig">${esc(t('pa_sig_clear'))}</button><button class="btn ghost" data-act="pa-sig-use">${esc(t('pa_sig_use'))}</button></div>`;
+  return `<div class="infobox" style="text-align:left;margin-bottom:10px">${esc(t('pa_sign_lead'))}</div>
+    <div class="sheet">${paLbl(t('pa_sign_tpl'))}<div class="seg sm" style="margin:6px 0">${['hourly', 'monthly', 'none'].map(k => `<button data-act="pa-sign-tpl" data-k="${k}" class="${S.kind === k ? 'on' : ''}">${esc(t('pa_tpl_' + k))}</button>`).join('')}</div>
+      ${paLbl(t('pa_f_title'))}${paIn('paSign', S, 'title', '', 'maxlength="120"')}
+      ${paLbl(t('pa_sign_title_de'))}${paIn('paSign', S, 'title_de', '', 'maxlength="120"')}
+      ${paLbl(t('pa_sign_tpl_de'))}<textarea class="input" rows="5" data-pk="paSign:tpl_de">${esc(S.tpl_de || '')}</textarea>
+      ${paLbl(t('pa_sign_tpl_zh'))}<textarea class="input" rows="4" data-pk="paSign:tpl_zh">${esc(S.tpl_zh || '')}</textarea>
+      <div class="small muted" style="margin-top:4px">${esc(t('pa_sign_ph_hint'))}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        ${has('wage') ? `<div style="flex:1;min-width:120px">${paLbl(t('pa_sign_wage'))}${paIn('paSign', S, 'wage', '', 'inputmode="decimal"')}</div>` : ''}
+        ${has('salary') ? `<div style="flex:1;min-width:120px">${paLbl(t('pa_sign_salary'))}${paIn('paSign', S, 'salary', '', 'inputmode="decimal"')}</div>` : ''}
+        ${has('hours') ? `<div style="flex:1;min-width:100px">${paLbl(t('pa_sign_hours'))}${paIn('paSign', S, 'hours', '', 'inputmode="decimal"')}</div>` : ''}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:140px">${paLbl(t('pa_sign_from'))}${paIn('paSign', S, 'effective_on', 'date')}</div>
+        <div style="flex:1;min-width:140px">${paLbl(t('pa_sign_deadline'))}${paIn('paSign', S, 'deadline', 'date')}</div></div>
+      <details style="margin-top:10px"><summary class="small" style="cursor:pointer">${esc(t('pa_sign_company'))}: ${esc([S.co_name, S.co_street, S.co_city].join(', '))}</summary>
+        ${paLbl(t('pa_sign_co_name'))}${paIn('paSign', S, 'co_name', '', 'maxlength="100"')}${paLbl(t('pa_sign_co_street'))}${paIn('paSign', S, 'co_street', '', 'maxlength="100"')}${paLbl(t('pa_sign_co_city'))}${paIn('paSign', S, 'co_city', '', 'maxlength="100"')}</details></div>
+    <div class="sheet"><div class="grp-t">${esc(t('pa_sign_people', { n: S.rows.length }))}</div>
+      <div class="small muted" style="margin:4px 0 6px">${esc(t('pa_sign_paste'))}</div>
+      <textarea class="input" rows="4" data-pk="paSign:paste" placeholder="${esc(t('pa_sign_paste_ph'))}">${esc(S.paste || '')}</textarea>
+      ${S.aiBusy ? `<div class="loading">${esc(t('pa_sign_paste_busy'))}</div>` : `<button class="btn ghost" data-act="pa-sign-ai" style="margin-top:6px">${esc(t('pa_sign_paste_go'))}</button>`}
+      <div class="list" style="margin-top:10px">${S.rows.map(row).join('')}</div>
+      <button class="btn ghost" data-act="pa-sign-add" style="margin-top:8px">${esc(t('pa_sign_add_row'))}</button></div>
+    <div class="sheet"><div class="grp-t">${esc(t('pa_sign_preview'))}</div>
+      <div class="small muted" style="margin-top:6px">${esc(S.title_de || '')} · ${esc(first.legal_name || '…')}${first.staff_no ? ', Personalnummer ' + esc(first.staff_no) : ''}</div>
+      <div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(paRender(S.tpl_de, first, S))}</div>
+      ${S.tpl_zh ? `<div class="small muted" style="white-space:pre-wrap;margin-top:8px">${esc(paRender(S.tpl_zh, first, S))}</div>` : ''}</div>
+    <div class="sheet"><div class="grp-t">${esc(t('pa_sign_boss'))}</div>
+      ${paLbl(t('pa_sign_boss_name'))}${paIn('paSign', S, 'boss_name', '', 'maxlength="80"')}
+      <div style="margin-top:8px">${sig}</div>
+      <div class="small muted" style="margin:8px 0">${esc(t('pa_sign_note'))}</div>
+      <button class="btn" data-act="pa-sign-send" ${S.busy || !S.rows.length ? 'disabled' : ''}>${esc(S.busy ? t('doc_busy') : t('pa_sign_send', { n: S.rows.length }))}</button></div>`;
+}
+function paSignOut(){
+  const S = state.paSign, num = k => paNum(S[k]);
+  return { kind: S.kind, title: (S.title || '').trim(), title_de: (S.title_de || '').trim(), tpl_de: (S.tpl_de || '').trim(), tpl_zh: (S.tpl_zh || '').trim() || null,
+    vals: { wage: num('wage'), salary: num('salary'), hours: num('hours') }, effective_on: S.effective_on || null, deadline: S.deadline || null,
+    company: { name: (S.co_name || '').trim(), street: (S.co_street || '').trim(), city: (S.co_city || '').trim() }, boss_name: (S.boss_name || '').trim(), boss_sig: S.sigData || '' };
+}
+// 发给多人的列表（通知和协议共用）
+function paBatchListHTML(){
+  const L = state.paL || {};
+  if (!(L.batches || []).length) return '';
+  return `<h3 style="margin:16px 0 6px">${esc(t('pa_batches_h'))}</h3><div class="list">${L.batches.map(b => `<div class="item"><div class="top"><div><strong>${esc(b.title)}</strong><span class="tag off">${esc(b.sign ? t('pa_mode_sign') : paCat(b.category))}</span></div><span class="small muted num">${esc(fmtDateTime(b.at))}</span></div>
+      <div class="meta">${b.sign ? esc(t('pa_b_signed', { a: b.acked, b: b.n, d: paDate(b.deadline) })) : b.need_ack ? esc(t('pa_b_acked', { a: b.acked, b: b.n })) : esc(t('pa_b_sent', { n: b.n }))}</div>
+      ${(b.open || []).length ? `<div class="small" style="margin-top:4px">${esc(t(b.sign ? 'pa_b_unsigned' : 'pa_b_open'))}${b.open.map(o => esc(o.name) + (o.push ? '' : esc(t('pa_b_nopush')))).join('、')}</div>` : ''}
+      ${b.sign && b.acked ? `<button class="btn ghost" data-act="pa-sign-bundle" data-id="${b.batch_id}" style="margin-top:8px" ${state.paBundleBusy ? 'disabled' : ''}>${esc(state.paBundleBusy === b.batch_id ? t('pa_sign_bundle_busy') : t('pa_sign_bundle'))}</button>` : ''}</div>`).join('')}</div>`;
+}
+// 员工：签字的窗口
+function paSignDlgDraw(){
+  const S = state.paSignDlg, dlg = $('#photoDlg'); if (!S) return;
+  const f = (((state.myDocs || {}).hr || {}).files || []).find(x => x.id === S.id); if (!f || !f.sign){ state.paSignDlg = null; if (dlg.open) dlg.close(); return; }
+  const g = f.sign;
+  dlg.innerHTML = `<h3 style="margin-top:0">${esc(t('pa_sign_h'))}</h3>
+    <div class="small muted">${esc(f.title)}</div>
+    <div class="small" style="margin-top:8px"><strong>${esc(g.legal_name || '')}</strong>${g.staff_no ? ' · ' + esc(t('pa_sign_nr')) + ' ' + esc(g.staff_no) : ''}</div>
+    <div class="small muted" style="margin-top:10px">${esc(t('pa_sign_de_h'))}</div>
+    <div class="small" style="white-space:pre-wrap;margin-top:4px;padding:8px;border:1px solid var(--line, #ddd);border-radius:8px">${esc(f.body_de || '')}</div>
+    ${f.body_zh ? `<div class="small muted" style="margin-top:10px">${esc(t('pa_sign_zh_h'))}</div><div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(f.body_zh)}</div>` : ''}
+    <div class="small muted" style="margin:12px 0 4px">${esc(t('pa_sign_here'))}</div>
+    <canvas class="sig" id="paSig2"></canvas>
+    <button class="btn ghost" data-act="pa-sig-clear" data-c="paSig2" style="margin-top:6px">${esc(t('pa_sig_clear'))}</button>
+    <button class="btn" data-act="pa-sign-go" style="margin-top:10px" ${S.busy ? 'disabled' : ''}>${esc(S.busy ? t('pa_sign_busy') : t('pa_sign_go'))}</button>
+    <button class="btn ghost" data-act="pa-dlg-close" style="margin-top:8px">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+  sigInit('paSig2');
 }
 // 改一份文件 / 作废 / 离职日期：弹窗
 function paDlgDraw(){
@@ -15747,8 +15885,8 @@ function rcPartsValue(){
 }
 function rcPartsSum(){ const el = $('#rp-sum'); if (!el) return; const v = rcPartsRead().reduce((a, p) => a + (parseEur(p.amt) || 0), 0); el.textContent = v ? t('rc_parts_sum', { x: eur(v) }) : ''; }
 // 手指签名
-function sigInit(){
-  const c = $('#sig'); if (!c) return;
+function sigInit(id){   // v256：id = 别的签名框（协议：paSig、paSig2）
+  const c = $('#' + (id || 'sig')); if (!c) return;
   const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
   c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); c.dataset.w = String(Math.round(r.width));   // v206：记下宽度，转屏 / 页面变宽变窄时重新开始
   const g = c.getContext('2d'); g.scale(dpr, dpr); g.lineWidth = 2.4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = '#111';
@@ -15762,8 +15900,8 @@ function sigInit(){
 window.addEventListener('resize', () => { const c = $('#sig'); if (!c) return; const w = Math.round(c.getBoundingClientRect().width);
   if (!w || Math.abs(w - +(c.dataset.w || 0)) < 2) return;
   const had = (state.sigInk || 0) > 0; sigInit(); if (had) fieldErr($('#rc-sig-f'), t('rc_sig_again')); });
-function sigExport(){
-  const c = $('#sig'), out = document.createElement('canvas');
+function sigExport(id){
+  const c = $('#' + (id || 'sig')), out = document.createElement('canvas');
   out.width = 600; out.height = Math.round(600 * c.height / c.width);
   const g = out.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(c, 0, 0, out.width, out.height);
   return out.toDataURL('image/png');
@@ -20832,7 +20970,7 @@ document.addEventListener('click', async ev => {
       break;
     case 'pa-edit': $('#photoDlg').innerHTML = ''; state.paDlg = { id: el.dataset.id, mode: 'edit' }; paDlgDraw(); break;
     case 'pa-dlg-mode': { const S = state.paDlg; if (!S) break; paDlgKeep(); S.mode = el.dataset.m; paDlgDraw(); break; }
-    case 'pa-dlg-close': state.paDlg = null; $('#photoDlg').close(); break;
+    case 'pa-dlg-close': state.paDlg = null; state.paSignDlg = null; $('#photoDlg').close(); break;
     case 'pa-edit-save': paDlgDo(S => { const f = ((state.paP || {}).files || []).find(x => x.id === S.id) || {}, E = S.E || {}, ch = {};
       ['category', 'title', 'doc_date', 'start_on', 'probation_until', 'valid_until', 'note'].forEach(k => { if ((E[k] || '') !== (f[k] || '')) ch[k] = E[k] || null; });
       if (ch.title === null) throw new Error('HR_TITLE');
@@ -20874,6 +21012,64 @@ document.addEventListener('click', async ev => {
       try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [x.staff_id], p_audience: null, p_doc: paDocOut(x) }); x.st = 'saved'; if (x.need_ack) callPush('doc_due'); }
       catch(e){ toast(errText(e), true); }
       x.busy = false; paRedrawLocal(); break;
+    }
+    // v256：要签字的协议（数据库 v184 / tasks v53）
+    case 'pa-bmode': paKeep(); state.paBatchMode = el.dataset.k; paRedrawLocal(true); break;
+    case 'pa-sign-tpl': { paKeep(); const S = state.paSign; if (!S) break; paSignTpl(S, el.dataset.k); paRedrawLocal(true); break; }
+    case 'pa-sign-add': { paKeep(); const S = state.paSign; if (!S) break; if (S.rows.length >= 60) { toast(t('err_HR_SIGN_TOO_MANY'), true); break; } S.rows.push({ staff_id: '', legal_name: '', staff_no: '' }); paRedrawLocal(true); break; }
+    case 'pa-sign-rm': { paKeep(); const S = state.paSign; if (S) S.rows.splice(+el.dataset.i, 1); paRedrawLocal(true); break; }
+    case 'pa-sign-ai': {
+      paKeep(); const S = state.paSign; if (!S || S.aiBusy) break;
+      if (!(S.paste || '').trim()) { toast(t('pa_sign_paste_need'), true); break; }
+      S.aiBusy = true; paRedrawLocal(true);
+      try { const r = await callTasks({ action: 'hr_sign_rows', text: S.paste });
+        paKeep(); let n = 0;
+        for (const x of r.rows || []){ const same = x.staff_id && S.rows.find(y => y.staff_id === x.staff_id);
+          if (same){ same.legal_name = x.legal_name; same.staff_no = x.staff_no || same.staff_no; n++; continue; }
+          if (S.rows.length >= 60) break; S.rows.push({ staff_id: x.staff_id || '', legal_name: x.legal_name, staff_no: x.staff_no || '' }); n++; }
+        toast(t('pa_sign_paste_done', { n })); }
+      catch(e){ toast(errText(e), true); }
+      S.aiBusy = false; paRedrawLocal(true); break;
+    }
+    case 'pa-sig-clear': state.sigInk = 0; sigInit(el.dataset.c); break;
+    case 'pa-sig-use': { paKeep(); const S = state.paSign; if (!S) break; if (!S.sigData) { toast(t('pa_sig_empty'), true); break; } paRedrawLocal(true); break; }
+    case 'pa-sig-redo': { const S = state.paSign; if (!S) break; paKeep(); S.sigData = null; state.sigInk = 0; paRedrawLocal(true); break; }
+    case 'pa-sign-send': {
+      paKeep(); const S = state.paSign; if (!S || S.busy) break;
+      const bad = S.rows.findIndex(r => !r.staff_id), badN = S.rows.findIndex(r => (r.legal_name || '').trim().length < 2);
+      if (!S.rows.length) { toast(t('err_HR_WHO'), true); break; }
+      if (bad >= 0) { toast(t('pa_sign_need_who', { i: bad + 1 }), true); break; }
+      if (badN >= 0) { toast(t('pa_sign_need_name', { i: badN + 1 }), true); break; }
+      if (new Set(S.rows.map(r => r.staff_id)).size < S.rows.length) { toast(t('err_HR_SIGN_DUP'), true); break; }
+      if (!(S.title || '').trim() || !(S.title_de || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
+      if (!S.sigData) { toast(t('pa_sig_empty'), true); break; }
+      if (!confirm(t('pa_sign_send_q', { n: S.rows.length, d: paDate(S.deadline) }))) break;
+      S.busy = true; paRedrawLocal(true);
+      try { const r = await rpc('admin_hr_sign_send', { ...tok(), p_batch: paSignOut(), p_rows: S.rows.map(r => ({ staff_id: r.staff_id, legal_name: (r.legal_name || '').trim(), staff_no: (r.staff_no || '').trim() || null })) });
+        state.paSign = null; toast(t('pa_sign_sent', { n: r.n })); callPush('doc_due'); await paRedraw(); window.scrollTo(0, 0); }
+      catch(e){ S.busy = false; paRedrawLocal(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pa-sign-bundle': {
+      if (state.paBundleBusy) break; state.paBundleBusy = el.dataset.id; paRedrawLocal();
+      try { const r = await callTasks({ action: 'hr_sign_bundle', batch: el.dataset.id });
+        const b = atob(r.pdf || ''), u8 = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), a = document.createElement('a');
+        a.href = url; a.download = r.name || 'Vereinbarungen.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+        toast(t('pa_sign_bundle_done', { n: r.n })); }
+      catch(e){ toast(errText(e), true); }
+      state.paBundleBusy = null; paRedrawLocal(); break;
+    }
+    case 'pa-sign-open': if (state.viewAs) break; $('#photoDlg').innerHTML = ''; state.paSignDlg = { id: el.dataset.id }; paSignDlgDraw(); break;
+    case 'pa-sign-go': {
+      const S = state.paSignDlg; if (!S || S.busy || state.viewAs) break;
+      if ((state.sigInk || 0) < 5) { toast(t('pa_sig_empty'), true); break; }
+      if (!confirm(t('pa_sign_q'))) break;
+      const sig = sigExport('paSig2'); S.busy = true; el.disabled = true; el.textContent = t('pa_sign_busy');   // 不重画：重画会把签名擦掉
+      try { await callTasks({ action: 'hr_sign', file: S.id, sig, ua: (navigator.userAgent || '').slice(0, 300) });
+        state.paSignDlg = null; $('#photoDlg').close(); state.myDocs = await rpc('my_docs', tok()); toast(t('pa_signed_ok')); viewDocs(); window.scrollTo(0, 0); }
+      catch(e){ S.busy = false; el.disabled = false; el.textContent = t('pa_sign_go'); toast(errText(e), true); }
+      break;
     }
     case 'pa-ack': {
       if (state.viewAs) break;
