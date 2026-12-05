@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v263';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v264';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -7465,7 +7465,7 @@ function tcpSayHTML(){
 }
 function tcpQsHTML(){
   const S = state.tcp;
-  return (S.questions || []).map((q, i) => q.ans != null ? '' : `<div class="tcp-qq" id="tcp-q${i}"><div class="small" style="margin-bottom:6px">${esc(tcpL(q.q_zh, q.q_de))}</div><div class="chips">${(q.options || []).map(o => `<button type="button" class="chip" data-act="tcp-qopt" data-q="${i}" data-card="${esc(q.card)}" data-field="${esc(q.field)}" data-v="${esc(o.value)}">${esc(/^\d{4}-\d{2}-\d{2}$/.test(String(o.label || o.value)) ? tcpDayTxt(String(o.label || o.value)) : o.label || o.value)}</button>`).join('')}</div></div>`).join('');   // 日期 → 明天 / 周日 12月6日
+  return (S.questions || []).map((q, i) => q.ans != null ? '' : `<div class="tcp-qq" id="tcp-q${i}"><div class="small" style="margin-bottom:6px">${esc(tcpL(q.q_zh, q.q_de))}</div><div class="chips">${(q.options || []).map(o => `<button type="button" class="chip" data-act="tcp-qopt" data-q="${i}" data-card="${esc(q.card)}" data-field="${esc(q.field)}" data-v="${esc(o.value)}">${esc(tcpOptTxt(q.field, o))}</button>`).join('')}</div></div>`).join('');   // 日期 → 明天 / 周日 12月6日；v264：岗位 / 区域写中文（以前显示 clean / service 代码）
 }
 // v262：「改」打开的卡，什么都没改（没选新值、没改说明、没点「不再要」）→ 不算要保存的（不然老板的「主管改了任务」里多一条空的）
 function tcpSame(c){
@@ -7557,6 +7557,12 @@ async function tcpListLoad(){
   try { const r = await rpc('task_capture_list', { ...tok(), p_day: null, p_since: null }); if (state.tcp === S){ S.list = r || { rows: [] }; state.tcpBoss = { ...(state.tcpBoss || {}), n_leads: 0 }; } }
   catch(err){ if (state.tcp === S){ S.err = fnMissing(err) ? t('err_CAP_NOT_READY') : errText(err); S.list = { rows: [] }; } }
   if (state.tcp === S) tcpRender();
+}
+// v264：AI 问的问题里，选项的文字（岗位、区域用和卡片一样的叫法；日期写「明天 / 周日 12月6日」；人和店照 AI 给的名字）
+function tcpOptTxt(field, o){
+  const v = String(o.value ?? ''), lb = String(o.label || o.value || '');
+  if (field === 'role' || field === 'area') { const x = tcpValTxt(field, v); return x && !/^(grp|area)_/.test(x) ? x : lb; }
+  return /^\d{4}-\d{2}-\d{2}$/.test(lb) ? tcpDayTxt(lb) : lb;
 }
 function tcpValTxt(k, v){
   if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return t('tcp_v_none');
