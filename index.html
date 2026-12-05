@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v264';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v265';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2835,6 +2835,9 @@ Object.assign(I18N.de, {"__v260": 1, "tf_lang_now": "Der deutsche Text fehlt: Ti
 // v262：说一句话建任务 / 改任务（数据库 v189 / tasks v55）
 Object.assign(I18N.zh, {"__v262c": 1, "err_CAP_DUP_TARGET": "两张卡片在改同一个任务。请只勾一张，或者再说一句，把要改的合在一起说。", "tcp_l_sop_nolink": "SOP 已确认，但还没连上这个任务（可能当时网断了，或者任务已经做完 / 过期）。", "tcp_sop_relink": "再连一次", "tcp_sop_link_fail": "SOP 没连上『{n}』：{why} 要用这个 SOP，请在任务清单里点这个任务的「改」→ 📋 SOP 选它。", "tcp_l_sop_wait": "主管写的 SOP 草稿在等你确认，确认后自动连上这个任务。", "tcp_copy_none": "你只负责 {s}，这个任务在 {s} 已经有了，不能复制到 {x}。{x} 也要做的话请告诉老板。", "tcp_nochange": "还没改任何东西：点上面的一项换个值，或者说一句要怎么改。", "tcp_err_store": "你只负责 {s}，不能在 {x} 建或改任务。点卡片上的店名，换回你的店；{x} 也要做的话请告诉老板。", "tcp_save_why": "没有要保存的：这里只有「已经有了」或「不是任务」的卡，或者一个都没勾。要新建请点「还是新建」，或者再说一句。", "tcp_a_title": "说一下要做什么", "tcp_a_hint": "按键盘上的 🎤 说，像教新同事一样", "tcp_a_ph": "例：Bismarck 吧台每天收店时倒垃圾，要拍照", "tcp_photo": "📷 照片", "tcp_pdf": "📄 文件", "tcp_file_rm": "去掉", "tcp_send": "✨ 交给 AI", "tcp_wait": "AI 在看现有任务和排班…（{s} 秒）", "tcp_sending": "AI 在改…（{s} 秒）", "tcp_up_busy": "正在上传…", "tcp_first": "说一句话就行：做什么、在哪家店、什么时候、要不要拍照。AI 会先给你看员工会看到的样子，你点保存才生效。", "tcp_form": "自己填表", "tcp_say_link": "💬 用说的", "tcp_b_title": "员工会看到", "tcp_save": "保存（{n} 个）", "tcp_saving": "正在保存…", "tcp_checking": "正在试存…", "tcp_missing": "还差：{w}", "tcp_fix_first": "先改好红色的那一个", "tcp_again": "再说一句", "tcp_again_ph": "再说一句，比如「只在周五周六」", "tcp_edit_q": "想改什么？说一句", "tcp_form1": "全部设置", "tcp_tick": "保存这一个", "tcp_none": "没有要存的任务。可以再说一句，或者点「全部设置」自己填。", "tcp_trunc": "任务太多，AI 只看了最相关的一部分。找不到要改的任务时，从任务清单里点那一条的「改」。", "tcp_saved": "已保存 {n} 个", "tcp_undo": "撤销", "tcp_undone": "已撤销", "tcp_ai_chose": "AI 选的", "tcp_change_h": "改『{n}』", "tcp_chg_sub": "点下面的字就能改", "tcp_stop_h": "停用『{n}』 · 记录都留着", "tcp_undo_once": "一次性任务停用后不能撤销", "tcp_as_new": "不，另建一个", "tcp_copy": "复制", "tcp_exists": "已经有了：『{n}』", "tcp_no_more": "不再建", "tcp_still_new": "还是新建", "tcp_nt": "这个不是任务", "tcp_go_notice": "去发公告", "tcp_go_conduct": "去行为记录", "tcp_go_sop": "去 SOP", "tcp_oldform": "完整表单", "tcp_ai_note": "AI 看照片也按这几条", "tcp_more": "更多设置", "tcp_hint_t": "怎么做", "tcp_hint_edit": "✎ 改", "tcp_hint_add": "＋ 写怎么做（员工打开任务就能看到）", "tcp_hint_ph": "每行一句，最多 8 行。⚠ 开头 = 要小心，💡 开头 = 小窍门", "tcp_hint_tr_fail": "另一种语言没翻成，先放同样的字。保存后点「改」可以再改。", "tcp_ref_t": "对照图", "tcp_m_place": "📍 在哪里", "tcp_m_done": "✓ 做好的样子", "tcp_m_fix": "⚠ 到这样就要换", "tcp_sop_line": "按 SOP『{n}』", "tcp_draft": "新 SOP 草稿：『{n}』· {k} 步", "tcp_draft_boss": "保存时直接确认（你是老板）", "tcp_draft_lead": "保存后交给老板确认；确认了自动连上这个任务", "tcp_sop_pending": "SOP 草稿已交给老板确认", "tcp_sop_linked": "SOP 已确认，任务已连上", "tcp_dropped": "另一家店的「在哪里」照片没带过去（{n} 张）", "tcp_d_hint": "「怎么做」改了", "tcp_d_hint0": "「怎么做」去掉了", "tcp_d_photos": "对照图：{a} 张 → {b} 张", "tcp_v_none": "（没有）", "tcp_v_on": "启用", "tcp_v_off": "停用", "tcp_n_photos": "{n} 张", "tcp_today": "今天", "tcp_tomorrow": "明天", "tcp_from_d": "{d} 起", "tcp_n_pub": "排班还没发布", "tcp_n_off": "不用做", "tcp_n_noshift": "{n} 那天没班", "tcp_n_bar": "没排吧台 → 服务员做", "tcp_n_nobody": "还没排到人", "tcp_period": "这一期：{a}–{b}", "tcp_period_next": "这一期还没开始，{d} 起要做", "tcp_w_ask": "❓ 先问一句", "tcp_w_open": "开门前", "tcp_w_link": "🔗 链接", "tcp_once": "一次", "tcp_who_role": "岗位", "tcp_who_area": "区域（谁在班谁做）", "tcp_who_person": "某个人", "tcp_who_each": "每个服务员下班前", "tcp_b_who": "谁做？", "tcp_b_person": "哪个人？", "tcp_b_role": "哪个岗位？", "tcp_b_area": "哪个区域？", "tcp_b_repeat": "多久一次？", "tcp_b_day": "哪天？", "tcp_b_stores": "哪家店？", "tcp_b_name": "叫什么？", "tcp_k_dows": "只在星期几", "tcp_k_slot": "哪个班", "tcp_k_open_due": "开门前做完", "tcp_k_makeup": "没做完怎么办", "tcp_k_link": "🔗 链接", "tcp_k_sop": "📋 SOP", "tcp_k_name": "✎ 名字", "tcp_k_repeat": "多久一次", "tcp_k_timing": "什么时候", "tcp_k_who": "谁做", "tcp_k_role": "岗位", "tcp_k_area": "区域", "tcp_k_staff_id": "谁", "tcp_k_stores": "店", "tcp_k_photo": "怎么算完成", "tcp_k_day": "哪天", "tcp_k_due": "截止", "tcp_k_times": "几次", "tcp_k_rep_day": "从第几天开始", "tcp_k_rep_month": "从第几个月开始", "tcp_k_hint": "怎么做", "tcp_k_docs": "文件", "tcp_k_active": "状态", "tcp_k_photos": "对照图", "tcp_k_ask": "先问一句", "tcp_k_sop_item": "SOP", "tcp_k_name_zh": "中文名", "tcp_k_name_de": "德文名", "tcp_pick_ok": "好", "tcp_due_off": "不要截止日", "tcp_stores_hint": "选了两家店 = 每家店各建一个任务", "tcp_od_yes": "开门前做完", "tcp_od_no": "不用开门前", "tcp_od_only": "只有「到店后」的每天 / 一次性任务（岗位或区域）才有「开门前做完」。", "tcp_makeup_per": "只有每周、每月这样一期一期的任务才有「要补 / 过掉」。", "tcp_ask_form": "改问题和回答请点「全部设置」。", "tcp_form_note": "说明和 PDF 不在完整表单里；存好以后点『改』再加", "tcp_boss_line": "主管改了任务（{n}）", "tcp_l_title": "主管改的任务", "tcp_l_none": "今天和昨天没有人用「说一句」改过任务。", "tcp_l_yest": "昨天", "tcp_l_new": "新建", "tcp_l_chg": "改", "tcp_l_stop": "停用", "tcp_l_ro": "昨天的只能看；要改请在任务清单里点「改」。", "tcp_parse_fail": "AI 这次没看懂（什么都没丢）。请再说一次，或者自己填。", "err_CAPTURE_LIMIT_ME": "你今天用 AI 建任务已经 30 次了。请用「自己填表」，明天又可以用。", "err_CAPTURE_LIMIT_APP": "今天全店 AI 建任务的次数用完了（50 次）。请用「自己填表」，明天又可以用。", "err_CAP_TEXT_EMPTY": "请先说一句要做什么，或者加一张照片。", "err_CAP_TEXT_LONG": "字太多了（最多 2000 字）。请分两次说。", "err_CAP_FILE_BAD": "文件不对：最多 4 张照片、2 个 PDF（每个 10 MB 以内）。请删掉多的再试。", "err_CAP_FILE_FORBIDDEN": "有一个文件你没有权限用。请重新拍照或上传。", "err_CAP_TURN_BAD": "这次的建议已经保存过或找不到了。请关掉重新说一次。", "err_CAP_CARDS_BAD": "一次最多存 3 个任务。请去掉几个再保存。", "err_CAP_NEED": "还有没填的（看橙色的字）。点它选一下再保存。", "err_CAP_RO": "这个任务 AI 改不了（系统自动的任务，或者有好几项的任务）。请点下面的「完整表单」改。", "err_CAP_PHOTOS_FULL": "对照图最多 4 张。请先去掉一张再加。", "err_CAP_PLACE_PHOTO": "「在哪里」的照片是另一家店的，不能带过去。请去掉这张或换成这家店的。", "err_CAP_HINT_BAD": "「怎么做」最多 8 行，每行不要太长。请删短一点。", "err_CAP_DOC_BAD": "PDF 不对（最多 2 个）。请重新上传。", "err_TASK_CHANGED_SINCE": "这个任务刚被别人改过。请关掉重新打开，再改一次。", "err_CAP_UNDO_LATE": "只能撤销今天保存的。要改请点「改」。", "err_CAP_UNDO_DONE": "已经撤销过了（可能别人刚撤销）。不用再点；要再改请点「改」。", "err_CAP_UNDO_ONCE": "停用的一次性任务不能恢复。要做请用「复制」重新建一个。", "err_CAP_REF": "AI 指的任务找不到了。请再说一句，或点「全部设置」自己填。", "err_CAP_NOT_READY": "系统还没升级完，AI 建任务暂时不能用。请先用「自己填表」（改任务：「完整表单」）。", "err_CAP_AI_CUT": "AI 没写完。请分两次说，每次说一两件事。", "err_CAP_AI_FAILED": "AI 现在没回答。请过一分钟再试，或用「自己填表」。", "err_CAP_TOO_MANY": "一次最多 3 个任务。请分两次说。"});
 Object.assign(I18N.de, {"__v262c": 1, "err_CAP_DUP_TARGET": "Zwei Karten ändern dieselbe Aufgabe. Bitte nur eine anhaken oder noch einmal sagen und alle Änderungen zusammen nennen.", "tcp_l_sop_nolink": "SOP freigegeben, aber noch nicht mit der Aufgabe verknüpft (vielleicht war keine Verbindung, oder die Aufgabe ist schon erledigt / vorbei).", "tcp_sop_relink": "Erneut verknüpfen", "tcp_sop_link_fail": "SOP nicht mit „{n}“ verknüpft: {why} Um sie zu nutzen, in der Aufgabenliste bei der Aufgabe „Ändern“ → 📋 SOP wählen.", "tcp_l_sop_wait": "Der SOP-Entwurf der Leitung wartet auf deine Freigabe; danach wird er automatisch mit der Aufgabe verknüpft.", "tcp_copy_none": "Du bist nur für {s} zuständig und dort gibt es die Aufgabe schon – nach {x} kopieren geht nicht. Soll es auch in {x} gemacht werden, sag bitte dem Chef Bescheid.", "tcp_nochange": "Noch nichts geändert: Oben einen Punkt antippen und einen neuen Wert wählen oder sagen, was anders werden soll.", "tcp_err_store": "Du bist nur für {s} zuständig und kannst in {x} keine Aufgaben anlegen oder ändern. Tippe auf der Karte auf den Filialnamen und wähle deine Filiale; soll es auch in {x} gemacht werden, sag bitte dem Chef Bescheid.", "tcp_save_why": "Nichts zu speichern: Hier gibt es nur Karten „Gibt es schon“ oder „Keine Aufgabe“, oder keine ist angehakt. Für eine neue Aufgabe „Trotzdem neu“ tippen oder noch etwas sagen.", "tcp_a_title": "Sag, was zu tun ist", "tcp_a_hint": "Tippe auf 🎤 der Tastatur und erkläre es wie einer neuen Kollegin", "tcp_a_ph": "z. B.: Bismarck Bar – jeden Abend bei Feierabend Müll raus, mit Foto", "tcp_photo": "📷 Fotos", "tcp_pdf": "📄 Datei", "tcp_file_rm": "Entfernen", "tcp_send": "✨ An die KI", "tcp_wait": "Die KI prüft Aufgaben und Dienstplan … ({s} s)", "tcp_sending": "Die KI passt an … ({s} s)", "tcp_up_busy": "Wird hochgeladen …", "tcp_first": "Ein Satz genügt: was, welche Filiale, wann, Foto ja/nein. Die KI zeigt dir erst, was die Mitarbeiter sehen – gespeichert wird erst mit „Speichern“.", "tcp_form": "Selbst ausfüllen", "tcp_say_link": "💬 Lieber sagen", "tcp_b_title": "Das sehen die Mitarbeiter", "tcp_save": "Speichern ({n})", "tcp_saving": "Wird gespeichert …", "tcp_checking": "Wird geprüft …", "tcp_missing": "Es fehlt: {w}", "tcp_fix_first": "Bitte erst das rot Markierte korrigieren", "tcp_again": "Noch etwas sagen", "tcp_again_ph": "Noch etwas, z. B. „nur Fr und Sa“", "tcp_edit_q": "Was soll sich ändern? Sag es kurz", "tcp_form1": "Alle Einstellungen", "tcp_tick": "Diese speichern", "tcp_none": "Keine Aufgabe zum Speichern. Sag noch etwas oder nutze „Alle Einstellungen“.", "tcp_trunc": "Sehr viele Aufgaben – die KI hat nur die passendsten angesehen. Fehlt eine, sie in der Aufgabenliste über „Ändern“ öffnen.", "tcp_saved": "{n} gespeichert", "tcp_undo": "Rückgängig", "tcp_undone": "Rückgängig gemacht", "tcp_ai_chose": "von KI gewählt", "tcp_change_h": "„{n}“ ändern", "tcp_chg_sub": "Zum Ändern unten auf ein Wort tippen", "tcp_stop_h": "„{n}“ deaktivieren · Verlauf bleibt", "tcp_undo_once": "Eine einmalige Aufgabe kann nach dem Deaktivieren nicht zurückgeholt werden", "tcp_as_new": "Nein, neue Aufgabe", "tcp_copy": "Kopieren", "tcp_exists": "Gibt es schon: „{n}“", "tcp_no_more": "Nicht anlegen", "tcp_still_new": "Trotzdem neu", "tcp_nt": "Das ist keine Aufgabe", "tcp_go_notice": "Zur Mitteilung", "tcp_go_conduct": "Zum Verhaltensprotokoll", "tcp_go_sop": "Zur SOP", "tcp_oldform": "Großes Formular", "tcp_ai_note": "Die KI prüft Fotos auch danach", "tcp_more": "Weitere Einstellungen", "tcp_hint_t": "So geht’s", "tcp_hint_edit": "✎ Ändern", "tcp_hint_add": "＋ „So geht’s“ schreiben (sehen Mitarbeiter in der Aufgabe)", "tcp_hint_ph": "Eine Zeile pro Satz, max. 8 Zeilen. ⚠ am Anfang = Vorsicht, 💡 = Tipp", "tcp_hint_tr_fail": "Die andere Sprache konnte nicht übersetzt werden – vorerst derselbe Text. Später über „Ändern“ anpassen.", "tcp_ref_t": "Vergleichsfotos", "tcp_m_place": "📍 Wo", "tcp_m_done": "✓ So soll es aussehen", "tcp_m_fix": "⚠ So sieht es aus, wenn es fällig ist", "tcp_sop_line": "Nach SOP „{n}“", "tcp_draft": "Neuer SOP-Entwurf: „{n}“ · {k} Schritte", "tcp_draft_boss": "Wird beim Speichern direkt freigegeben (Chef)", "tcp_draft_lead": "Nach dem Speichern zur Freigabe beim Chef; danach automatisch mit der Aufgabe verknüpft", "tcp_sop_pending": "SOP-Entwurf liegt beim Chef zur Freigabe", "tcp_sop_linked": "SOP freigegeben und mit der Aufgabe verknüpft", "tcp_dropped": "„Wo“-Fotos der anderen Filiale nicht übernommen ({n})", "tcp_d_hint": "„So geht’s“ geändert", "tcp_d_hint0": "„So geht’s“ entfernt", "tcp_d_photos": "Vergleichsfotos: {a} → {b}", "tcp_v_none": "(keine)", "tcp_v_on": "aktiv", "tcp_v_off": "deaktiviert", "tcp_n_photos": "{n} Fotos", "tcp_today": "Heute", "tcp_tomorrow": "Morgen", "tcp_from_d": "ab {d}", "tcp_n_pub": "Dienstplan noch nicht veröffentlicht", "tcp_n_off": "an dem Tag nicht", "tcp_n_noshift": "{n} hat an dem Tag keine Schicht", "tcp_n_bar": "keine Bar eingeplant → Service macht es", "tcp_n_nobody": "noch niemand eingeplant", "tcp_period": "Dieser Zeitraum: {a}–{b}", "tcp_period_next": "Dieser Zeitraum hat noch nicht begonnen – fällig ab {d}", "tcp_w_ask": "❓ Erst fragen", "tcp_w_open": "vor Öffnung", "tcp_w_link": "🔗 Link", "tcp_once": "Einmal", "tcp_who_role": "Position", "tcp_who_area": "Bereich (wer Dienst hat)", "tcp_who_person": "Bestimmte Person", "tcp_who_each": "Jede Servicekraft vor dem Gehen", "tcp_b_who": "Wer?", "tcp_b_person": "Welche Person?", "tcp_b_role": "Welche Position?", "tcp_b_area": "Welcher Bereich?", "tcp_b_repeat": "Wie oft?", "tcp_b_day": "Welcher Tag?", "tcp_b_stores": "Welche Filiale?", "tcp_b_name": "Wie heißt die Aufgabe?", "tcp_k_dows": "Nur an Wochentagen", "tcp_k_slot": "Welche Schicht", "tcp_k_open_due": "Vor Öffnung fertig", "tcp_k_makeup": "Wenn nicht geschafft", "tcp_k_link": "🔗 Link", "tcp_k_sop": "📋 SOP", "tcp_k_name": "✎ Name", "tcp_k_repeat": "Wie oft", "tcp_k_timing": "Wann", "tcp_k_who": "Wer", "tcp_k_role": "Position", "tcp_k_area": "Bereich", "tcp_k_staff_id": "Person", "tcp_k_stores": "Filiale", "tcp_k_photo": "Erledigt wenn", "tcp_k_day": "Tag", "tcp_k_due": "Bis", "tcp_k_times": "Wie oft im Zeitraum", "tcp_k_rep_day": "Ab welchem Tag", "tcp_k_rep_month": "Ab welchem Monat", "tcp_k_hint": "So geht’s", "tcp_k_docs": "Dateien", "tcp_k_active": "Status", "tcp_k_photos": "Vergleichsfotos", "tcp_k_ask": "Erst fragen", "tcp_k_sop_item": "SOP", "tcp_k_name_zh": "Chinesischer Name", "tcp_k_name_de": "Deutscher Name", "tcp_pick_ok": "OK", "tcp_due_off": "Ohne Frist", "tcp_stores_hint": "Zwei Filialen = je eine Aufgabe pro Filiale", "tcp_od_yes": "Vor Öffnung fertig", "tcp_od_no": "Nicht vor Öffnung nötig", "tcp_od_only": "„Vor Öffnung fertig“ gibt es nur bei täglichen oder einmaligen Aufgaben „Bei Dienstbeginn“ (Position oder Bereich).", "tcp_makeup_per": "„Nachholen / verfällt“ gibt es nur bei Aufgaben mit Zeitraum (wöchentlich, monatlich …).", "tcp_ask_form": "Frage und Antworten über „Alle Einstellungen“ ändern.", "tcp_form_note": "„So geht’s“ und PDFs gibt es im großen Formular nicht; nach dem Speichern über „Ändern“ ergänzen.", "tcp_boss_line": "Leitungen haben Aufgaben geändert ({n})", "tcp_l_title": "Von Leitungen geänderte Aufgaben", "tcp_l_none": "Heute und gestern wurden keine Aufgaben per Sprache geändert.", "tcp_l_yest": "Gestern", "tcp_l_new": "Neu", "tcp_l_chg": "Geändert", "tcp_l_stop": "Deaktiviert", "tcp_l_ro": "Von gestern: nur ansehen; ändern über „Ändern“ in der Aufgabenliste.", "tcp_parse_fail": "Die KI hat es diesmal nicht verstanden (nichts verloren). Bitte nochmal sagen oder selbst ausfüllen.", "err_CAPTURE_LIMIT_ME": "Du hast heute schon 30× Aufgaben per KI erstellt. Bitte „Selbst ausfüllen“ nutzen – morgen geht es wieder.", "err_CAPTURE_LIMIT_APP": "Das KI-Limit für heute (50×) ist erreicht. Bitte „Selbst ausfüllen“ nutzen – morgen geht es wieder.", "err_CAP_TEXT_EMPTY": "Bitte erst sagen, was zu tun ist, oder ein Foto hinzufügen.", "err_CAP_TEXT_LONG": "Zu lang (max. 2000 Zeichen). Bitte in zwei Teilen sagen.", "err_CAP_FILE_BAD": "Dateien passen nicht: max. 4 Fotos und 2 PDFs (je ≤ 10 MB). Bitte überzählige entfernen.", "err_CAP_FILE_FORBIDDEN": "Eine Datei darfst du nicht verwenden. Bitte neu fotografieren oder hochladen.", "err_CAP_TURN_BAD": "Dieser Vorschlag ist schon gespeichert oder nicht mehr da. Bitte schließen und neu sagen.", "err_CAP_CARDS_BAD": "Höchstens 3 Aufgaben auf einmal. Bitte einige abwählen.", "err_CAP_NEED": "Es fehlt noch etwas (orange markiert). Bitte antippen und auswählen.", "err_CAP_RO": "Diese Aufgabe kann die KI nicht ändern (automatische System-Aufgabe oder Aufgabe mit mehreren Punkten). Bitte unten „Großes Formular“ antippen und dort ändern.", "err_CAP_PHOTOS_FULL": "Höchstens 4 Vergleichsfotos. Bitte erst eins entfernen.", "err_CAP_PLACE_PHOTO": "Das „Wo“-Foto zeigt die andere Filiale. Bitte entfernen oder ein Foto dieser Filiale nehmen.", "err_CAP_HINT_BAD": "„So geht’s“: max. 8 Zeilen, nicht zu lang. Bitte kürzen.", "err_CAP_DOC_BAD": "PDF passt nicht (max. 2). Bitte neu hochladen.", "err_TASK_CHANGED_SINCE": "Die Aufgabe wurde gerade von jemand anderem geändert. Bitte schließen, neu öffnen und nochmal ändern.", "err_CAP_UNDO_LATE": "Rückgängig geht nur am selben Tag. Bitte über „Ändern“ anpassen.", "err_CAP_UNDO_DONE": "Wurde schon rückgängig gemacht (vielleicht gerade von jemand anderem). Nicht nochmal tippen; für weitere Änderungen „Ändern“ antippen.", "err_CAP_UNDO_ONCE": "Eine deaktivierte einmalige Aufgabe kann nicht wiederhergestellt werden. Bitte über „Kopieren“ neu anlegen.", "err_CAP_REF": "Die KI hat auf eine unbekannte Aufgabe verwiesen. Bitte nochmal sagen oder „Alle Einstellungen“ nutzen.", "err_CAP_NOT_READY": "Das System wird noch aktualisiert, Aufgaben per KI gehen gerade nicht. Bitte vorerst „Selbst ausfüllen“ nutzen (zum Ändern: „Großes Formular“).", "err_CAP_AI_CUT": "Die KI ist nicht fertig geworden. Bitte in zwei Teilen sagen, je ein bis zwei Dinge.", "err_CAP_AI_FAILED": "Die KI antwortet gerade nicht. Bitte in einer Minute nochmal oder „Selbst ausfüllen“.", "err_CAP_TOO_MANY": "Höchstens 3 Aufgaben auf einmal. Bitte in zwei Teilen sagen."});
+// v265：基本资料 + 电子版 Personalfragebogen（数据库 v191 / tasks v56）
+Object.assign(I18N.zh, {"__v265": 1, "pf_yes": "是", "pf_no": "否", "pf_pick": "请选", "pf_gender_m": "男", "pf_gender_w": "女", "pf_gender_d": "多元", "pf_gender_x": "不填", "pf_contract_minijob": "Minijob", "pf_contract_student": "Werkstudent（学生工）", "pf_contract_part": "兼职（Teilzeit）", "pf_contract_full": "全职（Vollzeit）", "pf_contract_trainee": "学徒（Azubi）", "pf_contract_intern": "实习", "pf_fam_ledig": "未婚", "pf_fam_verheiratet": "已婚", "pf_fam_partner": "登记的伴侣关系", "pf_fam_geschieden": "离婚", "pf_fam_verwitwet": "丧偶", "pf_stkl_1": "1", "pf_stkl_2": "2", "pf_stkl_3": "3", "pf_stkl_4": "4", "pf_stkl_5": "5", "pf_stkl_6": "6", "pf_kinder_0": "0", "pf_kinder_0.5": "0,5", "pf_kinder_1": "1", "pf_kinder_1.5": "1,5", "pf_kinder_2": "2", "pf_kinder_2.5": "2,5", "pf_kinder_3": "3", "pf_kinder_3.5": "3,5", "pf_kinder_4": "4", "pf_konf_none": "没有（不交教会税）", "pf_konf_ev": "基督教新教（ev）", "pf_konf_rk": "天主教（rk）", "pf_konf_ak": "老天主教（ak）", "pf_konf_other": "其他", "pf_kk_type_gkv": "法定医保（义务）", "pf_kk_type_gkv_frei": "法定医保（自愿）", "pf_kk_type_pkv": "私人医保", "pf_school_none": "没有毕业证", "pf_school_haupt": "Hauptschule / 初中", "pf_school_mittel": "Realschule / 中等毕业", "pf_school_abitur": "Abitur / 高中毕业", "pf_school_unknown": "不清楚", "pf_training_none": "没有职业培训", "pf_training_beruf": "职业培训（Ausbildung）", "pf_training_meister": "Meister / 技师 / 专科", "pf_training_bachelor": "本科（Bachelor）", "pf_training_master": "硕士 / Diplom / 国家考试", "pf_training_phd": "博士", "pf_training_unknown": "不清楚", "pf_ojkind_mini": "Minijob", "pf_ojkind_regular": "交社保的工作", "pf_ojkind_short": "短期工（kurzfristig）", "pf_age": "{n} 岁", "pf_minor_h": "未满 18 岁（{d} 满 18）", "pf_minor_rules": "Jugendarbeitsschutzgesetz（16–17 岁）：每天最多 8 小时、每周最多 5 天 40 小时；餐厅最晚 22 点下班；连休息算在内一班最长 11 小时；工作超过 6 小时休息 60 分钟（4,5–6 小时 30 分钟）；两班之间至少休 12 小时。周六、周日可以排，但每月至少 2 个周日休息（最好隔一个周日休一次）；12 月 25 日、1 月 1 日、复活节周日、5 月 1 日不能排，12 月 24 日和 31 日 14 点以后不能排。开始工作前要有医生的 Erstuntersuchung（§ 32），一年后复查（§ 33）。排班时请注意。", "pf_l_name": "姓名", "pf_l_nat": "国籍", "pf_l_addr": "地址", "pf_l_contact": "联系", "pf_l_job": "工作", "pf_hours_n": "每周 {n} 小时", "pf_since": "{d} 入职", "pf_fixed": "到 {d}", "pf_last_change": "上次改：{n} · {t}（{s}）", "pf_src_boss": "老板填的", "pf_src_staff": "员工自己改的", "pf_src_ai": "AI 从文件读的", "pf_src_fb": "Personalfragebogen", "pf_per_none": "还没有基本资料。可以自己填、让 AI 从档案里的文件（例如以前的 Fragebogen、合同）读，或者发 Personalfragebogen 让员工自己填。", "pf_h": "基本资料", "pf_edit": "改基本资料", "pf_add": "＋ 填基本资料", "pf_form_hint": "名字、生日、地址……（税号、社保号、银行账号不在这里，在 Personalfragebogen 里加密保存）。可以先选一份档案里的文件让 AI 读，只填空着的。", "pf_ai_go": "✨ AI 读", "pf_l_last_name": "姓（Familienname）", "pf_l_first_name": "名（Vorname）", "pf_l_birth_name": "出生时的姓（和现在不同才写）", "pf_l_birthday": "生日", "pf_l_birthplace": "出生城市", "pf_l_birth_country": "出生国家", "pf_l_gender": "性别", "pf_l_nationality": "国籍", "pf_l_street": "街道和门牌号", "pf_l_zip": "邮编", "pf_l_city": "城市", "pf_l_phone": "电话", "pf_l_email": "邮箱", "pf_l_entry_date": "入职日", "pf_l_contract": "合同种类", "pf_l_weekly_hours": "每周小时", "pf_l_job_title": "职位", "pf_l_fixed_until": "有期限到（没有就空着）", "pf_l_fam": "婚姻状况", "pf_l_main_job": "这是我的主要工作（Hauptbeschäftigung）", "pf_l_student": "我是在读学生（有 Immatrikulation）", "pf_l_pensioner": "我领养老金（Altersrente）", "pf_l_disabled": "我有重度残疾认定（Schwerbehinderung）", "pf_l_steuer_id": "税号（Steuer-ID，11 位）", "pf_l_stkl": "税级（Steuerklasse）", "pf_l_kinder": "子女免税额（Kinderfreibeträge）", "pf_l_konf": "宗教（教会税）", "pf_l_svnr": "养老保险号（Rentenversicherungsnummer，12 位）", "pf_l_kk_name": "医保公司（Krankenkasse）", "pf_l_kk_type": "医保种类", "pf_l_iban": "IBAN", "pf_l_bic": "BIC", "pf_l_holder": "账户户主", "pf_l_school": "最高的学校毕业", "pf_l_training": "最高的职业培训 / 学历", "pf_l_other_note": "补充说明", "pf_l_other_none": "我没有别的工作", "pf_l_other_jobs": "别的工作", "pf_l_decl_true": "声明 1", "pf_l_decl_refund": "声明 2", "pf_l_decl_mini": "Minijob 声明", "pf_l_decl_privacy": "资料使用", "pf_l_rv_free": "养老保险", "pf_e_empty": "请填「{f}」。", "pf_e_bad": "「{f}」不对，请再看一下（校验码对不上或格式不对）。", "pf_e_latin": "「{f}」请用拉丁字母写（和护照 / 居留卡上一样），德国的表格不能有中文字。", "pf_fb_kind_minijob": "Personalfragebogen（Minijob）", "pf_fb_kind_regular": "Personalfragebogen（正常雇员）", "pf_fb_st_open": "等员工填", "pf_fb_st_returned": "退回了", "pf_fb_st_submitted": "交了，等你看", "pf_fb_st_done": "签完，PDF 在档案里", "pf_fb_st_void": "作废", "pf_fb_void": "作废", "pf_fb_sent": "{t} 发出（{n}）", "pf_fb_subm": "{t} 交的", "pf_fb_ret_why": "退回原因：{r}", "pf_w_svnr_bday": "养老保险号里的生日和填的生日对不上", "pf_w_svnr_letter": "养老保险号里的字母和出生时的姓对不上", "pf_w_svnr_none": "还没有养老保险号：要向 Rentenversicherung 申请（税务师会办）", "pf_w_other_jobs": "有别的工作：请看一下 Minijob 上限和社保", "pf_w_mini_sum": "还有别的 Minijob：两份加起来不能超过上限", "pf_w_minor": "未满 18 岁（Jugendarbeitsschutzgesetz）", "pf_w_pensioner": "领养老金", "pf_w_disabled": "重度残疾认定", "pf_w_pkv": "私人医保：要有医保公司的证明", "pf_w_holder_other": "银行账户不是本人的名字", "pf_fb_review": "看并签字", "pf_fb_done_hint": "PDF 在下面的档案文件里（Minijob / 其他），下载发给税务师。", "pf_fb_none": "还没发过。", "pf_fb_new": "＋ 发 Personalfragebogen", "pf_send_hint": "员工在 App 里填、签字交回；你看过签字，PDF 自动放进档案。入职日和职位必须写。", "pf_job_ph": "例如 Servicekraft、Koch、Küchenhilfe", "pf_send_rv": "包括 RV-Befreiung（员工自己选要不要免交养老保险自付部分）", "pf_send_note": "给员工的一句话（可以不写）", "pf_send_go": "发给员工", "pf_rev_loading": "正在打开…", "pf_fj_n": "工作", "pf_rev_h": "{k}：交上来的", "pf_rev_hint": "这些号码只在这里看得到（加密保存）。对的话签字，PDF 放进档案；不对就写原因退回。", "pf_rev_errs": "还缺 / 不对：{n}。请退回让员工改。", "pf_s1": "1. 个人资料", "pf_s2": "2. 工作", "pf_s3": "3. 税", "pf_s4": "4. 社保", "pf_s5": "5. 银行", "pf_s6": "6. 学历", "pf_s7": "7. 别的工作", "pf_s8": "8. 养老保险（Minijob）", "pf_s9": "声明", "pf_svnr_none": "还没有", "pf_other_none_v": "没有", "pf_rv_h": "RV-Befreiung", "pf_rv_yes": "我申请免交养老保险（Befreiung von der Rentenversicherungspflicht）：工资里不扣养老保险自付部分。", "pf_rv_no": "我不申请免除，照常交养老保险自付部分（约 3,6 %）。", "pf_rev_signed": "员工签字：{t}", "pf_ret_h": "不对？退回给员工", "pf_ret_ph": "写哪一项要改（不用写号码）", "pf_ret_go": "退回", "pf_sign_h": "老板签字", "pf_sign_hint": "签了以后生成 PDF（德文），放进这个人的档案，下载发给税务师。", "pf_sign_hint_rv": "签了以后生成 PDF（德文），多一页 RV-Befreiungsantrag（收到日期、从哪天起生效都写好）。这一页不用寄给 Minijob-Zentrale，放进工资资料；税务师要在 6 周内报给 Minijob-Zentrale。", "pf_bnr": "Betriebsnummer（8 位，在 Minijob 表格 / 税务师的信上）", "pf_boss_name": "签字人", "pf_sig_redo": "重新签", "pf_final_busy": "正在生成 PDF…", "pf_final_go": "签字并生成 PDF", "pf_loading": "正在打开…", "pf_opt": "（可以不填）", "pf_fj_employer": "雇主", "pf_fj_kind": "种类", "pf_fj_since": "从哪天开始", "pf_fj_pay": "每月大约多少欧元（税前）", "pf_fj_hours": "每周几小时", "pf_fill_h": "{k}", "pf_fill_lead": "老板和税务师做工资需要这些资料。号码（税号、社保号、银行）加密保存，只有老板和税务师看得到。\n填完签字交给老板，老板看过签字，PDF 放进你的档案，你也能下载。", "pf_fill_note": "老板说：{n}", "pf_ai_h": "📷 拍照让 AI 先填", "pf_ai_hint": "可以拍：税号的信（Steuer-ID）、养老保险卡或信、医保卡、银行卡、居留卡。最多 4 张。\n照片不保存，AI 只把读到的填进空着的格子，请你每一项再看一遍。", "pf_ai_busy": "AI 正在读…", "pf_ai_pick": "📷 拍照 / 选照片", "pf_h_birth_name": "例如结婚以后改了姓", "pf_h_birthplace": "没有养老保险号时必须写（税务师要帮你申请）", "pf_s2_hint": "这几项老板已经写好了；不对请告诉老板。", "pf_h_steuer_id": "在税务局（Bundeszentralamt für Steuern）的信上，或者以前的工资单上。11 位数字。", "pf_mini_tax": "Steuerklasse 等（Minijob 一般不用填，统一 2 % 税）", "pf_h_svnr": "在养老保险卡（Sozialversicherungsausweis）或 Rentenversicherung 的信上，例如 65 170839 J 003。没有就空着，填出生城市和国家。", "pf_h_kk": "医保卡上的公司名，例如 AOK Rheinland/Hamburg、TK", "pf_h_other_mini": "同时还有别的工作吗（另一个 Minijob、正式工作、短期工）？Minijob 加起来不能超过上限，要告诉我们。", "pf_h_other": "同时还有别的工作吗？", "pf_job_add": "＋ 加一份工作", "pf_rv_explain": "Minijob 也要交养老保险：老板交大部分，你自付一小部分（约 3,6 %，例如 500 € 约 18 €）。交了，这些月份完整算进养老保险的年限，这份工作也给你 Reha 和 Erwerbsminderungsrente 的保障，还能拿 Riester 补贴。\n申请免除：工资多一点，但这些月份只部分算进年限，这份工作不再给你 Reha / Erwerbsminderungsrente 的保障，也不能因此拿 Riester 补贴。申请了不能撤回，对你同时做的所有 Minijob 都有效。", "pf_decl_lead": "请看完下面每一句再勾（德文是正式的，PDF 上是德文）：", "pf_decl_true": "我保证上面填的都完整、真实。地址、银行、税级、医保、别的工作有变化，我马上告诉老板。", "pf_decl_refund": "我知道：如果我故意或严重疏忽地填错、少填，老板因此补交的社保员工部分和我自己该交的工资税，我要还给老板。", "pf_decl_mini": "我知道：所有 Minijob 的工资加起来，每月不能经常超过 {n} €。要开始别的工作，我先告诉老板。", "pf_decl_privacy": "我同意这些资料用来做工作关系和工资（也给税务师）。", "pf_sig_h": "签名", "pf_sig_hint": "用手指在框里签名（和证件上一样）。", "pf_errs_n": "还有 {n} 项要改，红色的地方。", "pf_submit_busy": "正在交…", "pf_submit_go": "签字并交给老板", "pf_submit_hint": "交了以后不能改；有错老板会退回给你改。", "pf_ai_got": "AI 填了 {n} 项，请一项一项核对。", "pf_ai_nothing": "AI 没读到能填的（或者格子已经填了）。照片要清楚、整张拍进去。", "pf_ai_bad": "读到了但校验不对，没填：{f}。请自己对着证件填。", "pf_my_subm": "{k}：已经交了，等老板确认。", "pf_my_todo": "请填 {k}", "pf_my_todo_sub": "做工资要用的资料（大约 10 分钟）。可以拍证件让 AI 先填。", "pf_my_fix": "去改", "pf_my_go": "开始填", "pf_addr_hint": "改了会通知老板（老板再告诉税务师）。名字、生日要改请找老板。", "pf_my_data": "我的资料", "pf_addr_edit": "改地址 / 电话 / 邮箱", "pf_my_data_hint": "搬家了请马上改，工资单和税务局的信寄到这个地址。", "pf_my_none": "还没有资料。", "pf_sent": "发出去了，员工会收到推送。", "pf_void_q": "作废这份 Personalfragebogen？员工就不能再填了（交过的内容还留着）。", "pf_returned": "退回了，员工会收到推送。", "pf_final_q": "签字并生成 PDF？生成后放进这个人的档案。", "pf_final_ok": "PDF 已经放进档案（下面「Minijob / 其他」里），可以下载发给税务师。", "pf_submit_q": "确定交给老板？交了以后不能改。", "pf_submitted": "交了，老板会收到通知。谢谢！", "pf_addr_ok": "改好了，老板会收到通知。", "pf_tag_sub": "资料表等你看", "pf_tag_open": "资料表未交", "pf_sub_h": "员工资料表等你看（{n}）", "pf_ai_person": "AI 还读到了基本资料（{f}）：保存时也存进基本资料（只填空着的）", "pf_ai_person_fail": "文件存好了，基本资料没存上：{e}", "err_HR_BDAY_BAD": "生日不对（要 1930 年以后，至少满 13 岁）。", "err_HR_PERSON_BAD": "基本资料有一项格式不对（性别、合同种类或邮编）。请看一下再存。", "err_HR_PHONE_BAD": "电话号码只能有数字、空格和 + ( ) / -。", "err_HR_EMAIL_BAD": "邮箱地址不对，请检查。", "err_HR_HOURS_BAD": "每周小时要在 0 到 60 之间（例如 8 或 8,5）。", "err_HR_ADDR_EMPTY": "街道、邮编、城市都要填。", "err_HR_FB_BAD": "Personalfragebogen 的数据不对（App 版本太旧？）。请重新打开 App 再试；还不行就告诉老板。", "err_HR_FB_OPEN": "这个人还有一份没完成的 Personalfragebogen。请先等他交、签完，或者把那份作废。", "err_HR_FB_PREFILL": "请写入职日和职位。", "err_HR_FB_KIND": "Minijob 要用 Minijob 版；别的合同种类用正常版。", "err_HR_FB_STATE": "这份 Personalfragebogen 现在不能这样做了（可能已经交了、签完或作废）。请刷新再看。", "err_HR_FB_NOTE": "退回要写原因，员工才知道改哪里。", "err_HR_FB_FIRM": "Betriebsnummer 要 8 位数字；签字人的名字也要写（用拉丁字母，例如 Gong）。", "err_HR_FB_NOT_READY": "Personalfragebogen 还不能用（服务器还没更新）。请过一会儿再试；还不行就告诉老板。", "err_HR_FB_KEY": "交上来的内容解不开（服务器的钥匙换了）。请把这份退回或作废，让员工重新填一次。", "err_HR_FB_INVALID": "还有必填的没填或号码不对。请看红色的地方改好再交。", "pf_minor_rules15": "Jugendarbeitsschutzgesetz（15 岁）：每天最多 8 小时、每周 5 天 40 小时，但最晚 20 点下班（22 点的例外只给 16 岁以上）。还要上全日制学校的（Vollzeitschulpflicht）：只能在学校放假时做，一年最多 4 周。开始前要有医生的 Erstuntersuchung（§ 32）。排班前请先问税务师。", "pf_minor_rules14": "未满 15 岁：基本上不能雇用（Kinderarbeit，§ 5 JArbSchG）。13–14 岁只有很少的轻活例外（例如送报纸、照看孩子），餐厅工作不在里面。请先问税务师。", "pf_l_pension_full": "我已经到了正常退休年龄，领全额养老金（Vollrente wegen Alters nach Erreichen der Regelaltersgrenze）", "pf_w_pension_full": "领全额养老金、已到退休年龄（不交 RV）", "pf_kk_type_gkv_fam": "法定医保（家庭保险，跟父母 / 配偶）", "pf_rv_minor": "你未满 18 岁：申请免交养老保险要父母（监护人）同意、一起签字，App 里不能选。照常交养老保险；如果要免除，请找老板要纸的申请表，父母一起签。", "pf_rv_pension": "你领全额养老金、已到正常退休年龄：本来就不用交养老保险（§ 5 Abs. 4 SGB VI），不用申请免除。", "pf_rv_minor_v": "没申请（未满 18 岁，要监护人签纸的）", "pf_rv_pension_v": "不用（全额养老金、已到退休年龄，本来就免 RV）", "pf_rv_due": "RV-Befreiung：税务师要在下一次工资单、最晚 {d}（收到后 6 周）报给 Minijob-Zentrale，才从收到那个月起生效。签完请马上把 PDF 发给 RHA。", "pf_rv_late": "⚠ 6 周已经过了（{d}）：PDF 上不写回溯的生效日期；Minijob-Zentrale 收到报告的下一个月过完才生效。请尽快发给 RHA。", "err_HR_PERSON_STALE": "基本资料刚被别人改过（例如员工自己改了地址，或者 Fragebogen 刚签完），这次没存，免得盖掉新的。已经换成最新的资料，请再点「改基本资料」改一次。"});
+Object.assign(I18N.de, {"__v265": 1, "pf_yes": "ja", "pf_no": "nein", "pf_pick": "Bitte wählen", "pf_gender_m": "männlich", "pf_gender_w": "weiblich", "pf_gender_d": "divers", "pf_gender_x": "ohne Angabe", "pf_contract_minijob": "Minijob", "pf_contract_student": "Werkstudent/in", "pf_contract_part": "Teilzeit", "pf_contract_full": "Vollzeit", "pf_contract_trainee": "Auszubildende/r", "pf_contract_intern": "Praktikum", "pf_fam_ledig": "ledig", "pf_fam_verheiratet": "verheiratet", "pf_fam_partner": "eingetragene Lebenspartnerschaft", "pf_fam_geschieden": "geschieden", "pf_fam_verwitwet": "verwitwet", "pf_stkl_1": "1", "pf_stkl_2": "2", "pf_stkl_3": "3", "pf_stkl_4": "4", "pf_stkl_5": "5", "pf_stkl_6": "6", "pf_kinder_0": "0", "pf_kinder_0.5": "0,5", "pf_kinder_1": "1", "pf_kinder_1.5": "1,5", "pf_kinder_2": "2", "pf_kinder_2.5": "2,5", "pf_kinder_3": "3", "pf_kinder_3.5": "3,5", "pf_kinder_4": "4", "pf_konf_none": "keine", "pf_konf_ev": "evangelisch", "pf_konf_rk": "römisch-katholisch", "pf_konf_ak": "altkatholisch", "pf_konf_other": "andere", "pf_kk_type_gkv": "gesetzlich pflichtversichert", "pf_kk_type_gkv_frei": "gesetzlich freiwillig versichert", "pf_kk_type_pkv": "privat versichert", "pf_school_none": "ohne Schulabschluss", "pf_school_haupt": "Haupt-/Volksschulabschluss", "pf_school_mittel": "Mittlere Reife / gleichwertig", "pf_school_abitur": "Abitur / Fachabitur", "pf_school_unknown": "Abschluss unbekannt", "pf_training_none": "ohne beruflichen Ausbildungsabschluss", "pf_training_beruf": "anerkannte Berufsausbildung", "pf_training_meister": "Meister / Techniker / Fachschule", "pf_training_bachelor": "Bachelor", "pf_training_master": "Diplom / Magister / Master / Staatsexamen", "pf_training_phd": "Promotion", "pf_training_unknown": "Abschluss unbekannt", "pf_ojkind_mini": "Minijob", "pf_ojkind_regular": "sozialversicherungspflichtig", "pf_ojkind_short": "kurzfristig", "pf_age": "{n} Jahre", "pf_minor_h": "Unter 18 (volljährig am {d})", "pf_minor_rules": "Jugendarbeitsschutzgesetz (16–17 Jahre): höchstens 8 Std. pro Tag und 5 Tage / 40 Std. pro Woche; in Gaststätten bis spätestens 22 Uhr; Schichtzeit mit Pausen höchstens 11 Std.; Pausen: mehr als 6 Std. → 60 Min. (4,5–6 Std. → 30 Min.); mindestens 12 Std. Ruhe zwischen zwei Schichten. Samstag und Sonntag möglich, aber mindestens 2 Sonntage im Monat frei (möglichst jeder zweite); 25.12., 1.1., Ostersonntag und 1.5. frei, 24.12. und 31.12. nicht nach 14 Uhr. Vor Beginn ärztliche Erstuntersuchung (§ 32), Nachuntersuchung nach einem Jahr (§ 33). Bitte beim Dienstplan beachten.", "pf_l_name": "Name", "pf_l_nat": "Staatsangehörigkeit", "pf_l_addr": "Anschrift", "pf_l_contact": "Kontakt", "pf_l_job": "Beschäftigung", "pf_hours_n": "{n} Std./Woche", "pf_since": "seit {d}", "pf_fixed": "befristet bis {d}", "pf_last_change": "Zuletzt geändert: {n} · {t} ({s})", "pf_src_boss": "vom Chef", "pf_src_staff": "von der Person selbst", "pf_src_ai": "per KI aus Dokument", "pf_src_fb": "Personalfragebogen", "pf_per_none": "Noch keine Stammdaten. Selbst eintragen, per KI aus einem Dokument der Akte lesen (z. B. alter Fragebogen, Vertrag) oder einen Personalfragebogen senden.", "pf_h": "Stammdaten", "pf_edit": "Stammdaten ändern", "pf_add": "＋ Stammdaten eintragen", "pf_form_hint": "Name, Geburtsdatum, Anschrift … (Steuer-ID, Sozialversicherungsnummer und Bankdaten stehen nicht hier, sondern verschlüsselt im Personalfragebogen). Du kannst die KI ein Dokument aus der Akte lesen lassen – sie füllt nur leere Felder.", "pf_ai_go": "✨ KI lesen", "pf_l_last_name": "Familienname", "pf_l_first_name": "Vorname", "pf_l_birth_name": "Geburtsname (falls abweichend)", "pf_l_birthday": "Geburtsdatum", "pf_l_birthplace": "Geburtsort", "pf_l_birth_country": "Geburtsland", "pf_l_gender": "Geschlecht", "pf_l_nationality": "Staatsangehörigkeit", "pf_l_street": "Straße und Hausnummer", "pf_l_zip": "PLZ", "pf_l_city": "Ort", "pf_l_phone": "Telefon", "pf_l_email": "E-Mail", "pf_l_entry_date": "Eintrittsdatum", "pf_l_contract": "Beschäftigungsart", "pf_l_weekly_hours": "Wochenstunden", "pf_l_job_title": "Tätigkeit", "pf_l_fixed_until": "Befristet bis (leer = unbefristet)", "pf_l_fam": "Familienstand", "pf_l_main_job": "Dies ist meine Hauptbeschäftigung", "pf_l_student": "Ich bin immatrikulierte/r Student/in", "pf_l_pensioner": "Ich beziehe eine Altersrente", "pf_l_disabled": "Ich bin schwerbehindert", "pf_l_steuer_id": "Steuerliche Identifikationsnummer (11 Ziffern)", "pf_l_stkl": "Steuerklasse", "pf_l_kinder": "Kinderfreibeträge", "pf_l_konf": "Konfession (Kirchensteuer)", "pf_l_svnr": "Rentenversicherungsnummer (12 Zeichen)", "pf_l_kk_name": "Krankenkasse", "pf_l_kk_type": "Art der Krankenversicherung", "pf_l_iban": "IBAN", "pf_l_bic": "BIC", "pf_l_holder": "Kontoinhaber/in", "pf_l_school": "Höchster Schulabschluss", "pf_l_training": "Höchste Berufsausbildung", "pf_l_other_note": "Bemerkung", "pf_l_other_none": "Ich habe keine weitere Beschäftigung", "pf_l_other_jobs": "Weitere Beschäftigungen", "pf_l_decl_true": "Erklärung 1", "pf_l_decl_refund": "Erklärung 2", "pf_l_decl_mini": "Minijob-Erklärung", "pf_l_decl_privacy": "Datenverarbeitung", "pf_l_rv_free": "Rentenversicherung", "pf_e_empty": "Bitte „{f}“ ausfüllen.", "pf_e_bad": "„{f}“ stimmt nicht – bitte prüfen (Prüfziffer oder Format falsch).", "pf_e_latin": "„{f}“ bitte in lateinischen Buchstaben (wie im Pass / Aufenthaltstitel).", "pf_fb_kind_minijob": "Personalfragebogen (Minijob)", "pf_fb_kind_regular": "Personalfragebogen (Neueinstellung)", "pf_fb_st_open": "wartet auf Person", "pf_fb_st_returned": "zurückgegeben", "pf_fb_st_submitted": "abgegeben – bitte prüfen", "pf_fb_st_done": "fertig, PDF in der Akte", "pf_fb_st_void": "ungültig", "pf_fb_void": "Ungültig machen", "pf_fb_sent": "gesendet {t} ({n})", "pf_fb_subm": "abgegeben {t}", "pf_fb_ret_why": "Zurückgegeben: {r}", "pf_w_svnr_bday": "Geburtsdatum in der Rentenversicherungsnummer passt nicht zum Geburtsdatum", "pf_w_svnr_letter": "Buchstabe in der Rentenversicherungsnummer passt nicht zum Geburtsnamen", "pf_w_svnr_none": "Noch keine Rentenversicherungsnummer: muss beantragt werden (Steuerbüro)", "pf_w_other_jobs": "Weitere Beschäftigung: Minijob-Grenze und Sozialversicherung prüfen", "pf_w_mini_sum": "Weiterer Minijob: zusammen nicht über der Verdienstgrenze", "pf_w_minor": "Unter 18 (Jugendarbeitsschutzgesetz)", "pf_w_pensioner": "bezieht Altersrente", "pf_w_disabled": "schwerbehindert", "pf_w_pkv": "privat versichert: Nachweis der Versicherung nötig", "pf_w_holder_other": "Konto lautet nicht auf den eigenen Namen", "pf_fb_review": "Prüfen und unterschreiben", "pf_fb_done_hint": "Das PDF liegt unten in der Akte (Minijob / Sonstiges) – herunterladen und ans Steuerbüro schicken.", "pf_fb_none": "Noch keiner gesendet.", "pf_fb_new": "＋ Personalfragebogen senden", "pf_send_hint": "Die Person füllt in der App aus und unterschreibt; du prüfst und unterschreibst, das PDF kommt automatisch in die Akte. Eintrittsdatum und Tätigkeit sind Pflicht.", "pf_job_ph": "z. B. Servicekraft, Koch, Küchenhilfe", "pf_send_rv": "Mit Antrag auf Befreiung von der Rentenversicherungspflicht (die Person entscheidet selbst)", "pf_send_note": "Nachricht an die Person (optional)", "pf_send_go": "Senden", "pf_rev_loading": "Wird geöffnet …", "pf_fj_n": "Beschäftigung", "pf_rev_h": "{k}: Angaben", "pf_rev_hint": "Die Nummern sind nur hier sichtbar (verschlüsselt gespeichert). Stimmt alles: unterschreiben, das PDF kommt in die Akte; sonst mit Grund zurückgeben.", "pf_rev_errs": "Fehlt / falsch: {n}. Bitte zurückgeben.", "pf_s1": "1. Persönliche Angaben", "pf_s2": "2. Beschäftigung", "pf_s3": "3. Steuer", "pf_s4": "4. Sozialversicherung", "pf_s5": "5. Bankverbindung", "pf_s6": "6. Schul- und Berufsausbildung", "pf_s7": "7. Weitere Beschäftigungen", "pf_s8": "8. Rentenversicherung (Minijob)", "pf_s9": "Erklärungen", "pf_svnr_none": "noch keine", "pf_other_none_v": "keine", "pf_rv_h": "Befreiung RV-Pflicht", "pf_rv_yes": "Ich beantrage die Befreiung von der Rentenversicherungspflicht.", "pf_rv_no": "Ich beantrage keine Befreiung und zahle den Eigenanteil zur Rentenversicherung.", "pf_rev_signed": "Unterschrieben von der Person: {t}", "pf_ret_h": "Nicht richtig? Zurückgeben", "pf_ret_ph": "Welche Angabe soll geändert werden (bitte keine Nummern hineinschreiben)", "pf_ret_go": "Zurückgeben", "pf_sign_h": "Unterschrift Arbeitgeber", "pf_sign_hint": "Danach wird das PDF erstellt und in die Akte gelegt – herunterladen und ans Steuerbüro senden.", "pf_sign_hint_rv": "Danach wird das PDF erstellt, mit einer Seite Befreiungsantrag (Eingangsdatum und „wirkt ab“ sind eingetragen). Diese Seite nicht an die Minijob-Zentrale schicken, sondern zu den Entgeltunterlagen; das Steuerbüro meldet die Befreiung innerhalb von 6 Wochen.", "pf_bnr": "Betriebsnummer (8 Ziffern)", "pf_boss_name": "Unterzeichnet von", "pf_sig_redo": "Neu unterschreiben", "pf_final_busy": "PDF wird erstellt …", "pf_final_go": "Unterschreiben und PDF erstellen", "pf_loading": "Wird geöffnet …", "pf_opt": "(optional)", "pf_fj_employer": "Arbeitgeber", "pf_fj_kind": "Art", "pf_fj_since": "seit", "pf_fj_pay": "Verdienst pro Monat (brutto, ca.)", "pf_fj_hours": "Stunden pro Woche", "pf_fill_h": "{k}", "pf_fill_lead": "Chef und Steuerbüro brauchen diese Angaben für die Lohnabrechnung. Die Nummern (Steuer-ID, Sozialversicherung, Bank) werden verschlüsselt gespeichert und sind nur für Chef und Steuerbüro sichtbar.\nAusfüllen, unterschreiben, abgeben – nach der Unterschrift des Chefs liegt das PDF in deiner Akte.", "pf_fill_note": "Nachricht vom Chef: {n}", "pf_ai_h": "📷 Fotos – die KI füllt vor", "pf_ai_hint": "Möglich: Brief mit der Steuer-ID, Sozialversicherungsausweis oder Brief der Rentenversicherung, Krankenkassenkarte, Bankkarte, Aufenthaltstitel. Max. 4 Fotos.\nDie Fotos werden nicht gespeichert; die KI füllt nur leere Felder – bitte alles prüfen.", "pf_ai_busy": "KI liest …", "pf_ai_pick": "📷 Foto aufnehmen / wählen", "pf_h_birth_name": "z. B. nach Heirat geändert", "pf_h_birthplace": "Pflicht, wenn noch keine Rentenversicherungsnummer (wird beantragt)", "pf_s2_hint": "Vom Chef eingetragen; wenn etwas nicht stimmt, bitte Bescheid geben.", "pf_h_steuer_id": "Steht im Brief des Bundeszentralamts für Steuern oder auf einer alten Lohnabrechnung.", "pf_mini_tax": "Steuerklasse usw. (bei Minijob meist nicht nötig – Pauschalsteuer)", "pf_h_svnr": "Auf dem Sozialversicherungsausweis oder Brief der Rentenversicherung, z. B. 65 170839 J 003. Keine? Leer lassen und Geburtsort / -land angeben.", "pf_h_kk": "Name auf der Krankenkassenkarte, z. B. AOK, TK", "pf_h_other_mini": "Hast du gleichzeitig eine andere Beschäftigung (weiterer Minijob, Hauptjob, kurzfristig)? Minijobs werden zusammengerechnet.", "pf_h_other": "Hast du gleichzeitig eine andere Beschäftigung?", "pf_job_add": "＋ Beschäftigung hinzufügen", "pf_rv_explain": "Auch im Minijob gibt es Rentenversicherung: der Arbeitgeber zahlt den Großteil, du einen kleinen Eigenanteil (ca. 3,6 %, z. B. 18 € bei 500 €). Dann zählen die Monate voll für die Rente, du bist über diesen Job für Reha und Erwerbsminderungsrente abgesichert und kannst Riester-Förderung bekommen.\nMit Befreiung: mehr netto, aber die Monate zählen nur anteilig für die Wartezeit, dieser Job sichert dich nicht für Reha und Erwerbsminderungsrente ab, und er begründet keine Riester-Förderung. Die Befreiung ist nicht widerrufbar und gilt für alle gleichzeitigen Minijobs.", "pf_decl_lead": "Bitte jede Erklärung lesen und ankreuzen:", "pf_decl_true": "Ich versichere, dass die vorstehenden Angaben vollständig sind und der Wahrheit entsprechen. Änderungen – insbesondere der Anschrift, der Bankverbindung, der Steuermerkmale, der Krankenkasse und weiterer Beschäftigungen – teile ich dem Arbeitgeber unverzüglich mit.", "pf_decl_refund": "Mir ist bekannt, dass ich bei vorsätzlich oder grob fahrlässig unrichtigen oder unvollständigen Angaben die vom Arbeitgeber nachzuentrichtenden Arbeitnehmeranteile zur Sozialversicherung sowie die von mir geschuldete Lohnsteuer zu erstatten habe.", "pf_decl_mini": "Mir ist bekannt, dass das Arbeitsentgelt aus allen geringfügig entlohnten Beschäftigungen zusammengerechnet wird und die Verdienstgrenze ({n} € monatlich) nicht regelmäßig überschreiten darf. Ich teile jede weitere Beschäftigung vor deren Aufnahme dem Arbeitgeber mit.", "pf_decl_privacy": "Ich bin damit einverstanden, dass diese Angaben für die Durchführung des Arbeitsverhältnisses und die Lohnabrechnung (auch durch das beauftragte Steuerbüro) verarbeitet werden.", "pf_sig_h": "Unterschrift", "pf_sig_hint": "Mit dem Finger im Feld unterschreiben.", "pf_errs_n": "Noch {n} Angaben fehlen oder stimmen nicht (rot markiert).", "pf_submit_busy": "Wird gesendet …", "pf_submit_go": "Unterschreiben und abgeben", "pf_submit_hint": "Nach dem Abgeben nicht mehr änderbar; bei Fehlern gibt der Chef ihn zurück.", "pf_ai_got": "Die KI hat {n} Felder ausgefüllt – bitte jedes prüfen.", "pf_ai_nothing": "Die KI konnte nichts Neues lesen (oder die Felder sind schon ausgefüllt). Bitte scharf und vollständig fotografieren.", "pf_ai_bad": "Gelesen, aber Prüfziffer falsch (nicht eingetragen): {f}. Bitte selbst eintragen.", "pf_my_subm": "{k}: abgegeben, wartet auf den Chef.", "pf_my_todo": "Bitte ausfüllen: {k}", "pf_my_todo_sub": "Angaben für die Lohnabrechnung (ca. 10 Minuten). Die KI kann aus Fotos vorausfüllen.", "pf_my_fix": "Korrigieren", "pf_my_go": "Ausfüllen", "pf_addr_hint": "Der Chef wird benachrichtigt (und informiert das Steuerbüro). Name oder Geburtsdatum ändert der Chef.", "pf_my_data": "Meine Daten", "pf_addr_edit": "Adresse / Telefon / E-Mail ändern", "pf_my_data_hint": "Bitte nach einem Umzug sofort ändern – Lohnabrechnung und Behördenpost gehen an diese Adresse.", "pf_my_none": "Noch keine Daten.", "pf_sent": "Gesendet – die Person bekommt eine Mitteilung.", "pf_void_q": "Diesen Personalfragebogen ungültig machen? Die Person kann ihn dann nicht mehr ausfüllen (Abgegebenes bleibt gespeichert).", "pf_returned": "Zurückgegeben – die Person bekommt eine Mitteilung.", "pf_final_q": "Unterschreiben und PDF erstellen? Es wird in die Akte gelegt.", "pf_final_ok": "PDF in der Akte abgelegt (unten unter Minijob / Sonstiges) – herunterladen und ans Steuerbüro senden.", "pf_submit_q": "Jetzt abgeben? Danach nicht mehr änderbar.", "pf_submitted": "Abgegeben – der Chef wird benachrichtigt. Danke!", "pf_addr_ok": "Gespeichert – der Chef wird benachrichtigt.", "pf_tag_sub": "Fragebogen prüfen", "pf_tag_open": "Fragebogen offen", "pf_sub_h": "Personalfragebögen zu prüfen ({n})", "pf_ai_person": "Die KI hat auch Stammdaten gelesen ({f}): beim Speichern in die Stammdaten übernehmen (nur leere Felder)", "pf_ai_person_fail": "Dokument gespeichert, Stammdaten nicht: {e}", "err_HR_BDAY_BAD": "Geburtsdatum ungültig (ab 1930, mindestens 13 Jahre alt).", "err_HR_PERSON_BAD": "Eine Angabe hat ein falsches Format (Geschlecht, Beschäftigungsart oder PLZ). Bitte prüfen.", "err_HR_PHONE_BAD": "Telefonnummer: nur Ziffern, Leerzeichen und + ( ) / -.", "err_HR_EMAIL_BAD": "E-Mail-Adresse ungültig, bitte prüfen.", "err_HR_HOURS_BAD": "Wochenstunden zwischen 0 und 60 (z. B. 8 oder 8,5).", "err_HR_ADDR_EMPTY": "Straße, PLZ und Ort sind Pflicht.", "err_HR_FB_BAD": "Daten des Personalfragebogens ungültig (App veraltet?). Bitte App neu öffnen; sonst dem Chef Bescheid geben.", "err_HR_FB_OPEN": "Für diese Person ist noch ein Personalfragebogen offen. Erst abschließen oder ungültig machen.", "err_HR_FB_PREFILL": "Bitte Eintrittsdatum und Tätigkeit angeben.", "err_HR_FB_KIND": "Für Minijobs die Minijob-Fassung, sonst die normale Fassung wählen.", "err_HR_FB_STATE": "Das geht bei diesem Personalfragebogen gerade nicht (schon abgegeben, fertig oder ungültig). Bitte neu laden.", "err_HR_FB_NOTE": "Bitte einen Grund angeben, damit die Person weiß, was zu ändern ist.", "err_HR_FB_FIRM": "Betriebsnummer (8 Ziffern) und Name der unterzeichnenden Person (lateinische Buchstaben) angeben.", "err_HR_FB_NOT_READY": "Der Personalfragebogen geht noch nicht (Server noch nicht aktualisiert). Bitte später erneut; sonst dem Chef Bescheid geben.", "err_HR_FB_KEY": "Die abgegebenen Angaben lassen sich nicht entschlüsseln (Server-Schlüssel geändert). Bitte zurückgeben oder ungültig machen und neu ausfüllen lassen.", "err_HR_FB_INVALID": "Pflichtangaben fehlen oder eine Nummer stimmt nicht. Bitte die roten Felder korrigieren.", "pf_minor_rules15": "Jugendarbeitsschutzgesetz (15 Jahre): höchstens 8 Std. pro Tag, 5 Tage / 40 Std. pro Woche, aber nur bis 20 Uhr (die 22-Uhr-Ausnahme für Gaststätten gilt erst ab 16). Noch vollzeitschulpflichtig: nur in den Schulferien, höchstens 4 Wochen im Jahr. Vor Beginn ärztliche Erstuntersuchung (§ 32). Vor dem Einplanen bitte mit dem Steuerbüro klären.", "pf_minor_rules14": "Unter 15: Beschäftigung grundsätzlich verboten (Kinderarbeit, § 5 JArbSchG). Für 13–14-Jährige gibt es nur wenige Ausnahmen für leichte Tätigkeiten (z. B. Zeitungen austragen, Babysitten); Gastronomie gehört nicht dazu. Bitte mit dem Steuerbüro klären.", "pf_l_pension_full": "Ich beziehe eine Vollrente wegen Alters und habe die Regelaltersgrenze erreicht", "pf_w_pension_full": "Vollrente nach Regelaltersgrenze (RV-frei)", "pf_kk_type_gkv_fam": "gesetzlich familienversichert", "pf_rv_minor": "Du bist unter 18: Für die Befreiung von der Rentenversicherung müssen deine Eltern (Erziehungsberechtigten) zustimmen und mit unterschreiben – das geht nicht in der App. Du zahlst den Eigenanteil; wenn du die Befreiung willst, frag nach dem Papierformular.", "pf_rv_pension": "Du beziehst eine Vollrente nach Erreichen der Regelaltersgrenze: Du bist in der Rentenversicherung ohnehin versicherungsfrei (§ 5 Abs. 4 SGB VI); eine Befreiung ist nicht nötig.", "pf_rv_minor_v": "nicht beantragt (minderjährig – nur mit Zustimmung der Erziehungsberechtigten)", "pf_rv_pension_v": "nicht nötig (Vollrente nach Regelaltersgrenze, RV-frei)", "pf_rv_due": "RV-Befreiung: Das Steuerbüro muss sie mit der nächsten Abrechnung, spätestens bis {d} (6 Wochen nach Eingang), der Minijob-Zentrale melden – nur dann wirkt sie ab dem Eingangsmonat. PDF nach dem Unterschreiben gleich an RHA schicken.", "pf_rv_late": "⚠ Die Sechs-Wochen-Frist ({d}) ist abgelaufen: Im PDF steht kein rückwirkendes Datum; die Befreiung wirkt erst nach Ablauf des Monats, der auf den Eingang der Meldung bei der Minijob-Zentrale folgt. Bitte schnell an RHA schicken.", "err_HR_PERSON_STALE": "Die Stammdaten wurden inzwischen geändert (z. B. Adresse vom Mitarbeiter oder Personalfragebogen unterschrieben) – nicht gespeichert, damit nichts Neues überschrieben wird. Die aktuellen Daten sind jetzt geladen; bitte noch einmal „Stammdaten ändern“ tippen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2857,7 +2860,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=95'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=96'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2956,8 +2959,8 @@ async function callTasks(body){
   const { data, error } = await sb.functions.invoke('tasks', { body: { ...body, token: state.token } });
   if (error){
     let code = 'TASK_FAILED';
-    try { const j = await error.context.json(); if (j && j.error) code = j.error; } catch(e){}
-    const x = new Error(code);
+    let fields = null; try { const j = await error.context.json(); if (j && j.error) code = j.error; if (j && Array.isArray(j.fields)) fields = j.fields; } catch(e){}   // v265：Fragebogen 哪几项不对
+    const x = new Error(code); x.fields = fields;
     x.net = error.name === 'FunctionsFetchError';   // v262：连不上服务器（不是 AI 的问题）
     throw x;
   }
@@ -4462,6 +4465,7 @@ function viewTasks(){
   // v255：档案里要确认的文件、快到期的居留 / 学生证明
   const paH = state.myDocs && state.myDocs.hr;
   if (paH && +paH.ack_open) out.push({ kind: 'pa_ack', scope: 'personal', day: bt, status: 'now', data: paH });
+  (paH && paH.fb || []).filter(f => ['open', 'returned'].includes(f.st)).forEach(f => out.push({ kind: 'pa_fb', scope: 'personal', day: bt, status: f.st === 'returned' ? 'overdue' : 'now', data: f }));   // v265：Personalfragebogen
   if (paH && (paH.alerts || []).length) out.push({ kind: 'pa_due', scope: 'personal', day: bt, status: paH.alerts.some(a => a.days < 0) ? 'overdue' : 'now', data: paH });
   return out;
 }
@@ -4479,6 +4483,9 @@ function taskCardHTML(k){
     return card(cls, esc(t('doc_tk', { n: L.length })), (L.some(x => x.status === 'rejected') ? t('doc_tk_rej') + ' · ' : '') + t(d.late ? 'doc_tk_late' : 'doc_tk_sub', { t: dayLabel(d.deadline) }),
       `<button class="btn" data-act="more-docs">${esc(t('doc_tk_btn'))}</button>`);
   }
+  if (k.kind === 'pa_fb')   // v265：Personalfragebogen
+    return card(cls, esc(t('pf_my_todo', { k: t('pf_fb_kind_' + d.kind) })), d.st === 'returned' && d.return_note ? t('pf_fb_ret_why', { r: d.return_note }) : t('pf_my_todo_sub'),
+      `<button class="btn" data-act="${state.viewAs ? 'more-docs' : 'pf-open'}" data-id="${d.id}">${esc(t(d.st === 'returned' ? 'pf_my_fix' : 'pf_my_go'))}</button>`);
   if (k.kind === 'pa_ack')   // v255：档案
     return card(cls, esc(t('pa_tk_ack', { n: d.ack_open })), t('pa_tk_ack_sub'), `<button class="btn" data-act="more-docs">${esc(t('pa_tk_btn'))}</button>`);
   if (k.kind === 'pa_due'){ const a = d.alerts[0];   // v255
@@ -9370,7 +9377,8 @@ function docCardHTML(x){
 }
 function docKeep(){ DOC_TYPES.forEach(k => { const e = $('#docNote-' + k); if (e) docF(k).note = e.value; }); }
 function viewDocs(){
-  docKeep(); paMyKeep();
+  if (state.fbPage) return viewFb();   // v265：Personalfragebogen 填写页
+  docKeep(); paMyKeep(); pfAddrKeep();
   const D = state.myDocs || {}, back = `<button class="link" data-act="doc-close" style="margin:2px 0 10px">← ${esc(t('more_title'))}</button>`;
   if (!state.myDocs && state.myDocsErr){ $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2><div class="empty">${esc(t('doc_load_fail'))}<br><button class="btn ghost" data-act="more-docs" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>`; return; }
   // v255：证件放进「我的档案」：还缺证件的先显示证件，否则先显示档案的文件
@@ -9378,7 +9386,7 @@ function viewDocs(){
     ${D.docs.some(docTodo) ? `<div class="small ${D.late ? 'negc' : ''}" style="margin-bottom:12px">${esc(t(D.late ? 'doc_late' : 'doc_due', { t: dayLabel(D.deadline) }))}</div>` : ''}${D.docs.map(docCardHTML).join('')}` : '';
   const todo = D.started && D.docs.some(docTodo);
   $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2>` + (state.viewAs ? `<div class="infobox" style="margin-bottom:10px">${esc(t('view_only_look'))}</div>` : '')
-    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + paMyHTML('top') + (todo ? certs : '') + paMyHTML() + (todo ? '' : certs);
+    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + pfMyTopHTML() + paMyHTML('top') + (todo ? certs : '') + paMyHTML() + (todo ? '' : certs) + pfMyDataHTML();
   docLoadFiles();
 }
 // 老板：管理 → 证件
@@ -9481,6 +9489,7 @@ function paKeep(){
     if (p.length === 3){ o = (o.items || o.rows || [])[+p[1]]; if (!o) return; }
     o[p[p.length - 1]] = e.type === 'checkbox' ? e.checked : e.value; });
   const S = state.paSign; if (S && !S.sigData && $('#paSig') && (state.sigInk || 0) > 4) S.sigData = sigExport('paSig');   // v256：重画前留住老板刚签的名
+  const R = state.paFbRev; if (R && !R.sigData && $('#paFbSig') && (state.sigInk || 0) > 4) R.sigData = sigExport('paFbSig');   // v265：Fragebogen 老板签名
 }
 const paIn = (key, F, k, type, extra) => `<input class="input" ${type ? `type="${type}"` : ''} data-pk="${key}:${k}" value="${esc(F[k] || '')}" ${extra || ''}>`;
 const paLbl = s => `<label class="small muted" style="display:block;margin-top:8px">${esc(s)}</label>`;
@@ -9537,9 +9546,9 @@ function paTabsHTML(){
   const tab = state.paTab || 'people', L = state.paL || {};
   return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
 }
-async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); }
+async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
-  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); }
+  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paPeopleHTML(){
   const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
   const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
@@ -9547,7 +9556,7 @@ function paPeopleHTML(){
   const con = r => { const c = r.contract; if (!c) return t('pa_no_contract');
     return t('pa_contract_ok') + (c.valid_until ? ' · ' + t('pa_until') + ' ' + paDate(c.valid_until) : ' · ' + t('pa_unlimited')) + (c.probation_until && c.probation_until >= ymd(new Date()) ? ' · ' + t('pa_prob') + ' ' + paDate(c.probation_until) : ''); };
   const row = r => `<button class="item" data-act="pa-person" data-id="${r.id}" style="display:block;width:100%;text-align:left;cursor:pointer">
-    <div class="top"><div><strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
+    <div class="top"><div><strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}${r.minor ? `<span class="tag pend">U18</span>` : ''}${r.fb && r.fb.st === 'submitted' ? `<span class="tag pend">${esc(t('pf_tag_sub'))}</span>` : r.fb && ['open', 'returned'].includes(r.fb.st) ? `<span class="tag off">${esc(t('pf_tag_open'))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
     <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs || r.instr ? `<div class="meta">${esc(certTxt(r.certs))}${r.certs && r.instr ? ' · ' : ''}${r.instr ? `<span class="${instrBad(r) ? 'negc' : ''}">${esc(instrTxt(r))}</span>` : ''}</div>` : ''}</button>`;
   const IA = (L.alerts || []).filter(a => a.kind === 'instr').sort((a, b) => (a.due ? 1 : 0) - (b.due ? 1 : 0) || String(a.due).localeCompare(String(b.due)));   // v258：Unterweisung 合成一块
   const ia = IA.length ? `<div class="item"><div class="small muted" style="margin-bottom:6px">${esc(t('pa_instr_hint'))}</div><div class="chips" style="gap:6px">${IA.map(a =>
@@ -9556,7 +9565,9 @@ function paPeopleHTML(){
     <div class="meta ${a.days <= 7 ? 'negc' : ''}">${esc(paDays(a.days))}${a.kind === 'probation' ? ' · ' + esc(t('pa_al_prob_hint')) : ''}</div></div>`).join('');
   const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
   const nAl = (L.alerts || []).filter(a => a.kind !== 'instr').length;
+  const fbSub = rows.filter(r => r.fb && r.fb.st === 'submitted');   // v265：交上来的 Personalfragebogen
   return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>
+    ${fbSub.length ? `<h3 style="margin:10px 0 6px">${esc(t('pf_sub_h', { n: fbSub.length }))}</h3><div class="chips" style="gap:6px;margin-bottom:6px">${fbSub.map(r => `<button class="dchip pend" data-act="pa-person" data-id="${r.id}">${esc(r.name)}</button>`).join('')}</div>` : ''}
     ${docsAdminHTML({ inPa: true })}
     ${nw ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
     ${ia ? `<h3 style="margin:14px 0 6px">${esc(t('pa_instr_h', { n: IA.length }))}</h3><div class="list">${ia}</div>` : ''}
@@ -9595,6 +9606,7 @@ function paPersonHTML(){
     ${certs ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_certs'))}</div><div class="chips" style="gap:6px">${certs}</div></div>` : ''}
     ${I ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">Unterweisung</div><div class="small ${iBad ? 'negc' : ''}">${esc(paInstrTxt(I, true))}${I.st !== 'ok' ? ' · ' + esc(t('pa_instr_need')) : ''}</div>
       ${I.st !== 'ok' && !F ? `<button class="link" data-act="pa-add" data-id="${P.id}" data-cat="instruction" style="margin-top:4px">${esc(t('pa_instr_add'))}</button>` : ''}</div>` : ''}
+    ${pfPersonBlockHTML(P)}${pfFbBlockHTML(P)}
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">
       ${F ? '' : `<button class="btn" data-act="pa-add" data-id="${P.id}" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t('pa_add'))}</button>`}
       <button class="btn ghost" data-act="pa-leave" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t(P.left_on ? 'pa_leave_edit' : 'pa_leave'))}</button>
@@ -9626,6 +9638,7 @@ function paFormHTML(F){
       ${paLbl(t('an_b_zh'))}<textarea class="input" rows="4" data-pk="paForm:body_zh">${esc(F.body_zh || '')}</textarea>${paLbl(t('an_b_de'))}<textarea class="input" rows="4" data-pk="paForm:body_de">${esc(F.body_de || '')}</textarea></details>
     ${paLbl(t('pa_note'))}<input class="input" maxlength="500" data-pk="paForm:note" value="${esc(F.note || '')}">
     <label class="check small" style="margin-top:10px"><input type="checkbox" data-pk="paForm:need_ack" ${F.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
+    ${pfAiPersonHTML('paForm', F)}
     <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="pa-add-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="pa-add-save" ${F.busy || F.up || F.aiBusy ? 'disabled' : ''}>${esc(t(F.busy ? 'doc_busy' : 'save'))}</button></div></div>`;
 }
 const paDocOut = F => ({ category: F.category, title: (F.title || '').trim(), body_zh: F.body_zh || null, body_de: F.body_de || null, doc_date: F.doc_date || null,
@@ -9639,6 +9652,7 @@ async function paAiFill(F, paths){
   if (!F.touched){ F.category = A.category || F.category; F.title = (state.lang === 'de' ? A.title_de || A.title_zh : A.title_zh && A.title_de ? A.title_zh + ' / ' + A.title_de : A.title_zh || A.title_de) || F.title; }
   ['doc_date', 'start_on', 'probation_until', 'valid_until'].forEach(k => { if (!F[k] && A[k]) F[k] = A[k]; });
   if (A.need_ack && F.need_ack === undefined) F.need_ack = true;
+  if (A.person && typeof A.person === 'object'){ F.person = A.person; if (F.person_ok === undefined) F.person_ok = true; }   // v265：基本资料
   return A;
 }
 // 发给多人：通知、培训确认……（文字可以 AI 起草：同公告的 announce_draft）
@@ -9677,7 +9691,7 @@ function paBulkHTML(){
       ${paLbl(t('pa_bulk_who'))}<select class="input" data-pk="paBulk:${i}:staff_id"><option value="">${esc(t('pa_bulk_pick'))}</option>${staff.map(s => `<option value="${s.id}" ${x.staff_id === s.id ? 'selected' : ''}>${esc(s.name)}${s.active && !s.left_on ? '' : ' · ' + esc(t('pa_former'))}</option>`).join('')}</select>
       ${x.ai && x.ai.holder && !x.ai.staff_id ? `<div class="small negc">${esc(t('pa_bulk_unknown', { n: x.ai.holder }))}</div>` : ''}
       ${paFieldsHTML('paBulk:' + i, x)}
-      <label class="check small" style="margin-top:8px"><input type="checkbox" data-pk="paBulk:${i}:need_ack" ${x.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>
+      <label class="check small" style="margin-top:8px"><input type="checkbox" data-pk="paBulk:${i}:need_ack" ${x.need_ack ? 'checked' : ''}> ${esc(t('pa_need_ack'))}</label>${pfAiPersonHTML('paBulk:' + i, x)}
       <div class="row" style="margin-top:8px"><button class="btn ghost" data-act="pa-bulk-skip" data-i="${i}">${esc(t('pa_bulk_skip'))}</button><button class="btn" data-act="pa-bulk-save" data-i="${i}" ${x.st === 'ai' || x.busy ? 'disabled' : ''}>${esc(t('save'))}</button></div></div>`;
   };
   return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_bulk_lead'))}</div>
@@ -9828,6 +9842,287 @@ function paPrint(){
     <table><thead><tr><th>${esc(t('pa_f_cat'))}</th><th>${esc(t('pa_f_title'))}</th><th>${esc(t('pa_doc_date'))}</th><th>${esc(t('pa_print_dates'))}</th><th>${esc(t('pa_print_ack'))}</th><th>${esc(t('pa_print_n'))}</th></tr></thead><tbody>${certs}${rows}</tbody></table>
     <p style="font-size:12px">${esc(t('pa_print_foot'))}</p></body></html>`);
 }
+// ============ v265：基本资料 + 电子版 Personalfragebogen（数据库 v191 / 文件服务 tasks v56，老板 2026-12-05「两步一起做」，税务师 RHA 电话同意电子版）============
+// 基本资料（名字、生日、地址……，没有号码）存在数据库；Fragebogen 里的税号、社保号、IBAN 由文件服务加密存，老板签完生成 PDF 放进档案。
+const PF_KEYS = ['last_name', 'first_name', 'birth_name', 'birthday', 'birthplace', 'gender', 'nationality', 'street', 'zip', 'city', 'phone', 'email',
+  'entry_date', 'contract', 'weekly_hours', 'job_title', 'fixed_until'];
+const PF_CONTRACTS = ['minijob', 'student', 'part', 'full', 'trainee', 'intern'];
+const pfOpt = (k, v, cur) => `<option value="${esc(v)}" ${String(cur ?? '') === String(v) ? 'selected' : ''}>${esc(v === '' ? t('pf_pick') : t('pf_' + k + '_' + v))}</option>`;
+const pfSel = (attr, k, vals, cur, extra) => `<select class="input" ${attr} ${extra || ''}>${['', ...vals].map(v => pfOpt(k, v, cur)).join('')}</select>`;
+const pfAge = P => P && P.age != null ? t('pf_age', { n: P.age }) : '';
+// 未满 18 岁：Jugendarbeitsschutzgesetz（排班的人要知道）
+const pfMinorBox = P => P && P.minor ? `<div class="infobox" style="text-align:left;margin:8px 0;border-left:3px solid var(--warn, #d08a00)"><strong>${esc(t('pf_minor_h', { d: paDate(P.adult_on) }))}</strong><div class="small" style="margin-top:4px;white-space:pre-wrap">${esc(t(P.age != null && P.age < 15 ? 'pf_minor_rules14' : P.age === 15 ? 'pf_minor_rules15' : 'pf_minor_rules'))}</div></div>` : '';
+
+// ---------- 老板：个人页里的「基本资料」和「Personalfragebogen」 ----------
+function pfPersonBlockHTML(P){
+  const X = P.person, E = state.paPer && state.paPer.staff_id === P.id ? state.paPer : null;
+  if (E) return pfPersonFormHTML(P, E);
+  const line = (lbl, v) => v ? `<div class="small"><span class="muted">${esc(lbl)}</span> ${esc(v)}</div>` : '';
+  const body = X ? `${line(t('pf_l_name'), [X.last_name, X.first_name].filter(Boolean).join(', ') + (X.birth_name ? ` (${t('pf_l_birth_name')} ${X.birth_name})` : ''))}
+      ${line(t('pf_l_birthday'), X.birthday ? paDate(X.birthday) + (X.age != null ? ' · ' + pfAge(X) : '') + (X.birthplace ? ' · ' + X.birthplace : '') : '')}
+      ${line(t('pf_l_nat'), [X.nationality, X.gender ? t('pf_gender_' + X.gender) : ''].filter(Boolean).join(' · '))}
+      ${line(t('pf_l_addr'), [X.street, [X.zip, X.city].filter(Boolean).join(' ')].filter(Boolean).join(', '))}
+      ${line(t('pf_l_contact'), [X.phone, X.email].filter(Boolean).join(' · '))}
+      ${line(t('pf_l_job'), [X.job_title, X.contract ? t('pf_contract_' + X.contract) : '', X.weekly_hours != null ? t('pf_hours_n', { n: String(X.weekly_hours).replace('.', ',') }) : '',
+        X.entry_date ? t('pf_since', { d: paDate(X.entry_date) }) : '', X.fixed_until ? t('pf_fixed', { d: paDate(X.fixed_until) }) : ''].filter(Boolean).join(' · '))}
+      <div class="meta num">${esc(t('pf_last_change', { n: X.by || '', t: fmtDateTime(X.at), s: t('pf_src_' + X.source) }))}</div>` : `<div class="small muted">${esc(t('pf_per_none'))}</div>`;
+  return `<div style="margin:12px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pf_h'))}</div>${body}${pfMinorBox(X)}
+    ${state.paFbSend || P.is_admin ? '' : `<button class="link" data-act="pf-edit" style="margin-top:4px">${esc(t(X ? 'pf_edit' : 'pf_add'))}</button>`}</div>`;
+}
+function pfPersonFormHTML(P, E){
+  const inp = (k, type, extra) => `${paLbl(t('pf_l_' + k))}<input class="input" ${type ? `type="${type}"` : ''} data-pk="paPer:${k}" value="${esc(E[k] ?? '')}" ${extra || ''}>`;
+  const files = (P.files || []).filter(f => !f.voided && (f.files || []).length);
+  return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pf_h'))}</div><div class="small muted" style="margin:4px 0">${esc(t('pf_form_hint'))}</div>
+    ${files.length ? `<div class="row" style="gap:6px;margin:6px 0"><select class="input" id="pfAiFile">${files.map(f => `<option value="${f.id}">${esc(f.title)}${f.doc_date ? ' · ' + esc(paDate(f.doc_date)) : ''}</option>`).join('')}</select>
+      <button class="btn ghost" data-act="pf-ai" style="width:auto;flex:0 0 auto;padding:0 12px" ${E.aiBusy ? 'disabled' : ''}>${esc(t(E.aiBusy ? 'pa_ai_busy' : 'pf_ai_go'))}</button></div>` : ''}
+    ${E.aiSay ? `<div class="small" style="margin:4px 0">${esc(E.aiSay)}</div>` : ''}
+    ${inp('last_name', '', 'maxlength="80"')}${inp('first_name', '', 'maxlength="80"')}${inp('birth_name', '', 'maxlength="80"')}
+    ${inp('birthday', 'date')}${inp('birthplace', '', 'maxlength="80"')}
+    ${paLbl(t('pf_l_gender'))}${pfSel('data-pk="paPer:gender"', 'gender', ['m', 'w', 'd', 'x'], E.gender)}
+    ${inp('nationality', '', 'maxlength="60"')}${inp('street', '', 'maxlength="100"')}${inp('zip', '', 'maxlength="10"')}${inp('city', '', 'maxlength="60"')}
+    ${inp('phone', 'tel', 'maxlength="30"')}${inp('email', 'email', 'maxlength="100"')}
+    ${inp('entry_date', 'date')}${paLbl(t('pf_l_contract'))}${pfSel('data-pk="paPer:contract"', 'contract', PF_CONTRACTS, E.contract)}
+    ${inp('weekly_hours', '', 'inputmode="decimal" maxlength="5"')}${inp('job_title', '', 'maxlength="80"')}${inp('fixed_until', 'date')}
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="pf-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="pf-save" ${E.busy || E.aiBusy ? 'disabled' : ''}>${esc(t(E.busy ? 'doc_busy' : 'save'))}</button></div></div>`;
+}
+const pfOut = E => Object.fromEntries(PF_KEYS.map(k => [k, String(E[k] ?? '').trim()]));
+// AI 读到的基本资料（从档案文件）→ 只填空着的
+function pfFillEmpty(E, A){ let n = 0; Object.keys(A || {}).forEach(k => { if (PF_KEYS.includes(k) && A[k] && !String(E[k] ?? '').trim()){ E[k] = String(A[k]); n++; } }); return n; }
+
+const PF_ST_CLS = { open: 'pend', returned: 'bad', submitted: 'pend', done: 'm', void: 'off' };
+function pfFbBlockHTML(P){
+  const L = P.fbs || [], live = L.find(f => ['open', 'submitted', 'returned'].includes(f.st)), S = state.paFbSend && state.paFbSend.staff_id === P.id ? state.paFbSend : null;
+  const R = state.paFbRev && state.paFbRev.staff_id === P.id ? state.paFbRev : null;
+  const item = f => `<div class="item"><div class="top"><div><strong>${esc(t('pf_fb_kind_' + f.kind))}</strong><span class="tag ${PF_ST_CLS[f.st] || 'off'}">${esc(t('pf_fb_st_' + f.st))}</span></div>
+      ${['open', 'returned', 'submitted'].includes(f.st) ? `<button class="link danger" data-act="pf-fb-void" data-id="${f.id}">${esc(t('pf_fb_void'))}</button>` : ''}</div>
+    <div class="meta num">${esc(t('pf_fb_sent', { t: fmtDateTime(f.sent_at), n: f.by || '' }))}${f.submitted_at ? ' · ' + esc(t('pf_fb_subm', { t: fmtDateTime(f.submitted_at) })) : ''}</div>
+    ${f.st === 'returned' && f.return_note ? `<div class="small negc">${esc(t('pf_fb_ret_why', { r: f.return_note }))}</div>` : ''}
+    ${f.summary && (f.summary.warn || []).length && f.st === 'submitted' && !R ? `<div class="small" style="margin-top:4px">⚠️ ${esc(f.summary.warn.map(w => t('pf_w_' + w)).join(' · '))}</div>` : ''}
+    ${f.st === 'submitted' && !R ? `<button class="btn" data-act="pf-fb-review" data-id="${f.id}" style="margin-top:8px">${esc(t('pf_fb_review'))}</button>` : ''}
+    ${f.st === 'done' ? `<div class="small muted">${esc(t('pf_fb_done_hint'))}</div>` : ''}</div>`;
+  return `<div style="margin:12px 0"><div class="small muted" style="margin-bottom:4px">Personalfragebogen</div>
+    ${L.length ? `<div class="list">${L.slice(0, 5).map(item).join('')}</div>` : `<div class="small muted">${esc(t('pf_fb_none'))}</div>`}
+    ${R ? pfReviewHTML(R) : ''}
+    ${S ? pfSendHTML(S) : live || P.is_admin || !P.active || P.left_on ? '' : `<button class="link" data-act="pf-fb-new" style="margin-top:6px">${esc(t('pf_fb_new'))}</button>`}</div>`;
+}
+function pfSendHTML(S){
+  const mini = S.kind === 'minijob';
+  return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pf_fb_new'))}</div><div class="small muted" style="margin:4px 0">${esc(t('pf_send_hint'))}</div>
+    <div class="seg sm" style="margin:6px 0">${['minijob', 'regular'].map(k => `<button data-act="pf-fb-kind" data-k="${k}" class="${S.kind === k ? 'on' : ''}">${esc(t('pf_fb_kind_' + k))}</button>`).join('')}</div>
+    ${paLbl(t('pf_l_entry_date'))}<input class="input" type="date" data-pk="paFbSend:entry_date" value="${esc(S.entry_date || '')}">
+    ${paLbl(t('pf_l_job_title'))}<input class="input" maxlength="80" data-pk="paFbSend:job_title" value="${esc(S.job_title || '')}" placeholder="${esc(t('pf_job_ph'))}">
+    ${mini ? '' : paLbl(t('pf_l_contract')) + pfSel('data-pk="paFbSend:contract"', 'contract', PF_CONTRACTS.filter(c => c !== 'minijob'), S.contract)}
+    ${paLbl(t('pf_l_weekly_hours'))}<input class="input" inputmode="decimal" maxlength="5" data-pk="paFbSend:weekly_hours" value="${esc(S.weekly_hours ?? '')}">
+    ${paLbl(t('pf_l_fixed_until'))}<input class="input" type="date" data-pk="paFbSend:fixed_until" value="${esc(S.fixed_until || '')}">
+    ${mini ? `<label class="check small" style="margin-top:10px"><input type="checkbox" data-pk="paFbSend:rv" ${S.rv !== false ? 'checked' : ''}> ${esc(t('pf_send_rv'))}</label>` : ''}
+    ${paLbl(t('pf_send_note'))}<input class="input" maxlength="300" data-pk="paFbSend:note" value="${esc(S.note || '')}">
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="pf-fb-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="pf-fb-send" ${S.busy ? 'disabled' : ''}>${esc(t(S.busy ? 'doc_busy' : 'pf_send_go'))}</button></div></div>`;
+}
+// 老板看交上来的（文件服务解密，只在这个页面上显示）
+function pfReviewHTML(R){
+  if (R.loading) return `<div class="loading" style="margin:8px 0">${esc(t('pf_rev_loading'))}</div>`;
+  if (R.err) return `<div class="small negc" style="margin:8px 0">${esc(R.err)}</div><button class="btn ghost" data-act="pf-rev-close">${esc(t('close'))}</button>`;
+  const D = R.data || {}, fb = R.fb || {}, pre = fb.prefill || {}, mini = fb.kind === 'minijob';
+  const row = (k, v) => `<tr><td class="small muted" style="padding:3px 8px 3px 0;vertical-align:top">${esc(t(k))}</td><td class="small" style="padding:3px 0">${esc(v === '' || v == null ? '–' : v)}</td></tr>`;
+  const sec = (h, rows) => `<div class="grp-t" style="margin-top:10px">${esc(t(h))}</div><table style="width:100%;border-collapse:collapse">${rows}</table>`;
+  const yn = b => t(b ? 'pf_yes' : 'pf_no');
+  const jobs = (D.other_jobs || []).map((j, i) => row('pf_fj_n', `${i + 1}. ${j.employer}${j.kind ? ' · ' + t('pf_ojkind_' + j.kind) : ''}${j.since ? ' · ' + paDate(j.since) : ''}${j.pay ? ' · ' + j.pay + ' €' : ''}${j.hours ? ' · ' + t('pf_hours_n', { n: j.hours }) : ''}`)).join('');
+  return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pf_rev_h', { k: t('pf_fb_kind_' + fb.kind) }))}</div>
+    <div class="small muted" style="margin:4px 0">${esc(t('pf_rev_hint'))}</div>
+    ${(R.warn || []).length ? `<div class="infobox" style="text-align:left;margin:8px 0">${R.warn.map(w => `<div class="small">⚠️ ${esc(t('pf_w_' + w))}</div>`).join('')}</div>` : ''}
+    ${(R.errs || []).length ? `<div class="small negc" style="margin:6px 0">${esc(t('pf_rev_errs', { n: R.errs.map(e => t('pf_l_' + e.split(':')[0])).join(', ') }))}</div>` : ''}
+    ${sec('pf_s1', row('pf_l_last_name', D.last_name) + row('pf_l_first_name', D.first_name) + row('pf_l_birth_name', D.birth_name) + row('pf_l_birthday', paDate(D.birthday))
+      + row('pf_l_birthplace', [D.birthplace, D.birth_country].filter(Boolean).join(', ')) + row('pf_l_gender', D.gender ? t('pf_gender_' + D.gender) : '') + row('pf_l_nationality', D.nationality)
+      + row('pf_l_addr', `${D.street || ''}, ${D.zip || ''} ${D.city || ''}`) + row('pf_l_phone', D.phone) + row('pf_l_email', D.email) + (mini ? '' : row('pf_l_fam', D.fam ? t('pf_fam_' + D.fam) : '')))}
+    ${sec('pf_s2', row('pf_l_entry_date', paDate(pre.entry_date)) + row('pf_l_job_title', pre.job_title) + row('pf_l_contract', pre.contract ? t('pf_contract_' + pre.contract) : '')
+      + row('pf_l_weekly_hours', pre.weekly_hours != null ? String(pre.weekly_hours).replace('.', ',') : '') + row('pf_l_fixed_until', pre.fixed_until ? paDate(pre.fixed_until) : t('pa_unlimited'))
+      + (mini ? '' : row('pf_l_main_job', yn(D.main_job))) + row('pf_l_student', yn(D.student)) + row('pf_l_pensioner', yn(D.pensioner)) + (D.pensioner ? row('pf_l_pension_full', yn(D.pension_full)) : '') + row('pf_l_disabled', yn(D.disabled)))}
+    ${sec('pf_s3', row('pf_l_steuer_id', D.steuer_id) + row('pf_l_stkl', D.stkl) + row('pf_l_kinder', D.kinder) + row('pf_l_konf', D.konf ? t('pf_konf_' + D.konf) : ''))}
+    ${sec('pf_s4', row('pf_l_svnr', D.svnr || t('pf_svnr_none')) + row('pf_l_kk_name', D.kk_name) + row('pf_l_kk_type', D.kk_type ? t('pf_kk_type_' + D.kk_type) : ''))}
+    ${sec('pf_s5', row('pf_l_iban', String(D.iban || '').replace(/(.{4})/g, '$1 ').trim()) + row('pf_l_bic', D.bic) + row('pf_l_holder', D.holder))}
+    ${sec('pf_s6', row('pf_l_school', D.school ? t('pf_school_' + D.school) : '') + row('pf_l_training', D.training ? t('pf_training_' + D.training) : ''))}
+    ${sec('pf_s7', (jobs || row('pf_fj_n', t('pf_other_none_v'))) + (D.other_note ? row('pf_l_other_note', D.other_note) : ''))}
+    ${mini && (fb.rv_form || D.pension_full) ? sec('pf_s8', row('pf_rv_h', t(D.pension_full ? 'pf_rv_pension_v' : (R.warn || []).includes('minor') ? 'pf_rv_minor_v' : D.rv_free ? 'pf_rv_yes' : 'pf_rv_no'))) : ''}
+    <div class="meta num" style="margin-top:8px">${esc(t('pf_rev_signed', { t: R.emp_signed_at ? fmtDateTime(R.emp_signed_at) : '' }))}</div>
+    <details style="margin-top:12px"><summary class="small" style="cursor:pointer">${esc(t('pf_ret_h'))}</summary>
+      <textarea class="input" rows="2" maxlength="500" data-pk="paFbRev:ret" placeholder="${esc(t('pf_ret_ph'))}" style="margin-top:6px">${esc(R.ret || '')}</textarea>
+      <button class="btn ghost" data-act="pf-fb-return" style="margin-top:6px" ${R.busy ? 'disabled' : ''}>${esc(t('pf_ret_go'))}</button></details>
+    <div class="grp-t" style="margin-top:14px">${esc(t('pf_sign_h'))}</div><div class="small muted" style="margin:4px 0">${esc(t(mini && fb.rv_form && D.rv_free ? 'pf_sign_hint_rv' : 'pf_sign_hint'))}</div>
+    ${R.rv_deadline ? `<div class="infobox" style="text-align:left;margin:6px 0;border-left:3px solid var(--warn, #d08a00)">${esc(t(bizToday() > R.rv_deadline ? 'pf_rv_late' : 'pf_rv_due', { d: paDate(R.rv_deadline) }))}</div>` : ''}
+    ${paLbl(t('pf_bnr'))}<input class="input" inputmode="numeric" maxlength="8" data-pk="paFbRev:bnr" value="${esc(R.bnr || '')}">
+    ${paLbl(t('pf_boss_name'))}<input class="input" maxlength="80" data-pk="paFbRev:boss" value="${esc(R.boss || '')}">
+    ${R.sigData ? `<img src="${esc(R.sigData)}" alt="" style="width:100%;max-width:420px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff"><button class="link" data-act="pf-sig-redo" style="display:block;margin-top:4px">${esc(t('pf_sig_redo'))}</button>`
+      : `<div class="small muted" style="margin:10px 0 4px">${esc(t('pa_sign_here'))}</div><canvas class="sig" id="paFbSig"></canvas><button class="btn ghost" data-act="pa-sig-clear" data-c="paFbSig" style="margin-top:6px">${esc(t('pa_sig_clear'))}</button>`}
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="pf-rev-close">${esc(t('close'))}</button><button class="btn" data-act="pf-fb-final" ${R.busy ? 'disabled' : ''}>${esc(t(R.busy ? 'pf_final_busy' : 'pf_final_go'))}</button></div></div>`;
+}
+
+// ---------- 员工：Fragebogen 填写页（更多 → 我的档案 → 填） ----------
+const PF_TXT = { last_name: 80, first_name: 80, birth_name: 80, birthplace: 80, birth_country: 60, nationality: 60, street: 100, zip: 10, city: 60, phone: 30, email: 100, kk_name: 80, holder: 80, bic: 11, other_note: 300 };
+const pfDigits = s => String(s || '').replace(/\D/g, '');
+function pfSteuerOk(v){ if (!/^[1-9]\d{10}$/.test(v)) return false; let p = 10; for (let i = 0; i < 10; i++){ let s = (+v[i] + p) % 10; if (s === 0) s = 10; p = (s * 2) % 11; } let c = 11 - p; if (c === 10) c = 0; return c === +v[10]; }
+function pfIbanOk(v){ if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v) || (v.startsWith('DE') && v.length !== 22)) return false;
+  const r = (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, ch => String(ch.charCodeAt(0) - 55)); let m = 0; for (const ch of r) m = (m * 10 + +ch) % 97; return m === 1; }
+function pfSvOk(v){ if (!/^\d{8}[A-Z]\d{3}$/.test(v)) return false; const ds = (v.slice(0, 8) + String(v.charCodeAt(8) - 64).padStart(2, '0') + v.slice(9, 11)).split('').map(Number), w = [2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2, 1];
+  return ds.reduce((a, d, i) => { const x = d * w[i]; return a + Math.floor(x / 10) + x % 10; }, 0) % 10 === +v[11]; }
+const PF_WIN = /^[\n\r\t\x20-\x7E -ÿ€‚„…–—‘’“”•]*$/;
+const PF_TR = 'ĐđŁłıĦħŒœŦŧŊŋĸĿŀĲĳ';   // 和文件服务 FB_TR 一样：不能分解的字母自动换成拉丁字母
+const pfLatinOk = s => [...String(s || '')].every(ch => PF_WIN.test(ch) || PF_WIN.test(ch.normalize('NFD').replace(/[̀-ͯ]/g, '')) || PF_TR.includes(ch));
+// 未满 18（按今天）：RV-Befreiung 要监护人签纸的；领全额养老金：本来就免 RV
+const pfMinorD = d => !!(d && d.birthday && /^\d{4}-\d{2}-\d{2}$/.test(d.birthday) && pfAgeAt(d.birthday, bizToday()) < 18);
+const pfAgeAt = (b, on) => { const B = new Date(b + 'T00:00:00Z'), D = new Date(on + 'T00:00:00Z'); let a = D.getUTCFullYear() - B.getUTCFullYear(); if (D.getUTCMonth() < B.getUTCMonth() || (D.getUTCMonth() === B.getUTCMonth() && D.getUTCDate() < B.getUTCDate())) a--; return a; };
+// 和文件服务一样的检查：返回 {字段: 原因}
+function pfCheck(G){
+  const d = G.data || {}, kind = G.fb.kind, e = {}, bad = (k, r) => { if (!e[k]) e[k] = r; };
+  Object.keys(PF_TXT).forEach(k => { if (d[k] && !pfLatinOk(d[k])) bad(k, 'latin'); });
+  const need = ['last_name', 'first_name', 'birthday', 'gender', 'nationality', 'street', 'zip', 'city', 'steuer_id', 'kk_name', 'iban', 'holder', 'school', 'training'];
+  need.push('kk_type'); if (kind === 'regular') need.push('stkl', 'fam');
+  need.forEach(k => { if (!String(d[k] ?? '').trim()) bad(k, 'empty'); });
+  if (d.birthday && (d.birthday < '1930-01-01' || pfAgeAt(d.birthday, bizToday()) < 13)) bad('birthday', 'bad');
+  if (d.zip && !/^[0-9A-Za-z -]{3,10}$/.test(d.zip.trim())) bad('zip', 'bad');
+  if (d.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email.trim())) bad('email', 'bad');
+  if (d.phone && !/^[0-9 +()/.-]{5,30}$/.test(d.phone.trim())) bad('phone', 'bad');
+  const st = pfDigits(d.steuer_id); if (st && !pfSteuerOk(st)) bad('steuer_id', 'bad');
+  const ib = String(d.iban || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); if (ib && !pfIbanOk(ib)) bad('iban', 'bad');
+  const bic = String(d.bic || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); if (bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic)) bad('bic', 'bad');
+  const sv = String(d.svnr || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (sv && !pfSvOk(sv)) bad('svnr', 'bad');
+  if (!sv){ if (!String(d.birthplace || '').trim()) bad('birthplace', 'empty'); if (!String(d.birth_country || '').trim()) bad('birth_country', 'empty'); }
+  if (!d.other_none && !(d.other_jobs || []).some(j => String(j.employer || '').trim())) bad('other_jobs', 'empty');
+  if (!d.other_none && (d.other_jobs || []).some(j => j.employer && !pfLatinOk(j.employer))) bad('other_jobs', 'latin');
+  ['decl_true', 'decl_refund', 'decl_privacy'].concat(kind === 'minijob' ? ['decl_mini'] : []).forEach(k => { if (!d[k]) bad(k, 'empty'); });
+  if (kind === 'minijob' && G.fb.rv_form && d.rv_free == null && !pfMinorD(d) && !d.pension_full) bad('rv_free', 'empty');
+  return e;
+}
+async function pfOpen(id){
+  const keep = state.fbPage && state.fbPage.id === id && state.fbPage.data ? state.fbPage : null;   // 填到一半去了别的页面：回来接着填
+  morePage('docPage'); if (keep){ state.fbPage = keep; keep.noKeep = true; render(); window.scrollTo(0, 0); return; }
+  state.fbPage = { id, loading: true }; render(); window.scrollTo(0, 0);
+  try { const r = await callTasks({ action: 'hr_fb_load', fb: id, mode: 'fill' });
+    if (!state.fbPage || state.fbPage.id !== id) return;
+    const d = r.data || {}; if (!(d.other_jobs || []).length) d.other_jobs = [];
+    state.fbPage = { id, fb: r.fb || {}, data: d, limit: r.limit, name: r.name, errs: {} }; }
+  catch(e){ if (state.fbPage && state.fbPage.id === id) state.fbPage = { id, err: errText(e) }; }
+  if (state.docPage) render();
+}
+// 输入先存进 state（重画前）；签名留住
+function pfKeep(){
+  const G = state.fbPage; if (!G || !G.data) return;
+  document.querySelectorAll('[data-fk]').forEach(el => { const k = el.dataset.fk;
+    if (el.type === 'checkbox') G.data[k] = el.checked; else if (el.type === 'radio'){ if (el.checked) G.data[k] = el.value === 'true' ? true : el.value === 'false' ? false : el.value; } else G.data[k] = el.value; });
+  document.querySelectorAll('[data-fj]').forEach(el => { const [i, k] = el.dataset.fj.split(':'), j = G.data.other_jobs[+i]; if (j) j[k] = el.value; });
+  if (!G.sigData && $('#fbSig') && (state.sigInk || 0) > 4) G.sigData = sigExport('fbSig');
+}
+function pfRedraw(noKeep){ const y = window.scrollY; if (!noKeep) pfKeep(); if (state.fbPage) state.fbPage.noKeep = true; render(); window.scrollTo(0, y); }   // noKeep：数据刚改过（AI 填了 / 删了一份工作），输入框里还是旧的
+function viewFb(){
+  const G = state.fbPage; if (G.noKeep) G.noKeep = false; else pfKeep();   // 别的地方叫 render()（例如后台刷新）时先存下输入
+  const back = `<button class="link" data-act="pf-close" style="margin:2px 0 10px">← ${esc(t('doc_title'))}</button>`;
+  if (G.loading){ $('#main').innerHTML = back + `<div class="loading">${esc(t('pf_loading'))}</div>`; return; }
+  if (G.err){ $('#main').innerHTML = back + `<div class="empty">${esc(G.err)}<br><button class="btn ghost" data-act="pf-open" data-id="${G.id}" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>`; return; }
+  const d = G.data, fb = G.fb, pre = fb.prefill || {}, mini = fb.kind === 'minijob', E = G.errs || {};
+  const er = k => E[k] ? `<div class="small negc">${esc(t('pf_e_' + E[k], { f: t('pf_l_' + k) }))}</div>` : '';
+  const inp = (k, o) => { o = o || {}; return `${paLbl(t('pf_l_' + k) + (o.opt ? ' ' + t('pf_opt') : ''))}${o.hint ? `<div class="small muted">${esc(t(o.hint))}</div>` : ''}<input class="input" data-fk="${k}" ${o.type ? `type="${o.type}"` : ''} ${o.im ? `inputmode="${o.im}"` : ''} maxlength="${o.max || PF_TXT[k] || 40}" value="${esc(d[k] ?? '')}" ${o.ac ? `autocomplete="${o.ac}"` : ''} ${E[k] ? 'style="border-color:var(--bad, #c0392b)"' : ''}>${er(k)}`; };
+  const sel = (k, vals, o) => `${paLbl(t('pf_l_' + k) + (o && o.opt ? ' ' + t('pf_opt') : ''))}${pfSel(`data-fk="${k}"`, k, vals, d[k], E[k] ? 'style="border-color:var(--bad, #c0392b)"' : '')}${er(k)}`;
+  const deOrig = (key, vars) => (state.lang === 'de' && !state.en) || !/^pf_(decl|rv_(yes|no))/.test(key) ? '' : `<div class="small muted" style="margin-top:2px">${esc(String(I18N.de[key] || '').replace(/\{(\w+)\}/g, (m, x) => vars && vars[x] != null ? vars[x] : m))}</div>`;
+  const chk = (k, txt, key, vars) => `<label class="check small" style="margin-top:8px;align-items:flex-start"><input type="checkbox" data-fk="${k}" ${d[k] ? 'checked' : ''}> <span>${esc(txt)}${key ? deOrig(key, vars) : ''}</span></label>${er(k)}`;
+  const h = k => `<h3 style="margin:18px 0 4px">${esc(t(k))}</h3>`;
+  const jobs = (d.other_jobs || []).map((j, i) => `<div class="item" style="margin-top:6px">
+      ${paLbl(t('pf_fj_employer'))}<input class="input" data-fj="${i}:employer" maxlength="80" value="${esc(j.employer || '')}">
+      ${paLbl(t('pf_fj_kind'))}<select class="input" data-fj="${i}:kind">${['', 'mini', 'regular', 'short'].map(v => `<option value="${v}" ${j.kind === v ? 'selected' : ''}>${esc(v ? t('pf_ojkind_' + v) : t('pf_pick'))}</option>`).join('')}</select>
+      ${paLbl(t('pf_fj_since'))}<input class="input" type="date" data-fj="${i}:since" value="${esc(j.since || '')}">
+      ${paLbl(t('pf_fj_pay'))}<input class="input" data-fj="${i}:pay" inputmode="decimal" maxlength="8" value="${esc(j.pay || '')}">
+      ${paLbl(t('pf_fj_hours'))}<input class="input" data-fj="${i}:hours" inputmode="decimal" maxlength="4" value="${esc(j.hours || '')}">
+      <button class="link danger" data-act="pf-job-rm" data-i="${i}" style="margin-top:6px">${esc(t('doc_rm'))}</button></div>`).join('');
+  const nErr = Object.keys(E).length;
+  $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('pf_fill_h', { k: t('pf_fb_kind_' + fb.kind) }))}</h2>
+    <div class="small muted" style="margin-bottom:8px;white-space:pre-wrap">${esc(t('pf_fill_lead'))}</div>
+    ${fb.note ? `<div class="infobox" style="text-align:left;margin:8px 0">${esc(t('pf_fill_note', { n: fb.note }))}</div>` : ''}
+    ${fb.st === 'returned' && fb.return_note ? `<div class="infobox" style="text-align:left;margin:8px 0;border-left:3px solid var(--bad, #c0392b)">${esc(t('pf_fb_ret_why', { r: fb.return_note }))}</div>` : ''}
+    <div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pf_ai_h'))}</div><div class="small muted" style="margin:4px 0;white-space:pre-wrap">${esc(t('pf_ai_hint'))}</div>
+      ${G.aiBusy ? `<div class="loading">${esc(t('pf_ai_busy'))}</div>` : `<label class="btn ghost" style="display:flex;align-items:center;justify-content:center;margin-top:6px">${esc(t('pf_ai_pick'))}<input type="file" accept="image/*" multiple hidden data-fbpic="1"></label>`}
+      ${G.aiSay ? `<div class="small" style="margin-top:6px;white-space:pre-wrap">${esc(G.aiSay)}</div>` : ''}</div>
+    ${h('pf_s1')}
+    ${inp('last_name', { ac: 'family-name' })}${inp('first_name', { ac: 'given-name' })}${inp('birth_name', { opt: 1, hint: 'pf_h_birth_name' })}
+    ${inp('birthday', { type: 'date' })}${inp('birthplace', { hint: 'pf_h_birthplace' })}${inp('birth_country')}
+    ${sel('gender', ['m', 'w', 'd', 'x'])}${inp('nationality')}
+    ${inp('street', { ac: 'street-address' })}${inp('zip', { im: 'numeric', ac: 'postal-code' })}${inp('city', { ac: 'address-level2' })}
+    ${inp('phone', { type: 'tel', opt: 1, ac: 'tel' })}${inp('email', { type: 'email', opt: 1, ac: 'email' })}
+    ${mini ? '' : sel('fam', ['ledig', 'verheiratet', 'partner', 'geschieden', 'verwitwet'])}
+    ${h('pf_s2')}<div class="small">${esc([pre.job_title, pre.contract ? t('pf_contract_' + pre.contract) : '', pre.weekly_hours != null && pre.weekly_hours !== '' ? t('pf_hours_n', { n: String(pre.weekly_hours).replace('.', ',') }) : '',
+      pre.entry_date ? t('pf_since', { d: paDate(pre.entry_date) }) : '', pre.fixed_until ? t('pf_fixed', { d: paDate(pre.fixed_until) }) : ''].filter(Boolean).join(' · '))}</div>
+    <div class="small muted">${esc(t('pf_s2_hint'))}</div>
+    ${mini ? '' : chk('main_job', t('pf_l_main_job'))}${chk('student', t('pf_l_student'))}${chk('pensioner', t('pf_l_pensioner'))}${d.pensioner ? chk('pension_full', t('pf_l_pension_full')) : ''}${chk('disabled', t('pf_l_disabled'))}
+    ${h('pf_s3')}${inp('steuer_id', { im: 'numeric', max: 14, hint: 'pf_h_steuer_id' })}
+    ${mini ? `<details style="margin-top:8px"><summary class="small" style="cursor:pointer">${esc(t('pf_mini_tax'))}</summary>` : ''}
+      ${sel('stkl', ['1', '2', '3', '4', '5', '6'], { opt: mini })}${sel('kinder', ['0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4'], { opt: 1 })}${sel('konf', ['none', 'ev', 'rk', 'ak', 'other'], { opt: 1 })}
+    ${mini ? '</details>' : ''}
+    ${h('pf_s4')}${inp('svnr', { max: 15, hint: 'pf_h_svnr', opt: 1 })}${inp('kk_name', { hint: 'pf_h_kk' })}${sel('kk_type', ['gkv', 'gkv_frei', 'gkv_fam', 'pkv'])}
+    ${h('pf_s5')}${inp('iban', { max: 40, ac: 'off' })}${inp('bic', { opt: 1 })}${inp('holder')}
+    ${h('pf_s6')}${sel('school', ['none', 'haupt', 'mittel', 'abitur', 'unknown'])}${sel('training', ['none', 'beruf', 'meister', 'bachelor', 'master', 'phd', 'unknown'])}
+    ${h('pf_s7')}<div class="small muted">${esc(t(mini ? 'pf_h_other_mini' : 'pf_h_other'))}</div>
+    <label class="check small" style="margin-top:8px"><input type="checkbox" data-fk="other_none" ${d.other_none ? 'checked' : ''}> ${esc(t('pf_l_other_none'))}</label>
+    ${d.other_none ? '' : jobs + ((d.other_jobs || []).length < 4 ? `<button class="btn ghost" data-act="pf-job-add" style="margin-top:6px">${esc(t('pf_job_add'))}</button>` : '')}${er('other_jobs')}
+    ${inp('other_note', { opt: 1 })}
+    ${mini && fb.rv_form && (d.pension_full || pfMinorD(d)) ? `${h('pf_s8')}<div class="infobox" style="text-align:left;white-space:pre-wrap">${esc(t(d.pension_full ? 'pf_rv_pension' : 'pf_rv_minor'))}</div>` : ''}
+    ${mini && fb.rv_form && !d.pension_full && !pfMinorD(d) ? `${h('pf_s8')}<div class="small" style="white-space:pre-wrap">${esc(t('pf_rv_explain'))}</div>
+      <label class="check small" style="margin-top:8px;align-items:flex-start"><input type="radio" name="fbrv" data-fk="rv_free" value="true" ${d.rv_free === true ? 'checked' : ''}> <span>${esc(t('pf_rv_yes'))}${deOrig('pf_rv_yes')}</span></label>
+      <label class="check small" style="margin-top:6px;align-items:flex-start"><input type="radio" name="fbrv" data-fk="rv_free" value="false" ${d.rv_free === false ? 'checked' : ''}> <span>${esc(t('pf_rv_no'))}${deOrig('pf_rv_no')}</span></label>${er('rv_free')}` : ''}
+    ${h('pf_s9')}
+    <div class="small muted">${esc(t('pf_decl_lead'))}</div>
+    ${chk('decl_true', t('pf_decl_true'), 'pf_decl_true')}${chk('decl_refund', t('pf_decl_refund'), 'pf_decl_refund')}${mini ? chk('decl_mini', t('pf_decl_mini', { n: G.limit || 603 }), 'pf_decl_mini', { n: G.limit || 603 }) : ''}${chk('decl_privacy', t('pf_decl_privacy'), 'pf_decl_privacy')}
+    <h3 style="margin:18px 0 4px">${esc(t('pf_sig_h'))}</h3><div class="small muted">${esc(t('pf_sig_hint'))}</div>
+    ${G.sigData ? `<img src="${esc(G.sigData)}" alt="" style="width:100%;max-width:420px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff"><button class="link" data-act="pf-mysig-redo" style="display:block;margin-top:4px">${esc(t('pf_sig_redo'))}</button>`
+      : `<canvas class="sig" id="fbSig" style="margin-top:8px"></canvas><button class="btn ghost" data-act="pa-sig-clear" data-c="fbSig" style="margin-top:6px">${esc(t('pa_sig_clear'))}</button>`}
+    ${nErr ? `<div class="small negc" style="margin-top:10px">${esc(t('pf_errs_n', { n: nErr }))}</div>` : ''}
+    <button class="btn" data-act="pf-submit" style="margin-top:12px" ${G.busy ? 'disabled' : ''}>${esc(t(G.busy ? 'pf_submit_busy' : 'pf_submit_go'))}</button>
+    <div class="small muted" style="margin:8px 0 24px">${esc(t('pf_submit_hint'))}</div>`;
+  if ($('#fbSig')) sigInit('fbSig');
+}
+// 拍照让 AI 先填（照片不存；只填空着的；号码校验不过的不填）
+async function pfPhotos(files){
+  const G = state.fbPage; if (!G || G.aiBusy || !G.data) return;
+  pfKeep(); G.aiBusy = true; G.aiSay = ''; pfRedraw();
+  try {
+    const photos = []; for (const f of [...files].slice(0, 4)) photos.push(await compressImage(f, 1800, 0.85));
+    const r = await callTasks({ action: 'hr_fb_ai', fb: G.id, photos });
+    if (state.fbPage !== G) return;
+    pfKeep(); let n = 0; const F = r.fields || {};
+    Object.keys(F).forEach(k => { if (F[k] && !String(G.data[k] ?? '').trim()){ G.data[k] = F[k]; n++; } });
+    G.aiSay = (n ? t('pf_ai_got', { n }) : t('pf_ai_nothing')) + ((r.bad || []).length ? '\n' + t('pf_ai_bad', { f: r.bad.map(k => t('pf_l_' + k)).join(', ') }) : '');
+  } catch(e){ G.aiSay = errText(e); }
+  G.aiBusy = false; if (state.fbPage === G && state.docPage) pfRedraw(true);
+}
+
+// ---------- 员工：我的档案里的 Fragebogen 卡片和「我的资料」 ----------
+function pfMyTopHTML(){
+  const L = (((state.myDocs || {}).hr || {}).fb || []);
+  return L.map(f => f.st === 'submitted' ? `<div class="infobox" style="text-align:left;margin-bottom:10px">${esc(t('pf_my_subm', { k: t('pf_fb_kind_' + f.kind) }))}</div>`
+    : `<div class="item" style="border-left:3px solid var(--warn, #d08a00);margin-bottom:10px"><strong>${esc(t('pf_my_todo', { k: t('pf_fb_kind_' + f.kind) }))}</strong>
+      <div class="small muted" style="margin-top:4px">${esc(t('pf_my_todo_sub'))}</div>${f.st === 'returned' && f.return_note ? `<div class="small negc">${esc(t('pf_fb_ret_why', { r: f.return_note }))}</div>` : ''}
+      ${state.viewAs ? `<div class="small muted">${esc(t('view_only_look'))}</div>` : `<button class="btn" data-act="pf-open" data-id="${f.id}" style="margin-top:8px">${esc(t(f.st === 'returned' ? 'pf_my_fix' : 'pf_my_go'))}</button>`}</div>`).join('');
+}
+function pfMyDataHTML(){
+  const X = ((state.myDocs || {}).hr || {}).person, A = state.pfAddr;
+  if (state.me && state.me.is_kitchen) return '';
+  const line = (lbl, v) => v ? `<div class="small"><span class="muted">${esc(lbl)}</span> ${esc(v)}</div>` : '';
+  const form = A ? `<div class="sheet" style="margin:8px 0">${['street', 'zip', 'city', 'phone', 'email'].map(k => `${paLbl(t('pf_l_' + k))}<input class="input" data-pk="pfAddr:${k}" value="${esc(A[k] || '')}" maxlength="${PF_TXT[k]}" ${k === 'phone' ? 'type="tel"' : k === 'email' ? 'type="email"' : ''}>`).join('')}
+      <div class="small muted" style="margin-top:6px">${esc(t('pf_addr_hint'))}</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" data-act="pf-addr-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="pf-addr-save" ${A.busy ? 'disabled' : ''}>${esc(t(A.busy ? 'doc_busy' : 'save'))}</button></div></div>` : '';
+  return `<h3 style="margin:16px 0 6px">${esc(t('pf_my_data'))}</h3>${!X && !A ? `<div class="small muted">${esc(t('pf_my_none'))}</div>` : ''}${X ? `${line(t('pf_l_name'), [X.last_name, X.first_name].filter(Boolean).join(', '))}${line(t('pf_l_birthday'), paDate(X.birthday))}
+    ${line(t('pf_l_addr'), [X.street, [X.zip, X.city].filter(Boolean).join(' ')].filter(Boolean).join(', '))}${line(t('pf_l_contact'), [X.phone, X.email].filter(Boolean).join(' · '))}` : ''}
+    ${form || (state.viewAs ? '' : `<button class="link" data-act="pf-addr-edit" style="margin-top:4px">${esc(t('pf_addr_edit'))}</button>`)}<div class="small muted" style="margin-top:4px">${esc(t('pf_my_data_hint'))}</div>`;
+}
+// 员工「我的资料」改地址：重画前存下输入
+function pfAddrKeep(){ const A = state.pfAddr; if (!A) return; document.querySelectorAll('[data-pk^="pfAddr:"]').forEach(e => { A[e.dataset.pk.split(':')[1]] = e.value; }); }
+// 档案的 AI 读到了基本资料（加文件 / 一次传很多份）→ 保存文件后也存进基本资料（只填空着的）
+async function pfSaveAiPerson(F, staffId){
+  if (!F || !F.person || !F.person_ok || !staffId) return;
+  const p = Object.fromEntries(Object.entries(F.person).filter(([k, v]) => PF_KEYS.includes(k) && v != null && String(v).trim() !== ''));
+  if (!Object.keys(p).length) return;
+  try { await rpc('admin_hr_person_save', { ...tok(), p_staff: staffId, p_person: p, p_mode: 'fill' }); }
+  catch(e){ toast(t('pf_ai_person_fail', { e: errText(e) }), true); }
+}
+const pfAiPersonHTML = (key, F) => F.person && Object.keys(F.person).some(k => PF_KEYS.includes(k) && F.person[k]) ? `<label class="check small" style="margin-top:10px;align-items:flex-start"><input type="checkbox" data-pk="${key}:person_ok" ${F.person_ok ? 'checked' : ''}> <span>${esc(t('pf_ai_person', { f: PF_KEYS.filter(k => F.person[k]).map(k => t('pf_l_' + k)).join(', ') }))}</span></label>` : '';
+
 // 选好文件：一个人的表格 / 发给多人 → 加进去（一个人的：传完自动叫 AI 读）；一次传很多份 → 每个文件一份，挨个让 AI 读
 async function paChosen(key, files){
   const who = state.token; paKeep();
@@ -9861,7 +10156,7 @@ async function paChosen(key, files){
 
 // v206：从别处进「更多」的一个子页：先把别的子页关掉（以前公告、垫付不是页面状态，一重画就跳回「更多」）
 function morePage(k){
-  state.tab = 'more'; state.libView = null; state.docPage = false; state.taskPage = false; state.taRec = null; state.cdPage = null; state.annPage = false; state.expPage = false; state.lfPage = false; state.salesPage = false;   // v240：销售
+  state.tab = 'more'; state.libView = null; state.docPage = false; if (!(state.fbPage && state.fbPage.data)) state.fbPage = null; state.taskPage = false; state.taRec = null; state.cdPage = null; state.annPage = false; state.expPage = false; state.lfPage = false; state.salesPage = false;   // v240：销售
   if (!state.me.is_admin) state.sop = null; if (k) state[k] = true;
 }
 function viewMore(){
@@ -20279,7 +20574,7 @@ function openPinDialog(){
 }
 
 // v206：查看模式下点了只会被数据库挡住的动作（今天 / 录入 / 账本 / 周结 / 签收）；页面上大多已经不显示，这里兜底
-const VIEW_BLOCK = new Set(['ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
+const VIEW_BLOCK = new Set(['pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-save', 'ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send']);
 // v206（网页 2/4）：核对、排班、物品的写入动作（plan-5 / inv-3）；页面上查看模式已经不显示这些按钮，这里兜底
 ['rep-save', 'rep-void', 'rep-new', 'rep-fix', 'rpp-start', 'recon-note', 'recon-complete', 'hrep-email-rep', 'hrep-start',
@@ -21071,6 +21366,7 @@ document.addEventListener('click', async ev => {
   const act = el.dataset.act, f = state.form;
   if (act !== 'tk-sheet' && el.closest('#tkDlg')){ const d = $('#tkDlg'); if (d && d.open) d.close(); }   // v205：底部菜单里的按钮 = 原来的动作，先关菜单
   UL.a(act === 'ex-step' ? 'ex-step' + ({ '-100': '-1', '100': '+1', '500': '+5' }[el.dataset.d] || '') : act, el);   // v163：操作记录（只记按钮的名字，不记输入的内容）；AI 建议 extra-step-input：多给的 −1 / +1 / +5 分开记，下次体检看得出 +5 和直接写有没有人用
+  if (state.fbPage && state.fbPage.data && document.querySelector('[data-fk]')) pfKeep();   // v265：Fragebogen 填到一半点了别的（换页）：先存下输入
   if (state.viewAs && VIEW_BLOCK.has(act)){ toast(t('err_VIEW_ONLY'), true); return; }   // v206：查看模式：会写数据的按钮直接说只读，不发请求（以前等数据库报 VIEW_ONLY）
   if ((/^more-/.test(act) && act !== 'more-ann' && act !== 'more-exp') || ['ta-rec', 'cd-mine', 'cd-rec', 'tp-go', 'lib-back-more', 'sop-back-more', 'doc-close'].includes(act)){ state.annPage = false; state.expPage = false; }   // v206（网页 3/4）：去「更多」的别的子页 / 回「更多」：公告页、垫付页关掉
   switch (act){
@@ -22062,8 +22358,115 @@ document.addEventListener('click', async ev => {
     case 'more-sop': state.sop = { view: 'list', q: '' }; render(); window.scrollTo(0, 0); break;
     // v255：员工档案（数据库 v183 / tasks v52）
     case 'pa-tab': paKeep(); state.paTab = el.dataset.k; state.paPid = null; state.paForm = null; await paRedraw(); break;
-    case 'pa-person': paKeep(); state.paPid = el.dataset.id; state.paForm = null; await paRedraw(); window.scrollTo(0, 0); break;
-    case 'pa-back': state.paPid = null; state.paForm = null; state.paP = null; await paRedraw(); break;
+    // v265：基本资料 + Personalfragebogen（数据库 v191 / tasks v56）
+    case 'pf-edit': { paKeep(); const P = state.paP || {}, X = P.person || {}; state.paPer = { staff_id: P.id, base: X.at ? String(X.at) : '' }; /* base：打开时的版本，存的时候数据库查中间有没有人改过 */ PF_KEYS.forEach(k => { state.paPer[k] = X[k] == null ? '' : String(X[k]); }); paRedrawLocal(true); break; }
+    case 'pf-cancel': state.paPer = null; paRedrawLocal(true); break;
+    case 'pf-ai': {
+      paKeep(); const E = state.paPer, P = state.paP || {}, sel = $('#pfAiFile'); if (!E || E.aiBusy || !sel) break;
+      const f = (P.files || []).find(x => x.id === sel.value); if (!f) break;
+      E.aiBusy = true; E.aiSay = ''; paRedrawLocal();
+      try { const r = await callTasks({ action: 'hr_ai_read', paths: (f.files || []).map(x => x.path).slice(0, 3), staff_id: P.id });
+        paKeep(); const n = pfFillEmpty(E, (r.ai || {}).person); E.aiSay = n ? t('pf_ai_got', { n }) : t('pf_ai_nothing'); }
+      catch(e){ E.aiSay = errText(e); }
+      E.aiBusy = false; if (state.paPer === E) paRedrawLocal(true); break;
+    }
+    case 'pf-save': {
+      paKeep(); const E = state.paPer; if (!E || E.busy) break;
+      E.busy = true; paRedrawLocal(true);
+      const out = pfOut(E); if (out.weekly_hours) out.weekly_hours = out.weekly_hours.replace(',', '.');
+      try { await rpc('admin_hr_person_save', { ...tok(), p_staff: E.staff_id, p_person: out, p_mode: 'set', p_base: E.base ?? '' }); state.paPer = null; toast(t('da_saved')); await paRedraw(); }
+      catch(e){ if (e.message === 'HR_PERSON_STALE'){ state.paPer = null; await paRedraw(); toast(errText(e), true); break; }   // 中间有人改过：关掉表单、读最新的
+        E.busy = false; paRedrawLocal(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pf-fb-new': { paKeep(); const P = state.paP || {}, X = P.person || {};
+      state.paFbSend = { staff_id: P.id, kind: X.contract && X.contract !== 'minijob' ? 'regular' : 'minijob', entry_date: X.entry_date || '', job_title: X.job_title || '', contract: X.contract && X.contract !== 'minijob' ? X.contract : '',
+        weekly_hours: X.weekly_hours != null ? String(X.weekly_hours).replace('.', ',') : '', fixed_until: X.fixed_until || '', rv: true, note: '' }; paRedrawLocal(true); break; }
+    case 'pf-fb-kind': { paKeep(); const S = state.paFbSend; if (S){ S.kind = el.dataset.k; if (S.kind === 'minijob') S.contract = ''; } paRedrawLocal(true); break; }
+    case 'pf-fb-cancel': state.paFbSend = null; paRedrawLocal(true); break;
+    case 'pf-fb-send': {
+      paKeep(); const S = state.paFbSend; if (!S || S.busy) break;
+      if (!S.entry_date || !(S.job_title || '').trim()) { toast(t('err_HR_FB_PREFILL'), true); break; }
+      const pre = { entry_date: S.entry_date, job_title: S.job_title.trim(), contract: S.kind === 'minijob' ? 'minijob' : S.contract || null,
+        weekly_hours: String(S.weekly_hours || '').trim() ? String(S.weekly_hours).trim().replace(',', '.') : null, fixed_until: S.fixed_until || null };
+      S.busy = true; paRedrawLocal(true);
+      try { await rpc('admin_hr_fb_send', { ...tok(), p_staff: S.staff_id, p_kind: S.kind, p_prefill: pre, p_rv: S.kind === 'minijob' && S.rv !== false, p_note: (S.note || '').trim() || null });
+        state.paFbSend = null; toast(t('pf_sent')); callPush('doc_due'); await paRedraw(); }
+      catch(e){ S.busy = false; paRedrawLocal(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pf-fb-void': {
+      if (!confirm(t('pf_void_q'))) break; el.disabled = true;
+      try { await rpc('admin_hr_fb_void', { ...tok(), p_fb: el.dataset.id }); if (state.paFbRev && state.paFbRev.id === el.dataset.id) state.paFbRev = null; await paRedraw(); }
+      catch(e){ el.disabled = false; toast(errText(e), true); }
+      break;
+    }
+    case 'pf-fb-review': {
+      paKeep(); const P = state.paP || {}, id = el.dataset.id; const R = state.paFbRev = { staff_id: P.id, id, loading: true }; paRedrawLocal(true);
+      try { const r = await callTasks({ action: 'hr_fb_load', fb: id, mode: 'review' }); if (state.paFbRev !== R) break;
+        const firm = r.firm || {};
+        Object.assign(R, { loading: false, fb: r.fb || {}, data: r.data || {}, warn: r.warn || [], errs: r.errs || [], emp_signed_at: r.emp_signed_at, submitted_at: r.submitted_at, rv_deadline: r.rv_deadline || null,
+          bnr: firm.betriebsnr || LS.get('fbBnr', '') || '', boss: firm.boss_name || r.me_name || '' }); }
+      catch(e){ if (state.paFbRev === R) Object.assign(R, { loading: false, err: errText(e) }); }
+      if (state.paFbRev === R) paRedrawLocal(true); break;
+    }
+    case 'pf-rev-close': state.paFbRev = null; paRedrawLocal(true); break;
+    case 'pf-sig-redo': { paKeep(); const R = state.paFbRev; if (R) R.sigData = null; paRedrawLocal(true); break; }
+    case 'pf-fb-return': {
+      paKeep(); const R = state.paFbRev; if (!R || R.busy) break;
+      if (!(R.ret || '').trim()) { toast(t('err_HR_FB_NOTE'), true); break; }
+      R.busy = true; paRedrawLocal(true);
+      try { await rpc('admin_hr_fb_return', { ...tok(), p_fb: R.id, p_note: R.ret.trim() }); state.paFbRev = null; toast(t('pf_returned')); callPush('doc_due'); await paRedraw(); }
+      catch(e){ R.busy = false; paRedrawLocal(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pf-fb-final': {
+      paKeep(); const R = state.paFbRev; if (!R || R.busy || !R.fb) break;
+      const bnr = String(R.bnr || '').replace(/\D/g, ''), boss = String(R.boss || '').trim();
+      if (!/^\d{8}$/.test(bnr) || !boss) { toast(t('err_HR_FB_FIRM'), true); break; }
+      if (!R.sigData) { toast(t('pa_sig_empty'), true); break; }
+      if (!confirm(t('pf_final_q'))) break;
+      R.busy = true; paRedrawLocal(true);
+      try { await callTasks({ action: 'hr_fb_final', fb: R.id, sig: R.sigData, betriebsnr: bnr, boss_name: boss });
+        LS.set('fbBnr', bnr); state.paFbRev = null; toast(t('pf_final_ok')); await paRedraw(); }
+      catch(e){ R.busy = false; paRedrawLocal(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pf-open': pfOpen(el.dataset.id); break;
+    case 'pf-close': state.fbPage = null; state.tab = 'more'; state.docPage = true; try { state.myDocs = await rpc('my_docs', tok()); state.myDocsErr = false; } catch(err){ if (!state.myDocs) state.myDocsErr = true; } render(); window.scrollTo(0, 0); break;
+    case 'pf-job-add': { const G = state.fbPage; if (!G || !G.data) break; pfKeep(); (G.data.other_jobs = G.data.other_jobs || []).push({ employer: '', kind: '', since: '', pay: '', hours: '' }); pfRedraw(true); break; }
+    case 'pf-job-rm': { const G = state.fbPage; if (!G || !G.data) break; pfKeep(); (G.data.other_jobs || []).splice(+el.dataset.i, 1); pfRedraw(true); break; }
+    case 'pf-mysig-redo': { const G = state.fbPage; if (!G) break; pfKeep(); G.sigData = null; pfRedraw(true); break; }
+    case 'pf-submit': {
+      const G = state.fbPage; if (!G || !G.data || G.busy) break;
+      pfKeep(); G.errs = pfCheck(G);
+      if (Object.keys(G.errs).length) { pfRedraw(true); toast(t('pf_errs_n', { n: Object.keys(G.errs).length }), true); const x = document.querySelector('.negc'); if (x) x.scrollIntoView({ block: 'center' }); break; }
+      if (!G.sigData) { toast(t('pa_sig_empty'), true); break; }
+      if (!confirm(t('pf_submit_q'))) break;
+      G.busy = true; pfRedraw(true);
+      try { await callTasks({ action: 'hr_fb_submit', fb: G.id, data: G.data, sig: G.sigData, signed_at: new Date().toISOString(), ua: navigator.userAgent.slice(0, 300) });
+        toast(t('pf_submitted')); callPush('doc_due'); state.fbPage = null; state.docPage = true;
+        try { state.myDocs = await rpc('my_docs', tok()); } catch(err){}
+        render(); window.scrollTo(0, 0); }
+      catch(e){ if (state.fbPage !== G) break; G.busy = false;
+        if (e.fields && e.fields.length){ G.errs = {}; e.fields.forEach(x => { const [k, r] = String(x).split(':'); if (!G.errs[k]) G.errs[k] = ['empty', 'latin'].includes(r) ? r : 'bad'; }); }
+        pfRedraw(true); toast(errText(e), true); }
+      break;
+    }
+    case 'pf-addr-edit': { const X = ((state.myDocs || {}).hr || {}).person || {}; state.pfAddr = { street: X.street || '', zip: X.zip || '', city: X.city || '', phone: X.phone || '', email: X.email || '' }; render(); break; }
+    case 'pf-addr-cancel': state.pfAddr = null; render(); break;
+    case 'pf-addr-save': {
+      pfAddrKeep(); const A = state.pfAddr; if (!A || A.busy) break;
+      if (![A.street, A.zip, A.city].every(v => String(v || '').trim())) { toast(t('err_HR_ADDR_EMPTY'), true); break; }
+      A.busy = true; render();
+      try { const out = {}; ['street', 'zip', 'city', 'phone', 'email'].forEach(k => { out[k] = String(A[k] || '').trim(); });
+        await rpc('hr_my_person_save', { ...tok(), p_addr: out }); state.pfAddr = null; toast(t('pf_addr_ok')); callPush('doc_due');
+        try { state.myDocs = await rpc('my_docs', tok()); } catch(err){} render(); }
+      catch(e){ A.busy = false; render(); toast(errText(e), true); }
+      break;
+    }
+    case 'pa-person': paKeep(); state.paPid = el.dataset.id; state.paForm = null; state.paPer = null; state.paFbSend = null; state.paFbRev = null; await paRedraw(); window.scrollTo(0, 0); break;
+    case 'pa-back': state.paPid = null; state.paForm = null; state.paP = null; state.paPer = null; state.paFbSend = null; state.paFbRev = null; await paRedraw(); break;
     case 'pa-add': paKeep(); state.paForm = { staff_id: el.dataset.id, files: [], category: el.dataset.cat || 'contract' }; paRedrawLocal(); break;   // v258：「＋ 加培训确认」先选好类别
     case 'pa-add-cancel': state.paForm = null; paRedrawLocal(); break;
     case 'pa-rm': { paKeep(); const F = state[el.dataset.k]; if (F && F.files) F.files.splice(+el.dataset.i, 1); paRedrawLocal(); break; }
@@ -22078,7 +22481,7 @@ document.addEventListener('click', async ev => {
       if (!(F.title || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
       F.busy = true; paRedrawLocal();
       try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [F.staff_id], p_audience: null, p_doc: paDocOut(F) });
-        state.paForm = null; toast(t('da_saved')); if (F.need_ack) callPush('doc_due'); await paRedraw(); }
+        state.paForm = null; await pfSaveAiPerson(F, F.staff_id); toast(t('da_saved')); if (F.need_ack) callPush('doc_due'); await paRedraw(); }
       catch(e){ F.busy = false; paRedrawLocal(); toast(errText(e), true); }
       break;
     }
@@ -22126,7 +22529,7 @@ document.addEventListener('click', async ev => {
       if (!x.staff_id) { toast(t('pa_bulk_need_who'), true); break; }
       if (!(x.title || '').trim()) { toast(t('err_HR_TITLE'), true); break; }
       x.busy = true; paRedrawLocal();
-      try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [x.staff_id], p_audience: null, p_doc: paDocOut(x) }); x.st = 'saved'; if (x.need_ack) callPush('doc_due'); }
+      try { await rpc('admin_hr_add', { ...tok(), p_staff_ids: [x.staff_id], p_audience: null, p_doc: paDocOut(x) }); x.st = 'saved'; await pfSaveAiPerson(x, x.staff_id); if (x.need_ack) callPush('doc_due'); }
       catch(e){ toast(errText(e), true); }
       x.busy = false; paRedrawLocal(); break;
     }
@@ -22205,8 +22608,8 @@ document.addEventListener('click', async ev => {
       catch(e){ F.busy = false; viewDocs(); toast(errText(e), true); }
       break;
     }
-    case 'more-docs': state.tab = 'more'; state.docPage = true; state.libView = null; state.sop = null; state.taskPage = false; state.taRec = null; try { state.myDocs = await rpc('my_docs', tok()); state.myDocsErr = false; } catch(err){ state.myDocsErr = true; if (state.myDocs) toast(errText(err), true); } render(); window.scrollTo(0, 0); break;   // v156：证件
-    case 'doc-close': docKeep(); state.docPage = false; render(); window.scrollTo(0, 0); break;
+    case 'more-docs': state.tab = 'more'; state.docPage = true; if (!(state.fbPage && state.fbPage.data)) state.fbPage = null; state.libView = null; state.sop = null; state.taskPage = false; state.taRec = null; try { state.myDocs = await rpc('my_docs', tok()); state.myDocsErr = false; } catch(err){ state.myDocsErr = true; if (state.myDocs) toast(errText(err), true); } render(); window.scrollTo(0, 0); break;   // v156：证件
+    case 'doc-close': docKeep(); state.docPage = false; state.fbPage = null; state.pfAddr = null; render(); window.scrollTo(0, 0); break;
     case 'doc-again': docKeep(); docF(el.dataset.type).open = true; viewDocs(); break;
     case 'doc-rm': if (el.dataset.k === '@'){ const S = state.docDlg; if (S){ S.files.splice(+el.dataset.i, 1); docDlgDraw(); } } else { docF(el.dataset.k).files.splice(+el.dataset.i, 1); viewDocs(); } break;
     case 'doc-send': {
@@ -24713,6 +25116,8 @@ document.addEventListener('input', ev => {   // v227：店外小费表单：改�
   F.prev = null; otPrevDrop();
 });
 document.addEventListener('change', async ev => {
+  if (state.fbPage && ev.target.dataset && ev.target.dataset.fbpic !== undefined){ const fl = [...(ev.target.files || [])]; ev.target.value = ''; if (fl.length) pfPhotos(fl); return; }   // v265：拍证件让 AI 填
+  if (state.fbPage && ev.target.dataset && ['other_none', 'pensioner', 'pension_full', 'birthday'].includes(ev.target.dataset.fk)){ pfRedraw(); return; }   // 这几项决定下面显示什么
   if (ev.target.classList && ev.target.classList.contains('xr')) UL.push(['a', 'ex-slide']);   // AI 建议 extra-step-input：拉动多给的滑块（松手时记一次，不记金额）
   if (state.osForm && ev.target.dataset && ev.target.dataset.osfile !== undefined){ const fl = [...(ev.target.files || [])]; ev.target.value = ''; osAiFiles(fl); return; }   // v238：店外账单读发票
   if (state.osForm && ev.target.id && /^os-(date|staff|vr-)/.test(ev.target.id)){ const F = state.osForm; osKeep(); if (ev.target.id === 'os-staff') F.ed.staff = 1; F.prev = null; osRedraw(); return; }   // v238：换了日子重新读名单
