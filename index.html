@@ -824,7 +824,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v260';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v261';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2687,6 +2687,8 @@ Object.assign(I18N.zh, { gs_unlink:"取消配对", gs_unlink_q:"取消这张照�
 Object.assign(I18N.de, { gs_unlink:"Zuordnung aufheben", gs_unlink_q:"Zuordnung von Foto und Rechnung aufheben? Danach ordnet das System wieder automatisch zu.", gs_unlinked:"Zuordnung aufgehoben", gs_title:"🎟 Heute erhaltene Gutscheine", gs_title_d:"🎟 Erhaltene Gutscheine · {d}", gs_hint:"Hat ein Gast einen Gutschein eingelöst: Rabattgutschein – ein Foto pro Gutschein; Geschenkgutscheine eines Tisches dürfen zusammen aufs Foto (Anzahl eintragen). Die Bon-Abgabe wird dadurch nicht blockiert, aber jeder eingelöste Gutschein muss fotografiert werden. 100-€-Papiergutscheine nach dem Foto mit dem Tagesbericht in den Umschlag.", gs_load_fail:"Gutscheine konnten nicht geladen werden:", gs_add:"📷 ＋ Gutschein fotografieren", gs_add_more:"📷 ＋ Noch einen fotografieren", gs_none:"Für diesen Tag noch keine Gutscheine erfasst.", gs_ro_view:"Ansichtsmodus: nur ansehen, nichts erfassen.", gs_ro_locked:"Diese Woche ist abgeschlossen – Gutscheine können nicht mehr erfasst oder geändert werden. Bei Fragen bitte an den Chef.", gs_ro_notmine:"Nur wer an diesem Tag die Bon abgegeben hat, kann Gutscheine erfassen (ohne Bon: mit Schicht heute oder gestern in diesem Restaurant).", gs_uploading:"Foto wird hochgeladen …", gs_ai_busy:"Die KI liest den Gutschein …", gs_ai_done:"Von der KI ausgefüllt – bitte kurz prüfen", gs_ai_fail:"Die KI konnte es nicht lesen – bitte die Art selbst wählen (das Foto ist hochgeladen)", gs_f_type:"Art des Gutscheins", gs_pick:"Bitte wählen …", gs_grp_money:"Rabattgutscheine (ab 100 €)", gs_grp_gift:"Geschenkgutscheine", gs_f_qty:"Anzahl", gs_f_table:"Tisch (optional)", gs_f_table_ph:"z. B. B5", gs_f_medium:"Papier oder digital", gs_med_paper:"Papier", gs_med_digital:"Digital (Handy)", gs_w_unsigned:"Im Kreis fehlt noch die Unterschrift: bitte erst unterschreiben, dann fotografieren", gs_retake:"📷 Neu fotografieren", gs_save_anyway:"Trotzdem speichern", gs_w_date:"Auf dem Gutschein steht {d}, nicht dieser Tag: bitte prüfen, ob er an diesem Tag eingelöst wurde.", gs_w_env:"Diesen 100-€-Gutschein bitte mit dem heutigen Bericht in den Umschlag legen", gs_save:"Speichern", gs_cancel_q:"Dieses Foto ist noch nicht gespeichert – verwerfen?", gs_saved:"Gespeichert", gs_saved_env:"Gespeichert – den 100-€-Gutschein bitte mit dem Tagesbericht in den Umschlag", gs_saved_nobon:"Nach der Bon-Abgabe wird er automatisch der Bon zugeordnet.", gs_saved_dup:"Dieses Foto scheint schon einmal hochgeladen worden zu sein – der Chef schaut es sich an.", gs_wait_up:"Das Foto wird noch hochgeladen, bitte kurz warten", gs_need_type:"Bitte die Art des Gutscheins wählen", gs_need_medium:"Bitte Papier oder digital wählen", gs_edit:"Ändern", gs_void:"Ungültig machen", gs_void_q:"Dieses Foto ungültig machen (z. B. falsch oder doppelt)? Ungültige zählen nicht, der Eintrag bleibt erhalten.", gs_voided:"ungültig", gs_void_ok:"Ungültig gemacht", gs_changed:"Geändert", gs_nochange:"Keine Änderung", gs_purged_tag:"Foto gelöscht (älter als 2 Jahre)", gs_tag_unsigned:"⚠ nicht unterschrieben", gs_tag_date:"⚠ anderes Datum", gs_tag_env:"📩 in den Umschlag", gs_tag_digital:"digital", gs_tag_paper:"Papier", gs_table:"Tisch {t}", gs_qty:"×{n}", gs_open:"🎟 Gutscheine", gs_back:"← Zurück", gs_ask_title:"🎟 Gutschein – bitte prüfen ({n})", gs_ask_missing:"{d}: Rechnung {at} {tb} mit {x} – in der App gibt es noch kein Foto des Gutscheins.", gs_ask_gift:"{d}: In der Kasse ist {x} gebucht – {n} mehr als Fotos in der App.", gs_ask_until:"Bitte bis {t} antworten", gs_ans_up:"📷 Foto nachreichen", gs_ans_all:"Alle abgegeben", gs_ans_not:"Kein Gutschein (falscher Rabatt gedrückt)", gs_ans_note_q:"Möchtest du etwas dazuschreiben? (optional, max. 300 Zeichen – leer lassen und OK)", gs_ans_ok:"Notiert, danke", gs_home_lbl:"🎟 Gutscheine", gs_home_line:"{a} erhalten · {b} passt · {c} Problem(e)", gs_home_wait:"{a} erhalten · wartet auf Lightspeed-Bericht", gs_home_wk_ok:"Wochenprüfung ✓", gs_home_wk_bad:"Wochenprüfung: {n} offen", gs_dig_tag:"{n} nachprüfen", gs_week_btn:"🎟 Gutscheine / Rabatte der Woche", gs_day_h:"🎟 Gutscheine", gs_day_recheck:"Neu prüfen", gs_day_rechecked:"Neu geprüft", gs_day_wait_rc:"Noch keine Lightspeed-Quittungen für diesen Tag (kommen am nächsten Morgen automatisch): erst die Fotos, die Prüfung folgt automatisch.", gs_day_sum:"{a} Fotos · {b} Rechnungen mit Gutschein · {c} passen · {d} Problem(e)", gs_day_gifts_wait:"Geschenkgutscheine warten auf den Produktbericht", gs_day_wk:"Wochenprüfung (DSFinV-K): {t}", gs_day_wk_none:"Wochenprüfung wartet auf DSFinV-K (wöchentlicher Import)", gs_day_none:"An diesem Tag keine Rechnungen mit Gutschein und keine Fotos.", gs_g_prob:"Probleme ({n})", gs_g_wait:"Offen ({n})", gs_g_ok:"Passt ({n})", gs_g_info:"Andere Rabatte (vermutet) ({n})", gs_g_disc:"Rabatte an diesem Tag (DSFinV-K)", gs_photos_other:"Weitere Fotos an diesem Tag ({n})", gs_n_times:"{n}×", gs_i_amt:"Gutschein {x}", gs_i_base:"vor Gutschein {x}", gs_i_disc:"Rabatt {x}", gs_i_cashier:"Kasse: {n}", gs_i_gift:"verkauft {a} · Fotos {b}", gs_i_guess:"vermutet: {x}", gs_pick_hint:"Kassierer nicht erkannt – jedes dieser Fotos kommt in Frage: bitte das richtige wählen", gs_pick_btn:"Dieses wählen", gs_hint_rids:"Mögliche Rechnungen derselben Person: {x}", gs_linked:"Zugeordnet", gs_wk_ok:"Woche ✓", gs_wk_wait:"Woche offen", gs_wk_bad:"Woche: prüfen", gs_ok_btn:"In Ordnung", gs_ok_q:"Warum in Ordnung? Kurze Notiz (optional):", gs_ok_saved:"Als in Ordnung markiert", gs_ok_done:"✓ vom Chef als in Ordnung markiert{n}", gs_reopen:"Zurücknehmen", gs_reopened:"Zurückgenommen", gs_dig:"Alle Gefragten sagen „alles abgegeben“ – bitte nachprüfen", gs_asked:"{n} gefragt: {x}", gs_asked_wait:"noch keine Antwort", gs_a_resubmit:"reicht nach", gs_a_all_given:"alles abgegeben", gs_a_not_voucher:"kein Gutschein", gs_by:"von {n}", gs_env_q:"Im Umschlag sollten {n} × 100-€-Gutschein sein", gs_env_yes:"Ja, drin", gs_env_no:"Fehlt", gs_env_ok:"✓ drin", gs_env_missing:"✗ fehlt", gs_env_saved:"Notiert", gs_wk_title:"🎟 Gutscheine / Rabatte · KW {w}", gs_wk_back:"← Abgleich", gs_wk_vouchers:"Rabattgutscheine", gs_wk_v_line:"{n} × · {x}", gs_wk_v_daily:"davon {n} nur aus der täglichen Prüfung (noch ohne DSFinV-K)", gs_wk_gifts:"Geschenkgutscheine (verkauft · Fotos)", gs_wk_probs:"Offene Probleme ({n})", gs_wk_rights:"⚠ Rabatt ohne Berechtigung ({n})", gs_wk_rights_line:"{d} · {g} {x} · von {n}", gs_wk_disc:"Rabatte (DSFinV-K, {n} Tage)", gs_wk_disc_none:"Für diese Woche noch keine DSFinV-K-Daten (wöchentlicher Import).", gs_wk_disc_line:"{n}× · {x}", gs_wk_by_person:"Nach Person", gs_wk_none:"Diese Woche keine Gutscheine.", gs_k_ok:"passt", gs_k_missing_photo:"Gutschein ohne Foto", gs_k_missing_bill:"Foto ohne passende Rechnung", gs_k_amount_mismatch:"Betrag passt nicht (Foto und Rechnung andere Art)", gs_k_pick:"Mehrere Fotos möglich – bitte wählen", gs_k_threshold_low:"unter 100 €", gs_k_duplicate_photo:"Foto doppelt", gs_k_date_mismatch:"Datum auf dem Gutschein passt nicht", gs_k_unsigned:"nicht unterschrieben", gs_k_gift_missing_photo:"Geschenkgutschein ohne Foto", gs_k_gift_extra_photo:"mehr Fotos als verkauft", gs_k_promo_after_end:"Aktion nach dem Ende verkauft", gs_k_envelope:"100-€-Gutscheine im Umschlag: noch nicht geprüft", gs_k_envelope_missing:"100-€-Gutschein fehlt im Umschlag", gs_k_waiting:"wartet auf Bericht", gs_k_info:"anderer Rabatt", gs_k_review_multi:"zwei Gutscheine auf einer Rechnung (prüfen)", gs_k_review_amount:"Gutscheinbetrag unklar (prüfen)", gs_k_weekly_voucher:"Gutschein erst in DSFinV-K gefunden", gs_k_type_differs:"Wochenprüfung: andere Gutscheinart", gs_k_not_voucher:"kein Gutschein (DSFinV-K)", gs_k_rights:"Rabatt ohne Berechtigung", gs_fl_threshold_low:"unter 100", gs_fl_guess:"vermutet (Gutschein + Rabatt)", gs_fl_near:"ein paar Cent daneben", gs_fl_cashier_unknown:"Kassierer unbekannt", gs_fl_linked:"vom Chef zugeordnet", gs_fl_duplicate_photo:"Foto doppelt", gs_fl_date_mismatch:"Datum", gs_fl_unsigned:"nicht unterschrieben", gs_k_threshold_split:"Geteilte Rechnung: dieser Teil unter 100 € (ganzer Tisch darüber)", gs_fl_threshold_split:"Teil unter 100", gs_fl_split:"geteilte Rechnung", gs_fl_ambiguous:"Gutscheinart unklar", gs_fl_alt:"Betrag passt auch zu anderem Gutschein + Rabatt", gs_fl_dsf:"DSFinV-K bestätigt", gs_fl_dsf_review:"DSFinV-K: prüfen", gs_fl_no_ai:"kein KI-Ergebnis (Unterschrift/Datum nicht geprüft)", gs_cands:"möglich: {x}", gs_type_unknown:"Gutschein (Art unklar)", gs_wk_waiting:"{n} Fotos erhalten – wartet auf Lightspeed-Bericht", gs_i_share:"dieser Teil {x}" });   // v230：Gutschein
 Object.assign(I18N.zh, {"bon2_title": "这是你今天在 {s} 的第 {n} 张 Bon", "bon2_hint": "同一个班已经交过一张（例如做完 Abschluss 又来了客人）。这张 Bon 和这次收的现金单独放一个信封，不要放进前面那个信封。Runner / 吧台请自己选这次还在帮忙的人，没有就点「无」。", "bon2_sched": "这是同一个班的第二张 Bon：排班上的人没有自动选上，请只选这次还在帮忙的人，没有就点「无」。", "bon2_again": "又接了客人？再交一张 Bon", "bon_date_mid": "✓ Bon 是 {t} 开始的（过了午夜），算营业日 {d}（Bon 上印的是 {a}），和全天报告一样。", "env_seq": "第 {k} 张（共 {n} 张）", "gs_env_q2": "这个人的 {k} 个信封里合计应有 {n} 张 100 € 券"});   // v232：同一个班的第二张 Bon
 Object.assign(I18N.de, {"bon2_title": "Das ist heute dein {n}. Bon in {s}", "bon2_hint": "Für diese Schicht hast du schon einen Bon abgegeben (z. B. nach dem Abschluss kamen noch Gäste). Diesen Bon und das Bargeld von jetzt in einen eigenen Umschlag – nicht in den vorherigen. Runner / Bar bitte selbst wählen: nur wer diesmal noch geholfen hat, sonst „Kein Runner“ / „Keine Bar“.", "bon2_sched": "Zweiter Bon derselben Schicht: Die Leute aus dem Dienstplan sind nicht automatisch gewählt. Bitte nur wählen, wer diesmal noch geholfen hat – sonst „Kein …“.", "bon2_again": "Noch Gäste gehabt? Weiteren Bon abgeben", "bon_date_mid": "✓ Der Bon begann um {t} (nach Mitternacht) und zählt zum Geschäftstag {d} (auf dem Bon steht {a}) – wie im Tagesbericht.", "env_seq": "{k}. von {n}", "gs_env_q2": "In den {k} Umschlägen dieser Person zusammen {n} × 100-€-Gutschein"});
+Object.assign(I18N.zh, {"mgr_title": "这是收银机 Manager 账号的 Bon", "mgr_hint": "做完 Abschluss 又接了客人、没登自己的账号，或者一直默认在 Manager 上操作，打出来的就是 Manager 的 Bon。你今天在 {s} 已经交过自己的 Bon，这张可以当第 {n} 张交：钱算进你今天的小费；这张 Bon 和这次收的现金单独放一个信封；Runner / 吧台请自己选这次还在帮忙的人，没有就点「无」。", "mgr_check": "这张 Bon 是我今天用 Manager 账号收的钱，是我的", "mgr_need": "请先勾上「这张 Bon 是我的」：Manager 账号的 Bon 要你确认是你收的钱", "mgr_first": "这是收银机 Manager 账号的 Bon。Manager 账号的 Bon 只能当今天的第二张交：请先交你自己账号的 Bon，再交这张。你今天一直用 Manager 账号的话，请找老板代交。", "tag_mgr": "Manager 账号", "tag_mgr_hint": "用收银机 Manager 账号收的钱：员工确认是他的（当天的第二张），或者老板代交的", "prob_MANAGER_DATE_FIX": "Manager 账号的 Bon 改了日期：Bon 上印的是 {a}，交的时候改成了 {b}。请对照照片看是不是这一天、是不是他的", "sd_mgr_by": "Manager 账号 · {n} 交的", "err_MANAGER_BON_FIRST": "Manager 账号的 Bon 只能当今天的第二张交：请先交你自己账号的 Bon（同一家店、同一天）；你今天一直用 Manager 账号的话，请找老板代交。", "err_MANAGER_BON_CONFIRM": "这是 Manager 账号的 Bon：请先勾上「这张 Bon 是我的」再提交。", "err_MANAGER_BON_NOT": "这张 Bon 已经不算 Manager 账号的 Bon（Manager 的工号绑在了某个员工名下）。请重新拍一次；还不行请找老板。"});   // v261（数据库 v187）：Manager 账号的 Bon 当第二张交
+Object.assign(I18N.de, {"mgr_title": "Das ist ein Bon vom Kassen-Konto „Manager“", "mgr_hint": "Nach dem Abschluss noch Gäste bedient, ohne dich in dein eigenes Konto einzuloggen – oder die ganze Zeit im Manager-Konto gearbeitet: dann steht „Manager“ auf dem Bon. Du hast heute in {s} schon deinen eigenen Bon abgegeben, diesen kannst du als {n}. Bon abgeben: Das Geld zählt zu deinem Trinkgeld von heute. Diesen Bon und das Bargeld von jetzt in einen eigenen Umschlag. Runner / Bar bitte selbst wählen: nur wer diesmal noch geholfen hat, sonst „Kein …“.", "mgr_check": "Dieser Bon ist mein Geld von heute, kassiert im Manager-Konto", "mgr_need": "Bitte zuerst „Dieser Bon ist meiner“ ankreuzen: Bei einem Manager-Bon musst du bestätigen, dass du das Geld kassiert hast", "mgr_first": "Das ist ein Bon vom Kassen-Konto „Manager“. Ein Manager-Bon geht nur als zweiter Bon des Tages: Bitte zuerst den Bon deines eigenen Kontos abgeben, dann diesen. Warst du heute die ganze Zeit im Manager-Konto, gibt der Chef den Bon für dich ab.", "tag_mgr": "Manager-Konto", "tag_mgr_hint": "Im Kassen-Konto „Manager“ kassiert: vom Mitarbeiter als seins bestätigt (zweiter Bon des Tages) oder vom Chef abgegeben", "prob_MANAGER_DATE_FIX": "Manager-Bon mit geändertem Datum: gedruckt ist der {a}, bei der Abgabe auf den {b} geändert. Bitte am Foto prüfen, ob Tag und Person stimmen", "sd_mgr_by": "Manager-Konto · abgegeben von {n}", "err_MANAGER_BON_FIRST": "Ein Manager-Bon geht nur als zweiter Bon des Tages: Bitte zuerst den Bon deines eigenen Kontos abgeben (gleiches Restaurant, gleicher Tag). Warst du heute die ganze Zeit im Manager-Konto, gibt der Chef den Bon für dich ab.", "err_MANAGER_BON_CONFIRM": "Das ist ein Manager-Bon: Bitte zuerst „Dieser Bon ist meiner“ ankreuzen, dann abschicken.", "err_MANAGER_BON_NOT": "Dieser Bon zählt nicht mehr als Manager-Bon (die Manager-Nummer ist jetzt einem Mitarbeiter zugeordnet). Bitte neu fotografieren; klappt es nicht, bitte an den Chef wenden."});
 // v235：物品页状态块 / 不卖了 · 停用 / 销量表搜索 / 巡店没对上任务
 Object.assign(I18N.zh, {"inv_st_h": "状态", "inv_st_on_stock": "🟢 在用 · 是饮料：要盘点、订货", "inv_st_on": "🟢 在用", "inv_st_off": "⚪ 已停用：不盘点、不订货、搜不到", "inv_stop_btn": "🚫 不卖了 · 停用", "inv_stop_q": "「{n}」两家店都不卖了吗？\n\n停用后：不再盘点、订货、放位置，也搜不到；它的收银商品回到「还没配」。\n历史记录都留着，以后可以重新启用。", "inv_stop_done": "已停用「{n}」", "inv_drink_link": "🚚 进价、供应商、收银商品 ›", "inv_drink_none": "这件东西还没有饮料资料：先点「编辑物品」勾上「这是饮料」，保存后再来。", "inv_enable_done": "已重新启用。要重新盘点、订货：点「编辑物品」勾上「这是饮料」。", "inv_stop_short": "不卖了", "drk_q_ph": "搜饮料名字", "pt_match_none": "没找到对得上的任务。自己选一个，或者只记下来。", "pt_pick_self": "自己选任务", "pt_none_rec": "都不是（只记下来）"});
 Object.assign(I18N.de, {"inv_st_h": "Status", "inv_st_on_stock": "🟢 Aktiv · Getränk: wird gezählt und bestellt", "inv_st_on": "🟢 Aktiv", "inv_st_off": "⚪ Deaktiviert: keine Inventur, keine Bestellung, nicht auffindbar", "inv_stop_btn": "🚫 Nicht mehr verkauft · deaktivieren", "inv_stop_q": "„{n}“ in beiden Filialen nicht mehr verkauft?\n\nDanach: keine Inventur, keine Bestellung, kein Einräumen, nicht mehr auffindbar; seine Kassenartikel gehen zurück zu „noch nicht zugeordnet“.\nDer Verlauf bleibt gespeichert; später wieder aktivierbar.", "inv_stop_done": "„{n}“ deaktiviert", "inv_drink_link": "🚚 Einkaufspreis, Lieferant, Kassenartikel ›", "inv_drink_none": "Für diesen Artikel gibt es noch keine Getränke-Daten: zuerst „Artikel bearbeiten“ tippen, „Getränk“ ankreuzen, speichern – dann hier wieder.", "inv_enable_done": "Wieder aktiv. Für Inventur und Bestellung: „Artikel bearbeiten“ tippen und „Getränk“ ankreuzen.", "inv_stop_short": "Nicht mehr", "drk_q_ph": "Getränk suchen", "pt_match_none": "Keine passende Aufgabe gefunden. Selbst eine wählen oder nur notieren.", "pt_pick_self": "Aufgabe selbst wählen", "pt_none_rec": "Keine davon (nur notieren)"});
@@ -2753,7 +2755,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=92'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=93'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4089,7 +4091,7 @@ const state = {
   adminSub: 'requests', staffEdit: null, staffList: [],
   entryMode: 'bon', bon: blankBon(), viewAs: null, planWeek: addDays(mondayOf(today()), 7), planSub: 'edit', plan: null, shiftEdit: null
 };
-function blankBon(){ return { top: null, bottom: null, ori: {}, read: null, wallet: '', walletDone: false, shownAt: 0, ack: false, busy: false, seq: 0, fails: 0, readErr: null, dayHelp: null, sched: null, dateAns: null, second: null, autoMid: null }; }   // v232：second = 同一个班已经交过 Bon；autoMid = 过了午夜按营业日
+function blankBon(){ return { top: null, bottom: null, ori: {}, read: null, wallet: '', walletDone: false, shownAt: 0, ack: false, busy: false, seq: 0, fails: 0, readErr: null, dayHelp: null, sched: null, dateAns: null, second: null, autoMid: null, mgr: null, mgrOk: false }; }   // v232：second = 同一个班已经交过 Bon；autoMid = 过了午夜按营业日；v261：mgr = Manager 账号的 Bon（数据库 bon_manager_check），mgrOk = 员工勾了「是我的」
 function blankForm(){
   return { date: bizToday(), store: LS.get('store', STORES[0]), card: '', cash: '', runners: null, bars: null, server: null, entryId: null, direct: true, reason: '', extras: {} };   // v102：默认日期按营业日（凌晨 5 点前录入算前一天）
 }
@@ -5816,7 +5818,7 @@ async function viewReconDay(){
     ${tkHTML}
     ${state.me.is_admin && !state.viewAs ? `<div id="gs-day" style="margin-top:14px"><h3>${esc(t('gs_day_h'))}</h3><div class="loading">${esc(t('loading'))}</div></div>` : ''}
     <details class="fold" style="margin-top:18px"><summary>${esc(t('rk_bons', { n: r.entries.length }))}</summary><div class="inner"><div class="list">
-      ${r.entries.slice().sort((a, b) => String(b.start || '').localeCompare(String(a.start || ''))).map(e => `<div class="item"><div class="top"><div><strong>${esc(e.name)}</strong>${e.transfers ? ' <span class="tag pend">⇄</span>' : ''}${e.auto_fix ? ` <span class="tag pend" title="${esc(t('rk_autofix_hint'))}">${esc(t('rk_autofix'))}</span>` : ''}
+      ${r.entries.slice().sort((a, b) => String(b.start || '').localeCompare(String(a.start || ''))).map(e => `<div class="item"><div class="top"><div><strong>${esc(e.name)}</strong>${e.manager_bon ? ` <span class="tag pend" title="${esc(t('tag_mgr_hint'))}">${esc(t('tag_mgr'))}</span>` : ''}${e.transfers ? ' <span class="tag pend">⇄</span>' : ''}${e.auto_fix ? ` <span class="tag pend" title="${esc(t('rk_autofix_hint'))}">${esc(t('rk_autofix'))}</span>` : ''}
         ${whenWhere({ date: R.day, store: R.store, bon_start: e.start, bon_end: e.end })}</div></div>
         ${kvHTML([[t('rk_schluss'), eurSigned(e.schluss_cents)], [t('rk_card'), eur(e.card_cents)], [t('rk_pay'), e.payments_cents == null ? '–' : eur(e.payments_cents)]])}</div>`).join('')}
     </div></div></details>`;
@@ -6969,7 +6971,7 @@ function lsZrHTML(z, c){
 }
 function lsDayHTML(D){
   const c = D.check || {}, r = D.receipts || [];
-  const pp = (c.staff || []).map(p => `<tr><td style="text-align:left"><strong>${esc(p.name || p.ls_name)}</strong>${p.name && p.name !== p.ls_name ? `<br><small class="muted">${esc(p.ls_name)}</small>` : ''}</td>
+  const pp = (c.staff || []).map(p => `<tr><td style="text-align:left"><strong>${esc(p.name || p.ls_name)}</strong>${p.name && p.name !== p.ls_name ? `<br><small class="muted">${esc(p.ls_name)}</small>` : ''}${p.mgr_by ? `<br><span class="tag pend">${esc(t('sd_mgr_by', { n: p.mgr_by.join('、') }))}</span>` : ''}</td>
       <td class="r">${lsC(p.total)}</td><td class="r ${p.cash_ok === false ? 'negc' : ''}">${lsC(p.ls_cash)}${p.bon_n ? `<br><small class="muted">${esc(t('sd_bon'))} ${lsC(p.bon_schluss)}</small>` : ''}</td>
       <td class="r ${p.tip_ok === false ? 'negc' : ''}">${lsC(p.ls_card_tip)}${p.bon_n ? `<br><small class="muted">${esc(t('sd_bon'))} ${lsC(p.bon_card_tip)}</small>` : ''}</td></tr>`).join('');
   const rep = c.rep ? `<div class="meta small">${esc(t('sd_rep_line', { r: lsC(c.rep.sales), q: lsC(c.rc && c.rc.total) }))} ${lsChip(c.rep_ok, t('sd_ck_rep'))}</div>` : '';
@@ -14629,9 +14631,19 @@ function bonState(){
   if (!b.read) return 'none';
   if (!d || !d.store || !d.user_id) return 'unknown';
   if (!d.report_id) return 'open';   // 没有报告编号：多半是还没关闭的报告（Der Bericht ist noch offen）
-  if (b.read.checks && b.read.checks.ok) return 'ok';
+  if (bonMgrOn() && !b.mgr.ok) return 'mgrfirst';   // v261：Manager 账号的 Bon，今天还没交自己的 → 先说这个（别让他去重拍）
+  if (bonMgrClean() || (b.read.checks && b.read.checks.ok)) return 'ok';   // v261：Manager 账号的 Bon 工号对不上不算识别问题
   return b.fails >= 3 ? 'review' : 'retake';
 }
+// v261（数据库 v187，老板 2026-12-05）：收银机 Manager 账号的 Bon。数据库说是（名字 Manager…、工号没绑在任何人名下）时，识别的
+//   「工号和你的不一样」（USER_ID_MISMATCH）不算问题；别的识别问题照旧要重拍
+const bonMgrOn = () => !!(state.bon.mgr && state.bon.mgr.manager);
+// 识别的问题；Manager 账号的 Bon 去掉「工号对不上」（重拍提示只说别的问题）
+function bonProbs(){ const ps = ((state.bon.read || {}).checks || {}).problems || []; return bonMgrOn() ? ps.filter(p => !String(p).startsWith('USER_ID_MISMATCH')) : ps; }
+function bonMgrClean(){ return bonMgrOn() && !!state.bon.read && bonProbs().length === 0; }
+// 交 Bon 时要勾「是我的」：Manager 账号的 Bon、今天交过自己的（别的识别问题照旧重拍 / 待核对，但框一直在）
+const bonMgrAsk = () => bonMgrOn() && !!state.bon.mgr.ok;
+const bonChkOk = b => !!(b && b.read && ((b.read.checks && b.read.checks.ok) || (b === state.bon && bonMgrClean())));
 function bonNumbersHTML(d){
   return `<div style="margin-bottom:12px"><div class="muted small" style="margin-bottom:4px">${esc(t(bonNeedFix() ? 'bs_numbers' : 'bon_numbers'))}</div><div class="sum num">
       <div class="li"><span class="muted">${esc(t('store'))}</span><strong>${d.store ? storeTag(d.store) : '?'}</strong></div>
@@ -14648,10 +14660,10 @@ function bonDayText(d){ const y = String(d || '').slice(0, 4); return (y && y !=
 // v87：识别的问题只有日期不对（bon v13 的 DATE_ODD）
 function bonDateOnly(){ return bonOnly('DATE_ODD'); }
 // v90：识别的问题只有某几种（例如只有工号对不上：bon v14 的 USER_ID_MISMATCH / USER_ID_ODD）
-function bonOnly(...pre){ const ps = (((state.bon.read || {}).checks || {}).problems || []); return ps.length > 0 && ps.every(p => pre.some(x => String(p).startsWith(x))); }
+function bonOnly(...pre){ const ps = bonProbs(); return ps.length > 0 && ps.every(p => pre.some(x => String(p).startsWith(x))); }
 // v112：读出的日期不是今天（营业日）时先问一句；老板代交时和点进来的那一天比
 function bonDateExpect(){ const c = (state.entryCtx || {}).proxy; return bonPxActive() && c && c.date ? c.date : bizToday(); }
-function bonDateAsk(){ if (bonNeedFix()) return false; const d = bonDerived(), st = bonState(); return !!(d && d.work_date && (st === 'ok' || st === 'review') && (d.work_date !== bonDateExpect() || state.bon.autoMid)); }   // v232：过了午夜自动改过的也显示
+function bonDateAsk(){ if (bonNeedFix()) return false; const d = bonDerived(), st = bonState(); return !!(d && d.work_date && (st === 'ok' || st === 'review' || st === 'mgrfirst') && (d.work_date !== bonDateExpect() || state.bon.autoMid)); }   // v232：过了午夜自动改过的也显示
 function bonDateNeed(){ return bonDateAsk() && !state.bon.dateAns; }
 function bonWorkDate(){ if (bonNeedFix()) return bonFixData().date || null; const a = state.bon.dateAns; return (a && a.date) || (bonDerived() || {}).work_date; }
 // 可以改成哪几天：员工只能今天、昨天；老板代交时还有点进来的那一天
@@ -14694,6 +14706,11 @@ async function bonLoadDay(b, day, store){
       else { try { b.sched = await rpc('sched_bon_helpers', { ...tok(), p_date: day, p_store: store }); } catch(e2){ b.sched = null; } } } }
   b.second = null;
   if (!bonPxActive()) b.second = await bonSecondOf(b, day, store);
+  b.mgr = null;   // v261：是不是 Manager 账号的 Bon、今天交过自己的没有（数据库按这次识别和确认过的日期算）
+  if (!bonPxActive() && !state.me.is_admin && b.read && /^manager/i.test(String((bonDerived() || {}).user_name || '').trim())){
+    try { b.mgr = await rpc('bon_manager_check', { ...tok(), p_read_id: b.read.read_id, p_confirm: false }); } catch(e){ b.mgr = null; }
+    if (b.mgr && b.mgr.manager && b.mgr.ok && !b.second) b.second = { n: (b.mgr.all_n || b.mgr.own_n || 1) + 1, store, mgr: true };   // 和第二张一样：不自动选 Runner / 吧台
+  }
 }
 // v232（老板 2026-11-29）：做完 Abschluss 又来了客人，同一个班又打了一张 Abschlussbericht。
 //   这家店这一天自己已经交过 Bon，而且是同一个班（按 Bon 开始时间：05:00–16:00 午班，其余晚班；有一张没有时间就算同一个班）→ 第二张：
@@ -14722,9 +14739,16 @@ async function bonAutoMidnight(b){
   b.autoMid = day; b.dateAns = { date: x.date, changed: !!x.changed, auto: true, time: hm };
   state.form.date = x.date;
 }
+// v261：Manager 账号的 Bon：说明 + 「这张 Bon 是我的」
+function bonMgrHTML(s){
+  const b = state.bon;
+  return `<div class="warnbox" style="text-align:left" id="bon-mgr"><strong>${esc(t('mgr_title'))}</strong><div class="small" style="margin-top:4px">${esc(t('mgr_hint', { s: s.store, n: s.n }))}</div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="bon-mgr-ok" ${b.mgrOk ? 'checked' : ''}> <strong>${esc(t('mgr_check'))}</strong></label></div>`;
+}
 // v232：交 Bon 页最上面：同一个班的第二张 Bon
 function bonStatusBlock(){
   const s = state.bon.second;
+  if (bonMgrAsk() && !state.form.entryId && s) return bonMgrHTML(s) + bonStatusHTML();   // v261
   return (s && !state.form.entryId ? `<div class="warnbox" style="text-align:left" id="bon-second"><strong>${esc(t('bon2_title', { n: s.n, s: s.store }))}</strong><div class="small" style="margin-top:4px">${esc(t('bon2_hint'))}</div></div>` : '') + bonStatusHTML();
 }
 // 当天有已发布的排班：自动选上这个班次的 Runner / 吧台（员工还没自己选过时才填；排班里没排的岗位不自动填）
@@ -14896,7 +14920,7 @@ function bonNewSummary(){
 }
 // v48：识别不通过时，按出错类型告诉员工怎么重拍
 function bonFixHTML(){
-  const ps = (((state.bon.read || {}).checks || {}).problems || []).map(p => String(p).split(':')[0]).filter(k => k !== 'REPORT_OPEN');
+  const ps = bonProbs().map(p => String(p).split(':')[0]).filter(k => k !== 'REPORT_OPEN');   // v261：Manager 账号的 Bon 不说工号
   const keys = [...new Set(ps.map(k => k === 'NO_CLOSING' ? 'CLOSING_MISMATCH' : ['NO_REPORT_ID', 'NO_USER_ID', 'NO_DATE', 'NO_STORE'].includes(k) ? 'TOP' : k))]
     .filter(k => I18N.zh['fix_' + k]);
   const dd = (bonDerived() || {}).work_date;   // v87：fix_DATE_ODD 写上读出的日期
@@ -14910,6 +14934,7 @@ function bonStatusHTML(){
   if (st === 'reading') h += `<div class="infobox">${esc(t('reading_bg'))} <span class="num" id="read-secs"></span></div>`;
   if (st === 'error') h += `<div class="errbox">${esc(b.readErr)}<div style="margin-top:8px"><button class="btn ghost" data-act="bon-read">${esc(t('read_retry'))}</button></div>${bonBoss() ? `<div class="small" style="margin-top:8px">${esc(t('bs_read_err'))}</div>` : ''}</div>`;
   if (st === 'unknown') h += `<div class="errbox">${esc(t('store_unknown'))}</div>`;
+  if (st === 'mgrfirst') h += `<div class="errbox">${esc(t('mgr_first'))}</div>`;   // v261
   if (st === 'open'){   // bon v8 起分得清「报告还开着」和「顶部没读到编号」
     const ps = (b.read.checks || {}).problems || [];
     h += `<div class="errbox">${esc(t(ps.includes('REPORT_OPEN') ? 'report_open_sure' : ps.includes('NO_REPORT_ID') && b.read.result && 'report_open' in b.read.result ? 'report_noid' : 'report_open'))}</div>`;
@@ -15016,7 +15041,7 @@ function bonOriWarn(b, k){
   return '';
 }
 const bonCoverBad = b => !!(b && b.read && b.read.checks && b.read.checks.cover_ok === false && !b.coverOk);
-const bonCoverStop = b => bonCoverBad(b) && !b.read.checks.ok;   // v155（老板 2026-11-08）：数字验算全对时只提醒一句，不弹窗打断（Fabian 11-07 第一次就全对，被弹窗叫去重拍，最后没交成）
+const bonCoverStop = b => bonCoverBad(b) && !bonChkOk(b);   // v261：Manager 账号的 Bon 算通过   // v155（老板 2026-11-08）：数字验算全对时只提醒一句，不弹窗打断（Fabian 11-07 第一次就全对，被弹窗叫去重拍，最后没交成）
 // v152（数据库 v112）：交 Bon 前：我今天「每个服务员下班前」还没做的（先做完再打卡）
 const ekLeft = () => state.viewAs ? [] : (state.closing || []).filter(c => c.each_leave && c.status !== 'done' && c.day === (state.tasks || {}).day);
 // v171（老板 2026-11-11：3A）：今天还没做的普通收店任务（一个人做就行）也在交 Bon 前提醒
@@ -15210,7 +15235,7 @@ async function readBon(){
   const b = state.bon; if (!b.top || !b.bottom) return;
   const my = ++b.seq;
   b.busy = true; b.readErr = null; b.read = null; b.dayHelp = null; b.sched = null; b.ack = false; b.dateAns = null; b.coverOk = false; b.fix = null; b.pxBind = false;
-  b.second = null; b.autoMid = null;
+  b.second = null; b.autoMid = null; b.mgr = null; b.mgrOk = false;
   refreshBonParts();
   readTimer(() => b.busy && state.bon === b && my === b.seq, 'read-secs');
   await Promise.all(['top', 'bottom'].map(k => b.ori[k] && b.ori[k].p).filter(Boolean));   // v139：等 AI 先看完（转正以后再识别）
@@ -15240,17 +15265,17 @@ async function readBon(){
     const d = r.result.derived || {};
     b.read = r;
     if (pxc.proxy) b.pxPick = (d.owner && d.owner.id) || pxc.staff_id || null;   // v92：先按 Bon 上的工号，认不出就用点进来的那个人
-    if (!(r.checks && r.checks.ok) && d.store && d.user_id && d.report_id) b.fails++;
     if (d.work_date) state.form.date = d.work_date;
     await bonAutoMidnight(b);
     if (state.bon !== b || my !== b.seq) return;
     if (d.work_date && d.store) await bonLoadDay(b, state.form.date, d.store);   // v112：抽成 bonLoadDay / bonAutoPick，员工改日期时再用
     if (state.bon !== b || my !== b.seq) return;
+    if (!bonChkOk(b) && d.store && d.user_id && d.report_id) b.fails++;   // v261：挪到 bonLoadDay 后面（Manager 账号的 Bon 不算没读对）
     bonAutoPick();
   } else b.readErr = err;
   b.busy = false; refreshBonParts();
   const openSkip = bonState() === 'open' && (((b.read || {}).checks || {}).problems || []).includes('REPORT_OPEN') || bonState() === 'open' && ((b.read.checks || {}).cover || {}).header !== false;
-  if (bonCoverStop(b) && !openSkip) bonGuide({ cover: b.read.checks.cover, staff: true, canConfirm: !!b.read.checks.ok || bonBoss() || bonState() === 'review' });   // v126：识别服务 bon v18 说没拍全
+  if (bonCoverStop(b) && !openSkip) bonGuide({ cover: b.read.checks.cover, staff: true, canConfirm: bonChkOk(b) || bonBoss() || bonState() === 'review' });   // v126：识别服务 bon v18 说没拍全
   // v200（AI 建议 2026-11-14，老板 2026-11-19）：报告还开着（没有编号）时不弹「没拍全」：上面红字先说真正的原因（先 Entstempeln 再打印），免得员工一直重拍第二张；
   //   只是没读到编号、AI 又说第一张顶部没拍到时照旧弹（有「重拍第一张」，编号就在顶部）；
   //   已经重拍过 2 次（review）时弹窗也给「我确认拍全了」，不然这张 Bon 永远交不了
@@ -15269,13 +15294,14 @@ async function submitBon0(){
   if (st === 'error' || st === 'none') return toast(t('wait_read'), true);
   const rid = b.read && b.read.read_id;   // v154：被挡住的记下来
   if (st === 'open' && !fix){ bonFailNote('submit', 'REPORT_OPEN', rid); return toast(t('report_open'), true); }
+  if (st === 'mgrfirst'){ bonFailNote('submit', 'MANAGER_BON_FIRST', rid); const bs = $('#bon-status'); if (bs) bs.scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast(t('err_MANAGER_BON_FIRST'), true); }   // v261：红框里已经写了原因
   if ((st === 'unknown' || st === 'retake') && !fix){ bonFailNote('submit', st === 'unknown' ? 'STORE_UNKNOWN' : 'NEED_RETAKE', rid); return toast(t('need_retake'), true); }
   if (fix){ const x = bonFixData();
     if (!x.store) return toast(t('bs_need_store'), true);
     if (!x.date) return toast(t('bs_need_date'), true);
     if (String(x.schluss).trim() === '' || isNaN(parseSigned(x.schluss)) || String(x.card).trim() === '' || isNaN(parseEur(x.card))) return toast(t('bs_need_num'), true); }
   if (!boss && bonCoverStop(b)) bonFailNote('submit', 'COVER', rid);
-  if (!boss && bonCoverStop(b)) return bonGuide({ cover: b.read.checks.cover, staff: true, canConfirm: !!b.read.checks.ok || st === 'review' });   // v126：没拍全：重拍或确认拍全了
+  if (!boss && bonCoverStop(b)) return bonGuide({ cover: b.read.checks.cover, staff: true, canConfirm: bonChkOk(b) || st === 'review' });   // v126：没拍全：重拍或确认拍全了
   // v200：重拍 2 次以后（review）可以「我确认拍全了，继续」，老板事后看照片（以前这里只能重拍，交不了）
   if (bonDateNeed()){ const q = $('#bon-date-q'); if (q) q.scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast(t('bon_date_need'), true); }   // v112
   const card = d.card_cents || 0, schluss = d.schluss_cents || 0, w = parseEur(b.wallet);
@@ -15290,12 +15316,15 @@ async function submitBon0(){
   const short = card - (w - schluss) > 0;
   if (short && !b.ack) return fieldErr($('#bon-sum'), t('shortage_msg', { n: eur(card - (w - schluss)) }));
   if (bonPx() && !b.pxPick) return toast(t('px_need_pick'), true);   // v92
+  const mgr = !boss && bonMgrAsk();   // v261：Manager 账号的 Bon 要本人勾「是我的」（有别的识别问题也要勾，交上后那些问题待核对）
+  if (mgr && !b.mgrOk){ bonFailNote('submit', 'MANAGER_BON_CONFIRM', rid); return fieldErr($('#bon-mgr'), t('mgr_need')); }
   if (!bonPxActive() && !(state.tasksAt && Date.now() - state.tasksAt < 30000)) await soft(loadTasks({ join: true }), null);   // v171：同事可能刚做完收店任务；v191：路上有一份就等它
   const ek = bonPxActive() ? [] : ekLeft(), cl = bonPxActive() ? [] : clLeft();   // v152：每个服务员下班前还没做完 → 问一句（不挡）；v171：普通收店任务也问
   if ((ek.length || cl.length) && !confirm(t('bon_left_q', { x: ek.map(c => '· ' + toName(c) + t('bon_left_each')).concat(cl.map(c => '· ' + toName(c) + t('bon_left_one'))).join('\n') }))) return;
   const btn = document.querySelector('[data-act="bon-submit"]'); if (btn) btn.disabled = true;
   if (boss && (bonPxActive() || fix)) return await bonBossSave(false);   // v153：代交、识别没通过：走老板确认（数据库 v113）
   try {
+    if (mgr) await rpc('bon_manager_check', { ...tok(), p_read_id: b.read.read_id, p_confirm: true });   // v261：先在这次识别上记下确认
     await rpc('submit_bon_entry_x', { ...tok(), p_read_id: b.read.read_id, p_card_cents: card, p_schluss_cents: schluss,
       p_wallet_cents: w, p_runner_ids: f.runners, p_bar_ids: f.bars, p_shortage_ack: !!b.ack, p_extras: extrasPayload() });
     state.done = { wallet: w, date: f.date, review: st === 'review', cash: d.cash_share, store: !boss && d && d.store || null };   // v230：store = 下面拍 Gutschein 用（老板替别人交的不显示：券要记在交 Bon 的人名下）
@@ -15453,6 +15482,7 @@ function entryTags(e){
   const tags = (e.is_late ? `<span class="tag late">${esc(t('late'))}</span>` : '')
     + (e.ai_date ? `<span class="tag late" title="${esc(t('tag_datefix_by', { n: e.date_fix_by || '?' }))}">${esc(t('tag_datefix', { d: dm(e.ai_date) }))}</span>` : '')   // v112
     + (e.boss_skipped && e.boss_skipped.length ? `<span class="tag late" title="${esc(e.boss_skipped.map(x => t('bs_k_' + x.k)).join('、'))}">${esc(t('tag_boss_ok'))}</span>` : '')   // v153
+    + (e.manager_bon ? `<span class="tag pend" title="${esc(t('tag_mgr_hint'))}">${esc(t('tag_mgr'))}</span>` : '')   // v261
     + (e.pending ? `<span class="tag pend">${esc(t('pending_tag'))}</span>` : '')
     + (e.manual_edit ? `<span class="tag bad">${esc(t('tag_manual'))}</span>` : '')
     + (e.shortage_cents ? `<span class="tag bad">${esc(t('tag_short', { n: eur(e.shortage_cents) }))}${e.shortage_bearer === 'store' ? ' · ' + esc(t('bearer_is_store')) : ''}</span>` : '')
@@ -17179,7 +17209,7 @@ function requestCard(r){
 }
 function reviewCard(r){
   const id = r.entry_id;
-  const probs = (r.problems || []).map(p => { const [k, a, b] = String(p).split(':'); const x = t('prob_' + k, k === 'RID_CONFLICT' || k === 'RID_DUP' ? { a: a ? dayLabel(a) : '?', b: b || '?' } : null); return x === 'prob_' + k ? p : x; }).join('；');   // v131：编号冲突带日期、名字
+  const probs = (r.problems || []).map(p => { const [k, a, b] = String(p).split(':'); const x = t('prob_' + k, k === 'RID_CONFLICT' || k === 'RID_DUP' ? { a: a ? dayLabel(a) : '?', b: b || '?' } : k === 'MANAGER_DATE_FIX' ? { a: a ? dayLabel(a) : '?', b: b ? dayLabel(b) : '?' } : null); return x === 'prob_' + k ? p : x; }).join('；');   // v131：编号冲突带日期、名字
   return `<div class="item">
     <div class="top"><div><strong>${esc(dayLabel(r.date))}</strong>${bonTime(r) ? ` <span class="muted num">${esc(bonTime(r))}</span>` : ''}${storeTag(r.store)} <span class="muted">${esc(r.server)}</span></div>
       <div class="amt num">${esc(t('lbl_wallet'))} ${eur(r.wallet_cents)}</div></div>
@@ -23747,6 +23777,7 @@ document.addEventListener('change', async ev => {
   if (ev.target.id === 'px-pick'){ state.bon.pxPick = ev.target.value || null; state.bon.sched = null; state.bon.pxBind = false; refreshBonParts(); return; }   // v92：代交记给谁
   if (ev.target.id === 'px-counted'){ state.bon.pxCounted = ev.target.checked; return; }
   if (ev.target.id === 'px-bind'){ state.bon.pxBind = ev.target.checked; return; }   // v153
+  if (ev.target.id === 'bon-mgr-ok'){ state.bon.mgrOk = ev.target.checked; fieldErrClear($('#bon-mgr') || undefined); return; }   // v261
   if (ev.target.id === 'bf-store' || ev.target.id === 'bf-date'){ bonFixWhere(ev.target.id === 'bf-store' ? 'store' : 'date', ev.target.value); return; }
   if (ev.target.dataset && ev.target.dataset.invf === 'damp'){ const F = invS().form; if (F){ F.damp = ev.target.checked; F.dampTouched = true; } return; }
   if (ev.target.dataset && ev.target.dataset.lockcp){ lockUpload(ev.target); return; }
