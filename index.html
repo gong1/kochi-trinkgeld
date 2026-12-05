@@ -824,7 +824,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v258';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v260';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -988,7 +988,7 @@ zh: {
   inv_save:'保存', inv_cancel:'← 取消', inv_saved:'已保存', inv_need_name:'请写名字（德文或中文至少一个）。', inv_need_cat:'请选分类。',
   inv_need_place:'请选放在哪里（房间 → 货架 → 层）。', inv_f_room:'这个房间没有货架：东西直接放在整个房间里，不用再选。', inv_f_room_chosen:'放在：{a}（整个房间）', inv_area_empty_tip:'小房间不用加货架：放东西时直接选这个房间就行。', inv_photo_wait:'照片还在上传，请等一下再保存。',
   inv_dup_h:'已经有差不多的东西了', inv_dup_q:'是同一件吗？是的话点它，只给它加这个位置，不用新建。', inv_dup_new:'不是，新建一件',
-  inv_c_FOOD_AREA:'「{a}」规定不能放食品。请换到能放食品的地方（例如仓库）。', inv_c_CHEM_AREA:'清洁剂 / 化学品只能放在清洁间，「{a}」不行（不能和食品、餐具放在一起）。',
+  inv_c_FOOD_AREA:'「{a}」规定不能放食品（饮料也算食品）。请换到能放食品的地方。', inv_c_CHEM_AREA:'清洁剂 / 化学品只能放在清洁间，「{a}」不行（不能和食品、餐具放在一起）。',
   inv_c_DAMP:'这件东西怕潮，「{a}」潮湿，放久了会坏。请放到干燥的地方。', inv_c_FOOD_FLOOR:'食品不能直接放在地面区（{p}），要放到货架上。',
   inv_c_GAS_PLACE:'瓦斯罐只能放在「瓦斯罐专用」的位置（Flingern：办公室门口储物柜 B1–B3），{p} 不是。', inv_c_GAS_ONLY:'{p} 是瓦斯罐专用的位置，不能放别的东西。',
   inv_c_change:'换一个位置', inv_c_only_boss:'只有老板可以确认后强制保存。', inv_c_force_lbl:'老板：确实要放这里，写一句原因（记进日志）',
@@ -1800,7 +1800,7 @@ de: {
   inv_save:'Speichern', inv_cancel:'← Abbrechen', inv_saved:'Gespeichert', inv_need_name:'Bitte einen Namen eintragen (Deutsch oder Chinesisch).', inv_need_cat:'Bitte eine Kategorie wählen.',
   inv_need_place:'Bitte den Platz wählen (Raum → Regal → Ebene).', inv_f_room:'Dieser Raum hat kein Regal: Die Sachen liegen einfach im ganzen Raum, mehr musst du nicht wählen.', inv_f_room_chosen:'Platz: {a} (ganzer Raum)', inv_area_empty_tip:'Ein kleiner Raum braucht kein Regal: Beim Einräumen einfach diesen Raum wählen.', inv_photo_wait:'Das Foto wird noch hochgeladen – bitte kurz warten.',
   inv_dup_h:'Es gibt schon etwas Ähnliches', inv_dup_q:'Ist es derselbe Artikel? Dann antippen – er bekommt nur diesen Platz dazu, kein neuer Artikel.', inv_dup_new:'Nein, neuen Artikel anlegen',
-  inv_c_FOOD_AREA:'„{a}“: Hier dürfen keine Lebensmittel hin. Bitte an einen Ort für Lebensmittel (z. B. Lager).', inv_c_CHEM_AREA:'Reiniger / Chemikalien nur in den Putzraum, nicht in „{a}“ (nicht zusammen mit Lebensmitteln und Geschirr).',
+  inv_c_FOOD_AREA:'„{a}“: Hier dürfen keine Lebensmittel hin (Getränke zählen auch dazu). Bitte an einen Ort für Lebensmittel.', inv_c_CHEM_AREA:'Reiniger / Chemikalien nur in den Putzraum, nicht in „{a}“ (nicht zusammen mit Lebensmitteln und Geschirr).',
   inv_c_DAMP:'Der Artikel verträgt keine Feuchtigkeit, „{a}“ ist feucht – er geht kaputt. Bitte an einen trockenen Ort.', inv_c_FOOD_FLOOR:'Lebensmittel nicht direkt auf die Bodenfläche ({p}), sondern ins Regal.',
   inv_c_GAS_PLACE:'Gaskartuschen nur an Plätze „nur Gaskartuschen“ (Flingern: Fächerschrank an der Bürotür B1–B3); {p} ist keiner.', inv_c_GAS_ONLY:'{p} ist nur für Gaskartuschen – nichts anderes hinlegen.',
   inv_c_change:'Anderen Platz wählen', inv_c_only_boss:'Nur der Chef kann das bestätigen und trotzdem speichern.', inv_c_force_lbl:'Chef: Wenn es wirklich hierher soll, kurz den Grund schreiben (kommt ins Protokoll)',
@@ -2728,6 +2728,9 @@ Object.assign(I18N.zh, {"__v256": 1, "pa_mode_notice": "通知（点确认）", 
 Object.assign(I18N.de, {"__v256": 1, "pa_mode_notice": "Mitteilung (bestätigen)", "pa_mode_sign": "Vereinbarung zum Unterschreiben", "pa_sign_lead": "Eine Vereinbarung pro Person mit vollem Namen, Personalnummer und neuer Vergütung. Die Person unterschreibt in der App mit dem Finger, daraus wird automatisch ein PDF in ihrer Akte; du kannst alle auf einmal herunterladen. Verbindlich ist der deutsche Text, Chinesisch ist nur eine Übersetzung. Eine Unterschrift am Handy ersetzt keine eigenhändige Unterschrift auf Papier: Befristungen, Kündigungen und Aufhebungsverträge nicht hierüber, sondern auf Papier.", "pa_sign_tpl": "Vorlage", "pa_tpl_hourly": "Stundenlohn", "pa_tpl_monthly": "Festes Monatsgehalt", "pa_tpl_none": "Eigener Text", "pa_sign_title_de": "Titel im PDF (Deutsch)", "pa_sign_tpl_de": "Text der Vereinbarung (Deutsch, verbindlich)", "pa_sign_tpl_zh": "Chinesische Übersetzung (nur in der App)", "pa_sign_ph_hint": "Platzhalter: {name} voller Name, {nr} Personalnummer, {wage} Stundenlohn, {salary} Monatsgehalt, {hours} Stunden, {from} gültig ab. Werden beim Senden pro Person ausgefüllt.", "pa_sign_wage": "Stundenlohn (€)", "pa_sign_salary": "Monatsgehalt (€)", "pa_sign_hours": "Stunden pro Monat", "pa_sign_from": "Gültig ab", "pa_sign_deadline": "Unterschreiben bis", "pa_sign_company": "Firmenangabe", "pa_sign_co_name": "Firma", "pa_sign_co_street": "Straße, Nr.", "pa_sign_co_city": "PLZ, Ort", "pa_sign_people": "Wer unterschreibt ({n})", "pa_sign_paste": "Liste einfügen (z. B. die Gruppe aus der Lohnabrechnung): die KI erkennt, wer in der App gemeint ist, vollen Namen und Personalnummer; danach jede Zeile prüfen. Oder einzeln hinzufügen.", "pa_sign_paste_ph": "z. B.: 00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ KI liest die Liste", "pa_sign_paste_busy": "KI liest die Liste …", "pa_sign_paste_need": "Bitte zuerst die Liste einfügen.", "pa_sign_paste_done": "KI hat {n} Personen eingetragen – bitte jede prüfen (vor allem, wer in der App gemeint ist).", "pa_sign_pick_who": "Wer in der App?", "pa_sign_legal": "Voller Name (wie im Vertrag)", "pa_sign_nr": "Personalnummer", "pa_sign_add_row": "＋ Person hinzufügen", "pa_sign_need_who": "Zeile {i}: bitte wählen, wer in der App gemeint ist.", "pa_sign_need_name": "Zeile {i}: bitte den vollen Namen eintragen.", "pa_sign_preview": "Vorschau (erste Person)", "pa_sign_boss": "Deine Unterschrift (gilt für alle dieser Runde)", "pa_sign_boss_name": "Name unter der Unterschrift", "pa_sig_clear": "Löschen", "pa_sig_use": "Diese Unterschrift verwenden", "pa_sig_redo": "Neu unterschreiben", "pa_sig_empty": "Bitte zuerst mit dem Finger unterschreiben.", "pa_sign_note": "Nach dem Senden bekommt jede Person sofort eine Mitteilung; ohne Unterschrift alle 3 Tage erneut. Danach nicht änderbar – nur in der Akte der Person ungültig machen und neu senden.", "pa_sign_send": "An {n} Personen zum Unterschreiben senden", "pa_sign_send_q": "{n} Vereinbarungen zum Unterschreiben senden? Frist {d}. Danach nicht änderbar, nur ungültig machen und neu senden.", "pa_sign_sent": "{n} Vereinbarungen gesendet.", "pa_b_signed": "{a} / {b} unterschrieben · Frist {d}", "pa_b_unsigned": "Noch nicht unterschrieben: ", "pa_sign_bundle": "⬇ Unterschriebene herunterladen (ein PDF zum Drucken)", "pa_sign_bundle_busy": "PDF wird erstellt …", "pa_sign_bundle_done": "{n} Vereinbarungen in einem PDF.", "pa_sign_btn": "✍️ Vereinbarung lesen und unterschreiben", "pa_sign_wait": "Wartet auf deine Unterschrift · bis {d}", "pa_signed_at": "Unterschrieben {t} · PDF unten", "pa_sign_h": "Vereinbarung unterschreiben", "pa_sign_de_h": "Deutsch (verbindlich)", "pa_sign_zh_h": "Chinesische Übersetzung (zum Verständnis)", "pa_sign_here": "Nach dem Lesen hier mit dem Finger unterschreiben:", "pa_sign_go": "Unterschreiben", "pa_sign_q": "Jetzt unterschreiben? Danach nicht mehr änderbar. Bei Fragen erst mit dem Chef sprechen.", "pa_sign_busy": "PDF wird erstellt …", "pa_signed_ok": "Unterschrieben. Das PDF liegt in „Meine Personalakte“."});
 Object.assign(I18N.zh, {"__v258": 1, "pa_cert_pend_h": "卫生证件等你确认（{n}）", "pa_cert_miss_h": "卫生证件还缺（{n} 人）", "pa_instr_h": "Unterweisung 缺 / 快到期（{n} 人）", "pa_instr_hint": "每个员工上班前做一次，以后至少一年一次（Arbeitsschutzgesetz）。做完把签了字的单子放进他的档案（类别「培训确认」，写上日期），一年内有效。每周一推一次给你。点名字进他的档案。", "pa_instr_none": "没有 Unterweisung", "pa_instr_exp": "Unterweisung {d} 过期了", "pa_instr_soon": "Unterweisung 到 {d}（快到期）", "pa_instr_ok": "Unterweisung ✓ 到 {d}", "pa_instr_need": "请给他做一次，签字的单子放进档案", "pa_instr_add": "＋ 加培训确认", "dg_head": "卫生证件", "dg_title": "期限 {d} 已经过了，你还缺：", "dg_body": "§43 和 HACCP 证件缺一份，法律上就不能在厨房和餐厅工作；检查时查到，店里要罚款。请现在拍照或选 PDF 上传，交了以后这一页就不出现了（等老板确认时也照常用 App）。", "dg_go": "现在去交", "dg_later": "稍后（今天不再显示）", "dg_later_hint": "「稍后」每天只能点一次，明天打开 App 还会先看到这一页。"});
 Object.assign(I18N.de, {"__v258": 1, "pa_cert_pend_h": "Hygiene-Nachweise zu prüfen ({n})", "pa_cert_miss_h": "Hygiene-Nachweise fehlen ({n})", "pa_instr_h": "Unterweisung fehlt / läuft ab ({n})", "pa_instr_hint": "Jede Person vor Arbeitsbeginn und danach mindestens einmal im Jahr unterweisen (Arbeitsschutzgesetz). Danach das unterschriebene Blatt in die Akte legen (Art „Unterweisung“, mit Datum) – gilt ein Jahr. Jeden Montag kommt eine Erinnerung. Name antippen öffnet die Akte.", "pa_instr_none": "Keine Unterweisung", "pa_instr_exp": "Unterweisung abgelaufen am {d}", "pa_instr_soon": "Unterweisung bis {d} (läuft bald ab)", "pa_instr_ok": "Unterweisung ✓ bis {d}", "pa_instr_need": "bitte unterweisen und das unterschriebene Blatt ablegen", "pa_instr_add": "＋ Unterweisung ablegen", "dg_head": "Hygiene-Nachweise", "dg_title": "Die Frist ({d}) ist abgelaufen. Es fehlt noch:", "dg_body": "Ohne §43- und HACCP-Nachweis darfst du laut Gesetz nicht in Küche und Service arbeiten; bei einer Kontrolle muss das Restaurant Bußgeld zahlen. Bitte jetzt Foto oder PDF hochladen – danach erscheint diese Seite nicht mehr (auch während der Chef prüft, kannst du die App normal nutzen).", "dg_go": "Jetzt hochladen", "dg_later": "Später (heute nicht mehr zeigen)", "dg_later_hint": "„Später“ geht nur einmal pro Tag – morgen erscheint diese Seite wieder zuerst."});
+// v260：AI 建议（写任务的翻译、AI 说有问题时怎么办、快速放位置被挡时能放的地方）
+Object.assign(I18N.zh, {"__v260": 1, "tf_lang_now": "德文没写出来：请再点一次「✨ 重新让 AI 写中德文」，或者自己填德文名字。", "tf_lang_now_zh": "中文没写出来：请再点一次「✨ 重新让 AI 写中德文」，或者自己填中文名字。", "tf_lang_fail": "德文没写出来，德国同事暂时看到中文。请打开这个任务，点「✨ 重新让 AI 写中德文」再保存，或者自己填德文名字。", "tf_lang_fail_zh": "中文没写出来，中国同事暂时看到德文。请打开这个任务，点「✨ 重新让 AI 写中德文」再保存，或者自己填中文名字。", "tf_ai_fail": "AI 这次没写出来（不是保存失败，什么都没丢）。请再点一次「✨ 重新让 AI 写中德文」，或者自己填中德文名字。", "tk_ai_problem2": "AI：{x}。改好后重拍；觉得 AI 看错了，就点「提交给老板确认」。", "tk_ai_next": "重拍，或者提交给老板确认。两样都不做，这一项就算没做完，会记漏做。", "qp_nofood": "🚫 食品", "qp_alt_h": "这些地方可以放（点一下就放进去）：", "qp_alt_none": "你负责的地方里没有能放这件东西的。请告诉老板：这件东西该放哪里，或者让老板在房间设置里打开「能放食品」。", "qp_alt_gone": "这个位置现在找不到了，请重新选一个位置。"});
+Object.assign(I18N.de, {"__v260": 1, "tf_lang_now": "Der deutsche Text fehlt: Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag den deutschen Namen selbst ein.", "tf_lang_now_zh": "Der chinesische Text fehlt: Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag den chinesischen Namen selbst ein.", "tf_lang_fail": "Die deutsche Übersetzung hat nicht geklappt; deutschsprachige Kollegen sehen vorerst den chinesischen Text. Öffne die Aufgabe, tippe auf „✨ KI neu schreiben lassen“ und speichere erneut – oder trag den deutschen Namen selbst ein.", "tf_lang_fail_zh": "Die chinesische Übersetzung hat nicht geklappt; chinesischsprachige Kollegen sehen vorerst den deutschen Text. Öffne die Aufgabe, tippe auf „✨ KI neu schreiben lassen“ und speichere erneut – oder trag den chinesischen Namen selbst ein.", "tf_ai_fail": "Die KI hat diesmal keinen Text geliefert (nicht das Speichern ist fehlgeschlagen, nichts ist verloren). Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag die Namen selbst ein.", "tk_ai_problem2": "KI: {x}. Bitte korrigieren und neu fotografieren – oder, wenn die KI sich irrt, „An den Chef zur Prüfung“ tippen.", "tk_ai_next": "Neu fotografieren oder an den Chef zur Prüfung geben. Ohne eins von beiden ist der Punkt nicht erledigt und wird als versäumt gezählt.", "qp_nofood": "🚫 Lebensmittel", "qp_alt_h": "Hier ist es erlaubt (antippen = dort ablegen):", "qp_alt_none": "Unter deinen Plätzen ist keiner dafür erlaubt. Bitte dem Chef sagen, wohin das gehört – oder der Chef schaltet beim Raum „Lebensmittel erlaubt“ ein.", "qp_alt_gone": "Dieser Platz ist gerade nicht zu finden – bitte einen Platz neu wählen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2750,7 +2753,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=90'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=92'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -5959,8 +5962,9 @@ function renderTaskRun(){
   const rows = c.items.map((it, i) => {
     const l = it.last, flagged = l && l.ai && l.ai.ok === false && !l.override, photo = photoRun && !it.check_only;   // v77：只打勾的项（如 Rest 垃圾桶）不拍照
     const st = it.done ? `<div class="meta num"><span class="pos">✓</span> ${esc(t('tk_item_by', { t: fmtDateTime(l.done_at), n: l.by || '' }))}${l.evidence === 'check' && !c.need_result ? ' · ' + esc(t('tk_item_checked')) : ''}${l.override ? ' · ' + esc(tkRevTag(l)) : ''}</div>` : '';
-    const msgs = flagged ? (l.ai.msgs || []).map(m => `<div>⚠ ${esc(state.lang === 'de' ? enT(m.de) : m.zh)}</div>`).join('') : '';
-    const other = flagged && l.by_id && l.by_id !== state.me.id;   // v200（AI 建议 2026-11-14）：同事拍的照片只有他自己能提交给老板（数据库只认拍照的人），别人只能等他或重拍
+    const other = flagged && l.by_id && l.by_id !== state.me.id;   // （v260 挪到 msgs 前面）
+    const msgs = flagged ? (l.ai.msgs || []).map(m => `<div>⚠ ${esc(state.lang === 'de' ? enT(m.de) : m.zh)}</div>`).join('')
+      + (!other && !ro ? `<div class="small" style="margin-top:6px;font-weight:600">${esc(t('tk_ai_next'))}</div>` : '') : '';   // v260：两样都不做 = 没做完、会记漏做   // v200（AI 建议 2026-11-14）：同事拍的照片只有他自己能提交给老板（数据库只认拍照的人），别人只能等他或重拍
     const acts = ro ? (it.done && l.evidence === 'photo' ? `<button class="link" data-act="task-photo" data-id="${l.row_id}">${esc(t('lk_view'))}</button>` : '')   // v206（tasks-6）：查看模式只能看照片
       : flagged ? cam(it, t('tk_retake')) + (other ? `<div class="meta" style="flex:1 1 45%">${esc(t('tk_ovr_other', { n: l.by || '?' }))}</div>`
         : `<button class="btn ghost" style="flex:1 1 45%" data-act="task-override" data-id="${l.row_id}">${esc(t('tk_override'))}</button>`)
@@ -6010,7 +6014,8 @@ async function taskUpload(input){
     const img = await compressImage(f, 1280, 0.75);
     const r = await callTasks({ action: 'task_photo', def_id: c.def_id, item_id: it.id, day: c.day, image: img });
     await loadTasks();
-    if (r && r.ai && r.ai.ok === false) toast(t('tk_ai_problem'), true);
+    if (r && r.ai && r.ai.ok === false){ const m0 = (r.ai.msgs || [])[0], x = m0 ? String(state.lang === 'de' ? enT(m0.de) || m0.zh : m0.zh || m0.de).replace(/[。.！!]\s*$/, '') : '';   // v260（AI 建议 2026-12-05-coldbox-ai-missed）：第一句就说哪里不对 + 怎么办
+      toast(x ? t('tk_ai_problem2', { x }) : t('tk_ai_problem'), true); }
     else if (r && r.state && r.state.completed_at){ tkLeave(); toast(t('tk_all_done')); annAfterWork(); }   // v115：做完了，有空看公告；v152：回到来的地方
     else toast(t('lk_saved', { n: state.lang === 'de' ? enT(it.name_de) : it.name_zh }));
     render();
@@ -11157,11 +11162,11 @@ function invPayload(F){
     ai: F.aiRes ? { ...F.aiRes, at: new Date().toISOString() } : null };
 }
 // 冲突：中德双语说明；老板可以写原因强制保存
-function invConflict(e, retry){
+function invConflict(e, retry, extra){   // v260：extra = 放在警告下面的一块（快速放位置：能放的地方）
   const m = String(e && e.message || ''); if (!m.startsWith('INV_CONFLICT:')) return false;
   let info; try { info = JSON.parse(m.slice('INV_CONFLICT:'.length)); } catch(x){ return false; }
   const dlg = $('#photoDlg');
-  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_warn_h'))}</h2>${invConflictHTML(info.conflicts || [])}
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_warn_h'))}</h2>${invConflictHTML(info.conflicts || [])}${extra || ''}
     ${info.can_force ? `<div class="field" style="margin-top:12px"><label for="inv-force-note">${esc(t('inv_c_force_lbl'))}</label><textarea class="input" id="inv-force-note" rows="2" style="height:auto;padding:10px 14px"></textarea></div>
       <button class="btn warn" data-act="inv-force" style="margin-bottom:8px">${esc(t('inv_c_force'))}</button>` : `<div class="small muted" style="margin:6px 0 12px">${esc(t('inv_c_only_boss'))}</div>`}
     <button class="btn" data-act="photo-close">${esc(t('inv_c_change'))}</button>`;
@@ -13549,7 +13554,9 @@ async function viewInvQplace(){
   catch(e){ if (state.tab === 'inv' && S.view === 'qplace') $('#main').innerHTML = `${back}<div class="stabs-row"><h2>${esc(t('qp_h'))}</h2>${storeTabsHTML()}</div><div class="empty">${esc(errText(e))}</div>`; return; }
   if (state.tab !== 'inv' || S.view !== 'qplace' || S.qp !== Q) return;
   S.pick = pick; Q.data = data;
-  if (!S.home && invW()) soft(rpc('inv_home', tok()), null).then(h => { if (h && !S.home){ S.home = h; if (invHere('qplace') && S.qp === Q && (h.area_new || []).length) keepScroll(renderInvQplace); } });   // v243：「＋ 新房间」要知道他能在哪家店建房间
+  const qpRules = h => { if (h && !Q.rules){ Q.rules = {}; (h.areas || []).forEach(a => { Q.rules[a.id] = { food_ok: a.food_ok !== false, inbox: !!a.inbox }; }); return true; } return false; };   // v260
+  if (S.home) qpRules(S.home);
+  if ((!S.home || !Q.rules) && invW()) soft(rpc('inv_home', tok()), null).then(h => { if (!h) return; const nr = qpRules(h); if (!S.home) S.home = h; if (invHere('qplace') && S.qp === Q && (nr || (h.area_new || []).length)) keepScroll(renderInvQplace); });   // v243：「＋ 新房间」要知道他能在哪家店建房间
   if (!Q.area){ const last = LS.get('qpLast:' + Q.store, null), h = last && qpFind(last); if (h) Object.assign(Q, { area: h.a.id, unit_id: h.u.id, place: last, auto: true }); }   // 上次放到哪（v254：上面多一行「现在放到：… 点这里换」）
   if (Q.place && !qpFind(Q.place)) Q.place = null;
   if (Q.open == null) Q.open = !Q.place;   // v183：位置已经选好就把选位置的按钮收起来，清单就在眼前
@@ -13595,9 +13602,9 @@ function renderInvQplace(){
     ${!drinks.length ? `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('qp_empty'))}</div>` : ''}
     ${Q.auto && h && !open ? `<button class="qp-auto" data-act="qp-top">${esc(t('qp_auto', { p: path }))}</button>` : ''}
     ${open ? `<div${need ? ' class="qp-need"' : ''}><div class="qp-sec">${esc(t('qp_where'))}</div>${need ? `<div class="small" style="color:var(--copper);font-weight:600;margin:-2px 0 8px">${esc(t('qp_need_pick'))}</div>` : ''}
-    ${areas.length ? `<div class="chips" style="margin-bottom:8px">${areas.map(a => chip('qp-area', a.id, invName(a), A && a.id === A.id)).join('')}${pkRoomOk(Q.store) ? pkNewBtn('room', Q.store) : ''}</div>` : `<div class="empty">${esc(t('qp_no_area'))}</div>${pkRoomOk(Q.store) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', Q.store)}</div>` : ''}`}
+    ${areas.length ? `<div class="chips" style="margin-bottom:8px">${areas.slice().sort((x, y) => qpNoFood(x) - qpNoFood(y)).map(a => chip('qp-area', a.id, invName(a) + (qpNoFood(a) ? ' · ' + t('qp_nofood') : ''), A && a.id === A.id)).join('')}${pkRoomOk(Q.store) ? pkNewBtn('room', Q.store) : ''}</div>` : `<div class="empty">${esc(t('qp_no_area'))}</div>${pkRoomOk(Q.store) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', Q.store)}</div>` : ''}`}
     ${room ? `<div class="infobox">${esc(t('qp_room'))}</div>${pkUnitOk() ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('unit', Q.store, A.id)}</div>` : ''}` : ''}
-    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim(), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', Q.store, A.id) : ''}</div>` : ''}
+    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, (u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim()) + (qpFloorUnit(u) && !qpNoFood(A) ? ' · ' + t('qp_nofood') : ''), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', Q.store, A.id) : ''}</div>` : ''}
     ${U && (U.slots || []).length > 1 ? `<div style="margin-bottom:8px">${invSlotPicker(U, Q).split('data-act="inv-pick-slot"').join('data-act="qp-slot"')}</div>` : ''}</div>` : ''}
     <div class="qp-bar" style="top:${top}px"><div class="row"><div class="qp-cur">${h || room ? `${esc(open ? t('qp_cur').replace(/^①\s*/, '') : t('qp_cur'))} <span class="num">${esc(code)}</span><small>${esc(where)}</small>` : `<span style="color:var(--copper)">${esc(t('qp_cur_none'))}</span>`}</div>
       ${h || room ? `<button data-act="qp-top">${esc(t('qp_change'))}${open ? ' ▴' : ''}</button>` : ''}</div>
@@ -13627,9 +13634,29 @@ async function qpPut(id, force, note){
     S.home = null; S.area = null; S.place = null; S.item = null; S.count = null;
     LS.set('qpLast:' + Q.store, Q.place);   // v254：放成功了就记下这家店最后用的位置，下次从「还没放位置」进来直接选上
     state.qpUndo = { id, link }; toastAction(t('qp_put_done', { n: invName(x), c: code }), t('stk_undo'), { act: 'qp-undo' });   // v237：点一下就放了：说一声，能撤销
-  } catch(e){ Q.busy = null; if (!invConflict(e, n => qpPut(id, true, n))) toast(errText(e), true); keepScroll(renderInvQplace); return; }
+  } catch(e){ Q.busy = null; const alt = await qpAltHTML(e, id); if (!invConflict(e, n => qpPut(id, true, n), alt)) toast(errText(e), true); keepScroll(renderInvQplace); return; }
   Q.busy = null; if (state.tab === 'inv' && S.view === 'qplace') keepScroll(renderInvQplace);
 }
+// v260（AI 建议 2026-12-04-food-place-hint：被挡「不能放食品」后库管连点 90 多次货架找地方）：被挡时直接列出能放的地方（inv_place_options，
+//   数据库照规矩筛好，只列这个人管的地方），点一下就放进去；读不到（旧数据库、没有分类、没权限）就照旧只有警告
+async function qpAltHTML(e, id){
+  const Q = qpS(), m = String(e && e.message || ''); if (!m.startsWith('INV_CONFLICT:')) return '';
+  let L = null;
+  try { const it = await rpc('inv_item', { ...tok(), p_id: id });
+    if (it && it.category) L = ((await rpc('inv_place_options', { ...tok(), p_category: it.category, p_damp: !!it.damp, p_item: id, p_store: Q.store })) || {}).places || []; }
+  catch(x){ return ''; }
+  if (!L) return '';
+  const ok = L.filter(p => qpFind(p.id));   // 只给快速放位置里点得到的
+  if (!ok.length) return `<div class="infobox" style="margin:4px 0 12px">${esc(t('qp_alt_none'))}</div>`;
+  const has = p => (p.items || []).length, top = ok.slice().sort((a, b) => has(b) - has(a)).slice(0, 8);   // 已经放着别的东西的排前面（多半是放饮料的地方）
+  return `<div class="qp-sec" style="margin-top:4px">${esc(t('qp_alt_h'))}</div><div class="chips" style="margin-bottom:12px">${top.map(p => {
+    const h = qpFind(p.id), lbl = [state.lang === 'de' ? p.area_de || p.area_zh : p.area_zh || p.area_de, h ? invName(h.u) : '', p.code].filter(Boolean).join(' · ');
+    return `<button class="chip" data-act="qp-alt" data-id="${esc(p.id)}" data-item="${esc(id)}">${esc(lbl)}</button>`; }).join('')}</div>`;
+}
+// v260：快速放位置的房间标出「不放食品」（饮料也算食品），能放的排前面；规矩从 inv_home 的房间读（S.home 放好一件就清空，所以另存在 Q.rules）
+function qpRule(areaId){ const r = (qpS().rules || {})[areaId]; return r || null; }
+function qpNoFood(a){ const r = qpRule(a.id); return !!(r && !r.food_ok && !r.inbox); }
+function qpFloorUnit(u){ return u && u.kind !== 'spot' && /^F\d/.test(String(u.code || '').split('-')[2] || ''); }
 async function qpTake(id, link){
   const S = invS(), Q = qpS(), D = Q.data; if (!D || Q.busy || !stkCanWrite()) return;
   const x = (D.drinks || []).find(d => d.id === id); if (!x) return;
@@ -20359,8 +20386,9 @@ document.addEventListener('click', async ev => {
       const e = state.tfEdit; if (!e || e.ai) break; tfSync(); e.more = true;
       const txt = (e.text || '').trim(); if (!txt){ e.err = { what: t('err_TASK_NAME_EMPTY') }; e.goto = 'what'; tfRedraw(); toast(t('err_TASK_NAME_EMPTY'), true); break; }
       e.ai = true; tfRedraw();
-      try { const r = await callTasks({ action: 'task_text', text: txt }); e.zh = r.name_zh || e.zh; e.de = r.name_de || e.de; e.zh0 = e.zh; e.de0 = e.de; e.text0 = txt; }
-      catch(err){ toast(errText(err), true); }
+      try { const r = await callTasks({ action: 'task_text', text: txt }); e.zh = r.name_zh || e.zh; e.de = r.name_de || e.de; e.zh0 = e.zh; e.de0 = e.de; e.text0 = txt;
+        if (!r.name_de || !r.name_zh) toast(t(!r.name_de ? 'tf_lang_now' : 'tf_lang_now_zh'), true); }   // v260：只写出一种语言
+      catch(err){ toast(/TASK_FAILED|FunctionsFetchError|fetch/i.test(String(err && err.message)) ? t('tf_ai_fail') : errText(err), true); }   // v260：AI 没写出来不再说「保存失败」；登录过期、查看模式等照旧说真正的原因
       e.ai = false; if (state.tfEdit === e) tfRedraw();
       break;
     }
@@ -20378,8 +20406,9 @@ document.addEventListener('click', async ev => {
       e.busy = true; tfRedraw();
       if (!zh && !de){   // AI 把一句话写成中德文；出错就用原句，不挡保存
         try { const r = await callTasks({ action: 'task_text', text: txt }); zh = (r.name_zh || '').trim(); de = (r.name_de || '').trim(); } catch(err){}
-        if (!zh && !de) zh = txt;
-      }
+        if (!zh && !de){ if (state.lang === 'de') de = txt; else zh = txt; }   // v260：AI 没写出来：原句放进他用的那种语言（以前德文界面写的也存成中文）
+        e.langMiss = !de ? 'de' : !zh ? 'zh' : null;   // v260（AI 建议 2026-12-05-task-text-cutoff）：存好以后说一声哪种语言没写出来
+      } else e.langMiss = null;
       try {
         const meta = await tfMetaBuild(e), ask = await tfAskBuild(e);   // v231：对照图（改过的说明另一种语言 AI 写；翻不成也照样存）、先问一句
         const person = e.who === 'person', per = isPer(e), once = e.repeat === 'once', each = e.who === 'each';   // v152
@@ -20412,12 +20441,13 @@ document.addEventListener('click', async ev => {
         if (r && once && !person) callPush('task_due');   // v146（数据库 v107 / push v14）：按岗位 / 区域的一次性任务马上推给那天要做的人（排班已发布时）
         if (!e.id) tfMemSave(e);   // v205：记住这次的店和岗位 / 最近指定的人
         state.tfEdit = null;
-        toast((person && once && due ? (r.self ? t('tf_saved_due_self', { d: dayLabel(due) }) : t('tf_saved_due', { n: r.to || '', d: dayLabel(due) }))
+        const lw = e.langMiss ? t(e.langMiss === 'de' ? 'tf_lang_fail' : 'tf_lang_fail_zh') : '';   // v260
+        toast((lw ? lw + ' · ' : '') + ((person && once && due ? (r.self ? t('tf_saved_due_self', { d: dayLabel(due) }) : t('tf_saved_due', { n: r.to || '', d: dayLabel(due) }))
           : person && once ? (r.self ? t('nm_saved_self', { d: dayLabel(e.day) }) : t('nm_saved', { n: r.to || '', d: dayLabel(e.day) }))
           : person ? t('tf_saved_rep', { n: r.self ? t('nm_me') : r.to || '', r: perLabel({ repeat: e.repeat, repeat_day: e.rd, repeat_month: e.rm, times: e.times, dows: e.dows }) })
           : (r.ids || []).length > 1 ? t('tf_saved_n', { n: r.ids.length }) : t('tf_saved'))
           + (r && r.dows_from ? ' · ' + t('tf_saved_dows', { d: dayLabel(r.dows_from) }) : '')
-          + (r && r.open_due_from ? ' · ' + t('tf_saved_open_due', { d: dayLabel(r.open_due_from) }) : ''));   // v231：改了星期几 / 开门前做完，明天起生效
+          + (r && r.open_due_from ? ' · ' + t('tf_saved_open_due', { d: dayLabel(r.open_due_from) }) : '')), !!lw, lw ? 12000 : undefined);   // v231：改了星期几 / 开门前做完，明天起生效
         await Promise.all([nmLoad(), tfLoad(), loadTasks()]); render(); window.scrollTo(0, 0);
       } catch(err){ e.busy = false; const code = String(err && err.message || ''), q = TF_ERR_Q[code];
         if ((e.doneSlots || []).length && e.slot === 'both'){ const left = ['lunch', 'dinner'].find(x => !e.doneSlots.includes(x)), got = e.doneSlots[0];   // v206（tasks-9）：建好了一半
@@ -22881,6 +22911,9 @@ document.addEventListener('click', async ev => {
     case 'qp-here': { const Q = qpS(); Q.hereOpen = !Q.hereOpen; keepScroll(renderInvQplace); break; }
     case 'qp-more': { const Q = qpS(); Q.more = !Q.more; keepScroll(renderInvQplace); break; }
     case 'qp-put': qpPut(el.dataset.id); break;
+    case 'qp-alt': {   // v260：被挡后点一个能放的地方：选上这个位置，再放这一件
+      const Q = qpS(), h = qpFind(el.dataset.id); $('#photoDlg').close(); state.invRetry = null; if (!h){ toast(t('qp_alt_gone'), true); break; }
+      Object.assign(Q, { area: h.a.id, unit_id: h.u.id, hereOpen: false, open: false }); qpPlaceSet(el.dataset.id); keepScroll(renderInvQplace); await qpPut(el.dataset.item); break; }
     case 'qp-take': qpTake(el.dataset.id, el.dataset.link); break;
     case 'kp-area-new': { const S = invS(), H = S.home || {}, st = (H.area_new || []).includes(curStore()) ? curStore() : (H.area_new || [])[0] || STORES[0], K = H.admin ? [] : [...new Set([...(H.keeper || []).filter(k => k.store === st).map(k => k.side), ...((state.me && state.me.areas) || []).filter(a => a.store === st).map(a => a.area)])].map(side => ({ side }));   // v207：区域主管也算；老板默认共用   // v182：先用选中的门店
       S.sform = { id: null, store: st, code: '', name_zh: '', name_de: '', owner: K.length === 1 ? K[0].side : 'shared', damp: false, food_ok: true, chem_ok: false, sort: '50', active: true, tr: invTrNew(null), back: { view: S.view === 'rooms' ? 'rooms' : 'home' } };
