@@ -476,6 +476,29 @@ label.photo img{display:block;max-width:100%;max-height:220px;object-fit:contain
 #sopFollow .sf-next{background:#7fd0b4;color:#10251f}
 #sopFollow label.sf-chk{display:flex;gap:10px;align-items:flex-start;background:#222;border-radius:10px;padding:10px 12px;font-size:16px}
 #sopFollow label.sf-chk input{width:22px;height:22px;flex:none;margin-top:2px}
+/* v262：员工的任务页（名字 → 一行设置 → 状态 → 先问一句 → 怎么做 → 对照图 → 文件 → SOP 前 3 步 → 要做的 → 下面固定的大按钮） */
+h2.tkx-h{margin:0 0 4px;overflow-wrap:anywhere;line-height:1.3}
+.tkx-meta{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5;overflow-wrap:anywhere}
+.tkx-meta .st{margin-left:0;vertical-align:0}
+.tkx-due{margin:-4px 0 8px}
+.tkx-why{margin-top:0}
+.tkx-why .small{display:block;margin-top:4px}
+.tkx-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin:0 0 10px}
+.tkx-sec>strong{display:block;margin-bottom:6px}
+.tkx-how .ln{margin:3px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.tkx-how .warn{background:#F6E3DD;color:var(--neg);font-weight:600;border-radius:8px;padding:6px 10px}
+.tkx-how .tip{background:var(--copper-soft);color:#7a4413;border-radius:8px;padding:6px 10px}
+.tkx-docs{display:flex;flex-wrap:wrap;gap:8px}
+.tkx-docs a{display:inline-flex;align-items:center;min-height:40px;max-width:100%;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.tkx-docs a.off{color:var(--muted)}
+.tkx-sop .sopv-step{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0 6px;margin:0}
+.tkx-sop .sopv-n{width:28px;height:28px;font-size:14px}
+.tkx-sop .btn{margin:4px 0 0}
+.tkx-sticky{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:5;margin:14px 0 0;padding:8px 0 0;background:linear-gradient(to bottom,rgba(245,247,245,0),var(--paper) 40%);transition:opacity .15s}
+.tkx-sticky .btn{width:100%;box-shadow:0 4px 14px rgba(31,42,39,.25)}
+.tkx-sticky.hide{opacity:0;pointer-events:none}
+@keyframes tkxFlash{0%,100%{outline-color:transparent}20%,60%{outline-color:var(--copper)}}
+.tkx-flash{outline:3px solid transparent;outline-offset:3px;animation:tkxFlash 1.5s ease-in-out}
 .warnbox > .btn, .infobox > .btn{max-width:48%;height:auto !important;min-height:40px;line-height:1.2;padding-top:6px !important;padding-bottom:6px !important}
 .warnc{color:var(--copper)}
 /* v216：销售分析 */
@@ -804,6 +827,80 @@ label.item.il-row{display:block;cursor:pointer}.il-row.on{background:var(--celad
 .inv-cell{height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-weight:700}
 .inv-find{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;flex:1;min-width:0;height:48px;text-align:left;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;color:var(--muted);font-size:16px}
 .kc-row{display:flex;align-items:center;gap:10px}.kc-l{flex:1 1 auto;min-width:0}.kc-in{flex:0 0 auto;display:flex;gap:6px;align-items:center}.kc-n{width:72px;text-align:center;font-size:18px}.kc-mm{margin-top:6px;font-size:13px;color:var(--muted)}.kc-mm .kc-n{width:56px;height:34px;min-height:0;padding:4px;font-size:15px;margin-left:6px;border-style:dashed}.kc-z{min-width:0;padding:6px 10px;font-size:13px;font-weight:600;color:var(--muted);border-style:dashed}
+/* v262：说一句话建任务（#tcpO 浮层，和新任务表 .tfo 一样的样子；375 宽的手机一屏看得完一张卡） */
+#tcpO{z-index:45}
+#tcpO .tcp-ta{height:auto;min-height:136px;padding:12px 14px;font:inherit;line-height:1.45;resize:vertical;display:block}
+#tcpO .tcp-ta2{height:auto;min-height:110px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.45;resize:vertical;display:block}
+#tcpO .tcp-hint{margin:6px 0 12px}
+#tcpO .tcp-first{display:flex;gap:6px;align-items:flex-start} #tcpO .tcp-first span{flex:1;min-width:0}
+#tcpO .tcp-fx{flex:none;width:36px;height:36px;margin:-6px -6px 0 0;border:0;background:none;color:inherit;font-size:16px}
+#tcpO .tcp-add{display:flex;gap:8px;margin:0 0 12px} #tcpO .tcp-add .btn{flex:1;height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+#tcpO .btn.off{opacity:.45;pointer-events:none}
+#tcpO .tcp-files{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#tcpO .tcp-f{position:relative;width:76px;height:76px;border-radius:10px;background:var(--celadon-soft);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.25;text-align:center;padding:4px;overflow-wrap:anywhere}
+#tcpO .tcp-f.pdf{padding-top:30px} #tcpO .tcp-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tcpO .tcp-x{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(31,42,39,.72);color:#fff;font-size:13px;line-height:28px;padding:0}
+#tcpO .tcp-fw{max-width:560px;margin:0 auto}
+#tcpO .tcp-alt{text-align:center;margin-top:4px} #tcpO .tcp-why{margin-top:6px;text-align:center} #tcpO .tcp-alt .link{min-height:40px;padding:8px 12px} #tcpO .tcp-alt .link:disabled{color:var(--muted);opacity:.6}
+#tcpO .tcp-err{color:var(--neg);font-weight:600;font-size:14px;margin:8px 0 0;line-height:1.4}
+#tcpO .tcp-need{color:var(--copper);font-weight:600;font-size:14px;margin:8px 0 0}
+#tcpO .tcp-busy{background:var(--celadon-soft);border-radius:var(--r-s);padding:10px 12px;margin:0 0 12px;font-weight:600;font-size:15px}
+#tcpO .tcp-say{font-size:18px;font-weight:700;line-height:1.55;margin:2px 0 12px}
+#tcpO .tcp-blank{display:inline;border:1.5px dashed var(--copper);color:var(--copper);background:var(--copper-soft);border-radius:8px;padding:2px 8px;font:inherit;font-size:15px;font-weight:700;line-height:1.6;margin:0 1px}
+#tcpO .tcp-blank.ok{border-style:solid;border-color:var(--celadon);color:var(--celadon-deep);background:var(--celadon-soft)}
+#tcpO .tcp-qq{background:var(--card);border:1.5px dashed var(--copper);border-radius:var(--r-m);padding:10px 12px 4px;margin:0 0 12px}
+#tcpO .tcp-qq .chip,#tcpO .tcp-pick .chip{min-height:40px;padding:7px 13px}
+#tcpO .tcp-c{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px;margin:0 0 12px}
+#tcpO .tcp-c.off{opacity:.6}
+#tcpO .tcp-c.chg{border-color:var(--copper)}
+#tcpO .tcp-c.bad{border-color:var(--neg)}
+#tcpO .tcp-c.ex,#tcpO .tcp-c.nt{background:var(--paper)}
+#tcpO .tcp-ch{display:flex;gap:10px;align-items:flex-start}
+#tcpO .tcp-tick{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:#fff;color:transparent;font-weight:800;font-size:16px;line-height:26px;padding:0;margin-top:1px}
+#tcpO .tcp-tick.on{background:var(--celadon-deep);border-color:var(--celadon-deep);color:#fff}
+#tcpO .tcp-nm{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+#tcpO .tcp-oh{color:var(--copper);font-weight:700;font-size:15px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+#tcpO .tcp-meta{display:flex;flex-wrap:wrap;align-items:center;margin:6px 0 0;font-size:15px;line-height:1.3}
+#tcpO .tcp-w{background:none;border:0;padding:6px 1px;min-height:36px;font:inherit;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+#tcpO .tcp-w.ai{text-decoration-style:dotted;text-decoration-color:var(--muted)}
+#tcpO .tcp-w.on{color:var(--celadon-deep);text-decoration-color:var(--celadon-deep)}
+#tcpO .tcp-dot{color:var(--muted);padding:0 5px}
+#tcpO .tcp-aitag{font-size:11px;color:var(--muted);border:1px dotted var(--muted);border-radius:4px;padding:0 4px;margin-left:8px;white-space:nowrap}
+#tcpO .tcp-more{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:18px;line-height:1;padding:0}
+#tcpO .tcp-pick{background:var(--paper);border-radius:var(--r-s);padding:10px;margin:6px 0 2px}
+#tcpO .tcp-pick.in{padding:8px 0 0;margin:6px 0 0;border-top:1px dashed var(--line);border-radius:0}
+#tcpO .tcp-pick .chips{gap:6px}
+#tcpO .tcp-pick .input{height:44px}
+#tcpO .tcp-pick select.input{flex:1;min-width:0}
+#tcpO .tcp-pick .tfdow{flex-wrap:nowrap}
+#tcpO .tcp-date{margin-top:8px}
+#tcpO .tcp-okb{width:auto;flex:none;height:44px;padding:0 16px;margin-top:2px}
+#tcpO .tcp-q{margin-bottom:8px}
+#tcpO .tcp-diff{font-size:15px;margin:3px 0;line-height:1.4;overflow-wrap:anywhere} #tcpO .tcp-diff s{color:var(--muted)}
+#tcpO .tcp-sh{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.02em}
+#tcpO .tcp-sh .link{font-size:13px;padding:0 0 0 6px;min-height:0}
+#tcpO .tcp-hl .sopv-note{margin-top:4px}
+#tcpO .tcp-hli{font-size:15px;line-height:1.4;padding:2px 0;overflow-wrap:anywhere}
+#tcpO .tcp-hadd{display:block;margin-top:6px;min-height:40px;max-width:100%;white-space:normal;text-align:left;height:auto;line-height:1.35}
+#tcpO .tcp-refs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+#tcpO .tcp-ref{position:relative;width:96px}
+#tcpO .tcp-ref img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;background:var(--celadon-soft);cursor:pointer}
+#tcpO .tcp-ref.sm,#tcpO .tcp-ref.sm img{width:56px;height:56px}
+#tcpO .tcp-rb{font-size:12px;font-weight:600;margin-top:3px;line-height:1.25}
+#tcpO .tcp-rc{font-size:12px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+#tcpO .tcp-docs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:8px} #tcpO .tcp-docs .link{white-space:normal;text-align:left;min-height:32px}
+#tcpO .tcp-sop{font-size:15px;margin-top:8px}
+#tcpO .tcp-draft{background:var(--celadon-soft);border-radius:var(--r-s);padding:8px 10px;margin-top:8px;font-size:15px}
+#tcpO .tcp-ain{margin-top:8px}
+#tcpO .tcp-prev{font-size:14px;color:var(--muted);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);line-height:1.4}
+#tcpO .tcp-ck{margin-top:6px}
+#tcpO .tcp-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0} #tcpO .tcp-acts .btn{flex:1 1 40%;height:44px;font-size:15px;width:auto}
+#tcpO .tcp-acts .btn.on{background:var(--ink);color:#fff}
+#tcpO .tcp-ag{display:flex;gap:8px;margin:0 0 8px} #tcpO .tcp-ag .input{flex:1;height:46px;font-size:16px} #tcpO .tcp-ag .btn{width:52px;flex:none;height:46px;padding:0;font-size:20px}
+#tcpO .tfo-in > .tcp-ag{margin:0 0 12px}
+#tcpO .tfo-f .btn{height:50px}
+#tcpO .tcp-lh{font-size:15px;margin-bottom:2px}
+#tcpO .tcp-lc{border-top:1px solid var(--line);padding:6px 0 2px;margin-top:6px;font-size:15px}
 </style>
 </head>
 <body>
@@ -824,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v261';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v262';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2724,6 +2821,8 @@ Object.assign(I18N.zh, {"__v245": 1, "ic_none": "主供应商是 {a}，但 {a} �
 Object.assign(I18N.de, {"__v245": 1, "ic_none": "Hauptlieferant ist {a}, aber unter den Artikeln von {a} ist es noch nicht verknüpft → es erscheint nicht in der Bestellung bei {a}, und beim Wareneingang wird seine Artikelnummer auf dem Lieferschein nicht erkannt.", "ic_none_go": "Verknüpfen: Artikel von {a} wählen", "ord_si_for_h": "Einen Artikel von {s} für „{n}“ wählen: suchen und darunter „Mit ‚{n}‘ verknüpfen“ tippen. Artikel ohne Getränk stehen oben.", "ord_si_for": "Mit ‚{n}‘ verknüpfen", "ord_si_for_q": "{a} ist gerade mit „{d}“ verknüpft. Stattdessen mit „{n}“ verknüpfen? („{d}“ wird dann nicht mehr über diesen Artikel bestellt.)", "ord_si_for_ok": "Verknüpft: {s} {a} → „{n}“. Die nächste Bestellung enthält es; in schon bestätigte Bestellungen bitte mit „＋ Artikel hinzufügen“ eintragen."});
 Object.assign(I18N.zh, {"__v247": 1, "ih_role_btn": "❓ 我要做什么？", "ih_role_close": "收起", "ih_role_other": "看别人的卡：", "hint_inv_role": "物品页新加了「❓ 我要做什么？」：点开只看你自己要做的几件事。", "rc_t_staff": "🧑‍🍳 服务员 / Runner / 吧台", "rc_t_kitchen": "🔪 后厨", "rc_t_keep": "📦 前厅库管 / 前场主管", "rc_t_klead": "🧑‍🍳 厨房主管", "rc_t_boss": "👔 老板（只有你能做的）", "rc_staff": "东西卖完了 → 「🚫 今天售罄」。\n打碎、过期、自己喝了 → 「🗑 报损」。自己喝的不在 Lightspeed 里打。\n从另一家店拿了饮料 → 「🔁 调拨」。\n收到「收货」任务 → 「📷 收货」拍送货单 → 一样一样数 → 放好。\n不知道东西放哪 → 搜索框搜名字，或扫货架上的码。", "rc_kitchen": "卖完了 → 「🚫 今天售罄」；坏了、扔了 → 「🗑 报损」。\n从另一家店拿东西 → 「🔁 调拨」。\n做菜的（热菜、冷菜、出串）开门前一起做售罄核对，清洁不用。\nFlingern 出串的：晚上「数剩余」，第二天按「今天要串」做。\n清洁剂、手套、垃圾袋、纸快没了 → 「🧴 缺什么」报一下（用自己的账号，后厨共用账号用不了物品）。", "rc_keep": "每天先看物品页「要处理」，从上往下做完。\n送货单等确认 → 看差多少 → 「✓ 确认入库」。\n送货单上有饮料行被标成「不进库存」 → 在那一行选对的饮料。\n订货日 → 「🛒 订货」→ 确认 → 复制清单去供应商那边下单。\n周一开门前盘点饮料。", "rc_klead": "每天 10:00 前定「📝 备串计划」（Flingern）。\n自己店不再卖的饮料 → 物品卡上「这家店不卖了」。\n新东西 → 登记物品、放好位置。", "rc_boss": "新饮料要进订货单 → 在供应商的商品里「配」上它。不配就不会出现在订货单里，收货也认不出它的货号。\nLightspeed 里有新商品 → 「🔗 收银商品配对」。不配的话卖了不扣库存。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。"});
 Object.assign(I18N.de, {"__v247": 1, "ih_role_btn": "❓ Was muss ich tun?", "ih_role_close": "Schließen", "ih_role_other": "Karten der anderen:", "hint_inv_role": "Neu auf der Lager-Seite: „❓ Was muss ich tun?“ – zeigt nur die paar Dinge, die du selbst erledigen musst.", "rc_t_staff": "🧑‍🍳 Service / Runner / Bar", "rc_t_kitchen": "🔪 Küche", "rc_t_keep": "📦 Lagerverwaltung Service / Serviceleitung", "rc_t_klead": "🧑‍🍳 Küchenleitung", "rc_t_boss": "👔 Chef (nur du)", "rc_staff": "Etwas ist ausverkauft → „🚫 Heute ausverkauft“.\nZerbrochen, abgelaufen oder selbst getrunken → „🗑 Schwund“. Selbst Getrunkenes nicht in Lightspeed buchen.\nGetränke aus dem anderen Laden geholt → „🔁 Umlagerung“.\nAufgabe „Ware annehmen“ bekommen → „📷 Lieferung“: Lieferschein fotografieren → alles zählen → einräumen.\nWo liegt etwas? → Namen im Suchfeld suchen oder den Code am Regal scannen.", "rc_kitchen": "Ausverkauft → „🚫 Heute ausverkauft“; verdorben, weggeworfen → „🗑 Schwund“.\nEtwas aus dem anderen Laden geholt → „🔁 Umlagerung“.\nWer kocht (warm, kalt, Spieße), macht vor dem Öffnen gemeinsam den Ausverkauft-Check – Reinigung nicht.\nSpieße in Flingern: abends „Rest zählen“, am nächsten Tag nach „Heute aufspießen“ arbeiten.\nReiniger, Handschuhe, Müllbeutel, Papier fast leer → „🧴 Was fehlt“ melden (mit dem eigenen Konto, das gemeinsame Küchen-Konto geht hier nicht).", "rc_keep": "Jeden Tag zuerst „Zu erledigen“ auf der Lager-Seite von oben nach unten abarbeiten.\nLieferschein wartet auf Bestätigung → Differenzen ansehen → „✓ Einbuchen“.\nGetränkezeile auf dem Lieferschein steht auf „Nicht in den Bestand“ → in der Zeile das richtige Getränk wählen.\nBestelltag → „🛒 Bestellen“ → bestätigen → Liste kopieren und beim Lieferanten bestellen.\nMontag vor dem Öffnen die Getränke zählen (Inventur).", "rc_klead": "Jeden Tag bis 10:00 den „📝 Spieß-Plan“ festlegen (Flingern).\nGetränk wird im eigenen Laden nicht mehr verkauft → auf der Artikelkarte „In dieser Filiale nicht mehr verkauft“.\nNeue Sachen → Artikel anlegen und einen Platz geben.", "rc_boss": "Neues Getränk soll in die Bestellung → bei den Artikeln des Lieferanten verknüpfen. Ohne Verknüpfung steht es nicht in der Bestellung, und beim Wareneingang wird seine Artikelnummer nicht erkannt.\nNeuer Artikel in Lightspeed → „🔗 Kassenartikel zuordnen“. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
+Object.assign(I18N.zh, {"__v262s": 1, "tkx_how": "怎么做", "tkx_files": "文件", "tkx_sop_all": "全部 {n} 步 · ▶ 跟着做", "tkx_follow_done": "做完了 → 去拍照 / 打勾", "tkx_sop_by": "按 SOP『{t}』", "tkx_sop_fail": "SOP 这次没打开：{e}。回到上一页，再打开这个任务试一次。", "tkx_doc_wait": "文件还在加载，过几秒再点一次。", "tkx_doc_fail": "文件打不开：{e}。检查一下网络，再点一次文件名。", "tkx_doc_popup": "浏览器挡住了新窗口：再点一次文件名就能打开。", "tkx_doc_gone": "这个文件现在看不到了（可能已经换成新的了）。回到上一页，再打开这个任务。", "tkx_p_photo": "📷 拍照", "tkx_p_always": "📷 每次都拍", "tkx_p_check": "✓ 打勾", "tkx_p_result": "📎 交回结果", "tkx_ask": "❓ 先回答一个问题", "tkx_open": "开门前做完", "tkx_w_you": "交给你", "tk_all_done": "做完了 ✓ 谢谢！"});   // v262：员工任务页；tk_all_done 改成中性的「做完了 ✓」
+Object.assign(I18N.de, {"__v262s": 1, "tkx_how": "So geht’s", "tkx_files": "Dateien", "tkx_sop_all": "Alle {n} Schritte · ▶ Mitmachen", "tkx_follow_done": "Fertig → Foto / Abhaken", "tkx_sop_by": "Nach SOP „{t}“", "tkx_sop_fail": "Die SOP ließ sich nicht öffnen: {e}. Zurückgehen und die Aufgabe noch einmal öffnen.", "tkx_doc_wait": "Die Datei lädt noch – in ein paar Sekunden noch einmal tippen.", "tkx_doc_fail": "Die Datei lässt sich nicht öffnen: {e}. Bitte Netz prüfen und den Dateinamen noch einmal antippen.", "tkx_doc_popup": "Der Browser hat das neue Fenster blockiert – den Dateinamen noch einmal antippen, dann öffnet sie sich.", "tkx_doc_gone": "Diese Datei ist nicht mehr sichtbar (vielleicht wurde sie ersetzt). Zurückgehen und die Aufgabe noch einmal öffnen.", "tkx_p_photo": "📷 Foto", "tkx_p_always": "📷 Immer Foto", "tkx_p_check": "✓ Abhaken", "tkx_p_result": "📎 Ergebnis abgeben", "tkx_ask": "❓ Erst eine Frage beantworten", "tkx_open": "Vor dem Öffnen fertig", "tkx_w_you": "An dich", "tk_all_done": "Erledigt ✓ Danke!"});
 Object.assign(I18N.zh, {"__v249": 1, "rc_btn": "❓ 我要做什么？", "rc_go_lbl": "去", "rc_today": "现在", "hint_rc_any": "每个页面右上角都有「❓ 我要做什么？」：点开只看你在这一页要做的几件事，点一条直接过去；亮着的是现在就要做的。", "rc_t_service": "🧾 服务员", "rc_t_helper": "🏃 Runner / 吧台", "rc_t_tip": "💶 小费管理员", "rc_t_all": "👥 员工（前场、后厨）", "rc_t_lead": "🧭 主管", "rc_t_sched": "🗓 排班的人（主管、老板）", "rc_bon_staff": "下班前「交 Bon」：拍 Bon，核对 AI 读的数，提交。\n不会拍 → 「怎么拍？」看例子。\n客人用了 Gutschein 券 → 交 Bon 时把券也拍上。\n每周看「账本」，哪条不对就点「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_helper": "你平时不用交 Bon；排成服务员的那天才要交。\n每周看「账本」：你的小费按服务员交的 Bon 分。\n哪条不对 → 在账本那一行点「有疑问」。\n店外小费上写了你 → 在账本里点「没问题」或「有疑问」。\n小费发了 → 「去签收」。", "rc_bon_tip": "每周一把上周锁定：「周结」→「锁定本周，生成结算单」。\n锁定前先处理员工的「有疑问」。\n发小费 → 「周结」里发放，发完员工签收。", "rc_bon_boss": "每天「💵 点信封」：数信封里的钱。\n谁没交 Bon、哪天对不上 → 「今天」页的对账里看。\n每周「周结」：锁定、发放。\n店外小费 → 「周结」里「＋ 店外小费」。", "rc_task_staff": "「今天的任务」从上往下做；要拍照的拍清楚。\n收店的任务下班前做完（服务员交 Bon 前会被提醒）。\n漏做了 → 「现在补做」。\n不是你的问题 → 48 小时内点「不是我的问题」，写一句原因。", "rc_task_lead": "每天看「我区域今天」：谁的任务没做完。\n要安排事情 → 「＋ 新任务」，三个问题填完就好。\n有申诉等你判定 → 48 小时内判。\n改或停你安排的任务 → 「📝 我安排的 / 重复的」。", "rc_task_boss": "看「任务提醒」：申诉、AI 有疑问的照片、漏做。\n巡店 → 「📷 巡店」：拍下问题，AI 找到对应的任务。\n新任务、任务清单、统计 → 「管理 → 任务」。", "rc_plan_staff": "「我的」看这周和下周的班。\n每周标下周哪些班不能上（截止前）。\n下周都能上 → 在「今天」页点「下周都能上」。\n排班改了会通知你 → 在「今天」页点确认。", "rc_plan_sched": "排下周：「排班」→「✨ AI 排这一周」先把空着的班排上。\n点格子换人、改时间。\n排好 → 「发布排班」，员工会收到通知。\n发布后又改了 → 「重新发布」，看谁还没确认，点「WhatsApp 提醒」。"});
 Object.assign(I18N.de, {"__v249": 1, "rc_btn": "❓ Was muss ich tun?", "rc_go_lbl": "Los", "rc_today": "Jetzt", "hint_rc_any": "Oben rechts auf jeder Seite gibt es „❓ Was muss ich tun?“: zeigt nur die paar Dinge, die du auf dieser Seite tun musst; antippen führt direkt hin. Markiert = jetzt zu tun.", "rc_t_service": "🧾 Service", "rc_t_helper": "🏃 Runner / Bar", "rc_t_tip": "💶 Trinkgeld-Verwaltung", "rc_t_all": "👥 Mitarbeiter (Service, Küche)", "rc_t_lead": "🧭 Leitung", "rc_t_sched": "🗓 Dienstplanung (Leitung, Chef)", "rc_bon_staff": "Vor Feierabend „Bon einreichen“: Bon fotografieren, die von der KI gelesenen Zahlen prüfen, absenden.\nUnsicher beim Foto → „Wie fotografieren?“ zeigt Beispiele.\nGast hat einen Gutschein benutzt → beim Bon den Gutschein mitfotografieren.\nJede Woche das „Konto“ ansehen; stimmt etwas nicht → „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_helper": "Normalerweise reichst du keinen Bon ein – nur an Tagen, an denen du als Service eingeplant bist.\nJede Woche das „Konto“ ansehen: dein Trinkgeld wird nach den Bons der Servicekräfte verteilt.\nStimmt eine Zeile nicht → in der Zeile „Frage melden“.\nDu stehst auf einem Trinkgeld außer Kasse → im Konto „Stimmt“ oder „Frage melden“.\nTrinkgeld ausgezahlt → „Quittieren“.", "rc_bon_tip": "Jeden Montag die Vorwoche abschließen: „Abschluss“ → „Woche abschließen und Abrechnung erstellen“.\nVorher die „Fragen“ der Mitarbeiter klären.\nTrinkgeld auszahlen → im „Abschluss“; danach quittieren die Mitarbeiter.", "rc_bon_boss": "Jeden Tag „💵 Umschläge zählen“.\nFehlende Bons, Tage die nicht stimmen → im Abgleich auf der Seite „Heute“.\nJede Woche „Abschluss“: abschließen, auszahlen.\nTrinkgeld außer Kasse → im „Abschluss“ „＋ Trinkgeld außer Kasse“.", "rc_task_staff": "„Heute zu erledigen“ von oben nach unten abarbeiten; Fotos scharf machen.\nFeierabend-Aufgaben vor dem Gehen erledigen (Service wird vor dem Bon erinnert).\nEtwas vergessen → „Jetzt nachholen“.\nNicht deine Schuld → innerhalb von 48 Stunden „Nicht meine Schuld“ und kurz begründen.", "rc_task_lead": "Jeden Tag „Mein Bereich heute“ ansehen: wer hat was nicht erledigt.\nEtwas anordnen → „＋ Neue Aufgabe“, drei Fragen beantworten, fertig.\nEinspruch wartet auf dich → innerhalb von 48 Stunden entscheiden.\nGeplante Aufgaben ändern oder beenden → „📝 Geplant / Wiederkehrend“.", "rc_task_boss": "„Aufgaben-Hinweise“ ansehen: Einsprüche, Fotos mit KI-Zweifel, Vergessenes.\nRundgang → „📷 Rundgang“: Problem fotografieren, die KI findet die passende Aufgabe.\nNeue Aufgabe, Aufgabenliste, Statistik → „Verwaltung → Aufgaben“.", "rc_plan_staff": "Unter „Meins“ deine Schichten dieser und nächster Woche.\nJede Woche vor dem Stichtag markieren, wann du nächste Woche nicht kannst.\nNächste Woche geht alles → auf „Heute“ „Nächste Woche alles ok“.\nDienstplan geändert → du bekommst Bescheid; auf „Heute“ bestätigen.", "rc_plan_sched": "Nächste Woche planen: „Planen“ → „✨ KI plant diese Woche“ füllt die leeren Schichten.\nZelle antippen: Person tauschen, Zeit ändern.\nFertig → „Dienstplan veröffentlichen“; alle bekommen Bescheid.\nNach dem Veröffentlichen geändert → „Erneut veröffentlichen“, sehen wer noch nicht bestätigt hat, „WhatsApp-Erinnerung“."});
 Object.assign(I18N.zh, {"__v256": 1, "pa_mode_notice": "通知（点确认）", "pa_mode_sign": "要签字的协议", "pa_sign_lead": "每人一份协议：写这个人的全名、员工编号和新工资，员工在 App 里用手指签名，自动生成 PDF 放进他的档案，你可以一次下载这一批。签的是德文，中文只是翻译。手机上签的名不等于纸上的亲笔签名：续签有期限的合同、辞退、解除合同不能用这个，要纸上签。", "pa_sign_tpl": "模板", "pa_tpl_hourly": "时薪", "pa_tpl_monthly": "固定月薪", "pa_tpl_none": "自己写", "pa_sign_title_de": "PDF 上的标题（德文）", "pa_sign_tpl_de": "协议正文（德文，签的是这个）", "pa_sign_tpl_zh": "中文翻译（只在 App 里给员工看）", "pa_sign_ph_hint": "可以用：{name} 全名、{nr} 员工编号、{wage} 时薪、{salary} 月薪、{hours} 小时、{from} 生效日。发出时每个人自动填好。", "pa_sign_wage": "时薪（€）", "pa_sign_salary": "月薪（€）", "pa_sign_hours": "每月小时", "pa_sign_from": "生效日", "pa_sign_deadline": "签字截止", "pa_sign_company": "公司抬头", "pa_sign_co_name": "公司名", "pa_sign_co_street": "街道、门牌", "pa_sign_co_city": "邮编、城市", "pa_sign_people": "签的人（{n}）", "pa_sign_paste": "把名单贴进来（例如工资单上的那一组），AI 认出 App 里是谁、全名和员工编号；你再一个一个看一下。也可以一个一个加。", "pa_sign_paste_ph": "例如：00039 Boglárka Balogh Teilzeit …", "pa_sign_paste_go": "✨ AI 读名单", "pa_sign_paste_busy": "AI 在读名单…", "pa_sign_paste_need": "请先把名单贴进来。", "pa_sign_paste_done": "AI 填了 {n} 个人，请一个一个看一下（特别是 App 里是谁）。", "pa_sign_pick_who": "App 里是谁？", "pa_sign_legal": "全名（和合同上一样）", "pa_sign_nr": "员工编号", "pa_sign_add_row": "＋ 加一个人", "pa_sign_need_who": "第 {i} 行：请选 App 里是谁。", "pa_sign_need_name": "第 {i} 行：请写全名。", "pa_sign_preview": "预览（第一个人的）", "pa_sign_boss": "你的签名（这一批每份都用这个）", "pa_sign_boss_name": "签名下面写的名字", "pa_sig_clear": "清除", "pa_sig_use": "用这个签名", "pa_sig_redo": "重签", "pa_sig_empty": "请先用手指签名。", "pa_sign_note": "发出后马上推送给每个人；3 天没签，每 3 天再推一次。发出后不能改，只能在那个人的档案里作废再重发。", "pa_sign_send": "发给 {n} 个人签字", "pa_sign_send_q": "发 {n} 份协议签字？截止 {d}。发出后不能改，只能作废重发。", "pa_sign_sent": "已发出 {n} 份协议。", "pa_b_signed": "已签 {a} / {b} 人 · 截止 {d}", "pa_b_unsigned": "还没签：", "pa_sign_bundle": "⬇ 下载签好的（一个 PDF，打印放文件夹）", "pa_sign_bundle_busy": "正在合成 PDF…", "pa_sign_bundle_done": "{n} 份合成了一个 PDF。", "pa_sign_btn": "✍️ 看协议并签字", "pa_sign_wait": "等你签字 · 截止 {d}", "pa_signed_at": "已签 {t} · PDF 在下面", "pa_sign_h": "签协议", "pa_sign_de_h": "德文（签的是这个）", "pa_sign_zh_h": "中文翻译（帮你看懂）", "pa_sign_here": "看完后在下面用手指签名：", "pa_sign_go": "签字", "pa_sign_q": "确定签字？签了就不能改。有问题先别签，去找老板。", "pa_sign_busy": "正在生成 PDF…", "pa_signed_ok": "签好了。PDF 在「我的档案」里，你随时能打开。"});
@@ -2733,6 +2832,9 @@ Object.assign(I18N.de, {"__v258": 1, "pa_cert_pend_h": "Hygiene-Nachweise zu pr�
 // v260：AI 建议（写任务的翻译、AI 说有问题时怎么办、快速放位置被挡时能放的地方）
 Object.assign(I18N.zh, {"__v260": 1, "tf_lang_now": "德文没写出来：请再点一次「✨ 重新让 AI 写中德文」，或者自己填德文名字。", "tf_lang_now_zh": "中文没写出来：请再点一次「✨ 重新让 AI 写中德文」，或者自己填中文名字。", "tf_lang_fail": "德文没写出来，德国同事暂时看到中文。请打开这个任务，点「✨ 重新让 AI 写中德文」再保存，或者自己填德文名字。", "tf_lang_fail_zh": "中文没写出来，中国同事暂时看到德文。请打开这个任务，点「✨ 重新让 AI 写中德文」再保存，或者自己填中文名字。", "tf_ai_fail": "AI 这次没写出来（不是保存失败，什么都没丢）。请再点一次「✨ 重新让 AI 写中德文」，或者自己填中德文名字。", "tk_ai_problem2": "AI：{x}。改好后重拍；觉得 AI 看错了，就点「提交给老板确认」。", "tk_ai_next": "重拍，或者提交给老板确认。两样都不做，这一项就算没做完，会记漏做。", "qp_nofood": "🚫 食品", "qp_alt_h": "这些地方可以放（点一下就放进去）：", "qp_alt_none": "你负责的地方里没有能放这件东西的。请告诉老板：这件东西该放哪里，或者让老板在房间设置里打开「能放食品」。", "qp_alt_gone": "这个位置现在找不到了，请重新选一个位置。"});
 Object.assign(I18N.de, {"__v260": 1, "tf_lang_now": "Der deutsche Text fehlt: Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag den deutschen Namen selbst ein.", "tf_lang_now_zh": "Der chinesische Text fehlt: Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag den chinesischen Namen selbst ein.", "tf_lang_fail": "Die deutsche Übersetzung hat nicht geklappt; deutschsprachige Kollegen sehen vorerst den chinesischen Text. Öffne die Aufgabe, tippe auf „✨ KI neu schreiben lassen“ und speichere erneut – oder trag den deutschen Namen selbst ein.", "tf_lang_fail_zh": "Die chinesische Übersetzung hat nicht geklappt; chinesischsprachige Kollegen sehen vorerst den deutschen Text. Öffne die Aufgabe, tippe auf „✨ KI neu schreiben lassen“ und speichere erneut – oder trag den chinesischen Namen selbst ein.", "tf_ai_fail": "Die KI hat diesmal keinen Text geliefert (nicht das Speichern ist fehlgeschlagen, nichts ist verloren). Tippe nochmal auf „✨ KI neu schreiben lassen“ oder trag die Namen selbst ein.", "tk_ai_problem2": "KI: {x}. Bitte korrigieren und neu fotografieren – oder, wenn die KI sich irrt, „An den Chef zur Prüfung“ tippen.", "tk_ai_next": "Neu fotografieren oder an den Chef zur Prüfung geben. Ohne eins von beiden ist der Punkt nicht erledigt und wird als versäumt gezählt.", "qp_nofood": "🚫 Lebensmittel", "qp_alt_h": "Hier ist es erlaubt (antippen = dort ablegen):", "qp_alt_none": "Unter deinen Plätzen ist keiner dafür erlaubt. Bitte dem Chef sagen, wohin das gehört – oder der Chef schaltet beim Raum „Lebensmittel erlaubt“ ein.", "qp_alt_gone": "Dieser Platz ist gerade nicht zu finden – bitte einen Platz neu wählen."});
+// v262：说一句话建任务 / 改任务（数据库 v189 / tasks v55）
+Object.assign(I18N.zh, {"__v262c": 1, "err_CAP_DUP_TARGET": "两张卡片在改同一个任务。请只勾一张，或者再说一句，把要改的合在一起说。", "tcp_l_sop_nolink": "SOP 已确认，但还没连上这个任务（可能当时网断了，或者任务已经做完 / 过期）。", "tcp_sop_relink": "再连一次", "tcp_sop_link_fail": "SOP 没连上『{n}』：{why} 要用这个 SOP，请在任务清单里点这个任务的「改」→ 📋 SOP 选它。", "tcp_l_sop_wait": "主管写的 SOP 草稿在等你确认，确认后自动连上这个任务。", "tcp_copy_none": "你只负责 {s}，这个任务在 {s} 已经有了，不能复制到 {x}。{x} 也要做的话请告诉老板。", "tcp_nochange": "还没改任何东西：点上面的一项换个值，或者说一句要怎么改。", "tcp_err_store": "你只负责 {s}，不能在 {x} 建或改任务。点卡片上的店名，换回你的店；{x} 也要做的话请告诉老板。", "tcp_save_why": "没有要保存的：这里只有「已经有了」或「不是任务」的卡，或者一个都没勾。要新建请点「还是新建」，或者再说一句。", "tcp_a_title": "说一下要做什么", "tcp_a_hint": "按键盘上的 🎤 说，像教新同事一样", "tcp_a_ph": "例：Bismarck 吧台每天收店时倒垃圾，要拍照", "tcp_photo": "📷 照片", "tcp_pdf": "📄 文件", "tcp_file_rm": "去掉", "tcp_send": "✨ 交给 AI", "tcp_wait": "AI 在看现有任务和排班…（{s} 秒）", "tcp_sending": "AI 在改…（{s} 秒）", "tcp_up_busy": "正在上传…", "tcp_first": "说一句话就行：做什么、在哪家店、什么时候、要不要拍照。AI 会先给你看员工会看到的样子，你点保存才生效。", "tcp_form": "自己填表", "tcp_say_link": "💬 用说的", "tcp_b_title": "员工会看到", "tcp_save": "保存（{n} 个）", "tcp_saving": "正在保存…", "tcp_checking": "正在试存…", "tcp_missing": "还差：{w}", "tcp_fix_first": "先改好红色的那一个", "tcp_again": "再说一句", "tcp_again_ph": "再说一句，比如「只在周五周六」", "tcp_edit_q": "想改什么？说一句", "tcp_form1": "全部设置", "tcp_tick": "保存这一个", "tcp_none": "没有要存的任务。可以再说一句，或者点「全部设置」自己填。", "tcp_trunc": "任务太多，AI 只看了最相关的一部分。找不到要改的任务时，从任务清单里点那一条的「改」。", "tcp_saved": "已保存 {n} 个", "tcp_undo": "撤销", "tcp_undone": "已撤销", "tcp_ai_chose": "AI 选的", "tcp_change_h": "改『{n}』", "tcp_chg_sub": "点下面的字就能改", "tcp_stop_h": "停用『{n}』 · 记录都留着", "tcp_undo_once": "一次性任务停用后不能撤销", "tcp_as_new": "不，另建一个", "tcp_copy": "复制", "tcp_exists": "已经有了：『{n}』", "tcp_no_more": "不再建", "tcp_still_new": "还是新建", "tcp_nt": "这个不是任务", "tcp_go_notice": "去发公告", "tcp_go_conduct": "去行为记录", "tcp_go_sop": "去 SOP", "tcp_oldform": "完整表单", "tcp_ai_note": "AI 看照片也按这几条", "tcp_more": "更多设置", "tcp_hint_t": "怎么做", "tcp_hint_edit": "✎ 改", "tcp_hint_add": "＋ 写怎么做（员工打开任务就能看到）", "tcp_hint_ph": "每行一句，最多 8 行。⚠ 开头 = 要小心，💡 开头 = 小窍门", "tcp_hint_tr_fail": "另一种语言没翻成，先放同样的字。保存后点「改」可以再改。", "tcp_ref_t": "对照图", "tcp_m_place": "📍 在哪里", "tcp_m_done": "✓ 做好的样子", "tcp_m_fix": "⚠ 到这样就要换", "tcp_sop_line": "按 SOP『{n}』", "tcp_draft": "新 SOP 草稿：『{n}』· {k} 步", "tcp_draft_boss": "保存时直接确认（你是老板）", "tcp_draft_lead": "保存后交给老板确认；确认了自动连上这个任务", "tcp_sop_pending": "SOP 草稿已交给老板确认", "tcp_sop_linked": "SOP 已确认，任务已连上", "tcp_dropped": "另一家店的「在哪里」照片没带过去（{n} 张）", "tcp_d_hint": "「怎么做」改了", "tcp_d_hint0": "「怎么做」去掉了", "tcp_d_photos": "对照图：{a} 张 → {b} 张", "tcp_v_none": "（没有）", "tcp_v_on": "启用", "tcp_v_off": "停用", "tcp_n_photos": "{n} 张", "tcp_today": "今天", "tcp_tomorrow": "明天", "tcp_from_d": "{d} 起", "tcp_n_pub": "排班还没发布", "tcp_n_off": "不用做", "tcp_n_noshift": "{n} 那天没班", "tcp_n_bar": "没排吧台 → 服务员做", "tcp_n_nobody": "还没排到人", "tcp_period": "这一期：{a}–{b}", "tcp_period_next": "这一期还没开始，{d} 起要做", "tcp_w_ask": "❓ 先问一句", "tcp_w_open": "开门前", "tcp_w_link": "🔗 链接", "tcp_once": "一次", "tcp_who_role": "岗位", "tcp_who_area": "区域（谁在班谁做）", "tcp_who_person": "某个人", "tcp_who_each": "每个服务员下班前", "tcp_b_who": "谁做？", "tcp_b_person": "哪个人？", "tcp_b_role": "哪个岗位？", "tcp_b_area": "哪个区域？", "tcp_b_repeat": "多久一次？", "tcp_b_day": "哪天？", "tcp_b_stores": "哪家店？", "tcp_b_name": "叫什么？", "tcp_k_dows": "只在星期几", "tcp_k_slot": "哪个班", "tcp_k_open_due": "开门前做完", "tcp_k_makeup": "没做完怎么办", "tcp_k_link": "🔗 链接", "tcp_k_sop": "📋 SOP", "tcp_k_name": "✎ 名字", "tcp_k_repeat": "多久一次", "tcp_k_timing": "什么时候", "tcp_k_who": "谁做", "tcp_k_role": "岗位", "tcp_k_area": "区域", "tcp_k_staff_id": "谁", "tcp_k_stores": "店", "tcp_k_photo": "怎么算完成", "tcp_k_day": "哪天", "tcp_k_due": "截止", "tcp_k_times": "几次", "tcp_k_rep_day": "从第几天开始", "tcp_k_rep_month": "从第几个月开始", "tcp_k_hint": "怎么做", "tcp_k_docs": "文件", "tcp_k_active": "状态", "tcp_k_photos": "对照图", "tcp_k_ask": "先问一句", "tcp_k_sop_item": "SOP", "tcp_k_name_zh": "中文名", "tcp_k_name_de": "德文名", "tcp_pick_ok": "好", "tcp_due_off": "不要截止日", "tcp_stores_hint": "选了两家店 = 每家店各建一个任务", "tcp_od_yes": "开门前做完", "tcp_od_no": "不用开门前", "tcp_od_only": "只有「到店后」的每天 / 一次性任务（岗位或区域）才有「开门前做完」。", "tcp_makeup_per": "只有每周、每月这样一期一期的任务才有「要补 / 过掉」。", "tcp_ask_form": "改问题和回答请点「全部设置」。", "tcp_form_note": "说明和 PDF 不在完整表单里；存好以后点『改』再加", "tcp_boss_line": "主管改了任务（{n}）", "tcp_l_title": "主管改的任务", "tcp_l_none": "今天和昨天没有人用「说一句」改过任务。", "tcp_l_yest": "昨天", "tcp_l_new": "新建", "tcp_l_chg": "改", "tcp_l_stop": "停用", "tcp_l_ro": "昨天的只能看；要改请在任务清单里点「改」。", "tcp_parse_fail": "AI 这次没看懂（什么都没丢）。请再说一次，或者自己填。", "err_CAPTURE_LIMIT_ME": "你今天用 AI 建任务已经 30 次了。请用「自己填表」，明天又可以用。", "err_CAPTURE_LIMIT_APP": "今天全店 AI 建任务的次数用完了（50 次）。请用「自己填表」，明天又可以用。", "err_CAP_TEXT_EMPTY": "请先说一句要做什么，或者加一张照片。", "err_CAP_TEXT_LONG": "字太多了（最多 2000 字）。请分两次说。", "err_CAP_FILE_BAD": "文件不对：最多 4 张照片、2 个 PDF（每个 10 MB 以内）。请删掉多的再试。", "err_CAP_FILE_FORBIDDEN": "有一个文件你没有权限用。请重新拍照或上传。", "err_CAP_TURN_BAD": "这次的建议已经保存过或找不到了。请关掉重新说一次。", "err_CAP_CARDS_BAD": "一次最多存 3 个任务。请去掉几个再保存。", "err_CAP_NEED": "还有没填的（看橙色的字）。点它选一下再保存。", "err_CAP_RO": "这个任务 AI 改不了（系统自动的任务，或者有好几项的任务）。请点下面的「完整表单」改。", "err_CAP_PHOTOS_FULL": "对照图最多 4 张。请先去掉一张再加。", "err_CAP_PLACE_PHOTO": "「在哪里」的照片是另一家店的，不能带过去。请去掉这张或换成这家店的。", "err_CAP_HINT_BAD": "「怎么做」最多 8 行，每行不要太长。请删短一点。", "err_CAP_DOC_BAD": "PDF 不对（最多 2 个）。请重新上传。", "err_TASK_CHANGED_SINCE": "这个任务刚被别人改过。请关掉重新打开，再改一次。", "err_CAP_UNDO_LATE": "只能撤销今天保存的。要改请点「改」。", "err_CAP_UNDO_DONE": "已经撤销过了（可能别人刚撤销）。不用再点；要再改请点「改」。", "err_CAP_UNDO_ONCE": "停用的一次性任务不能恢复。要做请用「复制」重新建一个。", "err_CAP_REF": "AI 指的任务找不到了。请再说一句，或点「全部设置」自己填。", "err_CAP_NOT_READY": "系统还没升级完，AI 建任务暂时不能用。请先用「自己填表」（改任务：「完整表单」）。", "err_CAP_AI_CUT": "AI 没写完。请分两次说，每次说一两件事。", "err_CAP_AI_FAILED": "AI 现在没回答。请过一分钟再试，或用「自己填表」。", "err_CAP_TOO_MANY": "一次最多 3 个任务。请分两次说。"});
+Object.assign(I18N.de, {"__v262c": 1, "err_CAP_DUP_TARGET": "Zwei Karten ändern dieselbe Aufgabe. Bitte nur eine anhaken oder noch einmal sagen und alle Änderungen zusammen nennen.", "tcp_l_sop_nolink": "SOP freigegeben, aber noch nicht mit der Aufgabe verknüpft (vielleicht war keine Verbindung, oder die Aufgabe ist schon erledigt / vorbei).", "tcp_sop_relink": "Erneut verknüpfen", "tcp_sop_link_fail": "SOP nicht mit „{n}“ verknüpft: {why} Um sie zu nutzen, in der Aufgabenliste bei der Aufgabe „Ändern“ → 📋 SOP wählen.", "tcp_l_sop_wait": "Der SOP-Entwurf der Leitung wartet auf deine Freigabe; danach wird er automatisch mit der Aufgabe verknüpft.", "tcp_copy_none": "Du bist nur für {s} zuständig und dort gibt es die Aufgabe schon – nach {x} kopieren geht nicht. Soll es auch in {x} gemacht werden, sag bitte dem Chef Bescheid.", "tcp_nochange": "Noch nichts geändert: Oben einen Punkt antippen und einen neuen Wert wählen oder sagen, was anders werden soll.", "tcp_err_store": "Du bist nur für {s} zuständig und kannst in {x} keine Aufgaben anlegen oder ändern. Tippe auf der Karte auf den Filialnamen und wähle deine Filiale; soll es auch in {x} gemacht werden, sag bitte dem Chef Bescheid.", "tcp_save_why": "Nichts zu speichern: Hier gibt es nur Karten „Gibt es schon“ oder „Keine Aufgabe“, oder keine ist angehakt. Für eine neue Aufgabe „Trotzdem neu“ tippen oder noch etwas sagen.", "tcp_a_title": "Sag, was zu tun ist", "tcp_a_hint": "Tippe auf 🎤 der Tastatur und erkläre es wie einer neuen Kollegin", "tcp_a_ph": "z. B.: Bismarck Bar – jeden Abend bei Feierabend Müll raus, mit Foto", "tcp_photo": "📷 Fotos", "tcp_pdf": "📄 Datei", "tcp_file_rm": "Entfernen", "tcp_send": "✨ An die KI", "tcp_wait": "Die KI prüft Aufgaben und Dienstplan … ({s} s)", "tcp_sending": "Die KI passt an … ({s} s)", "tcp_up_busy": "Wird hochgeladen …", "tcp_first": "Ein Satz genügt: was, welche Filiale, wann, Foto ja/nein. Die KI zeigt dir erst, was die Mitarbeiter sehen – gespeichert wird erst mit „Speichern“.", "tcp_form": "Selbst ausfüllen", "tcp_say_link": "💬 Lieber sagen", "tcp_b_title": "Das sehen die Mitarbeiter", "tcp_save": "Speichern ({n})", "tcp_saving": "Wird gespeichert …", "tcp_checking": "Wird geprüft …", "tcp_missing": "Es fehlt: {w}", "tcp_fix_first": "Bitte erst das rot Markierte korrigieren", "tcp_again": "Noch etwas sagen", "tcp_again_ph": "Noch etwas, z. B. „nur Fr und Sa“", "tcp_edit_q": "Was soll sich ändern? Sag es kurz", "tcp_form1": "Alle Einstellungen", "tcp_tick": "Diese speichern", "tcp_none": "Keine Aufgabe zum Speichern. Sag noch etwas oder nutze „Alle Einstellungen“.", "tcp_trunc": "Sehr viele Aufgaben – die KI hat nur die passendsten angesehen. Fehlt eine, sie in der Aufgabenliste über „Ändern“ öffnen.", "tcp_saved": "{n} gespeichert", "tcp_undo": "Rückgängig", "tcp_undone": "Rückgängig gemacht", "tcp_ai_chose": "von KI gewählt", "tcp_change_h": "„{n}“ ändern", "tcp_chg_sub": "Zum Ändern unten auf ein Wort tippen", "tcp_stop_h": "„{n}“ deaktivieren · Verlauf bleibt", "tcp_undo_once": "Eine einmalige Aufgabe kann nach dem Deaktivieren nicht zurückgeholt werden", "tcp_as_new": "Nein, neue Aufgabe", "tcp_copy": "Kopieren", "tcp_exists": "Gibt es schon: „{n}“", "tcp_no_more": "Nicht anlegen", "tcp_still_new": "Trotzdem neu", "tcp_nt": "Das ist keine Aufgabe", "tcp_go_notice": "Zur Mitteilung", "tcp_go_conduct": "Zum Verhaltensprotokoll", "tcp_go_sop": "Zur SOP", "tcp_oldform": "Großes Formular", "tcp_ai_note": "Die KI prüft Fotos auch danach", "tcp_more": "Weitere Einstellungen", "tcp_hint_t": "So geht’s", "tcp_hint_edit": "✎ Ändern", "tcp_hint_add": "＋ „So geht’s“ schreiben (sehen Mitarbeiter in der Aufgabe)", "tcp_hint_ph": "Eine Zeile pro Satz, max. 8 Zeilen. ⚠ am Anfang = Vorsicht, 💡 = Tipp", "tcp_hint_tr_fail": "Die andere Sprache konnte nicht übersetzt werden – vorerst derselbe Text. Später über „Ändern“ anpassen.", "tcp_ref_t": "Vergleichsfotos", "tcp_m_place": "📍 Wo", "tcp_m_done": "✓ So soll es aussehen", "tcp_m_fix": "⚠ So sieht es aus, wenn es fällig ist", "tcp_sop_line": "Nach SOP „{n}“", "tcp_draft": "Neuer SOP-Entwurf: „{n}“ · {k} Schritte", "tcp_draft_boss": "Wird beim Speichern direkt freigegeben (Chef)", "tcp_draft_lead": "Nach dem Speichern zur Freigabe beim Chef; danach automatisch mit der Aufgabe verknüpft", "tcp_sop_pending": "SOP-Entwurf liegt beim Chef zur Freigabe", "tcp_sop_linked": "SOP freigegeben und mit der Aufgabe verknüpft", "tcp_dropped": "„Wo“-Fotos der anderen Filiale nicht übernommen ({n})", "tcp_d_hint": "„So geht’s“ geändert", "tcp_d_hint0": "„So geht’s“ entfernt", "tcp_d_photos": "Vergleichsfotos: {a} → {b}", "tcp_v_none": "(keine)", "tcp_v_on": "aktiv", "tcp_v_off": "deaktiviert", "tcp_n_photos": "{n} Fotos", "tcp_today": "Heute", "tcp_tomorrow": "Morgen", "tcp_from_d": "ab {d}", "tcp_n_pub": "Dienstplan noch nicht veröffentlicht", "tcp_n_off": "an dem Tag nicht", "tcp_n_noshift": "{n} hat an dem Tag keine Schicht", "tcp_n_bar": "keine Bar eingeplant → Service macht es", "tcp_n_nobody": "noch niemand eingeplant", "tcp_period": "Dieser Zeitraum: {a}–{b}", "tcp_period_next": "Dieser Zeitraum hat noch nicht begonnen – fällig ab {d}", "tcp_w_ask": "❓ Erst fragen", "tcp_w_open": "vor Öffnung", "tcp_w_link": "🔗 Link", "tcp_once": "Einmal", "tcp_who_role": "Position", "tcp_who_area": "Bereich (wer Dienst hat)", "tcp_who_person": "Bestimmte Person", "tcp_who_each": "Jede Servicekraft vor dem Gehen", "tcp_b_who": "Wer?", "tcp_b_person": "Welche Person?", "tcp_b_role": "Welche Position?", "tcp_b_area": "Welcher Bereich?", "tcp_b_repeat": "Wie oft?", "tcp_b_day": "Welcher Tag?", "tcp_b_stores": "Welche Filiale?", "tcp_b_name": "Wie heißt die Aufgabe?", "tcp_k_dows": "Nur an Wochentagen", "tcp_k_slot": "Welche Schicht", "tcp_k_open_due": "Vor Öffnung fertig", "tcp_k_makeup": "Wenn nicht geschafft", "tcp_k_link": "🔗 Link", "tcp_k_sop": "📋 SOP", "tcp_k_name": "✎ Name", "tcp_k_repeat": "Wie oft", "tcp_k_timing": "Wann", "tcp_k_who": "Wer", "tcp_k_role": "Position", "tcp_k_area": "Bereich", "tcp_k_staff_id": "Person", "tcp_k_stores": "Filiale", "tcp_k_photo": "Erledigt wenn", "tcp_k_day": "Tag", "tcp_k_due": "Bis", "tcp_k_times": "Wie oft im Zeitraum", "tcp_k_rep_day": "Ab welchem Tag", "tcp_k_rep_month": "Ab welchem Monat", "tcp_k_hint": "So geht’s", "tcp_k_docs": "Dateien", "tcp_k_active": "Status", "tcp_k_photos": "Vergleichsfotos", "tcp_k_ask": "Erst fragen", "tcp_k_sop_item": "SOP", "tcp_k_name_zh": "Chinesischer Name", "tcp_k_name_de": "Deutscher Name", "tcp_pick_ok": "OK", "tcp_due_off": "Ohne Frist", "tcp_stores_hint": "Zwei Filialen = je eine Aufgabe pro Filiale", "tcp_od_yes": "Vor Öffnung fertig", "tcp_od_no": "Nicht vor Öffnung nötig", "tcp_od_only": "„Vor Öffnung fertig“ gibt es nur bei täglichen oder einmaligen Aufgaben „Bei Dienstbeginn“ (Position oder Bereich).", "tcp_makeup_per": "„Nachholen / verfällt“ gibt es nur bei Aufgaben mit Zeitraum (wöchentlich, monatlich …).", "tcp_ask_form": "Frage und Antworten über „Alle Einstellungen“ ändern.", "tcp_form_note": "„So geht’s“ und PDFs gibt es im großen Formular nicht; nach dem Speichern über „Ändern“ ergänzen.", "tcp_boss_line": "Leitungen haben Aufgaben geändert ({n})", "tcp_l_title": "Von Leitungen geänderte Aufgaben", "tcp_l_none": "Heute und gestern wurden keine Aufgaben per Sprache geändert.", "tcp_l_yest": "Gestern", "tcp_l_new": "Neu", "tcp_l_chg": "Geändert", "tcp_l_stop": "Deaktiviert", "tcp_l_ro": "Von gestern: nur ansehen; ändern über „Ändern“ in der Aufgabenliste.", "tcp_parse_fail": "Die KI hat es diesmal nicht verstanden (nichts verloren). Bitte nochmal sagen oder selbst ausfüllen.", "err_CAPTURE_LIMIT_ME": "Du hast heute schon 30× Aufgaben per KI erstellt. Bitte „Selbst ausfüllen“ nutzen – morgen geht es wieder.", "err_CAPTURE_LIMIT_APP": "Das KI-Limit für heute (50×) ist erreicht. Bitte „Selbst ausfüllen“ nutzen – morgen geht es wieder.", "err_CAP_TEXT_EMPTY": "Bitte erst sagen, was zu tun ist, oder ein Foto hinzufügen.", "err_CAP_TEXT_LONG": "Zu lang (max. 2000 Zeichen). Bitte in zwei Teilen sagen.", "err_CAP_FILE_BAD": "Dateien passen nicht: max. 4 Fotos und 2 PDFs (je ≤ 10 MB). Bitte überzählige entfernen.", "err_CAP_FILE_FORBIDDEN": "Eine Datei darfst du nicht verwenden. Bitte neu fotografieren oder hochladen.", "err_CAP_TURN_BAD": "Dieser Vorschlag ist schon gespeichert oder nicht mehr da. Bitte schließen und neu sagen.", "err_CAP_CARDS_BAD": "Höchstens 3 Aufgaben auf einmal. Bitte einige abwählen.", "err_CAP_NEED": "Es fehlt noch etwas (orange markiert). Bitte antippen und auswählen.", "err_CAP_RO": "Diese Aufgabe kann die KI nicht ändern (automatische System-Aufgabe oder Aufgabe mit mehreren Punkten). Bitte unten „Großes Formular“ antippen und dort ändern.", "err_CAP_PHOTOS_FULL": "Höchstens 4 Vergleichsfotos. Bitte erst eins entfernen.", "err_CAP_PLACE_PHOTO": "Das „Wo“-Foto zeigt die andere Filiale. Bitte entfernen oder ein Foto dieser Filiale nehmen.", "err_CAP_HINT_BAD": "„So geht’s“: max. 8 Zeilen, nicht zu lang. Bitte kürzen.", "err_CAP_DOC_BAD": "PDF passt nicht (max. 2). Bitte neu hochladen.", "err_TASK_CHANGED_SINCE": "Die Aufgabe wurde gerade von jemand anderem geändert. Bitte schließen, neu öffnen und nochmal ändern.", "err_CAP_UNDO_LATE": "Rückgängig geht nur am selben Tag. Bitte über „Ändern“ anpassen.", "err_CAP_UNDO_DONE": "Wurde schon rückgängig gemacht (vielleicht gerade von jemand anderem). Nicht nochmal tippen; für weitere Änderungen „Ändern“ antippen.", "err_CAP_UNDO_ONCE": "Eine deaktivierte einmalige Aufgabe kann nicht wiederhergestellt werden. Bitte über „Kopieren“ neu anlegen.", "err_CAP_REF": "Die KI hat auf eine unbekannte Aufgabe verwiesen. Bitte nochmal sagen oder „Alle Einstellungen“ nutzen.", "err_CAP_NOT_READY": "Das System wird noch aktualisiert, Aufgaben per KI gehen gerade nicht. Bitte vorerst „Selbst ausfüllen“ nutzen (zum Ändern: „Großes Formular“).", "err_CAP_AI_CUT": "Die KI ist nicht fertig geworden. Bitte in zwei Teilen sagen, je ein bis zwei Dinge.", "err_CAP_AI_FAILED": "Die KI antwortet gerade nicht. Bitte in einer Minute nochmal oder „Selbst ausfüllen“.", "err_CAP_TOO_MANY": "Höchstens 3 Aufgaben auf einmal. Bitte in zwei Teilen sagen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2755,7 +2857,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=93'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=94'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -2855,7 +2957,9 @@ async function callTasks(body){
   if (error){
     let code = 'TASK_FAILED';
     try { const j = await error.context.json(); if (j && j.error) code = j.error; } catch(e){}
-    throw new Error(code);
+    const x = new Error(code);
+    x.net = error.name === 'FunctionsFetchError';   // v262：连不上服务器（不是 AI 的问题）
+    throw x;
   }
   if (data && data.error) throw new Error(data.error);
   return data;
@@ -4151,6 +4255,7 @@ const STATE_KEEP = new Set(['en', 'lang', 'personal', 'token', 'me', 'viewAs', '
   'pushOn', 'viewCache', 'vcT', 'cacheShown', 'perf', 'perfT', 'storeSel', 'geoStore', 'lastErr', 'printOnClose', 'printTitle', 'printSeq', 'fromTab', 'pendingQr']);   // v206：扫了储位二维码再登录，登录后还要打开（二维码是设备上的网址，不跟人走）
 function resetPersonState(){
   if (state.sopF) sopFollowClose();
+  { const o = document.getElementById('tcpO'); if (o){ o.remove(); document.body.style.overflow = ''; } }   // v262：「说一句」的窗口也关掉（共用手机：下一个人看不到上一个人说的话、照片、卡片和老板的清单）
   ['#pinDlg', '#shiftDlg', '#photoDlg', '#fbDlg', '#tkDlg', '#rsDlg'].forEach(q => { const dlg = $(q); if (dlg && dlg.open) dlg.close(); });
   Object.keys(state).forEach(k => { if (!STATE_KEEP.has(k)) delete state[k]; });
   Object.assign(state, { week: mondayOf(bizToday()), form: blankForm(), entryCache: {}, menu: false, adminSub: 'requests', staffEdit: null, staffList: [],
@@ -4707,7 +4812,8 @@ function sopFollowRender(){
     body = `<div style="font-size:52px;text-align:center;line-height:1.2">✅</div><div class="sf-t" style="text-align:center">${esc(t('sopf_done_h'))}</div>`
       + (X.mis.length ? `<div class="small" style="color:#bbb">${esc(t('sopf_check'))}</div>${X.mis.map(x => `<label class="sf-chk"><input type="checkbox"><span>${esc(x.text)}</span></label>${mimg(x.refs)}`).join('')}` : '')
       + (rest.length ? `<div class="small" style="color:#bbb;margin-top:6px">${esc(t(used.size ? 'sop_more_ph' : 'sop_photos_l'))}</div>${img(rest)}` : '');
-    btns = `<button class="sf-prev" data-act="sop-f-prev">← ${esc(t('sopf_prev'))}</button><button class="sf-next" data-act="sop-f-close">${esc(t('close'))}</button>`; }
+    btns = `<button class="sf-prev" data-act="sop-f-prev">← ${esc(t('sopf_prev'))}</button>` + (tkxFollowFromTask() ? `<button class="sf-next" data-act="tkx-follow-done">${esc(t('tkx_follow_done'))}</button>`   // v262：从任务打开的：做完了 → 回到任务去拍照 / 打勾
+      : `<button class="sf-next" data-act="sop-f-close">${esc(t('close'))}</button>`); }
   else { const x = X.steps[i]; lbl = t('sopf_step', { i: i + 1, n }); pct = Math.round((i + 1) / n * 100);
     body = `${img(x.refs)}<div class="sf-t">${esc(x.text)}</div>${x.notes.map(note).join('')}`;
     btns = `<button class="sf-prev" data-act="sop-f-prev" ${i > 0 || hasFirst ? '' : 'style="visibility:hidden"'}>← ${esc(t('sopf_prev'))}</button><button class="sf-next" data-act="sop-f-next">${esc(t(i === n - 1 ? 'sopf_done' : 'sopf_next'))}</button>`; }
@@ -5655,6 +5761,7 @@ async function viewReconHome(){
       soft(rpc('miss_reviews', { ...tok(), p_days: 14 }), null).then(x => { if (x) state.missRev = x; }),   // v196：待判定的漏做申诉
       soft(rpc('admin_week_report', tok()), null).then(x => { state.weekRep = x; }),   // v204：上周漏做排行（数据库 v141）
       soft(rpc('admin_lost_old', tok()), null).then(x => { state.lostOld = x; }),   // v215：失物超过 30 天
+      state.me.is_admin ? soft(rpc('task_capture_list', { ...tok(), p_day: null, p_since: LS.get('kochi_tcp_seen') || null }), null).then(x => { state.tcpBoss = x; }) : null,   // v262：主管改了任务（数据库 v189）
       soft(rpc('admin_miss_alerts', tok()), null).then(x => { if (x) state.missAlerts = x; }),   // v204：屡次漏做
       soft(rpc('gs_overview', { ...tok(), p_from: addDays(bizToday(), -20), p_to: bizToday() }), null).then(x => { if (x) state.gsOv = x; }),   // v230：Gutschein 每家店每天的摘要（只提醒，不算核对的问题）
       soft(rpc('soldout_today', tok()), null).then(x => { if (x) state.soToday = x; })]);   // v231：今天售罄
@@ -5959,8 +6066,9 @@ function renderTaskRun(){
   if (!c){ state.taskOpen = null; $('#main').innerHTML = `<div class="empty">${esc(t('tk_gone'))}</div>`; return; }
   const nm = x => state.lang === 'de' ? enT(x.name_de) : x.name_zh, hint = x => state.lang === 'de' ? enT(x.hint_de) : x.hint_zh;
   const photoRun = c.need && c.need.mode === 'photo', ro = !!state.viewAs;
+  const one = (c.items || []).length === 1;   // v262：只有一项的任务：说明放在上面「怎么做」，主按钮下面再固定一个
   const askLock = !!(c.ask && c.ask.first && (!c.answer || state.tkAskEdit === c.def_id + '|' + c.day));   // v231：先问一句的任务：回答了才能打勾 / 拍照
-  const cam = (it, label, cls) => `<label class="btn ${cls || ''} tk-cam" style="flex:1 1 45%">${esc(label)}<input type="file" accept="image/*" capture="environment" data-taskitem="${it.id}" hidden></label>`;
+  const cam = (it, label, cls, pri) => `<label class="btn ${cls || ''} tk-cam" style="flex:1 1 45%"${pri ? ' data-tkx-primary="1"' : ''}>${esc(label)}<input type="file" accept="image/*" capture="environment" data-taskitem="${it.id}" hidden></label>`;
   const rows = c.items.map((it, i) => {
     const l = it.last, flagged = l && l.ai && l.ai.ok === false && !l.override, photo = photoRun && !it.check_only;   // v77：只打勾的项（如 Rest 垃圾桶）不拍照
     const st = it.done ? `<div class="meta num"><span class="pos">✓</span> ${esc(t('tk_item_by', { t: fmtDateTime(l.done_at), n: l.by || '' }))}${l.evidence === 'check' && !c.need_result ? ' · ' + esc(t('tk_item_checked')) : ''}${l.override ? ' · ' + esc(tkRevTag(l)) : ''}</div>` : '';
@@ -5976,26 +6084,102 @@ function renderTaskRun(){
       : soTaskSide(c) ? soTaskActs(c, it)   // v231：售罄任务：去「🚫 今天售罄」核对（核对好了自动打勾）
       : dlvTaskId(c) ? dlvTaskActs(c)   // v224：收货任务：去收货（收完自动打勾）
       : kcTaskTab(c) ? kcTaskActs(c, it, photo, cam)   // v209：后厨的串：先去「串」页
-      : photo ? cam(it, t('tk_photo')) : `<button class="btn" data-act="task-check" data-item="${it.id}">${esc(t('tk_check'))}</button>`;
+      : photo ? cam(it, t('tk_photo'), '', one) : `<button class="btn" data-act="task-check" data-item="${it.id}"${one ? ' data-tkx-primary="1"' : ''}>${esc(t('tk_check'))}</button>`;   // v262：只有一项 → 主按钮（下面固定的大按钮点的就是它）
     return `<div class="item"><div><span class="lk-n num">${i + 1}</span> <strong>${esc(nm(it))}</strong>${it.ai && photo ? ' <span class="tag m">AI</span>' : ''}</div>
-      ${hint(it) ? `<div class="meta">${esc(hint(it))}</div>` : ''}${st}${l && l.ai && aiSaw(l.ai.seen) ? `<div class="meta">${esc(aiSaw(l.ai.seen))}</div>` : ''}${msgs ? `<div class="warnbox" style="margin:8px 0 0">${msgs}</div>` : ''}
+      ${hint(it) && !one ? `<div class="meta">${esc(hint(it))}</div>` : ''}${st}${l && l.ai && aiSaw(l.ai.seen) ? `<div class="meta">${esc(aiSaw(l.ai.seen))}</div>` : ''}${msgs ? `<div class="warnbox" style="margin:8px 0 0">${msgs}</div>` : ''}
       <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">${acts}</div></div>`;
   }).join('');
-  $('#main').innerHTML = `<button class="link" data-act="task-close" style="margin:2px 0 10px">← ${esc(t('back'))}</button>${ro ? `<div class="small muted" style="margin:0 0 8px">${esc(t('tks_view'))}</div>` : ''}
-    <h2 style="margin-top:0">${esc((c.once ? toWhen(c) + (state.lang === 'de' ? ': ' : '：') : isPer(c) ? perLabel(c) + (state.lang === 'de' ? ': ' : '：') : '') + nm(c))} ${storeTag(c.store)}</h2>
-    ${(() => { const pd = perDue(c), ex = [c.day !== (state.tasks || {}).day && !c.deadline ? dayLabel(c.day) : '', pd ? pd.txt : ''].filter(Boolean).join(' · ');   // v205：拍照说明缩成一个小标签，点了才看完整原因
-      return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px"><button type="button" class="tk-tag" data-act="tk-how" aria-expanded="${!!state.tkHowOpen}">${esc(c.need_result ? t('tkt_result') : soTaskSide(c) ? t('so_task_how') : dlvTaskId(c) ? t('dlv_task_how') : tkHowShort(c.need))} <span class="muted" aria-hidden="true">${state.tkHowOpen ? '▴' : 'ⓘ'}</span></button>`
-        + (ex ? `<span class="small ${pd && pd.cls === 'bad' ? 'negc' : pd && pd.cls === 'warn' ? 'warnc' : 'muted'}" style="margin-bottom:10px">${esc(ex)}</span>` : '') + '</div>'
-        + (state.tkHowOpen ? `<div class="infobox tk-tag-x">${esc(c.need_result ? t('tk_how_result') : soTaskSide(c) ? t('so_task_how_long') : dlvTaskId(c) ? t('dlv_task_how_long') : tkHow(c.need))}${!photoRun && !c.need_result ? '<br><span class="small">' + esc(t('ta_check_note')) + '</span>' : ''}${c.opening ? '<br><span class="small">' + esc(t('tk_open_why')) + '</span>' : ''}</div>` : ''); })()}
-    ${c.sop && !c.sop.gone ? (() => { const S = state.tkSop && state.tkSop.id === c.sop.item_id ? state.tkSop : null, cur = S && S.x && S.x.cur;   // v121：按哪条 SOP 做
-      return `<button class="btn ghost" data-act="tk-sop" data-id="${c.sop.item_id}" style="margin:0 0 10px">${esc(S ? t('tk_sop_hide') : t('tk_sop_btn'))}</button>`
-        + (cur ? `<div class="sheet" style="margin-bottom:10px"><strong>${esc(sopTitle(cur.content))}</strong>${sopBodyHTML(cur.content, cur.photos)}</div>` : S ? `<div class="loading">${esc(t('loading'))}</div>` : ''); })() : ''}
+  // v262（老板 2026-12-05 按建议 1A 2A 3A）：固定的顺序：名字 → 一行设置 → 状态（拍照的原因、会被抽查、开门前做完，都直接写出来，不用点 ⓘ）→ 先问一句 → 怎么做 → 对照图 → 文件 → SOP 前 3 步 → 要做的 → 固定的大按钮
+  const why = (() => { const pd = perDue(c), ex = [c.day !== (state.tasks || {}).day && !c.deadline ? dayLabel(c.day) : '', pd ? pd.txt : ''].filter(Boolean).join(' · ');
+    return (ex ? `<div class="small tkx-due ${pd && pd.cls === 'bad' ? 'negc' : pd && pd.cls === 'warn' ? 'warnc' : 'muted'}">${esc(ex)}</div>` : '')
+      + `<div class="infobox tkx-why">${esc(c.need_result ? t('tk_how_result') : soTaskSide(c) ? t('so_task_how_long') : dlvTaskId(c) ? t('dlv_task_how_long') : tkHow(c.need))}${!photoRun && !c.need_result ? '<span class="small">' + esc(t('ta_check_note')) + '</span>' : ''}${c.opening ? '<span class="small">' + esc(t('tk_open_why')) + '</span>' : ''}</div>`; })();
+  const body = `<button class="link" data-act="task-close" style="margin:2px 0 10px">← ${esc(t('back'))}</button>${ro ? `<div class="small muted" style="margin:0 0 8px">${esc(t('tks_view'))}</div>` : ''}
+    <h2 class="tkx-h">${esc(nm(c))}</h2>${tkxMetaHTML(c)}${why}
     ${c.opening && !c.completed_at ? (() => { const o = opnSpan('run|' + c.def_id + '|' + c.day, c.opening); return `<div class="infobox"${o.x.c === 'bad' ? ' style="background:#FBF0EC"' : ''}>${o.html}<br><span class="small">${esc(openDesc(c))}</span></div>`; })() : ''}
-    ${tkAttHTML(c)}
     ${c.completed_at ? `<div class="infobox" style="border-color:var(--celadon)">✓ ${esc(t('tk_run_done', { t: fmtDateTime(c.completed_at), n: c.completed_by || '' }))}${c.opening && c.opening.done_late != null ? ' · ' + esc(t(c.opening.done_late ? 'tk_open_done_late' : 'tk_open_done')) : ''}</div>` : ''}
-    ${tkAskFirstHTML(c)}<div class="list">${rows}</div>` + tkAskHTML(c) + tkResultHTML(c);   // v231：开门前做完、先问一句
+    ${tkAskFirstHTML(c)}${one ? tkxHowHTML(c) : ''}${tkAttHTML(c)}${tkxDocsHTML(c)}${tkxSopHTML(c)}<div class="list">${rows}</div>` + tkAskHTML(c) + tkResultHTML(c);   // v231：开门前做完、先问一句
+  $('#main').innerHTML = body + (!ro && !askLock && rows.includes('data-tkx-primary') ? tkxStickyHTML(c) : '');
   if (state.tkSop && state.tkSop.x) sopLoadPhotos();
+  tkxAfter(c);
   tfLoadFiles();
+}
+// ============ v262（老板 2026-12-05 按建议 1A 2A 3A）：员工的任务页 ============
+// 名字下面一行设置（什么时候 · 谁 · 怎么交 · 哪家店 + 少见的设置），只看不能点；字和新建任务时「员工会看到」的那一行一样
+function tkxMetaHTML(x){
+  const me = (state.me || {}).id, nd = x.need || {};
+  const who = x.each_leave ? t('ek_tag') : x.assignee ? (x.assignee.id === me ? t('tkx_w_you') : x.assignee.name) : x.who_kind === 'area' ? t('tf_area_' + toArea(x)) : x.role ? t('grp_' + x.role) : '';
+  const pf = x.need_result ? 'tkx_p_result' : soTaskSide(x) || dlvTaskId(x) ? '' : nd.mode === 'photo' ? (nd.reason === 'important' ? 'tkx_p_always' : 'tkx_p_photo') : 'tkx_p_check';   // 今天要怎么交（原因在下面的框里写）
+  const w = [x.once ? '' : isPer(x) || Array.isArray(x.dows) ? perLabel(x) : '', toWhen(x),   // 运行里没有星期几：不写「每天」（只在周五、周六的任务会被说成每天）
+    who, pf ? t(pf) : '', x.ask && x.ask.first ? t('tkx_ask') : '', x.opening ? t('tkx_open') : '',
+    nmByTxt(x) || toByLead(x).replace(/^ · /, '')].filter(Boolean);
+  return `<div class="tkx-meta">${w.map(esc).join(' · ')}${x.store ? (w.length ? ' · ' : '') + storeTag(x.store) : ''}</div>`;
+}
+// 怎么做：只有一项的任务，那一项的说明（一行一句；⚠ 开头的红底，💡 开头的橙底）
+function tkxHowHTML(x){
+  const it = (x.items || [])[0]; if (!it) return '';
+  const L = String((state.lang === 'de' ? enT(it.hint_de) : it.hint_zh) || '').split('\n').map(v => v.trim()).filter(Boolean); if (!L.length) return '';
+  return `<div class="tkx-sec tkx-how"><strong>${esc(t('tkx_how'))}</strong>${L.map(v => `<div class="ln${/^(⚠|❗)/u.test(v) ? ' warn' : /^💡/u.test(v) ? ' tip' : ''}">${esc(v)}</div>`).join('')}</div>`;
+}
+// 附的文件（PDF）：task_more（数据库 v189）；每次打开任务读一次；读不到 = 不显示（不挡做任务）
+function tkxMoreLoad(x){
+  const M = state.tkxMore || (state.tkxMore = {}), k = x.def_id, old = M[k];
+  if (old && old.open === state.taskOpen && old.tok === state.token) return;
+  const o = M[k] = { open: state.taskOpen, tok: state.token, docs: (old && old.tok === state.token && old.docs) || [] };   // 换了人（查看模式）不带上一个人的
+  soft(rpc('task_more', { ...tok(), p_def: k }), null).then(r => {
+    const docs = r ? (r.docs || []).filter(d => d && d.path) : [], ch = JSON.stringify(docs) !== JSON.stringify(o.docs); o.docs = docs;
+    if (ch && M[k] === o && state.taskOpen && state.taskOpen.def === k && state.taskOpen === o.open && state.token === o.tok) keepScroll(renderTaskRun); });
+}
+function tkxDocsHTML(x){
+  const D = ((state.tkxMore || {})[x.def_id] || {}).docs || []; if (!D.length) return '';
+  return `<div class="tkx-sec"><strong>📄 ${esc(t('tkx_files'))}</strong><div class="tkx-docs">${D.map(d => `<a class="off" data-tf="${esc(d.path)}" data-act="tkx-doc" target="_blank" rel="noopener">📄 ${esc(d.name || 'PDF')}</a>`).join('')}</div></div>`;
+}
+// SOP：标题 + 前 3 步 +「全部 N 步 · ▶ 跟着做」；跟着做的最后一页 =「做完了 → 去拍照 / 打勾」（sopFollowRender）
+function tkxSopHTML(x){
+  if (!x.sop || x.sop.gone) return '';
+  const S = (state.tkxSop || {})[x.sop.item_id], cur = S && S.x && S.x.cur;
+  const ttl = cur ? sopTitle(cur.content) : (state.lang === 'de' ? enT(x.sop.title_de || x.sop.title_zh) : x.sop.title_zh || x.sop.title_de) || '';
+  const head = `<strong>📋 ${esc(t('tkx_sop_by', { t: ttl }))}</strong>`;
+  if (!cur) return `<div class="tkx-sec tkx-sop">${head}${S && S.err ? `<div class="small negc">${esc(t('tkx_sop_fail', { e: S.err }))}</div>` : `<div class="loading">${esc(t('loading'))}</div>`}</div>`;
+  const X = sopParse(cur.content, (cur.photos || []).length), n = X.steps.length; if (!n) return '';
+  if (!S.k || !SOP_FOLLOW[S.k]){ S.k = ++sopFollowN; SOP_FOLLOW[S.k] = { c: cur.content, photos: cur.photos || [] }; }
+  const steps = X.steps.slice(0, 3).map((v, i) => `<div class="sopv-step"><div class="sopv-n">${i + 1}</div><div class="sopv-t">${esc(v.text)}</div>${v.notes.map(o => `<div class="sopv-note ${o.kind}">${o.kind === 'warn' ? '⚠' : '💡'} ${esc(o.text)}</div>`).join('')}</div>`).join('');
+  return `<div class="tkx-sec tkx-sop">${head}${steps}<button class="btn ghost" data-act="tkx-follow" data-k="${S.k}">${esc(t('tkx_sop_all', { n }))}</button></div>`;
+}
+function tkxSopLoad(c){
+  if (!c.sop || c.sop.gone) return;
+  const id = c.sop.item_id, M = state.tkxSop || (state.tkxSop = {}), o0 = M[id], old = o0 && o0.tok === state.token ? o0 : null;   // 换了人（查看模式）不带上一个人的
+  if (old && old.open === state.taskOpen) return;
+  const S = M[id] = { open: state.taskOpen, tok: state.token, x: old && old.x, k: old && old.k };
+  rpc('sop_item', { ...tok(), p_item: id }).then(x => { const v = a => a && a.cur && a.cur.version_id;
+      const ch = !S.x || v(S.x) !== v(x); if (ch) S.k = 0; S.x = x; S.err = null; return ch; },
+    err => { if (S.x) return false; S.err = tkxErr(err); return true; })
+    .then(ch => { if (ch && M[id] === S && state.taskOpen && state.taskOpen === S.open && state.token === S.tok) keepScroll(renderTaskRun); });
+}
+// 只有一项、还没做、能做的时候：页面最下面固定一个同样的大按钮（点的就是上面那个按钮）；上面那个按钮看得见时藏起来
+function tkxStickyHTML(c){
+  const it = (c.items || [])[0], photo = !!(c.need && c.need.mode === 'photo' && it && !it.check_only);
+  return `<div class="tkx-sticky hide" id="tkxSticky"><button type="button" class="btn" data-act="tkx-sticky">${esc(t(photo ? 'tk_photo' : 'tk_check'))}</button></div>`;
+}
+let tkxIO = null;
+function tkxStickyWatch(){
+  if (tkxIO){ tkxIO.disconnect(); tkxIO = null; }
+  const s = $('#tkxSticky'), p = document.querySelector('[data-tkx-primary="1"]'); if (!s || !p) return;
+  if (!window.IntersectionObserver){ s.classList.remove('hide'); return; }   // 先藏着，主按钮不在屏幕上时才出来（打开时不闪一下）
+  tkxIO = new IntersectionObserver(es => { const e = es[es.length - 1]; s.classList.toggle('hide', !!(e && e.isIntersecting)); }, { rootMargin: '0px 0px -140px 0px' });
+  tkxIO.observe(p);
+}
+function tkxAfter(c){ tkxMoreLoad(c); tkxSopLoad(c); tkxStickyWatch(); }
+// 跟着做是从这个任务打开的、任务还没做完、不是查看模式 → 最后一页显示「做完了 → 去拍照 / 打勾」
+function tkxFollowFromTask(){
+  const F = state.sopFFrom, c = F && state.sopF && state.sopF.F === SOP_FOLLOW[F.k] ? tkOpenRun() : null;
+  return !!(c && c.def_id === F.def && !c.completed_at && !state.viewAs);
+}
+function tkxErr(e){ return errText(e).replace(/[。．.!！]+\s*$/u, ''); }   // 放进「…：{e}。下一步」里，不要两个句号
+function tkxFlash(){
+  const p = document.querySelector('[data-tkx-primary="1"]') || document.querySelector('#main .list .item .acts .btn'), s = document.querySelector('#tkxSticky .btn');
+  if (p) p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  [p || s].filter(Boolean).forEach(b => {   // 滚到上面的主按钮、闪它（固定的那个这时会藏起来）
+    b.classList.remove('tkx-flash'); void b.offsetWidth; b.classList.add('tkx-flash'); setTimeout(() => b.classList.remove('tkx-flash'), 1500); });
 }
 // v101：带问题的任务：每一项做完后回答（例如检查废油桶「够了，可以收 / 还不够」）
 function tkAskHTML(c){
@@ -6140,6 +6324,7 @@ function tkSheetOpen(k){
   const box = document.createElement('div'); box.innerHTML = S.acts;
   const view = !!state.viewAs, top = [], bottom = [];   // 查看模式：只能看照片、看结果
   [...box.querySelectorAll('[data-act]')].forEach(b => { const a = b.dataset.act;
+    if (a === 'tf-edit' && top.some(x => x.dataset.act === 'tf-edit')) return;   // v262：只留一个「改」
     if (view && !['task-photo', 'tk-res-view'].includes(a)) return;
     const off = a === 'tf-cancel' || (a === 'tc-on' && b.dataset.on === '0'), red = off || b.classList.contains('danger');
     const txt = b.textContent.trim(), ic = a === 'tc-on' && off ? '' : TKS_ICON[a] || '';
@@ -6517,7 +6702,7 @@ function tfApplyParse(e, r){
   const bd = bizToday(), who = r.who || 'person';
   e.who = who; e.staff = who === 'person' ? r.staff_id || '' : ''; e.role = who === 'role' ? r.role || '' : '';
   e.area = who === 'area' ? r.area || '' : r.role ? (isKRole(r.role) ? 'kitchen' : 'front') : e.area;
-  e.repeat = r.repeat || 'once'; e.day = e.repeat === 'once' ? r.day || '' : '';
+  e.repeat = r.repeat || (e.id ? e.repeat : ''); e.day = e.repeat === 'once' ? r.day || '' : '';
   e.dayMode = !e.day ? '' : e.day === bd ? 'today' : e.day === addDays(bd, 1) ? 'tomorrow' : 'pick';
   e.due = who === 'person' && e.repeat === 'once' && r.due ? r.due : '';   // v205：截止日（day = 开始，没说 = 今天）
   if (e.due){ e.dayMode = 'due'; if (!e.day || e.day < bd || e.day >= e.due) e.day = bd; }   // 开始要早于截止日（AI 把截止日也填进 day 时 = 今天）
@@ -6533,7 +6718,7 @@ function tfApplyParse(e, r){
   e.photo = r.photo === 'always' && e.repeat !== 'daily' ? 'photo' : r.photo || '';
   if (r.result && e.repeat === 'once') e.photo = 'result';   // v205：交回结果（只给一次性的）
   if (r.sop_item_id){ e.sop = r.sop_item_id; e.sopAi = true; }
-  e.zh = r.name_zh || r.name_de; e.de = r.name_de || r.name_zh; e.zh0 = e.zh; e.de0 = e.de; e.text = state.lang === 'de' ? e.de : e.zh; e.text0 = e.text;
+  e.zh = r.name_zh || r.name_de; e.de = r.name_de || r.name_zh; e.zh0 = e.zh; e.de0 = e.de;
   e.miss = (r.missing || []).filter(k => !(k === 'photo' && e.photo === 'result')); e.moreN = r.more || 1; e.parsed = true; e.sayOpen = false; e.cardOff = false; e.phNote = ''; e.whenNote = '';
   e.refHint = (r.ref_hint || []).slice(0, 3);   // v231（tasks v44）：AI 建议拍哪几张对照图
 }
@@ -6684,8 +6869,7 @@ function tfFormHTML(){
   const pchip = p => chip('tf-who', `data-w="person" data-v="${p.id}" data-n="${esc(p.name.toLowerCase())}"`, e.who === 'person' && e.staff === p.id, p.me ? t('nm_me') : p.name);
   who += `<div class="tfg" style="margin-top:6px">${esc(t('tf_g_person'))}</div><div class="chips" style="margin-bottom:6px">${(e.find ? (me ? [me] : []) : shown).map(pchip).join('')}`
     + (staff.length > shown.length || e.find ? chip('tf-find', '', !!e.find, t('tf_find')) : '') + '</div>'
-    + (e.find ? `<input class="input" id="tf-q" placeholder="${esc(t('nm_search'))}" autocomplete="off" style="margin-bottom:8px" value="${esc(e.q || '')}"><div class="chips" id="tf-chips" style="margin-bottom:8px">${staff.filter(p => !p.me).map(pchip).join('')}</div>` : '')
-    + `<div class="small muted" style="margin-bottom:8px">${esc(t('tf_kitchen_note'))}</div>`;
+    + (e.find ? `<input class="input" id="tf-q" placeholder="${esc(t('nm_search'))}" autocomplete="off" style="margin-bottom:8px" value="${esc(e.q || '')}"><div class="chips" id="tf-chips" style="margin-bottom:8px">${staff.filter(p => !p.me).map(pchip).join('')}</div>` : '');
   // ---- 什么时候 ----
   const wchip = (v, txt, dis) => chip('tf-when', `data-v="${v}"`, w === v, txt, dis);
   const row1 = [['today', t('nm_today')], ['tomorrow', t('nm_tomorrow')], ['pick', t('tf_w_pick')], ['due', t('tf_w_due')]], row2 = [['daily', t('tf_daily')], ['week', t('tf_week')], ['week2', t('tf_week2')], ['month', t('tf_month')], ['longer', t('tf_w_longer')]];
@@ -6754,21 +6938,8 @@ function tfFormHTML(){
   const sum = tfSum(e), prob = tfCheck(e), n = tfCount(e);
   const MQ = { what: 'tf_m_what', who: 'tf_m_who', store: 'tf_m_stores', when: 'tf_m_day', how: 'tf_m_photo', more: 'tf_more_t' };
   let ai = '';
-  if (!e.id){
-    ai = e.parsed && !e.sayOpen ? `<div class="small muted" style="margin:0 0 10px">“${esc((e.say || '').length > 40 ? e.say.slice(0, 40) + '…' : e.say || '')}” <button type="button" class="link" data-act="tf-say-edit">${esc(t('tf_say_edit'))}</button></div>`
-      : `<div class="tfai"><div class="tfai-r"><input class="input" id="tf-say" maxlength="1000" autocomplete="off" enterkeyhint="go" placeholder="${esc(t('tf_say_ph2'))}" value="${esc(e.say || '')}" aria-label="${esc(t('tf_say'))}">`
-        + `<button class="btn" type="button" data-act="tf-parse" ${e.parsing ? 'disabled' : ''}>${esc(t(e.parsing ? 'tf_parsing' : 'tf_ai_btn'))}</button></div><div class="small muted" style="margin-top:6px">${esc(t('tf_ai_hint'))}</div></div>`;
-    if (e.parsed && !e.cardOff){
-      const p = ((state.tfCat || {}).staff || []).find(x => x.id === e.staff);
-      const note = [tfWhen(e) === 'due' && e.due && p ? t('tf_cc_due', { a: e.day === bd ? t('nm_today') : dayLabel(e.day), n: p.me ? t('nm_me') : p.name }) : '', e.moreN > 1 ? t('tf_parsed_more', { n: e.moreN }) : '', e.outside ? t('tf_parsed_out') : '',
-        tfPhotoMode(e) && !(e.photos || []).length && (e.refHint || []).length ? t('tf_cc_ref', { x: e.refHint.map(h => state.lang === 'zh' ? h.zh || h.de : enT(h.de || h.zh)).filter(Boolean).join(state.lang === 'zh' ? '、' : ', ') }) : ''].filter(Boolean);   // v231：记得加对照图
-      ai += `<div class="tfcc"><div class="tfcc-t">${esc(t('tf_cc_t'))}</div><div class="tfcc-s">${esc([(e.text || '').trim(), sum].filter(Boolean).join(' · ') || t('tf_sum_none'))}</div>`
-        + note.map(x => `<div class="small muted" style="margin-bottom:6px">${esc(x)}</div>`).join('')
-        + `<div class="row" style="margin-top:8px">` + (prob ? `<button class="btn warnb" type="button" data-act="tf-goto" data-k="${prob.k}">${esc(t('tf_cc_fix', { k: t(MQ[prob.k]) }))}</button>`
-          : `<button class="btn ghost" type="button" data-act="tf-card-off">${esc(t('tf_cc_edit'))}</button><button class="btn" type="button" data-act="tf-save" ${e.busy ? 'disabled' : ''}>${esc(e.busy ? t('nm_saving') : n > 1 ? t('tf_save_n', { n }) : t('tf_cc_ok'))}</button>`) + '</div></div>';
-    }
-    ai += `<div class="tfor">${esc(t('tf_or'))}</div>`;
-  }
+  if (!e.id && !e.fromTcp && !e.copyOf) ai = `<button type="button" class="link" data-act="tcp-from-form" style="margin:0 0 10px;min-height:44px">${esc(t('tcp_say_link'))}</button>`;   // v262：✨ 框和「我理解的是」卡去掉了，改成「💬 用说的」
+  if (e.tcpNote) ai += `<div class="warnbox">${esc(t('tcp_form_note'))}</div>`;   // v262：从「全部设置」来的：说明和 PDF 不在这张表里
   Promise.resolve().then(tfAfterDraw);   // innerHTML 换好以后：回到原来滚到的地方 / 滚到要补的问题
   return `<div class="tfo" id="tf-form" role="dialog" aria-modal="true" aria-label="${esc(t(e.id ? 'tf_title_edit' : 'tf_title_new'))}">
     <div class="tfo-h"><div><b>${esc(t(e.id ? 'tf_title_edit' : 'tf_title_new'))}</b>${state.lang === 'zh' ? `<small>${esc(I18N.de[e.id ? 'tf_title_edit' : 'tf_title_new'])}</small>` : ''}</div><button type="button" class="xb" data-act="tf-close" aria-label="${esc(t('close'))}">✕</button></div>
@@ -6786,6 +6957,740 @@ function tfFormHTML(){
       : `<div class="row"><button class="btn ghost" type="button" data-act="tf-close">${esc(t('cancel'))}</button><button class="btn" type="button" data-act="tf-save" ${e.busy ? 'disabled' : ''}>${esc(e.busy ? t('nm_saving') : n > 1 ? t('tf_save_n', { n }) : t('nm_save'))}</button></div>`}</div>
   </div>`;
 }
+// ============ v262：说一句话建任务 / 改任务（数据库 v189 / 文件服务 tasks v55，老板 2026-12-05「按建议做」1A 2A 3A）============
+// 「＋ 新任务」→ Screen A「说一下要做什么」（打字或键盘 🎤 + 照片 + PDF）→ ✨ AI 给最多 3 张卡片 → Screen B「员工会看到」：
+// 每张卡先「试存」（task_capture_check，什么都不写），点字就能改，点保存才生效（task_capture_apply，一个事务）；保存后 8 秒内可以撤销，当天也能在老板的清单里撤销。
+// 浮层 #tcpO 挂在 body 上（像 #sopFollow），和 #main 的重画无关。旧的大表单只从「自己填表」「全部设置」「完整表单」进去。
+const TCP_OUT = ['n', 'kind', 'target', 'from', 'base', 'args', 'add_photos', 'drop_photos', 'stop', 'hint', 'docs', 'docs_add', 'sop_draft', 'said', 'ai_chose'];
+const TCP_NEED = ['who', 'person', 'role', 'area', 'repeat', 'day', 'stores', 'name'];
+let tcpTimer = null;
+const tcpCan = () => nmCan();
+const tcpIdle = () => !!state.tcp && !state.tcp.busy && !state.tcp.saving;   // v262：AI 在改 / 正在保存时，卡上的选择不算（AI 的回答会把卡整个换掉）
+const tcpDe = () => state.lang === 'de';
+const tcpL = (zh, de) => tcpDe() ? enT(de || zh || '') : (zh || de || '');
+// 一张卡（网页里）：AI 给的字段 + 本地的（tick 勾没勾、check 试存的结果、ver 改了几次）
+function tcpNorm(c){
+  const k = ['new', 'change', 'exists', 'not_task'].includes(c.kind) ? c.kind : 'not_task';
+  const o = { n: c.n || 1, kind: k, target: c.target || null, from: c.from || null, base: c.base || null, args: c.args || {}, add_photos: c.add_photos || [], drop_photos: c.drop_photos || [],
+    stop: !!c.stop, hint: c.hint === undefined ? null : c.hint, docs: c.docs || null, docs_add: c.docs_add || null, sop_draft: c.sop_draft || null, said: c.said || [], ai_chose: c.ai_chose || [],
+    bad: c.bad || [], why_zh: c.why_zh || '', why_de: c.why_de || '', points_to: c.points_to || '', error: c.error || null, local: c.local || '', ver: 0,
+    tick: c.tick !== undefined ? !!c.tick : (k === 'new' || k === 'change') && !c.error, check: null };
+  if (c.check) tcpTake(o, c.check);
+  return o;
+}
+const tcpOut = c => { const o = {}; TCP_OUT.forEach(k => { o[k] = c[k] === undefined ? null : c[k]; }); return o; };
+// 试存的结果放进卡里：args 换成合好的完整参数（照片已经并进去了），base / docs 照样带着
+function tcpTake(c, r){
+  c.check = r || null; if (!r) return;
+  if (r.ro) c.tick = false;   // review：系统的任务这里改不了（只能「完整表单」）→ 不勾，保存键不再说「先改好红色的」
+  if (r.args && typeof r.args === 'object'){ c.args = r.args; c.add_photos = []; c.drop_photos = []; }
+  if (r.base && !c.base) c.base = r.base;   // base = 第一次看到的样子（之后别人改了 → 保存时 TASK_CHANGED_SINCE）
+  if (r.docs){ c.docs = r.docs; c.docs_add = null; }
+}
+// ---------- 打开 / 关上 / 画 ----------
+function tcpOpen(o){
+  o = o || {};
+  state.tcp = { mode: o.mode || 'A', text: o.text || '', files: (o.files || []).slice(), pinDef: o.pinDef || null, pinSop: o.pinSop || null, turn: null, say: null,
+    cards: (o.cards || []).map((c, i) => tcpNorm({ ...c, n: c.n || i + 1 })), questions: [], busy: false, upBusy: false, err: '', applied: null, src: o.src || 'fab',
+    pick: null, again: '', editQ: '', list: null, t0: 0, sent: [], saving: false, left: null };
+  let el = $('#tcpO');
+  if (!el){ el = document.createElement('div'); el.id = 'tcpO'; el.className = 'tfo'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+  document.body.style.overflow = 'hidden';
+  tcpRender();
+  const S = state.tcp;
+  if (S.mode === 'B') S.cards.forEach(c => { if (!c.check && (c.kind === 'new' || c.kind === 'change')) tcpCheck(c, 0); });
+  if (S.mode === 'L') tcpListLoad();
+  if (S.mode !== 'L'){
+    if (!state.tfCat) tfLoad().then(() => { if (state.tcp === S) tcpRender(); });
+    tfSopsLoad().then(() => { if (state.tcp === S) tcpRender(); });
+  }
+  if (S.mode === 'A') setTimeout(() => { const i = $('#tcp-text'); if (i && !i.value) i.focus(); }, 50);
+}
+async function tcpClose(){
+  const S = state.tcp; clearInterval(tcpTimer); tcpTimer = null;
+  if (S) S.cards.forEach(c => clearTimeout(c._t));
+  const el = $('#tcpO'); if (el) el.remove();
+  document.body.style.overflow = ''; state.tcp = null;
+  if (S && S.applied){ await Promise.all([nmLoad(), tfLoad(), loadTasks()]); keepScroll(render); }
+  else if (S && S.mode === 'L') keepScroll(render);   // 老板看过了：首页那一行不再显示
+}
+function tcpRender(){
+  const S = state.tcp, el = $('#tcpO'); if (!S || !el) return;
+  const b = el.querySelector('.tfo-b'), y = b ? b.scrollTop : 0, a = document.activeElement, id = a && el.contains(a) ? a.id : '', s0 = id ? a.selectionStart : null, s1 = id ? a.selectionEnd : null;
+  el.setAttribute('aria-label', t(S.mode === 'A' ? 'tcp_a_title' : S.mode === 'L' ? 'tcp_l_title' : 'tcp_b_title'));
+  el.innerHTML = S.mode === 'A' ? tcpAHTML() : S.mode === 'L' ? tcpLHTML() : tcpBHTML();
+  const b2 = el.querySelector('.tfo-b'); if (b2) b2.scrollTop = y;
+  if (id){ const n = document.getElementById(id); if (n){ n.focus(); try { if (s0 != null) n.setSelectionRange(s0, s1); } catch(e){} } }
+  if (el.querySelector('[data-tf]')) tfLoadFiles();
+}
+function tcpHead(k){
+  const sv = !!(state.tcp && state.tcp.saving);   // v262：正在保存时不能关（关了就不知道存没存成）
+  return `<div class="tfo-h"><div><b>${esc(t(k))}</b>${state.lang === 'zh' && I18N.de[k] ? `<small>${esc(I18N.de[k])}</small>` : ''}</div><button type="button" class="xb" data-act="tcp-close" aria-label="${esc(t('close'))}"${sv ? ' disabled' : ''}>✕</button></div>`;
+}
+// ---------- Screen A：说一下要做什么 ----------
+function tcpFilesHTML(){
+  const S = state.tcp; if (!S.files.length) return '';
+  return `<div class="tcp-files">${S.files.map((f, i) => `<div class="tcp-f${f.kind === 'pdf' ? ' pdf' : ''}">${f.kind === 'jpg' ? `<img data-tf="${esc(f.path)}" alt=""${f.url ? ` src="${esc(f.url)}"` : ''}>` : `<span>📄 ${esc(f.name || 'PDF')}</span>`}`
+    + (S.busy ? '' : `<button type="button" class="tcp-x" data-act="tcp-file-x" data-i="${i}" aria-label="${esc(t('tcp_file_rm'))}">✕</button>`) + '</div>').join('')}</div>`;
+}
+function tcpAHTML(){
+  const S = state.tcp, busy = S.busy, nj = S.files.filter(f => f.kind === 'jpg').length, np = S.files.filter(f => f.kind === 'pdf').length, off = busy || S.upBusy;
+  const first = !LS.get('kochi_tcp_hint1', false);
+  const lbl = (act, kind, acc, txt, dis) => `<label class="btn ghost${dis ? ' off' : ''}" data-act="${act}"${dis ? ' aria-disabled="true"' : ''}>${esc(txt)}<input type="file" accept="${acc}"${kind === 'jpg' ? ' multiple' : ''} data-tcpfile="${kind}" hidden${dis ? ' disabled' : ''}></label>`;
+  return tcpHead('tcp_a_title') + `<div class="tfo-b" id="tcp-body"><div class="tfo-in">`
+    + (first ? `<div class="warnbox tcp-first"><span>${esc(t('tcp_first'))}</span><button type="button" class="tcp-fx" data-act="tcp-first-x" aria-label="${esc(t('close'))}">✕</button></div>` : '')
+    + `<textarea class="input tcp-ta" id="tcp-text" rows="5" maxlength="2000" placeholder="${esc(t('tcp_a_ph'))}" aria-label="${esc(t('tcp_a_title'))}"${busy ? ' disabled' : ''}>${esc(S.text)}</textarea>`
+    + `<div class="small muted tcp-hint">${esc(t('tcp_a_hint'))}</div>` + tcpFilesHTML()
+    + `<div class="tcp-add">${lbl('tcp-photo', 'jpg', 'image/*', t('tcp_photo') + (nj ? ` ${nj}/4` : ''), off || nj >= 4)}${lbl('tcp-pdf', 'pdf', 'application/pdf', t('tcp_pdf') + (np ? ` ${np}/2` : ''), off || np >= 2)}</div>`
+    + (S.err ? `<div class="tcp-err" role="alert">${esc(S.err)}</div>` : '')
+    + `</div></div><div class="tfo-f"><div class="tcp-fw">`
+    + `<button type="button" class="btn" data-act="tcp-send"${off ? ' disabled' : ''}><span id="tcp-wait">${esc(busy ? t('tcp_wait', { s: tcpSec() }) : S.upBusy ? t('tcp_up_busy') : t('tcp_send'))}</span></button>`
+    + `<div class="tcp-alt"><button type="button" class="link" data-act="tcp-form"${busy ? ' disabled' : ''}>${esc(t('tcp_form'))}</button></div></div></div>`;
+}
+const tcpSec = () => Math.max(0, Math.round((Date.now() - ((state.tcp || {}).t0 || Date.now())) / 1000));
+// 选了照片 / PDF：照片压缩后传（task_upload_urls att），PDF 原样传（cap，数据库 v189 / tasks v55）
+async function tcpFilesChosen(files, kind){
+  const S = state.tcp; if (!S || S.busy || S.upBusy) return;
+  if (state.viewAs) return toast(t('err_VIEW_ONLY'), true);   // 查看模式：<label> 本身还是会打开选文件（VIEW_BLOCK 只挡按钮的动作），这里兜底（review）
+  const have = S.files.filter(f => f.kind === kind).length, max = kind === 'pdf' ? 2 : 4, todo = [...files].slice(0, max - have);
+  if (!todo.length || files.length > max - have) toast(t('err_CAP_FILE_BAD'), true);
+  if (!todo.length) return;
+  if (kind === 'pdf' && todo.some(f => f.type !== 'application/pdf' || f.size > 10 * 1024 * 1024 || !f.size)) return toast(t('err_CAP_FILE_BAD'), true);
+  S.upBusy = true; S.err = ''; tcpRender();
+  try {
+    if (kind === 'jpg'){
+      const imgs = await Promise.all(todo.map(f => compressImage(f, 1600, 0.8))), blobs = await Promise.all(imgs.map(async u => (await fetch(u)).blob()));
+      const r = await callTasks({ action: 'task_upload_urls', kind: 'att', files: blobs.map(b => ({ type: 'image/jpeg', size: b.size })) });
+      for (let i = 0; i < (r.files || []).length; i++){ const u = r.files[i];
+        const { error } = await sb.storage.from('task_files').uploadToSignedUrl(u.path, u.token, blobs[i], { contentType: 'image/jpeg' });
+        if (error) throw new Error('TASK_UPLOAD_FAILED');
+        TF_URLS[u.path] = { url: imgs[i], at: Date.now() }; S.files.push({ path: u.path, name: '', kind: 'jpg', url: imgs[i] }); }
+    } else {
+      const r = await callTasks({ action: 'task_upload_urls', kind: 'cap', files: todo.map(f => ({ type: 'application/pdf', size: f.size })) });
+      for (let i = 0; i < (r.files || []).length; i++){ const u = r.files[i];
+        const { error } = await sb.storage.from('task_files').uploadToSignedUrl(u.path, u.token, todo[i], { contentType: 'application/pdf' });
+        if (error) throw new Error('TASK_UPLOAD_FAILED');
+        S.files.push({ path: u.path, name: String(todo[i].name || 'PDF').slice(0, 80), kind: 'pdf' }); }
+    }
+  } catch(err){ toast(err && err.net ? t('err_NETWORK') : errText(err), true); }
+  S.upBusy = false; if (state.tcp === S) tcpRender();
+}
+// ---------- ✨ 交给 AI（第一次、再说一句、改的时候说一句）----------
+async function tcpSend(again){
+  const S = state.tcp; if (!S || S.busy || S.saving) return;
+  if (state.viewAs) return toast(t('err_VIEW_ONLY'), true);   // 查看模式：回车键不经过 VIEW_BLOCK（review）
+  const txt = String(again ? S.again : S.mode === 'B' ? S.editQ : S.text).trim();
+  if (!txt && !(S.mode === 'A' && S.files.length)){ toast(t('err_CAP_TEXT_EMPTY'), true); const i = $(again ? '#tcp-again' : S.mode === 'B' ? '#tcp-editq' : '#tcp-text'); if (i) i.focus(); return; }
+  if (S.upBusy) return toast(t('tcp_up_busy'), true);
+  const keep = S.mode === 'B';
+  const body = { action: 'task_capture', text: txt, lang: langNow(), files: keep ? [] : S.files.map(f => ({ path: f.path, name: f.name || '' })), pin_def: S.pinDef || null, pin_sop: S.pinSop || null,
+    parent: keep ? S.turn || null : null, cards_now: keep ? S.cards.filter(c => c.kind === 'new' || c.kind === 'change').map(tcpOut) : [] };
+  if (!keep) S.sent = S.files.slice();
+  S.busy = true; S.err = ''; S.t0 = Date.now(); S.pick = null; tcpRender();
+  clearInterval(tcpTimer); tcpTimer = setInterval(() => { const w = $('#tcp-wait'); if (!state.tcp || !state.tcp.busy){ clearInterval(tcpTimer); return; } if (w) w.textContent = t(keep ? 'tcp_sending' : 'tcp_wait', { s: tcpSec() }); }, 1000);
+  try {
+    const r = await Promise.race([callTasks(body), new Promise((_, no) => setTimeout(() => no(new Error('CAP_AI_FAILED')), 65000))]);
+    if (state.tcp !== S) return;
+    S.turn = r.turn || S.turn; S.say = { zh: r.say_zh || '', de: r.say_de || '' }; S.left = r.left_me ?? S.left;
+    S.cards = (r.cards || []).map((c, i) => tcpNorm({ ...c, n: c.n || i + 1 }));
+    S.questions = (r.questions || []).map(q => ({ ...q, ans: null })); S.needSeen = [];
+    S.mode = 'B'; S.again = ''; S.editQ = ''; S.ctx = r.ctx || null;
+    S.cards.forEach(c => { if (!c.check && (c.kind === 'new' || c.kind === 'change')) tcpCheck(c, 0); });
+  } catch(err){
+    if (state.tcp !== S) return;
+    const m = String((err && err.message) || '');
+    S.err = /FunctionsFetchError|TASK_FAILED|^fetch|Failed to fetch/i.test(m) ? t('err_CAP_AI_FAILED') : errText(err);
+    if (navigator.onLine === false || err.net) S.err = t('err_NETWORK');   // v262：手机没网 → 说「连不上服务器，检查网络」，不说 AI 没回答（写的那句话留在框里）
+    toast(S.err, true);
+  }
+  S.busy = false; clearInterval(tcpTimer); if (state.tcp === S) tcpRender();
+}
+// ---------- 试存（不写数据）：每张卡单独，300 毫秒内连着改只试一次 ----------
+function tcpCheck(c, ms){
+  const S = state.tcp; if (!S || !c || !(c.kind === 'new' || c.kind === 'change')) return;
+  clearTimeout(c._t); c.checking = true;
+  c._t = setTimeout(async () => {
+    const v = c.ver;
+    try { const r = await rpc('task_capture_check', { ...tok(), p_cards: [tcpOut(c)] });
+      if (state.tcp !== S || c.ver !== v) return;
+      tcpTake(c, ((r && r.cards) || [])[0] || { ok: false, error: 'CAP_NOT_READY' });
+      if (c.check && +c.check.dropped_place > 0) toast(t('tcp_dropped', { n: c.check.dropped_place }));
+    } catch(err){
+      if (state.tcp !== S || c.ver !== v) return;
+      c.check = { ok: false, error: fnMissing(err) ? 'CAP_NOT_READY' : String((err && err.message) || 'TASK_FAILED') };
+    }
+    c.checking = false; if (state.tcp === S) tcpRender();
+  }, ms === undefined ? 300 : ms);
+}
+// 改卡里的一个值（只改本地的补丁），然后重新试存
+function tcpPatch(c, p){
+  const a = c.args = { ...(c.args || {}) };
+  Object.entries(p).forEach(([k, v]) => { if (k === 'p_extra') a.p_extra = { ...(a.p_extra || {}), ...v }; else a[k] = v; });
+  tcpFixArgs(a, p);
+  c.ver++; c.checking = true; tcpCheck(c);
+}
+// v262：试存后卡里是完整参数（每个键都算「写明的」），数据库不再替我们理顺。选了新的值以后，配套的值这里跟着改：
+// 不是每天 → 不要「只在星期几」；不是每周…每年 → 1 次、要补；不能分班 → 不分班；不是指定某人的一次性 → 不要截止日；
+// 不是一次性 → 不要「交回结果」；不再是服务员每天收店 → 不再每人一份；每人一份 → 不先问。这一次自己选的键不动。只改卡里已经有的键（没有的 = 原来的，数据库会理顺）。
+function tcpFixArgs(a, p){
+  const x = a.p_extra = { ...(a.p_extra || {}) }, px = (p && p.p_extra) || {}, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const fix = (o, k, v, said) => { if (own(o, k) && !said && o[k] !== v) o[k] = v; };
+  const rep = own(a, 'p_repeat') ? a.p_repeat : undefined, who = own(a, 'p_who') ? a.p_who : undefined;
+  if (x.each === true && !own(px, 'each') && ((who !== undefined && who !== 'role') || (own(a, 'p_role') && a.p_role !== 'service') || (rep !== undefined && rep !== 'daily')
+      || (own(a, 'p_timing') && a.p_timing !== 'closing') || x.result === true)) x.each = false;
+  if (x.each === true && x.ask) fix(x, 'ask', null, own(px, 'ask'));
+  if (rep !== undefined){
+    const per = ['week', 'week2', 'month', 'quarter', 'year'].includes(rep);
+    if (!per){
+      fix(x, 'times', 1, own(px, 'times'));
+      fix(x, 'makeup', true, own(px, 'makeup'));
+      fix(a, 'p_rep_day', null, own(p, 'p_rep_day'));
+      fix(a, 'p_rep_month', null, own(p, 'p_rep_month'));
+    } else {
+      if (own(x, 'times') && !own(px, 'times') && +x.times > tfTimesMax(rep)) x.times = tfTimesMax(rep);
+      if (+a.p_rep_day > (['week', 'week2'].includes(rep) ? 7 : 28)) a.p_rep_day = 1;
+      if (rep === 'quarter' && +a.p_rep_month > 3) a.p_rep_month = 1;
+    }
+    if (rep !== 'daily' && Array.isArray(x.dows)) fix(x, 'dows', null, own(px, 'dows'));
+    if (rep !== 'once' && x.result === true) fix(x, 'result', false, own(px, 'result'));
+  }
+  const known = who === 'role' ? own(a, 'p_role') : who === 'area' ? own(a, 'p_area') : who !== undefined;
+  const slotOk = x.each !== true && ((who === 'role' && ['service', 'runner', 'bar'].includes(a.p_role)) || (who === 'area' && a.p_area === 'front'));
+  if (known && x.slot && !slotOk) fix(x, 'slot', '', own(px, 'slot'));
+  if (who !== undefined && rep !== undefined && x.due && !(who === 'person' && rep === 'once')) fix(x, 'due', null, own(px, 'due'));
+}
+const tcpCard = n => ((state.tcp || {}).cards || []).find(c => String(c.n) === String(n));
+// ---------- 卡片的内容：参数 → 表单的样子（和 tfFrom 一样的字段，词和「全部设置」都用它）----------
+const TCP_DEF = { p_id: null, p_who: null, p_staff_id: null, p_role: null, p_area: null, p_repeat: null, p_day: null, p_rep_month: null, p_rep_day: null, p_timing: 'closing', p_stores: [],
+  p_name_zh: '', p_name_de: '', p_photo: 'photo', p_sop_item: null, p_sop_ai: false, p_extra: { photos: [], link: null, result: false, times: 1, makeup: true, each: false, slot: '', meta: {} } };
+function tcpArgs(c){ const a = c.args || {}; return { ...TCP_DEF, ...a, p_extra: { ...TCP_DEF.p_extra, ...(a.p_extra || {}) } }; }
+function tcpArgsE(a){
+  const x = a.p_extra || {}, each = !!x.each, person = a.p_who === 'person';
+  return { who: each ? 'each' : a.p_who || '', staff: a.p_staff_id || '', role: each ? 'service' : a.p_role || '', area: a.p_area || (a.p_role ? (isKRole(a.p_role) ? 'kitchen' : 'front') : ''),
+    repeat: each ? 'daily' : a.p_repeat || '', day: a.p_day || '', due: x.due || '', rd: +a.p_rep_day || 1, rm: +a.p_rep_month || 1, timing: person ? '' : a.p_timing || '',
+    slot: ['lunch', 'dinner'].includes(x.slot) ? x.slot : 'last', stores: person ? [] : (a.p_stores || []).slice(), tag: person ? (a.p_stores || [])[0] || '' : '',
+    photo: x.result ? 'result' : a.p_photo || '', times: +x.times || 1, makeup: x.makeup !== false, dows: Array.isArray(x.dows) ? x.dows.slice() : DOW_ALL.slice(),
+    openDue: x.open_due !== false, askOn: !!(x.ask && typeof x.ask === 'object'), ask: x.ask || null, sop: a.p_sop_item || '', sopAi: !!a.p_sop_ai, link: x.link || '',
+    zh: a.p_name_zh || '', de: a.p_name_de || '', photos: (x.photos || []).slice(), meta: x.meta || {} };
+}
+const tcpOdOk = e => ['role', 'area'].includes(e.who) && e.timing === 'arrival' && ['daily', 'once'].includes(e.repeat);
+const tcpDayTxt = d => d === bizToday() ? t('tcp_today') : d === addDays(bizToday(), 1) ? t('tcp_tomorrow') : dayLabel(d);
+function tcpStaffName(id, c){
+  const p = (((state.tfCat || {}).staff) || []).find(x => x.id === id) || (state.staffList || state.staff || []).find(x => x.id === id);
+  return p ? (p.me ? t('nm_me') : p.name) : (c && c.check && c.check.labels && c.check.labels.staff) || '?';
+}
+// 一行字：每天 · 收店时 · 吧台 · Bismarck · 📷 拍照（· 只在周五、周六 · 午班 · ❓ · 开门前）；[{k, txt}]
+function tcpWords(e, c){
+  const W = [], add = (k, txt) => { if (txt) W.push({ k, txt }); };
+  if (e.repeat === 'once') add(e.due ? 'due' : 'day', e.due ? t('tf_s_due', { d: dayLabel(e.due) }) + (e.day && e.day > bizToday() ? ' (' + t('tcp_from_d', { d: tcpDayTxt(e.day) }) + ')' : '') : e.day ? tcpDayTxt(e.day) : '');
+  else if (e.repeat === 'daily') add('repeat', t('tf_daily'));
+  else if (isPer(e)) add('repeat', perLabel({ repeat: e.repeat, repeat_day: e.rd, repeat_month: e.rm, times: e.times }));
+  if (e.who && e.who !== 'person' && e.who !== 'each') add('timing', e.timing ? t('tk_once_' + (e.timing === 'arrival' ? 'arrival' : 'closing')) : '');
+  add('who', e.who === 'person' ? (e.staff ? tcpStaffName(e.staff, c) : '') : e.who === 'each' ? t('tf_s_each') : e.who === 'role' ? (e.role ? t('grp_' + e.role) : '') : e.who === 'area' && e.area ? t('area_' + e.area) : '');
+  add('stores', e.who === 'person' ? e.tag : (e.stores || []).join(' + '));
+  add('photo', !e.photo ? '' : e.photo === 'result' ? t('tf_ph_result') : e.photo === 'check' ? '✓ ' + t('tf_ph_check') : e.photo === 'always' ? '📷 ' + t('tf_ph_always') : '📷 ' + t('tf_ph_photo'));
+  if (e.repeat === 'daily' || e.who === 'each') add('dows', dowsLabel(e));
+  if (e.slot !== 'last' && ['role', 'area', 'each'].includes(e.who)) add('slot', t('tf_slot_' + e.slot));
+  if (e.askOn) add('ask', t('tcp_w_ask'));
+  if (tcpOdOk(e) && e.openDue) add('open_due', t('tcp_w_open'));
+  if (isPer(e) && !e.makeup) add('makeup', t('tf_mk_no'));
+  if (e.link) add('link', t('tcp_w_link'));
+  return W;
+}
+// 卡片的名字（界面语言）
+function tcpName(c){
+  const a = c.args || {}, row = c.target ? tfFind(c.target) : null;
+  if (c.kind === 'new') return tcpL(a.p_name_zh, a.p_name_de) || (c.from && tfFind(c.from) ? toName(tfFind(c.from)) : '');
+  return row ? toName(row) : ((c.check || {}).labels || {}).from || tcpL(a.p_name_zh, a.p_name_de) || '?';
+}
+// 卡片的说明（怎么做）：卡里改了的、或者现在的
+function tcpHint(c){
+  if (c.hint) return c.hint;
+  const now = (c.check || {}).now; return now && now.hint && (now.hint.zh || now.hint.de) ? now.hint : null;
+}
+const tcpHintTxt = h => !h ? '' : tcpDe() ? h.de || h.zh || '' : h.zh || h.de || '';
+function tcpHintHTML(c, can){
+  const h = tcpHint(c), txt = tcpHintTxt(h), lines = txt.split('\n').map(x => x.trim()).filter(Boolean), ed = c.hintEdit;
+  if (ed) return `<div class="tcp-hl"><div class="tcp-sh">${esc(t('tcp_hint_t'))}</div><textarea class="input tcp-ta2" id="tcp-hint-${c.n}" data-tcphint="${c.n}" rows="5" maxlength="1200" placeholder="${esc(t('tcp_hint_ph'))}">${esc(c.hintDraft ?? txt)}</textarea>`
+    + `<div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn ghost" data-act="tcp-hint-edit" data-n="${c.n}" data-v="cancel">${esc(t('cancel'))}</button><button type="button" class="btn" data-act="tcp-hint-edit" data-n="${c.n}" data-v="ok"${c.hintBusy ? ' disabled' : ''}>${esc(t(c.hintBusy ? 'tcp_saving' : 'tcp_pick_ok'))}</button></div></div>`;
+  if (!lines.length) return can ? `<button type="button" class="link tcp-hadd" data-act="tcp-hint-edit" data-n="${c.n}">${esc(t('tcp_hint_add'))}</button>` : '';
+  return `<div class="tcp-hl"><div class="tcp-sh">${esc(t('tcp_hint_t'))}${can ? ` <button type="button" class="link" data-act="tcp-hint-edit" data-n="${c.n}">${esc(t('tcp_hint_edit'))}</button>` : ''}</div>`
+    + lines.map(l => /^⚠/.test(l) ? `<div class="sopv-note warn">${esc(l)}</div>` : /^💡/.test(l) ? `<div class="sopv-note key">${esc(l)}</div>` : `<div class="tcp-hli">${esc(l)}</div>`).join('') + '</div>';
+}
+function tcpRefsHTML(c, e, can){
+  const P = e.photos || [], M = e.meta || {};
+  if (!P.length) return '';
+  const badge = m => ({ place: t('tcp_m_place'), done: t('tcp_m_done'), fix: t('tcp_m_fix') })[(m || {}).mean] || '';
+  return `<div class="tcp-sh">${esc(t('tcp_ref_t'))}</div><div class="tcp-refs">${P.map(p => { const m = M[p] || {}, cap = tcpL(m.zh, m.de);
+    return `<div class="tcp-ref"><img data-tf="${esc(p)}" data-act="tf-photo-big" alt="">${can ? `<button type="button" class="tcp-x" data-act="tcp-ref-x" data-n="${c.n}" data-p="${esc(p)}" aria-label="${esc(t('tcp_file_rm'))}">✕</button>` : ''}`
+      + `<div class="tcp-rb">${esc(badge(m))}</div>${cap ? `<div class="tcp-rc">${esc(cap)}</div>` : ''}</div>`; }).join('')}</div>`;
+}
+function tcpDocsOf(c){ const d = c.docs || (c.check || {}).docs || ((c.check || {}).now || {}).docs; return d && (d.paths || []).length ? d : null; }
+function tcpDocsHTML(c){
+  const d = tcpDocsOf(c), add = c.docs_add && (c.docs_add.paths || []).length ? c.docs_add : null, P = [...((d || {}).paths || []), ...((add || {}).paths || [])], N = [...((d || {}).names || []), ...((add || {}).names || [])];
+  if (!P.length) return '';
+  return `<div class="tcp-docs">${P.map((p, i) => `<a class="link off" data-tf="${esc(p)}" target="_blank" rel="noopener">📄 ${esc(N[i] || 'PDF')}</a>`).join('')}</div>`;
+}
+function tcpSopHTML(c, e){
+  let h = '';
+  if (e.sop){ const it = (((state.tfSops || {}).topics) || []).flatMap(tp => tp.items || []).find(i => i.id === e.sop), n = it ? sopTitle(it) : ((c.check || {}).labels || {}).sop || '?';
+    h += `<div class="tcp-sop">📋 ${esc(t('tcp_sop_line', { n }))}</div>`; }
+  const D = c.sop_draft;
+  if (D && D.content){ const C = D.content, steps = (tcpDe() ? C.steps_de : C.steps_zh) || C.steps_zh || [], src = (D.src_files || []).map(f => /^[ar]\//.test(String(f)) ? String(f) : /^F\d$/.test(String(f)) ? ((state.tcp.sent || [])[+String(f).slice(1) - 1] || {}).path : null).filter(Boolean);   // F#（tasks v55）；以前的 Edge 草稿给的是路径：两种都认（review）
+    h += `<div class="tcp-draft"><div>📝 ${esc(t('tcp_draft', { n: tcpL(C.title_zh, C.title_de) || '?', k: steps.length }))}</div><div class="small muted">${esc(t(state.me.is_admin ? 'tcp_draft_boss' : 'tcp_draft_lead'))}</div>`
+      + (src.length ? `<div class="tcp-refs">${src.map(p => `<div class="tcp-ref sm"><img data-tf="${esc(p)}" data-act="tf-photo-big" alt=""></div>`).join('')}</div>` : '') + '</div>'; }
+  return h;
+}
+// 试存的「谁做」：明天：Mia（晚班吧台）· 周日：排班还没发布
+function tcpPrevHTML(c){
+  const k = c.check; if (!k || !k.ok || k.skip) return '';
+  const P = k.preview || [], multi = new Set(P.map(p => p.store)).size > 1;
+  const one = p => { const ppl = (p.people || []).map(x => x.name).filter(Boolean), nt = p.note;
+    const txt = nt === 'NOT_PUBLISHED' ? t('tcp_n_pub') : nt === 'OFF_DAY' ? t('tcp_n_off') : nt === 'NO_SHIFT' ? t('tcp_n_noshift', { n: ppl[0] || tcpStaffName((c.args || {}).p_staff_id, c) }) : nt === 'BAR_BY_SERVICE' ? t('tcp_n_bar') + (ppl.length ? '：' + ppl.join('、') : '') : ppl.length ? ppl.join('、') : t('tcp_n_nobody');
+    return (multi && p.store ? p.store + ' ' : '') + tcpDayTxt(p.day) + (state.lang === 'zh' ? '：' : ': ') + txt; };
+  const pd = k.period || null, pa = pd && (pd.from || pd.start), pb = pd && (pd.to || pd.end);   // _task_period：开着 = start / end；还没开 = open false + next（review：以前 dayLabel('') 显示乱码）
+  const per = pa && pb ? t('tcp_period', { a: dayLabel(pa), b: dayLabel(pb) }) : pd && pd.next ? t('tcp_period_next', { d: dayLabel(pd.next) }) : '';
+  const L = P.map(one).concat(per ? [per] : []);
+  return L.length ? `<div class="tcp-prev">👀 ${esc(L.join(' · '))}</div>` : '';
+}
+// 改的卡：和现在比，哪些字变了（旧的划掉）
+function tcpDiffHTML(c, e){
+  const row = c.target ? tfFind(c.target) : null; if (!row) return '';
+  const o = tfFrom(row); o.dows = o.dows || DOW_ALL.slice(); o.openDue = o.openDue !== false;
+  const W0 = tcpWords(o, c), W1 = tcpWords(e, c), m0 = {}, m1 = {}; W0.forEach(w => { m0[w.k] = w.txt; }); W1.forEach(w => { m1[w.k] = w.txt; });
+  const ks = [...new Set([...W0, ...W1].map(w => w.k))].filter(k => (m0[k] || '') !== (m1[k] || ''));
+  const L = ks.map(k => `<div class="tcp-diff">${m0[k] ? `<s>${esc(m0[k])}</s> → ` : '＋ '}${m1[k] ? `<b>${esc(m1[k])}</b>` : esc(t('tcp_v_none'))}</div>`);
+  const nz = tcpL(e.zh, e.de), oz = toName(row); if (nz && nz !== oz) L.unshift(`<div class="tcp-diff"><s>${esc(oz)}</s> → <b>${esc(nz)}</b></div>`);
+  const now = (c.check || {}).now || {};
+  if (c.hint && tcpHintTxt(c.hint) !== tcpHintTxt(now.hint)) L.push(`<div class="tcp-diff">${esc(t(tcpHintTxt(c.hint) ? 'tcp_d_hint' : 'tcp_d_hint0'))}</div>`);
+  const np = (e.photos || []).length, op = ((row.att || {}).photos || []).length; if (np !== op) L.push(`<div class="tcp-diff">${esc(t('tcp_d_photos', { a: op, b: np }))}</div>`);
+  if ((e.sop || null) !== (o.sop || null)) L.push(`<div class="tcp-diff">${e.sop ? '＋ ' : ''}${esc(t('tcp_k_sop'))}${e.sop ? '' : ' → ' + esc(t('tcp_v_none'))}</div>`);   // 连上 / 去掉 SOP
+  return L.join('');
+}
+// 一张卡
+function tcpCardHTML(c){
+  const S = state.tcp, k = c.check || {}, busy = S.busy || S.saving;
+  const err = c.error || (k.ok === false && k.error) || '', ro = err === 'CAP_RO' || err === 'CAP_NOT_READY' || !!k.ro;
+  const tick = c.kind === 'new' || c.kind === 'change' ? `<button type="button" class="tcp-tick${c.tick ? ' on' : ''}" data-act="tcp-tick" data-n="${c.n}" aria-pressed="${c.tick}" aria-label="${esc(t('tcp_tick'))}"${busy ? ' disabled' : ''}>✓</button>` : '';
+  const why = tcpL(c.why_zh, c.why_de);
+  if (c.kind === 'not_task'){
+    const P = String(c.points_to || ''), to = /公告|announce|notice|Mitteil/i.test(P) ? 'notice' : /行为|conduct|Verhalten/i.test(P) ? 'conduct' : /SOP/i.test(P) ? 'sop' : '';
+    return `<div class="tcp-c nt"><div class="tcp-oh">${esc(t('tcp_nt'))}</div>${why ? `<div>${esc(why)}</div>` : ''}${c.error ? `<div class="tcp-err">${esc(errText({ message: c.error }))}</div>` : ''}`
+      + (to ? `<div class="tcp-acts"><button type="button" class="btn ghost" data-act="tcp-go" data-to="${to}">${esc(t('tcp_go_' + to))}</button></div>` : '') + '</div>';
+  }
+  if (c.kind === 'exists'){
+    return `<div class="tcp-c ex${c.tick ? '' : ''}"><div class="tcp-nm muted">${esc(t('tcp_exists', { n: tcpName(c) }))}</div>${why ? `<div class="small muted" style="margin-top:4px">${esc(why)}</div>` : ''}`
+      + `<div class="tcp-acts"><button type="button" class="btn ghost${c.noMore ? ' on' : ''}" data-act="tcp-no-more" data-n="${c.n}">${esc(t('tcp_no_more'))}</button><button type="button" class="btn ghost" data-act="tcp-as-new" data-n="${c.n}"${busy ? ' disabled' : ''}>${esc(t('tcp_still_new'))}</button></div></div>`;
+  }
+  const a = tcpArgs(c), e = tcpArgsE(a), chg = c.kind === 'change', can = !busy && !ro;
+  const loading = chg && !c.check;   // 改：还没拿到现在的样子
+  let h = `<div class="tcp-c${c.tick ? '' : ' off'}${chg ? ' chg' : ''}${err ? ' bad' : ''}" id="tcp-c${c.n}">`;
+  if (chg) h += `<div class="tcp-oh">${esc(t(c.stop ? 'tcp_stop_h' : 'tcp_change_h', { n: tcpName(c) }))}</div>`;
+  h += `<div class="tcp-ch">${tick}<div class="tcp-nm">${chg && !c.stop && !ro ? '' : esc(tcpName(c) || t('tcp_b_name'))}${chg && !c.stop && !ro ? `<span class="small muted">${esc(t('tcp_chg_sub'))}</span>` : ''}</div></div>`;
+  if (loading){ h += `<div class="small muted" style="margin-top:8px">${esc(err ? '' : t('tcp_checking'))}</div>`; }
+  else if (c.stop){ if (k.undo_once) h += `<div class="tcp-err">${esc(t('tcp_undo_once'))}</div>`; }
+  else {
+    if (chg && !ro) h += tcpDiffHTML(c, e);   // 只读的：没有新的值，不比
+    if (!ro) h += tcpMetaHTML(c, e) + (S.pick && String(S.pick.n) === String(c.n) ? tcpPickHTML(c, S.pick.k, e) : '');
+    h += tcpHintHTML(c, can) + tcpRefsHTML(c, e, can) + tcpDocsHTML(c) + tcpSopHTML(c, e);
+    if ((c.hint || (c.add_photos || []).length || (c.drop_photos || []).length) && e.photo !== 'check') h += `<div class="small muted tcp-ain">✨ ${esc(t('tcp_ai_note'))}</div>`;
+    if (why && c.kind === 'new' && !c.local) h += `<div class="small muted" style="margin-top:6px">${esc(why)}</div>`;
+    h += tcpPrevHTML(c);
+  }
+  const mySt = [...new Set(tfManage().map(m => m.store))], outSt = (a.p_stores || []).filter(x => !mySt.includes(x));
+  const errMsg = err === 'TASK_NOT_LEAD_AREA' && mySt.length && outSt.length ? t('tcp_err_store', { s: mySt.join(' / '), x: outSt.join(' / ') }) : errText({ message: err });
+  if (err) h += `<div class="tcp-err" role="alert">${esc(errMsg)}</div>`;
+  else if (k.ok === false && !k.error && (k.need || []).length) h += `<div class="tcp-need">${esc(t('err_CAP_NEED'))}</div>`;
+  if (ro && c.kind === 'change') h += `<div class="tcp-acts"><button type="button" class="btn ghost" data-act="tcp-oldform" data-def="${esc(c.target)}">${esc(t('tcp_oldform'))}</button></div>`;
+  else if (chg && !loading && !busy && !c.stop) h += `<div class="tcp-acts"><button type="button" class="btn ghost" data-act="tcp-as-new" data-n="${c.n}">${esc(t('tcp_as_new'))}</button><button type="button" class="btn ghost" data-act="tcp-copy" data-n="${c.n}">${esc(t('tcp_copy'))}</button></div>`;   // 停用的卡：不用「另建 / 复制」
+  if (c.checking && c.check) h += `<div class="small muted tcp-ck">${esc(t('tcp_checking'))}</div>`;
+  return h + '</div>';
+}
+// 点字就能改的那一行；没填的是橙色虚线
+function tcpMetaHTML(c, e){
+  const S = state.tcp, AI = new Set(c.ai_chose || []), need = ((c.check || {}).need || []).filter(k => TCP_NEED.includes(k)), on = S.pick && String(S.pick.n) === String(c.n) ? S.pick.k : '';
+  const aiK = { repeat: 'repeat', day: 'day', due: 'due', timing: 'timing', who: 'who', stores: 'stores', photo: 'photo', dows: 'dows', slot: 'slot', ask: 'ask', open_due: 'open_due', makeup: 'makeup', link: 'link' };
+  const W = tcpWords(e, c), parts = W.map(w => `<button type="button" class="tcp-w${AI.has(aiK[w.k]) || (w.k === 'who' && AI.has('person')) ? ' ai' : ''}${on === w.k ? ' on' : ''}" data-act="tcp-meta" data-n="${c.n}" data-k="${w.k}">${esc(w.txt)}</button>`);
+  need.filter(k => k !== 'name' || !tcpName(c)).forEach(k => parts.push(`<button type="button" class="tcp-blank" data-act="tcp-meta" data-n="${c.n}" data-k="${k === 'person' || k === 'role' || k === 'area' ? k : k}">${esc(t('tcp_b_' + k))}</button>`));
+  const more = ['dows', 'slot', 'open_due', 'makeup', 'link', 'sop'].filter(k => !W.some(w => w.k === k));
+  return `<div class="tcp-meta">${parts.join('<span class="tcp-dot">·</span>')}${W.some(w => AI.has(aiK[w.k])) ? `<span class="tcp-aitag">${esc(t('tcp_ai_chose'))}</span>` : ''}`
+    + `<button type="button" class="tcp-more" data-act="tcp-meta" data-n="${c.n}" data-k="more" aria-label="${esc(t('tcp_more'))}">＋</button></div>`
+    + (on === 'more' ? `<div class="tcp-pick"><div class="chips">${more.concat(['name']).map(k => `<button type="button" class="chip" data-act="tcp-meta" data-n="${c.n}" data-k="${k}">${esc(t('tcp_k_' + k))}</button>`).join('')}</div></div>` : '');
+}
+// 找人：留着的（我、已选的）一直显示；没搜时显示前 40 个
+const tcpPqHide = (nm, keep, i, q) => !keep && (q ? !String(nm).includes(q) : i >= 40);
+// 点了一个字：就地选
+function tcpPickHTML(c, k, e){
+  if (k === 'more') return '';
+  const n = c.n, chg = c.kind === 'change', row = chg && c.target ? tfFind(c.target) : null, rowOnce = row && (row.repeat === 'once' || (!!row.day && !isPer(row) && row.repeat !== 'daily'));
+  const ch = (kk, v, on, txt, dis) => `<button type="button" class="chip${on ? ' on' : ''}" data-act="tcp-pick" data-n="${n}" data-k="${kk}" data-v="${esc(v)}"${dis ? ' disabled' : ''}>${esc(txt)}</button>`;
+  const box = (inner, hint) => `<div class="tcp-pick">${inner}${hint ? `<div class="small muted" style="margin-top:6px">${esc(hint)}</div>` : ''}</div>`;
+  const chips = L => `<div class="chips">${L.join('')}</div>`;
+  const areas = tfAreas(), bd = bizToday();
+  const staff = (state.tfCat || {}).staff || [];
+  const P = {
+    who: () => box(chips([ch('who', 'role', e.who === 'role', t('tcp_who_role')), ch('who', 'area', e.who === 'area', t('tcp_who_area')), ch('who', 'person', e.who === 'person', t('tcp_who_person')),
+      ...(areas.includes('front') && !rowOnce ? [ch('who', 'each', e.who === 'each', t('tcp_who_each'))] : [])]) + (e.who === 'role' || e.who === 'each' ? tcpPickHTML(c, 'role', e).replace('class="tcp-pick"', 'class="tcp-pick in"') : e.who === 'area' ? tcpPickHTML(c, 'area', e).replace('class="tcp-pick"', 'class="tcp-pick in"') : e.who === 'person' ? tcpPickHTML(c, 'person', e).replace('class="tcp-pick"', 'class="tcp-pick in"') : '')),
+    role: () => box(areas.map(ar => chips((ar === 'kitchen' ? KROLES : FROLES).map(r => ch('role', r, (e.who === 'role' || e.who === 'each') && e.role === r, t('grp_' + r))))).join('')),
+    area: () => box(chips(areas.map(ar => ch('area', ar, e.who === 'area' && e.area === ar, t('area_' + ar))))),
+    person: () => { const q = (state.tcp.pq || '').toLowerCase();   // v262：搜名字时就地藏 / 显示（不重画：拼音、联想输入不断，键盘不收起）
+      return box((staff.length > 10 ? `<input class="input tcp-q" id="tcp-pq" data-tcppq="${n}" placeholder="${esc(t('nm_search'))}" autocomplete="off" value="${esc(state.tcp.pq || '')}">` : '')
+        + chips(staff.map((p, i) => { const on = e.who === 'person' && e.staff === p.id, keep = !!p.me || p.id === e.staff, nm = String(p.name || '').toLowerCase();
+          return `<button type="button" class="chip${on ? ' on' : ''}" data-act="tcp-pick" data-n="${n}" data-k="person" data-v="${esc(p.id)}" data-nm="${esc(nm)}" data-pi="${i}"${keep ? ' data-keep="1"' : ''}${tcpPqHide(nm, keep, i, q) ? ' style="display:none"' : ''}>${esc(p.me ? t('nm_me') : p.name)}</button>`; }))); },
+    repeat: () => { const R = [['once', t('tcp_once')], ['daily', t('tf_daily')], ['week', t('tf_week')], ['week2', t('tf_week2')], ['month', t('tf_month')], ['quarter', t('tf_quarter')], ['year', t('tf_year')]]
+        .filter(([v]) => !chg || !row ? true : rowOnce ? v === 'once' : v !== 'once');
+      let s = chips(R.map(([v, l]) => ch('repeat', v, e.repeat === v, l)));
+      if (isPer(e)){ const opt = (kk, v, txt, cur) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${esc(txt)}</option>`;
+        s += `<div class="small muted" style="margin:8px 0 4px">${esc(t('tf_start'))}</div>` + (['week', 'week2'].includes(e.repeat) ? chips([1, 2, 3, 4, 5, 6, 7].map(d => ch('rd', d, +e.rd === d, sdWd(d))))
+          : (e.repeat === 'quarter' ? chips([1, 2, 3].map(m => ch('rm', m, +e.rm === m, t('tf_qm', { m })))) : '')
+            + `<div class="row" style="gap:8px;margin-top:6px">${e.repeat === 'year' ? `<select class="input" data-tcpsel="rm" data-n="${n}" aria-label="${esc(t('tf_start'))}">${[...Array(12)].map((_, i) => opt('rm', i + 1, t('tf_month_n', { m: i + 1 }), e.rm)).join('')}</select>` : ''}`
+            + `<select class="input" data-tcpsel="rd" data-n="${n}" aria-label="${esc(t('tf_start'))}">${[...Array(28)].map((_, i) => opt('rd', i + 1, t('tf_day_n', { d: i + 1 }), e.rd)).join('')}</select></div>`);
+        const mx = tfTimesMax(e.repeat);
+        s += `<div class="small muted" style="margin:8px 0 4px">${esc(t('tf_times'))}</div><div class="tfstep"><button type="button" data-act="tcp-pick" data-n="${n}" data-k="times" data-v="${e.times - 1}"${e.times <= 1 ? ' disabled' : ''} aria-label="−">−</button><b>${esc(t('tf_times_n', { n: e.times }))}</b><button type="button" data-act="tcp-pick" data-n="${n}" data-k="times" data-v="${e.times + 1}"${e.times >= mx ? ' disabled' : ''} aria-label="+">+</button></div>`;
+        if (e.repeat === 'week2') s += `<div class="small muted">${esc(wk2Txt())}</div>`;
+      }
+      if (e.repeat === 'once') s += tcpPickHTML(c, e.due ? 'due' : 'day', e).replace('class="tcp-pick"', 'class="tcp-pick in"');
+      return box(s); },
+    day: () => box(chips([ch('day', bd, e.day === bd, t('tcp_today')), ch('day', addDays(bd, 1), e.day === addDays(bd, 1), t('tcp_tomorrow'))])
+      + `<input class="input tcp-date" type="date" data-tcpdate="day" data-n="${n}" min="${bd}" max="${addDays(bd, 366)}" value="${esc(e.day || '')}" aria-label="${esc(t('tf_w_pick'))}">`
+      + (e.who === 'person' && !chg ? `<button type="button" class="link" data-act="tcp-meta" data-n="${n}" data-k="due" style="margin-top:6px">${esc(t('tf_w_due'))}</button>` : '')),
+    due: () => box(`<input class="input tcp-date" type="date" data-tcpdate="due" data-n="${n}" min="${bd}" max="${addDays(bd, 30)}" value="${esc(e.due || '')}" aria-label="${esc(t('tf_w_due'))}">`
+      + (e.due ? `<button type="button" class="link" data-act="tcp-pick" data-n="${n}" data-k="due" data-v="" style="margin-top:6px">${esc(t('tcp_due_off'))}</button>` : ''), e.who !== 'person' ? t('err_TASK_DUE_PERSON') : t('tf_due_hint')),
+    timing: () => box(chips([ch('timing', 'arrival', e.timing === 'arrival', t('tk_once_arrival')), ch('timing', 'closing', e.timing === 'closing', t('tk_once_closing'))])),
+    slot: () => box(tfSlotOk(e) ? chips([['last', t('tf_slot_last')], ['lunch', t('tf_slot_lunch')], ['dinner', t('tf_slot_dinner')]].map(([v, l]) => ch('slot', v, e.slot === v, l))) : '', tfSlotOk(e) ? t('tf_slot_hint_' + e.slot) : t('err_TASK_SLOT_BAD')),
+    stores: () => { if (e.who === 'person') return box(chips([['', t('nm_store_none')], ...STORES.map(s => [s, s])].map(([v, l]) => ch('tag', v, e.tag === v, l))), t('tf_tag'));
+      const ar = tfArea(e), ok = ar ? tfStoresFor(ar) : STORES.filter(s => tfManage().some(m => m.store === s));
+      const sel = e.stores || [], L = STORES.filter(s => ok.includes(s) || sel.includes(s));   // v262：AI 选了不归你管的店 → 也列出来，才能点掉（不然红字改不掉）
+      return box(chips(L.map(s => ch('stores', s, sel.includes(s), s))), chg ? t('tf_store_one') : L.length > 1 ? t('tcp_stores_hint') : ''); },   // v262：只能选一家店时不说「选了两家店…」
+    photo: () => { const daily = e.repeat === 'daily' || e.who === 'each', once = e.repeat === 'once';
+      const L = daily ? [['photo', '📷 ' + t('tf_s_learn')], ['always', '📷 ' + t('tf_ph_always')], ['check', '✓ ' + t('tf_ph_check')]] : [['photo', '📷 ' + t('tf_ph_photo')], ['check', '✓ ' + t('tf_ph_check')], ...(once ? [['result', t('tf_ph_result')]] : [])];
+      return box(chips(L.map(([v, l]) => ch('photo', v, e.photo === v, l))), t({ photo: daily ? 'tf_hh_learn' : 'tf_hh_photo', always: 'tf_hh_always', check: 'tf_hh_check', result: 'tf_hh_result' }[e.photo] || 'tf_hh_photo')); },
+    dows: () => box(`<div class="chips tfdow">${DOW_ALL.map(d => ch('dows', d, (e.dows || DOW_ALL).includes(d), dowChip(d))).join('')}</div>` + (dowsOf(e) ? ch('dows', 'all', false, t('tf_dows_all')) : ''),
+      e.repeat === 'daily' || e.who === 'each' ? t('tf_dows_hint') : t('err_TASK_DOWS_BAD')),
+    makeup: () => box(isPer(e) ? chips([ch('makeup', 'yes', e.makeup, t('tf_mk_yes')), ch('makeup', 'no', !e.makeup, t('tf_mk_no'))]) : '', isPer(e) ? t(e.makeup ? 'tf_mk_yes_hint' : 'tf_mk_no_hint') : t('tcp_makeup_per')),
+    open_due: () => box(tcpOdOk(e) ? chips([ch('open_due', 'yes', e.openDue, t('tcp_od_yes')), ch('open_due', 'no', !e.openDue, t('tcp_od_no'))]) : '', tcpOdOk(e) ? t('tf_open_due_hint') : t('tcp_od_only')),
+    ask: () => box(`<div>${esc(e.ask ? tcpL(e.ask.q_zh, e.ask.q_de) : '')}</div>` + chips([ch('ask', 'off', false, t('tf_ask_rm'))]), t('tcp_ask_form')),
+    link: () => box(`<div class="row" style="gap:8px"><input class="input" id="tcp-link-${n}" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="${esc(e.link)}"><button type="button" class="btn tcp-okb" data-act="tcp-pick" data-n="${n}" data-k="link" data-v="">${esc(t('tcp_pick_ok'))}</button></div>`, t('tf_link_hint')),
+    sop: () => { const T = state.tfSops || { topics: [] }, ar = tfArea(e);
+      const opts = `<option value="">${esc(t('tf_sop_none'))}</option>` + ['front', 'kitchen'].filter(x => !ar || x === ar).map(x => `<optgroup label="${esc(t('area_' + x))}">${(T.topics || []).filter(tp => tp.area === x).flatMap(tp => (tp.items || []).map(i => `<option value="${i.id}"${e.sop === i.id ? ' selected' : ''}>${esc(sopTopicName(tp) + ' · ' + sopTitle(i))}</option>`)).join('')}</optgroup>`).join('');
+      return box(`<select class="input" data-tcpsel="sop" data-n="${n}" aria-label="SOP">${opts}</select>`, e.sop ? t('tf_sop_hint') : ''); },
+    name: () => box(`<div class="field"><label for="tcp-nz-${n}">${esc(t('nm_zh'))}</label><input class="input" id="tcp-nz-${n}" maxlength="120" value="${esc(e.zh)}"></div><div class="field"><label for="tcp-nd-${n}">${esc(t('nm_de'))}</label><input class="input" id="tcp-nd-${n}" maxlength="200" value="${esc(e.de)}"></div>`
+      + `<button type="button" class="btn tcp-okb" data-act="tcp-pick" data-n="${n}" data-k="name" data-v="">${esc(t('tcp_pick_ok'))}</button>`),
+  };
+  return Object.prototype.hasOwnProperty.call(P, k) ? P[k]() : '';
+}
+// 选好了一个值 → 补丁（和旧表单 tf-save 一样的参数）
+function tcpPickSet(c, k, v){   // 每个键：返回 true = 选的框留着（还要再选），否则关上
+  const e = tcpArgsE(tcpArgs(c)), S = state.tcp;
+  const F = {
+    who: () => { if (v === 'each') tcpPatch(c, { p_who: 'role', p_role: 'service', p_repeat: 'daily', p_timing: 'closing', p_extra: { each: true } });
+      else tcpPatch(c, { p_who: v, p_extra: { each: false }, ...(v === 'person' ? { p_timing: null } : e.who === 'person' ? { p_timing: 'closing', p_stores: [] } : {}) });
+      S.pick = { n: c.n, k: 'who' }; return true; },
+    role: () => { tcpPatch(c, { p_who: 'role', p_role: v, p_area: null, p_extra: { each: e.who === 'each' && v === 'service' } }); },
+    area: () => { tcpPatch(c, { p_who: 'area', p_area: v, p_role: null, p_extra: { each: false } }); },
+    person: () => { tcpPatch(c, { p_who: 'person', p_staff_id: v, p_role: null, p_area: null, p_timing: null, p_extra: { each: false } }); S.pq = ''; },
+    repeat: () => { tcpPatch(c, { p_repeat: v, ...(v === 'once' ? { p_day: e.day || addDays(bizToday(), 1) } : { p_day: null, p_extra: { due: null } }), ...(isPer({ repeat: v }) ? { p_rep_day: e.rd || 1, p_rep_month: ['quarter', 'year'].includes(v) ? e.rm || 1 : null } : { p_rep_day: null, p_rep_month: null }) });
+      return isPer({ repeat: v }); },
+    rd: () => { tcpPatch(c, { p_rep_day: +v }); return true; },
+    rm: () => { tcpPatch(c, { p_rep_month: +v }); return true; },
+    times: () => { tcpPatch(c, { p_extra: { times: Math.min(Math.max(+v || 1, 1), tfTimesMax(e.repeat)) } }); return true; },
+    day: () => { tcpPatch(c, { p_repeat: 'once', p_day: v }); },
+    due: () => { tcpPatch(c, { p_extra: { due: v || null } }); },
+    timing: () => { tcpPatch(c, { p_timing: v }); },
+    slot: () => { tcpPatch(c, { p_extra: { slot: v === 'last' ? '' : v } }); },
+    tag: () => { tcpPatch(c, { p_stores: v ? [v] : [] }); },
+    stores: () => { const L = c.kind === 'change' ? [v] : (e.stores || []).includes(v) ? e.stores.filter(s => s !== v) : [...(e.stores || []), v];
+      tcpPatch(c, { p_stores: STORES.filter(s => L.includes(s)) }); return c.kind !== 'change'; },
+    photo: () => { tcpPatch(c, v === 'result' ? { p_photo: 'check', p_extra: { result: true } } : { p_photo: v, p_extra: { result: false }, ...(e.sop ? { p_sop_ai: v !== 'check' } : {}) }); },
+    dows: () => { let L = (e.dows || DOW_ALL).slice();
+      if (v === 'all') L = DOW_ALL.slice(); else { const d = +v; if (L.includes(d)){ if (L.length === 1){ toast(t('tf_dows_none'), true); return true; } L = L.filter(x => x !== d); } else L = [...L, d].sort((p, q) => p - q); }
+      tcpPatch(c, { p_extra: { dows: L.length === 7 ? null : L } }); return true; },
+    makeup: () => { tcpPatch(c, { p_extra: { makeup: v === 'yes' } }); },
+    open_due: () => { tcpPatch(c, { p_extra: { open_due: v === 'yes' ? null : false } }); },
+    ask: () => { tcpPatch(c, { p_extra: { ask: null } }); },
+    link: () => { const i = document.getElementById('tcp-link-' + c.n), l = tfLinkFix(i ? i.value : '');
+      if (l === false){ toast(errText(new Error('TASK_LINK_BAD')), true); return true; }
+      tcpPatch(c, { p_extra: { link: l || null } }); },
+    sop: () => { tcpPatch(c, { p_sop_item: v || null, p_sop_ai: !!v && !['check', 'result'].includes(e.photo) }); },
+    name: () => { const z = (document.getElementById('tcp-nz-' + c.n) || {}).value, d = (document.getElementById('tcp-nd-' + c.n) || {}).value;
+      const zz = String(z || '').trim(), dd = String(d || '').trim(); if (!zz && !dd){ toast(t('err_TASK_NAME_EMPTY'), true); return true; }
+      tcpPatch(c, { p_name_zh: zz || dd, p_name_de: dd || zz }); }
+  };
+  if (!(Object.prototype.hasOwnProperty.call(F, k) && F[k]())) S.pick = null;
+  const f = k === 'tag' ? 'stores' : k;   // 用字选了 → 同一张卡同一个空的 AI 问题也算答了
+  (S.questions || []).forEach(q => { if (q.ans == null && String(q.card) === String(c.n) && q.field === f && !(f === 'who')) { q.ans = v; q.ansLbl = tcpFieldLbl(c, f) || String(v); } });
+}
+// ---------- Screen B ----------
+// AI 的那句话：空着的地方是橙色虚线（点了就去选）
+// 句子里的空（［…］）按顺序对应：AI 的问题，再是还差的（need）；记住出现过的，填好了就显示选的值
+function tcpFieldLbl(c, f){
+  if (!c) return '';
+  const e = tcpArgsE(tcpArgs(c)), W = tcpWords(e, c), k = f === 'person' || f === 'role' || f === 'area' ? 'who' : f === 'name' ? '' : f;
+  if (f === 'name') return tcpName(c);
+  const w = W.find(x => x.k === k || (k === 'day' && x.k === 'due')); return w ? w.txt : '';
+}
+function tcpOpenItems(){
+  const S = state.tcp, L = [];
+  (S.questions || []).forEach((q, i) => L.push({ q: i, card: q.card, field: q.field, done: q.ans != null, lbl: q.ans != null ? tcpFieldLbl(tcpCard(q.card), q.field) || q.ansLbl : '' }));
+  S.needSeen = S.needSeen || [];
+  S.cards.filter(c => c.tick).forEach(c => ((c.check || {}).need || []).forEach(k => {
+    if (!L.some(x => String(x.card) === String(c.n) && x.field === k) && !S.needSeen.some(x => String(x.card) === String(c.n) && x.field === k)) S.needSeen.push({ card: c.n, field: k }); }));
+  S.needSeen.forEach(x => { if (L.some(y => String(y.card) === String(x.card) && y.field === x.field)) return;
+    const c = tcpCard(x.card), nd = ((c && c.check) || {}).need || [], done = !!c && !!c.check && !nd.includes(x.field);
+    L.push({ card: x.card, field: x.field, done, lbl: done ? tcpFieldLbl(c, x.field) : '' }); });
+  return L;
+}
+function tcpSayHTML(){
+  const S = state.tcp; if (!S.say) return '';
+  const s = tcpDe() ? enT(S.say.de || S.say.zh) : S.say.zh || S.say.de; if (!s) return '';
+  const items = tcpOpenItems(); let i = 0;
+  const parts = String(s).split(/(［[^］]*］|\[[^\]]*\])/);
+  return `<div class="tcp-say">${parts.map(p => { if (!/^(［|\[)/.test(p)) return esc(p);
+    const it = items[i++]; if (!it) return esc(p.replace(/^[［\[]|[］\]]$/g, ''));   // AI 多写了一个空：当普通字显示
+    if (it.done) return `<span class="tcp-blank ok">${esc(it.lbl || '✓')}</span>`;
+    return `<button type="button" class="tcp-blank" data-act="tcp-q" data-card="${esc(it.card)}" data-field="${esc(it.field)}">${esc(p.replace(/^[［\[]|[］\]]$/g, ''))}</button>`; }).join('')}</div>`;
+}
+function tcpQsHTML(){
+  const S = state.tcp;
+  return (S.questions || []).map((q, i) => q.ans != null ? '' : `<div class="tcp-qq" id="tcp-q${i}"><div class="small" style="margin-bottom:6px">${esc(tcpL(q.q_zh, q.q_de))}</div><div class="chips">${(q.options || []).map(o => `<button type="button" class="chip" data-act="tcp-qopt" data-q="${i}" data-card="${esc(q.card)}" data-field="${esc(q.field)}" data-v="${esc(o.value)}">${esc(/^\d{4}-\d{2}-\d{2}$/.test(String(o.label || o.value)) ? tcpDayTxt(String(o.label || o.value)) : o.label || o.value)}</button>`).join('')}</div></div>`).join('');   // 日期 → 明天 / 周日 12月6日
+}
+// v262：「改」打开的卡，什么都没改（没选新值、没改说明、没点「不再要」）→ 不算要保存的（不然老板的「主管改了任务」里多一条空的）
+function tcpSame(c){
+  return c.kind === 'change' && c.local === 'edit' && !c.ver && !c.hint && !c.stop && !c.noMore && !(c.add_photos || []).length && !(c.drop_photos || []).length;
+}
+// 保存按钮：没勾的 / 还差的 / 红的 / 正在试存
+function tcpSaveState(){
+  const S = state.tcp, L = S.cards.filter(c => c.tick && (c.kind === 'new' || c.kind === 'change') && !tcpSame(c));
+  if (S.saving) return { dis: true, txt: t('tcp_saving') };
+  const same = S.cards.some(c => c.tick && tcpSame(c)), ro = S.cards.length > 0 && S.cards.every(c => (c.check && (c.check.ro || ['CAP_RO', 'CAP_NOT_READY'].includes(c.check.error))) || c.kind === 'not_task');
+  if (!L.length) return { dis: true, txt: t('tcp_save', { n: 0 }), why: ro ? '' : same ? t('tcp_nochange') : S.cards.length ? t('tcp_save_why') : '' };   // v262：只读的卡 / 「不是任务」的卡自己说了下一步（完整表单 / 去发公告），下面不再说别的原因   // v262：只有「已经有了 / 不是任务」或都没勾 → 不调 apply，说清为什么
+  if (L.some(c => c.checking || !c.check)) return { dis: true, txt: t('tcp_checking') };
+  const nd = L.find(c => (c.check.need || []).length);
+  if (nd) return { dis: true, txt: t('tcp_missing', { w: nd.check.need.map(k => t('tcp_b_' + k)).join(state.lang === 'zh' ? '、' : ', ') }) };
+  if (L.some(c => c.check.ok === false || c.check.error || c.error)) return { dis: true, txt: t('tcp_fix_first') };
+  const n = L.reduce((s, c) => s + Math.max(1, c.kind === 'new' ? ((tcpArgs(c).p_who === 'person' ? 1 : (tcpArgs(c).p_stores || []).length) || 1) : 1), 0);
+  return { dis: false, txt: t('tcp_save', { n }) };
+}
+function tcpBHTML(){
+  const S = state.tcp, busy = S.busy, sv = tcpSaveState(), one = S.cards.filter(c => c.tick && (c.kind === 'new' || c.kind === 'change')).length === 1;
+  const roOnly = !S.turn && S.cards.length > 0 && S.cards.every(c => c.check && c.check.ro), edit = !!S.pinDef && !S.turn && !roOnly;   // 只读的卡：不让说（AI 也改不了），用「完整表单」   // 改：还没说过话 → 卡片上面一句「想改什么？说一句」
+  const sayRow = (id, ph, act) => `<div class="tcp-ag"><input class="input" id="${id}" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="${esc(ph)}" value="${esc(id === 'tcp-again' ? S.again : S.editQ)}"${busy || S.saving ? ' disabled' : ''}><button type="button" class="btn" data-act="${act}"${busy || S.saving ? ' disabled' : ''} aria-label="${esc(t('tcp_send'))}">✨</button></div>`;
+  return tcpHead('tcp_b_title') + `<div class="tfo-b" id="tcp-body"><div class="tfo-in">`
+    + (busy ? `<div class="tcp-busy" role="status"><span id="tcp-wait">${esc(t('tcp_sending', { s: tcpSec() }))}</span></div>` : '')
+    + tcpSayHTML() + tcpQsHTML()
+    + (edit ? sayRow('tcp-editq', t('tcp_edit_q'), 'tcp-send') : '')
+    + (S.err ? `<div class="tcp-err" role="alert">${esc(S.err)}</div>` : '')
+    + (S.cards.length ? S.cards.map(tcpCardHTML).join('') : `<div class="empty">${esc(t('tcp_none'))}</div>`)
+    + (S.ctx && S.ctx.truncated ? `<div class="small muted">${esc(t('tcp_trunc'))}</div>` : '')
+    + `</div></div><div class="tfo-f"><div class="tcp-fw">`
+    + (edit || roOnly ? '' : sayRow('tcp-again', t('tcp_again_ph'), 'tcp-again'))
+    + `<button type="button" class="btn" data-act="tcp-save"${sv.dis || busy ? ' disabled' : ''}>${esc(sv.txt)}</button>`
+    + (sv.why && !busy ? `<div class="small muted tcp-why" role="note">${esc(sv.why)}</div>` : '')
+    + `<div class="tcp-alt"><button type="button" class="link" data-act="tcp-form1"${one && !busy && !S.saving ? '' : ' disabled'}>${esc(t('tcp_form1'))}</button></div></div></div>`;
+}
+// ---------- 保存 / 撤销 ----------
+async function tcpSave(){
+  const S = state.tcp; if (!S || S.saving || S.busy) return;
+  const sv = tcpSaveState(); if (sv.dis) return toast(sv.why || sv.txt, true);
+  const L = S.cards.filter(c => c.tick && (c.kind === 'new' || c.kind === 'change'));
+  let say = S.say ? String(tcpDe() ? S.say.de || S.say.zh : S.say.zh || S.say.de) : '';
+  { const items = tcpOpenItems(); let i = 0; say = say.replace(/［[^］]*］|\[[^\]]*\]/g, p => { const it = items[i++]; return it && it.done && it.lbl ? it.lbl : p.slice(1, -1); }).slice(0, 400); }   // 老板的清单里：空填上选的值
+  S.saving = true; tcpRender();
+  try {
+    const r = await rpc('task_capture_apply', { ...tok(), p_turn: S.turn || null, p_cards: L.map(tcpOut), p_say: say || null });
+    S.applied = r || {};
+    { const sops = L.map(c => tcpArgs(c).p_sop_item).filter(Boolean); if (sops.length) state.sopSug = (state.sopSug || []).filter(x => !sops.includes(x.sop_item_id)); }   // 和 tf-save 一样：用过的「AI 建议」不再显示（review）
+    const R = (r && r.cards) || [];
+    R.forEach(x => { if (x.person && x.once && !x.self && x.id) callPush('task_assign', { def_id: x.id }); });
+    if (R.some(x => x.once && !x.person)) callPush('task_due');
+    const n = R.reduce((s, x) => s + Math.max(1, (x.ids || []).length || 1), 0) || L.length;
+    const ex = [R.some(x => x.sop === 'pending') ? t('tcp_sop_pending') : '', R.some(x => x.sop === 'linked') ? t('tcp_sop_linked') : '',
+      R.find(x => x.dows_from) ? t('tf_saved_dows', { d: dayLabel(R.find(x => x.dows_from).dows_from) }) : '', R.find(x => x.open_due_from) ? t('tf_saved_open_due', { d: dayLabel(R.find(x => x.open_due_from).open_due_from) }) : ''].filter(Boolean);
+    if (r && r.apply) tcpUndoToast([t('tcp_saved', { n }), ...ex].join(' · '), r.apply); else toast(t('tcp_saved', { n }));
+    if (state.tcp === S) await tcpClose();
+    else if (state.me){ await soft(Promise.all([nmLoad(), tfLoad(), loadTasks()]), null); keepScroll(render); }   // v262：窗口已经不在了 → 清单也要刷新（不然看不到刚存的，会再建一次）
+  } catch(err){
+    if (state.tcp !== S){ toast(fnMissing(err) ? t('err_CAP_NOT_READY') : errText(err), true); return; }   // v262：窗口已经不在了也要说没存成
+    S.saving = false; const code = String((err && err.message) || '');
+    if (code === 'TASK_CHANGED_SINCE') S.cards.forEach(c => { if (c.kind === 'change' && c.tick) c.check = { ...(c.check || {}), ok: false, error: code }; });
+    const msg = fnMissing(err) ? t('err_CAP_NOT_READY') : errText(err); S.err = code === 'TASK_CHANGED_SINCE' ? '' : msg; toast(msg, true); tcpRender();   // 别人改过：红在卡上，上面不再重复
+  }
+}
+// v262：SOP 确认后连到主管存的任务上：连不上的（任务已经做完、过期……）说清是哪个、为什么、怎么办
+function tcpSopLinkToast(r){
+  const sk = (r && r.skipped) || [];
+  if (sk.length) toast(t('tcp_sop_link_fail', { n: tcpL(sk[0].name_zh, sk[0].name_de), why: errText({ message: sk[0].code }) }), true);
+  else if (r && r.linked) toast(t('tcp_sop_linked'));
+  return sk.length;
+}
+function tcpUndoToast(msg, id){
+  document.querySelectorAll('.toast').forEach(n => n.remove());
+  const n = document.createElement('div'); n.className = 'toast'; n.setAttribute('role', 'status');
+  n.innerHTML = `${esc(msg)}<button class="tbtn" data-act="tcp-undo" data-id="${esc(id)}">${esc(t('tcp_undo'))}</button>`;
+  toastPlace(n); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.remove(), 8000);
+}
+async function tcpUndo(id, el){
+  if (!id) return; if (el) el.disabled = true;
+  try { await rpc('task_capture_undo', { ...tok(), p_apply: id });
+    document.querySelectorAll('.toast').forEach(n => n.remove()); toast(t('tcp_undone'));
+    await Promise.all([nmLoad(), tfLoad(), loadTasks()]);
+    if (state.tcp && state.tcp.mode === 'L') tcpListLoad(); else keepScroll(render);
+  } catch(err){ toast(fnMissing(err) ? t('err_CAP_NOT_READY') : errText(err), true); if (el) el.disabled = false; }
+}
+// ---------- 老板：主管改了任务（今天、昨天）----------
+async function tcpListLoad(){
+  const S = state.tcp; if (!S) return; S.list = null; S.err = ''; tcpRender();
+  if (!state.tfCat) await soft(tfLoad(), null);   // 名字（人）从任务目录拿
+  try { const r = await rpc('task_capture_list', { ...tok(), p_day: null, p_since: null }); if (state.tcp === S){ S.list = r || { rows: [] }; state.tcpBoss = { ...(state.tcpBoss || {}), n_leads: 0 }; } }
+  catch(err){ if (state.tcp === S){ S.err = fnMissing(err) ? t('err_CAP_NOT_READY') : errText(err); S.list = { rows: [] }; } }
+  if (state.tcp === S) tcpRender();
+}
+function tcpValTxt(k, v){
+  if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return t('tcp_v_none');
+  const yn = () => v ? '✓' : '✗', dl = () => dayLabel(v);
+  const F = {
+    repeat: () => v === 'once' ? t('tcp_once') : v === 'daily' ? t('tf_daily') : t('tf_' + v),
+    timing: () => t('tk_once_' + (v === 'arrival' ? 'arrival' : 'closing')),
+    role: () => t('grp_' + v),
+    area: () => t('area_' + v),
+    who: () => t('tcp_who_' + v),
+    staff_id: () => tcpStaffName(v),
+    stores: () => [].concat(v).join(' + '),
+    photo: () => v === 'check' ? t('tf_ph_check') : v === 'always' ? t('tf_ph_always') : t('tf_ph_photo'),
+    dows: () => dowsLabel({ dows: v }) || t('tf_daily'),
+    slot: () => ['lunch', 'dinner'].includes(v) ? t('tf_slot_' + v) : t('tf_slot_last'),
+    day: dl, due: dl,
+    times: () => t('tf_times_n', { n: v }),
+    makeup: yn, result: yn, each: yn, sop_ai: yn,
+    active: () => t(v ? 'tcp_v_on' : 'tcp_v_off'),
+    open_due: () => v === false ? t('tcp_od_no') : t('tcp_od_yes'),
+    hint: () => typeof v === 'object' ? (tcpHintTxt(v).split('\n')[0] || t('tcp_v_none')).slice(0, 40) : String(v).slice(0, 40),
+    docs: () => (Array.isArray(v) ? v : (v && v.names) || []).join(', ') || t('tcp_v_none'),
+    photos: () => t('tcp_n_photos', { n: [].concat(v).length }),
+    ask: () => typeof v === 'object' ? tcpL(v.q_zh, v.q_de) : '✓',
+    sop_item: () => { const it = (((state.tfSops || {}).topics) || []).flatMap(tp => tp.items || []).find(i => i.id === v); return it ? sopTitle(it) : '✓'; },
+    rep_day: () => ['week', 'week2'].includes(tcpValTxt.rep) ? sdWd(+v) : t('tf_day_n', { d: v }),
+    rep_month: () => t('tf_month_n', { m: v })
+  };
+  if (Object.prototype.hasOwnProperty.call(F, k)) return F[k]();
+  return typeof v === 'object' ? '…' : String(v).slice(0, 40);
+}
+function tcpDiffTxt(d, isNew){   // 新建的：只写新的值（名字已经在上面，空的不写）
+  const k = String(d.k || '').replace(/^p_/, ''), lbl = I18N.zh['tcp_k_' + k] ? t('tcp_k_' + k) + (state.lang === 'zh' ? '：' : ': ') : '';
+  if (k === 'meta' || !lbl) return '';   // 没有名字的技术字段（rep_day 等）不显示
+  if (isNew && (['name_zh', 'name_de'].includes(k) || (k === 'who' && d.new === 'person') || d.new === null || d.new === '' || (Array.isArray(d.new) && !d.new.length))) return '';
+  if (isNew) d = { ...d, old: null };
+  return `<div class="tcp-diff">${esc(lbl)}${d.old !== undefined && d.old !== null && d.old !== '' ? `<s>${esc(tcpValTxt(k, d.old))}</s> → ` : ''}<b>${esc(tcpValTxt(k, d.new))}</b></div>`;
+}
+function tcpLHTML(){
+  const S = state.tcp, L = S.list, bd = bizToday();
+  let body = '';
+  if (!L) body = `<div class="loading">${esc(t('loading'))}</div>`;
+  else if (!(L.rows || []).length) body = S.err ? '' : `<div class="empty">${esc(t('tcp_l_none'))}</div>`;
+  else { const days = [...new Set(L.rows.map(r => r.biz_day))].sort().reverse();
+    body = days.map(dy => `<div class="tdl-g">${esc(dy === bd ? t('tcp_today') : dy === addDays(bd, -1) ? t('tcp_l_yest') : dayLabel(dy))}</div>` + L.rows.filter(r => r.biz_day === dy).map(r =>
+      `<div class="tcp-c${r.undone ? ' off' : ''}"><div class="tcp-lh"><b>${esc((r.by || {}).name || '?')}</b> · ${esc(fmtTime(r.at))}${r.undone ? ` <span class="tag">${esc(t('tcp_undone'))}</span>` : ''}</div>`
+      + (r.say ? `<div class="small muted" style="margin:2px 0 6px">“${esc(r.say)}”</div>` : '')
+      + (r.cards || []).map(c => `<div class="tcp-lc"><div><b>${esc(t(c.kind === 'new' ? 'tcp_l_new' : c.stop ? 'tcp_l_stop' : 'tcp_l_chg'))}</b> ${esc(tcpL(c.name_zh, c.name_de))}${(c.def_ids || []).length > 1 ? ` ×${c.def_ids.length}` : ''}</div>${(tcpValTxt.rep = ((c.diff || []).find(d => d.k === 'repeat') || {}).new || ((c.def_id && tfFind(c.def_id)) || {}).repeat || '', (c.diff || []).map(d => tcpDiffTxt(d, c.kind === 'new')).join(''))}${c.sop === 'pending' && !r.undone ? `<div class="tcp-diff">📝 ${esc(t('tcp_l_sop_wait'))} <button type="button" class="link" data-act="tcp-go" data-to="sop">${esc(t('tcp_go_sop'))}</button></div>` : ''}${c.sop === 'approved' && !r.undone && c.sop_version ? `<div class="tcp-diff">📝 ${esc(t('tcp_l_sop_nolink'))} <button type="button" class="link" data-act="tcp-sop-link" data-v="${esc(c.sop_version)}">${esc(t('tcp_sop_relink'))}</button></div>` : ''}</div>`).join('')
+      + (r.undone ? '' : r.can_undo ? `<div class="tcp-acts"><button type="button" class="btn ghost" data-act="tcp-undo" data-id="${esc(r.id)}">${esc(t('tcp_undo'))}</button></div>`
+        : r.undo_block ? `<div class="small muted" style="margin-top:6px">${esc(errText({ message: r.undo_block }))}</div>` : dy !== bd ? `<div class="small muted" style="margin-top:6px">${esc(t('tcp_l_ro'))}</div>` : '') + '</div>').join('')).join(''); }
+  return tcpHead('tcp_l_title') + `<div class="tfo-b" id="tcp-body"><div class="tfo-in">${S.err ? `<div class="tcp-err" role="alert">${esc(S.err)}</div>` : ''}${body}</div></div>`;
+}
+// ---------- 本地的卡（不用 AI）：改、复制、连 SOP；SOP / AI 建议 / 巡店带来的新任务 ----------
+function tcpLocal(def, kind, patch){
+  if (kind === 'copy') return tcpNorm({ kind: 'new', from: def, args: { p_stores: [] }, local: 'copy' });
+  return tcpNorm({ kind: 'change', target: def, args: patch || {}, local: kind });
+}
+// 旧表单的样子（tfEdit）→ 一张新任务卡（tf-save 的 18 个参数，照片说明不翻译，数据库自己补）
+function tcpCardFromForm(e){
+  const person = e.who === 'person', per = isPer(e), once = e.repeat === 'once', each = e.who === 'each', meta = {};
+  (e.photos || []).forEach(p => { const m = (e.meta || {})[p]; if (!m) return; const o = {};
+    if (REF_M.includes(m.mean)) o.mean = m.mean; const cap = String(m.cap || '').trim();
+    const zh = String(m.zh || (state.lang === 'zh' ? cap : '') || '').trim(), de = String(m.de || (state.lang !== 'zh' ? cap : '') || '').trim();
+    if (zh) o.zh = zh.slice(0, 60); if (de) o.de = de.slice(0, 120); if (Object.keys(o).length) meta[p] = o; });
+  const ex = { photos: (e.photos || []).slice(0, 4), link: tfLinkFix(e.link) || null, result: e.photo === 'result' && once, times: per ? +e.times || 1 : 1, makeup: per ? e.makeup !== false : true, each,
+    slot: tfSlotOk(e) && ['lunch', 'dinner'].includes(e.slot) ? e.slot : '', meta };
+  if (['role', 'area'].includes(e.who) && e.timing === 'arrival' && ['daily', 'once'].includes(e.repeat)) ex.open_due = e.openDue === false ? false : null;
+  if (each || e.repeat === 'daily') ex.dows = dowsOf(e);
+  const zh = String(e.zh || (state.lang === 'zh' ? e.text : '') || '').trim(), de = String(e.de || (state.lang !== 'zh' ? e.text : '') || '').trim();
+  const args = { p_id: null, p_who: each ? 'role' : e.who || null, p_staff_id: person ? e.staff || null : null, p_role: each ? 'service' : e.who === 'role' ? e.role || null : null,
+    p_area: e.who === 'area' ? e.area || null : null, p_repeat: each ? 'daily' : e.repeat || null, p_day: once ? e.day || null : null,
+    p_rep_month: per && ['quarter', 'year'].includes(e.repeat) ? +e.rm || 1 : null, p_rep_day: per ? +e.rd || 1 : null, p_timing: person ? null : each ? 'closing' : e.timing || null,
+    p_stores: person ? (e.tag ? [e.tag] : []) : (e.stores || []).slice(), p_name_zh: zh || de, p_name_de: de || zh,
+    p_photo: e.photo === 'result' ? 'check' : per && e.photo === 'always' ? 'photo' : e.photo || 'photo',
+    p_sop_item: e.sop || null, p_sop_ai: !!(e.sop && !['check', 'result'].includes(e.photo) && e.sopAi), p_extra: ex };
+  return tcpNorm({ kind: 'new', from: e.copyOf || null, args, said: [], ai_chose: [], local: 'form' });
+}
+// 全部设置：一张卡 → 旧的大表单（说明和 PDF 不在表单里，黄框说一声）
+function tcpToForm(c){
+  const a = tcpArgs(c), x = a.p_extra || {}, g = tcpArgsE(a), bd = bizToday(), row = c.kind === 'change' && c.target ? tfFind(c.target) : null;
+  const e0 = row ? tfFrom(row) : { lockRepeat: false, refHint: [], openDue: true, sopAi: true };
+  const once = g.repeat === 'once', due = once && x.due ? x.due : '';
+  const e = { ...e0, who: g.who, staff: g.staff, role: g.who === 'role' || g.who === 'each' ? g.role : '', area: g.who === 'area' ? g.area : tfArea(g) || e0.area || '', repeat: g.repeat,
+    day: g.day || (once ? addDays(bd, 1) : ''), dayMode: due ? 'due' : !once ? '' : g.day === bd ? 'today' : !g.day || g.day === addDays(bd, 1) ? 'tomorrow' : 'pick', due,
+    timing: g.timing || 'closing', slot: g.slot, stores: g.stores, tag: g.tag, photo: g.photo || 'photo', rd: g.rd, rm: g.rm, times: g.times, makeup: g.makeup,
+    dows: dowsOf({ dows: x.dows }) || DOW_ALL.slice(), openDue: g.openDue, sop: g.sop, sopAi: g.sop ? g.sopAi : true, link: g.link, photos: g.photos, meta: tfMetaFrom({ att: { meta: x.meta || {} } }),
+    askOn: false, askWas: !!(row && e0.askWas), ...tfAskFrom({ ask: x.ask && x.ask.first ? x.ask : null }),
+    zh: g.zh || e0.zh || '', de: g.de || e0.de || '', err: {}, busy: false, sy: 0 };
+  e.text = (state.lang === 'de' ? e.de || e.zh : e.zh || e.de) || ''; e.text0 = e.text; e.zh0 = e.zh; e.de0 = e.de;
+  if (row) e.id = row.def_id; else { delete e.id; if (c.from) e.copyOf = c.from; }
+  e.fromTcp = true;   // review：从卡片来的表单不再显示「💬 用说的」（点了会丢掉卡片）
+  e.tcpNote = !!(tcpHintTxt(tcpHint(c)) || tcpDocsOf(c) || (c.docs_add && (c.docs_add.paths || []).length));
+  return e;
+}
+function tcpFormShow(e){
+  tcpClose(); state.tfEdit = e; tfSopsLoad();
+  if (state.me.is_admin){ if (state.tab === 'admin' && state.adminSub === 'tasks') keepScroll(toRedraw); else tfShow(); }
+  else if (state.tab === 'more' && state.taskPage) viewTaskPage(); else tfShow();
+}
+// 旧「＋ 新任务」（v119–v261）：现在从「自己填表」进
+async function tfNewForm(text){
+  if (!nmCan()) return;
+  if (!state.tfCat) await tfLoad();
+  // v205：「谁做」默认一个都不选；上次按岗位 / 谁在班建的，直接用上次的岗位和店（每个人自己的，只记在这台手机）
+  const m = tfMem(), mA = m.kind === 'area' ? m.area : m.kind === 'role' && m.role ? (isKRole(m.role) ? 'kitchen' : 'front') : '', useM = !!mA && tfAreas().includes(mA);
+  state.tfEdit = { who: useM ? m.kind : '', staff: '', role: useM && m.kind === 'role' ? m.role : '', area: useM ? mA : '', repeat: 'once', dayMode: 'tomorrow', day: addDays(bizToday(), 1), timing: 'closing', slot: 'last',   // v193
+    stores: [], tag: '', photo: 'photo', text: text || '', zh: '', de: '', rd: 1, rm: 1, sop: '', sopAi: true, times: 1, makeup: true, due: '', dows: DOW_ALL.slice() };   // v231：只在星期几（全选 = 每天）
+  { const e = state.tfEdit, ok = tfStoresFor(tfArea(e)); e.stores = useM ? (m.stores || []).filter(st => ok.includes(st)) : []; if (e.who && !e.stores.length && ok.length === 1) e.stores = ok.slice(); }
+  await tfSopsLoad();   // v121
+  tfFormPlace();
+}
+// v262：旧表单显示在哪里。「说一下」现在能从别的页面打开（SOP、销售、巡店…），「自己填表 / 完整表单」不能只重画任务页（不在任务页就看不到表单）
+function tfFormPlace(){
+  if (state.me.is_admin){ if (state.tab === 'admin' && state.adminSub === 'tasks') keepScroll(toRedraw); else tfShow(); }
+  else if (state.tab === 'today' || (state.tab === 'more' && state.taskPage)) tfView();
+  else tfShow();
+}
+// 旧「改」（v119–v261）：系统的任务（AI 不能改的）照旧从「完整表单」改
+async function tfEditForm(def){
+  if (!state.tfCat) await tfLoad();   // v231：先读清单（tfFind 先找清单里的：有 created_at、dows_from、ask_first）
+  const x = tfFind(def); if (!x) return;
+  await tfSopsLoad();   // v121
+  state.tfEdit = tfFrom(x);
+  tfFormPlace();
+}
+// 输入框：打字时只记下来（不重画，键盘不收起）；日期、下拉框选好就改；照片 / PDF 选好就传
+document.addEventListener('input', ev => {
+  const S = state.tcp, i = ev.target; if (!S || !i || !i.closest || !i.closest('#tcpO')) return;
+  if (i.id === 'tcp-text') S.text = i.value;
+  else if (i.id === 'tcp-again') S.again = i.value;
+  else if (i.id === 'tcp-editq') S.editQ = i.value;
+  else if (i.dataset.tcphint){ const c = tcpCard(i.dataset.tcphint); if (c) c.hintDraft = i.value; }
+  else if (i.dataset.tcppq){ S.pq = i.value; const q = i.value.toLowerCase(), box = i.closest('.tcp-pick');
+    if (box) box.querySelectorAll('[data-nm]').forEach(b => { b.style.display = tcpPqHide(b.dataset.nm, b.dataset.keep === '1', +b.dataset.pi, q) ? 'none' : ''; }); }
+});
+document.addEventListener('change', ev => {
+  const S = state.tcp, i = ev.target; if (!S || !i || !i.dataset) return;
+  if (i.dataset.tcpfile){ const f = [...(i.files || [])]; i.value = ''; if (f.length) tcpFilesChosen(f, i.dataset.tcpfile); return; }
+  if ((i.dataset.tcpdate || i.dataset.tcpsel) && !tcpIdle()){ tcpRender(); return; }   // v262：AI 在改 / 正在保存：选的会被盖掉 → 不算，画回原样
+  if (i.dataset.tcpdate){ const c = tcpCard(i.dataset.n); if (c && i.value){ tcpPickSet(c, i.dataset.tcpdate, i.value); tcpRender(); } return; }
+  if (i.dataset.tcpsel){ const c = tcpCard(i.dataset.n); if (c){ tcpPickSet(c, i.dataset.tcpsel, i.value); if (i.dataset.tcpsel === 'sop') S.pick = null; tcpRender(); } }
+});
+document.addEventListener('keydown', ev => {
+  const S = state.tcp; if (!S || ev.key !== 'Enter' || ev.isComposing) return;
+  const id = ev.target && ev.target.id;
+  if (id === 'tcp-again' || id === 'tcp-editq'){ ev.preventDefault(); if (!S.busy && !S.saving) tcpSend(id === 'tcp-again'); }
+});
 // 任务清单：每天的任务按 店 × 区域；停用的折叠在最下面。mine = 负责人「今天」里（不分块标题外的说明）
 function tcRow(x){
   const per = isPer(x), person = x.who_kind === 'person', r = x.rate || {}, pd = per && x.active ? perDue(x) : null;   // v120：周期任务、指定某个人的
@@ -18242,6 +19147,7 @@ function trCardHTML(){
   const ar = (state.aiRev || []).length; add('arv', t('tr_arv', { n: ar }), ar ? aiRevHTML() : '');
   add('wr', t('tr_wr'), wrHomeHTML());
   if (state.lostOld && +state.lostOld.n > 0) L.push({ k: 'lf', txt: t('tr_lf', { n: state.lostOld.n }), go: 'lf-old', bad: false });   // v215：失物超过 30 天 → 直接打开那张单子
+  { const n = (state.tcpBoss || {}).n_leads || 0; if (n && state.me && state.me.is_admin) L.push({ k: 'tcp', txt: t('tcp_boss_line', { n }), go: 'tcp-list' }); }   // v262：主管用「说一句」改了任务，老板还没看
   const keep = ar ? '' : aiRevHTML();   // 空的 #ai-rev 也留在页面上（判完以后原地重画用）
   if (!L.length) return keep;
   const arrow = '<span aria-hidden="true">›</span>';
@@ -19371,6 +20277,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['mrb-go'].forEach(a => VIEW_BLOCK.add(a));   // 一次判几条：查看模式只能看（按钮本来就不显示，这里兜底）
+['tkx-sticky'].forEach(a => VIEW_BLOCK.add(a));   // v262：下面固定的大按钮（查看模式本来就不显示）
 ['ex-confirm', 'ex-cancel', 'ex-save', 'doc-send', 'doc-again', 'onb-send', 'lib-confirm', 'sop-new', 'sop-edit', 'sop-fix', 'sop-gap-write', 'sop-gap-done', 'sop-gap-wrong', 'an-ack'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 3/4）：垫付、证件、带教、资料、SOP
 ['lf-new', 'lf-save', 'lf-ret', 'lf-ret-save', 'lf-edit', 'lf-edit-save', 'lf-disp', 'lf-disp-save', 'lf-undo', 'lf-place-edit', 'lf-place-save'].forEach(a => VIEW_BLOCK.add(a));   // v215：失物招领的写入
 ['os-new', 'os-edit', 'os-void', 'os-preview', 'os-save', 'os-file-del', 'os-vat-add', 'os-vat-del', 'ot-sale'].forEach(a => VIEW_BLOCK.add(a));   // v238：店外账单的写入
@@ -19922,7 +20829,7 @@ function ptDailyForm(P, nt){
   const e = { who: role ? 'role' : 'area', staff: '', role, area, repeat: 'daily', rd: 1, rm: 1, dayMode: 'tomorrow', day: addDays(bizToday(), 1), timing: nt.timing === 'closing' ? 'closing' : 'arrival', slot: 'last', stores: [P.store], tag: '',
     photo: ['always', 'photo', 'check'].includes(nt.photo) ? nt.photo : 'always', text, text0: de ? text : '', zh, de, zh0: zh, de0: de, photos: P.att ? [P.att] : [], meta: {}, sopAi: true, openDue: true };
   if (P.att) e.meta[P.att] = { mean: nt.ref === 'done' ? 'done' : 'fix', zh: cp.zh || '', de: cp.de || '', cap, cap0: cap };
-  state.tfEdit = e; tfSopsLoad(); tfShow();
+  tfSopsLoad(); tcpOpen({ mode: 'B', cards: [tcpCardFromForm(e)], src: 'patrol' });   // v262：直接到「员工会看到」（巡店的照片 = 对照图）
 }
 // 顺便查：一个打勾做完的任务当场抽查
 function ptChkHTML(){
@@ -20130,6 +21037,8 @@ const dowOn = (x, date) => { const L = dowsOf(x); return !L || (x.dows_from && d
 
 // 查看模式（老板以员工视角看）：这些都会写数据，点了直接说只读
 ['pt-open', 'pt-go', 'pt-save', 'pt-chk-save', 'bf-save', 'stt-save', 'so-set', 'so-back', 'so-keep', 'so-dis', 'so-dis-all', 'so-confirm', 'so-add', 'so-pick', 'tf-ref-mean', 'tf-ref-when', 'tf-ask-on', 'tf-ask-off', 'wr-newtask', 'tk-ask-edit', 'tf-dup-go'].forEach(a => VIEW_BLOCK.add(a));   // v231（数据库 v159）
+['tcp-send', 'tcp-again', 'tcp-save', 'tcp-undo', 'tcp-sop-link', 'tcp-photo', 'tcp-pdf', 'tcp-file-x', 'tcp-pick', 'tcp-qopt', 'tcp-as-new', 'tcp-copy', 'tcp-hint-edit', 'tcp-form', 'tcp-form1', 'tcp-oldform', 'tcp-tick'].forEach(a => VIEW_BLOCK.add(a));   // v262：说一句话建任务（查看模式：会写数据的都挡）
+
 // ============ 事件 ============
 document.addEventListener('click', async ev => {
   if (ev.target.id === 'tkDlg'){ ev.target.close(); return; }   // v205：点底部操作菜单外面 = 关掉
@@ -20300,23 +21209,94 @@ document.addEventListener('click', async ev => {
     // v96：速度记录
     case 'pf-copy': { try { await navigator.clipboard.writeText(perfText()); toast(t('pf_copied')); } catch(e){ toast(t('pf_copy_fail'), true); } break; }
     case 'pf-clear': state.perf = []; LS.set('kochi_perf', []); toast(t('pf_cleared')); keepScroll(render); break;
+    // v262：说一句话建任务 / 改任务（数据库 v189 / tasks v55）
+    case 'tcp-close': if (state.tcp && state.tcp.saving) break; tcpClose(); break;
+    case 'tcp-first-x': LS.set('kochi_tcp_hint1', true); tcpRender(); break;
+    case 'tcp-photo': case 'tcp-pdf': break;   // 外面的 <label>：手机自己打开选文件
+    case 'tcp-file-x': { const S = state.tcp; if (!S || S.busy) break; S.files.splice(+el.dataset.i, 1); tcpRender(); break; }
+    case 'tcp-send': tcpSend(false); break;
+    case 'tcp-again': tcpSend(true); break;
+    case 'tcp-form': { const txt = state.tcp ? state.tcp.text : ''; await tcpClose(); await tfNewForm(txt); break; }   // 自己填表 = 旧的「＋ 新任务」表单（写的那句话放进「做什么」）
+    case 'tcp-from-form': { const e = state.tfEdit; if (!e || e.id) break; tfSync(); const txt = e.text || ''; state.tfEdit = null; if (state.tab === 'admin') keepScroll(toRedraw); else render(); tcpOpen({ mode: 'A', text: txt, src: 'form' }); break; }
+    case 'tcp-tick': { const c = tcpCard(el.dataset.n); if (!c || !tcpIdle()) break; c.tick = !c.tick; tcpRender(); break; }
+    case 'tcp-no-more': { const c = tcpCard(el.dataset.n); if (!c) break; c.noMore = !c.noMore; tcpRender(); break; }
+    case 'tcp-meta': { const S = state.tcp, c = tcpCard(el.dataset.n); if (!S || !c || !tcpIdle()) break; const k = el.dataset.k;
+      S.pick = S.pick && String(S.pick.n) === String(c.n) && S.pick.k === k ? null : { n: c.n, k }; S.pq = ''; tcpRender();
+      setTimeout(() => { const p = document.querySelector(`#tcp-c${c.n} .tcp-pick`); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' }); }, 0); break; }
+    case 'tcp-pick': { const c = tcpCard(el.dataset.n); if (!c || !tcpIdle()) break; tcpPickSet(c, el.dataset.k, el.dataset.v); tcpRender(); break; }
+    case 'tcp-q': { const S = state.tcp; if (!S) break; const k = el.dataset.field, n = el.dataset.card;
+      const qi = (S.questions || []).findIndex(q => q.ans == null && String(q.card) === String(n) && q.field === k);
+      if (qi >= 0){ const b = document.getElementById('tcp-q' + qi); if (b) b.scrollIntoView({ block: 'center' }); break; }
+      S.pick = { n, k }; tcpRender(); const p = document.getElementById('tcp-c' + n); if (p) p.scrollIntoView({ block: 'center' }); break; }
+    case 'tcp-qopt': { const S = state.tcp; if (!S || !tcpIdle()) break; const q = S.questions[+el.dataset.q], c = tcpCard(el.dataset.card); if (!q || !c) break;
+      const v = el.dataset.v, f = el.dataset.field;
+      tcpPatch(c, f === 'person' ? { p_who: 'person', p_staff_id: v, p_timing: null } : f === 'stores' ? { p_stores: STORES.filter(s => String(v).split(',').includes(s)) } : f === 'day' ? { p_repeat: 'once', p_day: v }
+        : f === 'role' ? { p_who: 'role', p_role: v } : f === 'area' ? { p_who: 'area', p_area: v } : {});
+      q.ans = v; q.ansLbl = el.textContent; S.questions.filter(o => o !== q && o.ans == null && String(o.card) === String(c.n) && o.field === f).forEach(o => { o.ans = v; o.ansLbl = el.textContent; });
+      tcpRender(); break; }
+    case 'tcp-hint-edit': { const c = tcpCard(el.dataset.n); if (!c) break; const v = el.dataset.v;
+      if (!v){ c.hintEdit = true; c.hintDraft = tcpHintTxt(tcpHint(c)); tcpRender(); setTimeout(() => { const i = document.getElementById('tcp-hint-' + c.n); if (i) i.focus(); }, 0); break; }
+      if (v === 'cancel'){ c.hintEdit = false; c.hintDraft = null; tcpRender(); break; }
+      const L = String(c.hintDraft || '').split('\n').map(x => x.trim()).filter(Boolean), de = tcpDe(), mx = de ? 200 : 120;
+      if (L.length > 8 || L.some(x => x.length > mx)){ toast(t('err_CAP_HINT_BAD'), true); break; }
+      const old = tcpHint(c) || { zh: '', de: '' }, txt = L.join('\n');
+      if (txt === tcpHintTxt(old)){ c.hintEdit = false; tcpRender(); break; }
+      c.hintBusy = true; tcpRender();
+      // 另一种语言：task_ref_text 每句最多 zh 60 / de、en 120 个字（说明一行最多 120 / 200）→ 长的行切开翻、再拼回来；英文界面写的英文 → 中文、德文都用翻的（review）
+      const lk = state.en ? 'en' : de ? 'de' : 'zh', cut = lk === 'zh' ? 60 : 120;
+      let zhT = null, deT = null;
+      if (L.length) try { const parts = [], at = [];
+        L.forEach((x, i) => { for (let j = 0; j < x.length; j += cut){ const p = x.slice(j, j + cut).trim(); if (p){ parts.push({ [lk]: p }); at.push(i); } } });
+        const R = await refText(parts), Z = L.map(() => []), D = L.map(() => []);
+        R.forEach((r, j) => { Z[at[j]].push(String((r || {}).zh || '').trim()); D[at[j]].push(String((r || {}).de || '').trim()); });
+        const zj = Z.map(a => a.filter(Boolean).join('')), dj = D.map(a => a.filter(Boolean).join(' '));
+        if (zj.every(Boolean) && dj.every(Boolean)){ zhT = zj.map(x => x.slice(0, 120)).join('\n'); deT = dj.map(x => x.slice(0, 200)).join('\n'); } } catch(err){}
+      if (L.length && zhT === null) toast(t('tcp_hint_tr_fail'), true);
+      c.hint = zhT === null ? { zh: txt, de: txt } : { zh: lk === 'zh' ? txt : zhT, de: lk === 'de' ? txt : deT };
+      c.hintBusy = false; c.hintEdit = false; c.hintDraft = null; c.ver++; tcpCheck(c); tcpRender(); break; }
+    case 'tcp-ref-x': { const c = tcpCard(el.dataset.n); if (!c) break; const p = el.dataset.p, a = tcpArgs(c), x = a.p_extra || {}, M = { ...(x.meta || {}) }; delete M[p];
+      c.drop_photos = [...new Set([...(c.drop_photos || []), p])]; c.add_photos = (c.add_photos || []).filter(o => o.path !== p);
+      tcpPatch(c, { p_extra: { photos: (x.photos || []).filter(q => q !== p), meta: M } }); tcpRender(); break; }
+    case 'tcp-as-new': { const c = tcpCard(el.dataset.n); if (!c) break;
+      c.from = c.target || c.from; c.kind = 'new'; c.target = null; c.base = null; c.stop = false; c.tick = true; c.noMore = false; if (c.args) c.args = { ...c.args, p_id: null };
+      c.ver++; c.check = null; tcpCheck(c, 0); tcpRender(); break; }
+    case 'tcp-copy': { const S = state.tcp, c = tcpCard(el.dataset.n); if (!S || !c || !c.target) break; if (S.cards.length >= 3){ toast(t('err_CAP_CARDS_BAD'), true); break; }
+      { const g = tcpArgsE(tcpArgs({ args: (c.check && c.check.args) || {} })), ok = g.who === 'person' ? STORES : tfStoresFor(tfArea(g));
+        if (g.who !== 'person' && ok.length && !ok.some(st => !g.stores.includes(st))){ toast(t('tcp_copy_none', { s: ok.join(' / '), x: STORES.filter(st => !ok.includes(st)).join(' / ') || '–' }), true); break; } }
+      const n = Math.max(...S.cards.map(x => +x.n || 0)) + 1, nc = tcpLocal(c.target, 'copy'); nc.n = n; S.cards.push(nc);
+      S.pick = { n, k: 'stores' }; tcpCheck(nc, 0);
+      if (c.local === 'edit' && !c.ver && !c.hint && c.tick) c.tick = false;   // review：只想复制、原来的没改 → 原来那张不勾（不然存一条什么都没改的「改」，老板清单里多一行）
+      tcpRender();
+      setTimeout(() => { const p = document.getElementById('tcp-c' + n); if (p) p.scrollIntoView({ block: 'center' }); }, 0); break; }
+    case 'tcp-oldform': { const d = el.dataset.def; await tcpClose(); await tfEditForm(d); break; }   // 系统的任务：照旧的完整表单
+    case 'tcp-form1': { const S = state.tcp; if (!S) break; const L = S.cards.filter(c => c.tick && (c.kind === 'new' || c.kind === 'change')); if (L.length !== 1) break;
+      if (L[0].kind === 'change' && L[0].target && L[0].check && L[0].check.ro){ const d = L[0].target; await tcpClose(); await tfEditForm(d); break; }   // v262：AI 改不了的任务 = 「完整表单」（卡里没有参数，不能从卡片转）
+      if (!state.tfCat) await tfLoad(); tcpFormShow(tcpToForm(L[0])); break; }
+    case 'tcp-save': tcpSave(); break;
+    case 'tcp-undo': tcpUndo(el.dataset.id, el); break;
+    case 'tcp-sop-link': { el.disabled = true;   // v262：老板清单里「再连一次」（SOP 确认了，任务还没连上）
+      try { const r = await rpc('task_capture_sop_link', { ...tok(), p_version: el.dataset.v }); tcpSopLinkToast(r); if (state.tcp && state.tcp.mode === 'L') tcpListLoad(); }
+      catch(e){ toast(fnMissing(e) ? t('err_CAP_NOT_READY') : errText(e), true); el.disabled = false; }
+      break; }
+    case 'tcp-go': { const to = el.dataset.to; await tcpClose();
+      if (to === 'notice'){ if (state.me.is_admin){ state.tab = 'admin'; rcFire('admin-sub', { sub: 'notice' }); } else rcFire('more-ann'); }
+      else if (to === 'conduct') rcFire('cd-rec');
+      else if (to === 'sop'){ if (state.me.is_admin){ state.tab = 'admin'; rcFire('admin-sub', { sub: 'sop' }); } else sopGo('list'); }
+      break; }
+    case 'tcp-list': LS.set('kochi_tcp_seen', new Date().toISOString()); state.tcpBoss = { ...(state.tcpBoss || {}), n_leads: 0 }; tcpOpen({ mode: 'L' });
+      if (!state.tfSops) tfSopsLoad().then(() => { if (state.tcp && state.tcp.mode === 'L' && document.getElementById('tcpO')) tcpRender(); });   // v262：清单里「SOP：」显示标题，不是 ✓
+      break;   // 老板：主管改了任务（今天、昨天）
     // v119：统一的「＋ 新任务」（数据库 v85）
-    case 'tf-new': {
+    case 'tf-new': {   // v262：「＋ 新任务」= 说一下要做什么（旧表单在「自己填表」里：tfNewForm）
       if (!nmCan()) break;
       if (!state.tfCat) await tfLoad();
-      // v205：「谁做」默认一个都不选；上次按岗位 / 谁在班建的，直接用上次的岗位和店（每个人自己的，只记在这台手机）
-      const m = tfMem(), mA = m.kind === 'area' ? m.area : m.kind === 'role' && m.role ? (isKRole(m.role) ? 'kitchen' : 'front') : '', useM = !!mA && tfAreas().includes(mA);
-      state.tfEdit = { who: useM ? m.kind : '', staff: '', role: useM && m.kind === 'role' ? m.role : '', area: useM ? mA : '', repeat: 'once', dayMode: 'tomorrow', day: addDays(bizToday(), 1), timing: 'closing', slot: 'last',   // v193
-        stores: [], tag: '', photo: 'photo', text: '', zh: '', de: '', rd: 1, rm: 1, sop: '', sopAi: true, times: 1, makeup: true, due: '', dows: DOW_ALL.slice() };   // v231：只在星期几（全选 = 每天）
-      { const e = state.tfEdit, ok = tfStoresFor(tfArea(e)); e.stores = useM ? (m.stores || []).filter(st => ok.includes(st)) : []; if (e.who && !e.stores.length && ok.length === 1) e.stores = ok.slice(); }
-      await tfSopsLoad();   // v121
-      if (state.tab === 'admin') toRedraw(); else tfView(); break;
+      tcpOpen({ mode: 'A', src: 'fab' }); break;
     }
-    case 'tf-edit': {
-      if (!state.tfCat) await tfLoad();   // v231：先读清单（tfFind 先找清单里的：有 created_at、dows_from、ask_first）
+    case 'tf-edit': {   // v262：改 = 一张改的卡（点字就改，说一句也行）；系统的任务 →「完整表单」（tfEditForm）
+      if (!nmCan()) break;
+      if (!state.tfCat) await tfLoad();
       const x = tfFind(el.dataset.def); if (!x) break;
-      await tfSopsLoad();   // v121
-      state.tfEdit = tfFrom(x); if (state.tab === 'admin') toRedraw(); else tfView(); break;
+      tcpOpen({ mode: 'B', cards: [tcpLocal(x.def_id, 'edit')], pinDef: x.def_id, src: 'edit' }); break;
     }
     case 'tf-close': state.tfEdit = null; if (state.tab === 'admin') keepScroll(toRedraw); else render(); break;
     case 'tf-dup-go': { const e = state.tfEdit; if (!e) break; e.dupOk = e.dupKey; e.dup = null; tfRedraw();   // 「还是新建」：照常保存
@@ -20408,7 +21388,7 @@ document.addEventListener('click', async ev => {
       const txt = (e.say || '').trim(); if (!txt){ toast(t('tf_say_empty'), true); const i = document.getElementById('tf-say'); if (i) i.focus(); break; }
       e.parsing = true; tfRedraw();
       try { await tfSopsLoad(); const r = await callTasks({ action: 'task_parse', text: txt, caps: ['week2'] }); if (state.tfEdit === e){ tfApplyParse(e, r); e.sy = 0; } }
-      catch(err){ toast(errText(err), true); }
+      catch(err){ toast(/TASK_FAILED|FunctionsFetchError|fetch/i.test(String(err && err.message)) ? t('tcp_parse_fail') : errText(err), true); }   // v262：AI 没看懂不再说「出错了」
       e.parsing = false; if (state.tfEdit === e) tfRedraw();
       break;
     }
@@ -20505,9 +21485,9 @@ document.addEventListener('click', async ev => {
       const S = sopS(), x = S.item, c = x && x.cur; if (!c || !nmCan()) break;
       if (!state.tfCat) await tfLoad(); await tfSopsLoad();
       const tp = ((S.tree || state.tfSops || {}).topics || []).find(q => q.id === c.topic_id) || {};
-      state.tfEdit = sgForm({ area: x.area, sop_item_id: x.id, title_zh: c.content.title_zh, title_de: c.content.title_de,
+      const e = sgForm({ area: x.area, sop_item_id: x.id, title_zh: c.content.title_zh, title_de: c.content.title_de,
         suggestion: { who: tp.role ? 'role' : 'area', role: tp.role || null, repeat: 'daily', timing: 'closing', photo: 'photo' } });
-      tfShow(); break;
+      tcpOpen({ mode: 'B', cards: [tcpCardFromForm(e)], pinSop: x.id, src: 'sop' }); break;   // v262：直接到「员工会看到」（不叫 AI）
     }
     case 'sg-run': {
       if (state.sgBusy) break; state.sgBusy = true; keepScroll(render);
@@ -20519,9 +21499,9 @@ document.addEventListener('click', async ev => {
     case 'sg-new': case 'sg-link': {
       const x = sgFind(el.dataset.id); if (!x) break;
       if (!state.tfCat) await tfLoad(); await tfSopsLoad();
-      if (act === 'sg-link'){ const d = tfFind(x.def.def_id); if (!d) break; state.tfEdit = { ...tfFrom(d), sop: x.sop_item_id, sopTitle: sopTitle(x), sopAi: true }; }
-      else state.tfEdit = sgForm(x);
-      tfShow(); break;
+      if (act === 'sg-link'){ const d = tfFind(x.def.def_id); if (!d) break; tcpOpen({ mode: 'B', cards: [tcpLocal(d.def_id, 'link', { p_sop_item: x.sop_item_id, p_sop_ai: true })], pinDef: d.def_id, pinSop: x.sop_item_id, src: 'link' }); }   // v262
+      else tcpOpen({ mode: 'B', cards: [tcpCardFromForm(sgForm(x))], pinSop: x.sop_item_id || null, src: 'sop' });
+      break;
     }
     case 'sg-no': {
       el.disabled = true;
@@ -20548,6 +21528,19 @@ document.addEventListener('click', async ev => {
     case 'tp-tab': state.tpTab = el.dataset.k; keepScroll(viewTaskPage); break;
     case 'tp-go': state.tab = 'more'; state.taskPage = true; state.tfEdit = null; state.sop = null; state.taRec = null; state.libView = null; state.docPage = false; state.cdPage = null;
       if (!state.tfCat) await tfLoad(); render(); window.scrollTo(0, 0); break;
+    // v262：员工任务页：跟着做（从任务打开）、做完了 → 去拍照 / 打勾、下面固定的大按钮、打开附的文件
+    case 'tkx-follow': { const k = +el.dataset.k, o = state.taskOpen; if (!SOP_FOLLOW[k]){ if (o) keepScroll(renderTaskRun); break; } state.sopFFrom = { def: o && o.def, k }; sopFollowOpen(k); break; }
+    case 'tkx-follow-done': sopFollowClose(); state.sopFFrom = null; tkxFlash(); break;
+    case 'tkx-sticky': { const p = document.querySelector('[data-tkx-primary="1"]'); if (p) p.click(); break; }
+    case 'tkx-doc': {
+      if (el.getAttribute('href')) break;   // 链接已经有了：浏览器自己在新窗口打开
+      if (el.dataset.busy) { toast(t('tkx_doc_wait')); break; }
+      const p = el.dataset.tf; el.dataset.busy = '1';
+      try { const r = await callTasks({ action: 'task_file_urls', paths: [p] }), u = (r.urls || {})[p]; if (!u){ toast(t('tkx_doc_gone'), true); delete el.dataset.busy; break; }
+        TF_URLS[p] = { url: u, at: Date.now() }; el.href = u; el.classList.remove('off');
+        if (!window.open(u, '_blank')) toast(t('tkx_doc_popup')); }
+      catch(err){ toast(t('tkx_doc_fail', { e: tkxErr(err) }), true); }
+      delete el.dataset.busy; break; }
     case 'tk-how': state.tkHowOpen = !state.tkHowOpen; keepScroll(renderTaskRun); break;
     // v95：某一天的任务（老板「管理 → 任务」、负责人「交给…」）
     case 'to-view': state.toView = el.dataset.k; if (el.dataset.k === 'stats') tsLoad(); else if (el.dataset.k === 'patrol') ptlLoad(); else keepScroll(toRedraw);   // v231：巡店记录
@@ -21379,6 +22372,7 @@ document.addEventListener('click', async ev => {
       try { const r = await rpc('admin_sop_decide', { ...tok(), p_version: vid, p_decision: d, p_note: note || null,
           p_topic_name: zh || de ? { name_zh: zh ? zh.value : null, name_de: de ? de.value : null } : null });
         if (r && r.message) callPush('message', { message_id: r.message });
+        if (d === 'approved') soft(rpc('task_capture_sop_link', { ...tok(), p_version: vid }), null).then(x => { if (x && (x.skipped || []).length) tcpSopLinkToast(x); });   // v262：主管的任务带的 SOP 草稿确认了 → 连上那个任务（数据库 v189；出错不挡确认；连不上的说清楚，老板清单里能「再连一次」）
         if (d === 'approved'){ const pv = (sopS().pend || []).find(v => v.version_id === vid);   // v121（2C）：确认了一条 → AI 看这条要不要变成任务（不挡页面）
           if (pv) callTasks({ action: 'task_suggest', item_id: pv.item_id }).then(x => { if ((x.saved || []).length){ state.sopSug = (state.sopSug || []).concat(x.saved); if (sopShown() && sopS().view === 'list') renderSopList(); } }).catch(() => {}); }
         sopS().rejecting = null; toast(t(d === 'approved' ? 'sop_decided_ok' : 'sop_decided_rej')); keepScroll(render); }
@@ -23277,9 +24271,7 @@ document.addEventListener('click', async ev => {
     // v231：上周排行里 AI 建议的新任务（巡店发现没有对上的任务）→ 填好的新任务表，老板看一眼再保存
     case 'wr-newtask': { const n = ((state.weekRep || {}).ai || {}).patrol_new; if (!n || !nmCan()) break;
       const area = n.area === 'kitchen' ? 'kitchen' : 'front', zh = String(n.name_zh || n.name_de || '').trim(), de = String(n.name_de || '').trim(), text = state.lang === 'de' ? de || zh : zh;
-      state.tfEdit = { who: 'area', staff: '', role: '', area, repeat: 'daily', rd: 1, rm: 1, dayMode: 'tomorrow', day: addDays(bizToday(), 1), timing: n.timing === 'closing' ? 'closing' : 'arrival', slot: 'last', stores: storeOk(n.store) ? [n.store] : [], tag: '',
-        photo: 'photo', text, text0: de ? text : '', zh, de, zh0: zh, de0: de, photos: [], meta: {}, sopAi: true, openDue: true };
-      tfSopsLoad(); tfShow(); break; }
+      tcpOpen({ mode: 'A', text: [text, storeOk(n.store) ? n.store : '', t('area_' + area), t(n.timing === 'closing' ? 'tk_once_closing' : 'tk_once_arrival')].filter(Boolean).join(' · '), src: 'week' }); break; }   // v262：先放进「说一下」，点 ✨ 才叫 AI
     // v231（数据库 v159）：每天的任务只在星期几（只改表单，不写数据库）
     case 'tf-dow': { const e = state.tfEdit; if (!e) break; tfSync(); const v = el.dataset.v; let L = (e.dows || DOW_ALL).slice();
       if (v === 'all') L = DOW_ALL.slice();
