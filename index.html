@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v265';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v266';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2838,6 +2838,8 @@ Object.assign(I18N.de, {"__v262c": 1, "err_CAP_DUP_TARGET": "Zwei Karten ändern
 // v265：基本资料 + 电子版 Personalfragebogen（数据库 v191 / tasks v56）
 Object.assign(I18N.zh, {"__v265": 1, "pf_yes": "是", "pf_no": "否", "pf_pick": "请选", "pf_gender_m": "男", "pf_gender_w": "女", "pf_gender_d": "多元", "pf_gender_x": "不填", "pf_contract_minijob": "Minijob", "pf_contract_student": "Werkstudent（学生工）", "pf_contract_part": "兼职（Teilzeit）", "pf_contract_full": "全职（Vollzeit）", "pf_contract_trainee": "学徒（Azubi）", "pf_contract_intern": "实习", "pf_fam_ledig": "未婚", "pf_fam_verheiratet": "已婚", "pf_fam_partner": "登记的伴侣关系", "pf_fam_geschieden": "离婚", "pf_fam_verwitwet": "丧偶", "pf_stkl_1": "1", "pf_stkl_2": "2", "pf_stkl_3": "3", "pf_stkl_4": "4", "pf_stkl_5": "5", "pf_stkl_6": "6", "pf_kinder_0": "0", "pf_kinder_0.5": "0,5", "pf_kinder_1": "1", "pf_kinder_1.5": "1,5", "pf_kinder_2": "2", "pf_kinder_2.5": "2,5", "pf_kinder_3": "3", "pf_kinder_3.5": "3,5", "pf_kinder_4": "4", "pf_konf_none": "没有（不交教会税）", "pf_konf_ev": "基督教新教（ev）", "pf_konf_rk": "天主教（rk）", "pf_konf_ak": "老天主教（ak）", "pf_konf_other": "其他", "pf_kk_type_gkv": "法定医保（义务）", "pf_kk_type_gkv_frei": "法定医保（自愿）", "pf_kk_type_pkv": "私人医保", "pf_school_none": "没有毕业证", "pf_school_haupt": "Hauptschule / 初中", "pf_school_mittel": "Realschule / 中等毕业", "pf_school_abitur": "Abitur / 高中毕业", "pf_school_unknown": "不清楚", "pf_training_none": "没有职业培训", "pf_training_beruf": "职业培训（Ausbildung）", "pf_training_meister": "Meister / 技师 / 专科", "pf_training_bachelor": "本科（Bachelor）", "pf_training_master": "硕士 / Diplom / 国家考试", "pf_training_phd": "博士", "pf_training_unknown": "不清楚", "pf_ojkind_mini": "Minijob", "pf_ojkind_regular": "交社保的工作", "pf_ojkind_short": "短期工（kurzfristig）", "pf_age": "{n} 岁", "pf_minor_h": "未满 18 岁（{d} 满 18）", "pf_minor_rules": "Jugendarbeitsschutzgesetz（16–17 岁）：每天最多 8 小时、每周最多 5 天 40 小时；餐厅最晚 22 点下班；连休息算在内一班最长 11 小时；工作超过 6 小时休息 60 分钟（4,5–6 小时 30 分钟）；两班之间至少休 12 小时。周六、周日可以排，但每月至少 2 个周日休息（最好隔一个周日休一次）；12 月 25 日、1 月 1 日、复活节周日、5 月 1 日不能排，12 月 24 日和 31 日 14 点以后不能排。开始工作前要有医生的 Erstuntersuchung（§ 32），一年后复查（§ 33）。排班时请注意。", "pf_l_name": "姓名", "pf_l_nat": "国籍", "pf_l_addr": "地址", "pf_l_contact": "联系", "pf_l_job": "工作", "pf_hours_n": "每周 {n} 小时", "pf_since": "{d} 入职", "pf_fixed": "到 {d}", "pf_last_change": "上次改：{n} · {t}（{s}）", "pf_src_boss": "老板填的", "pf_src_staff": "员工自己改的", "pf_src_ai": "AI 从文件读的", "pf_src_fb": "Personalfragebogen", "pf_per_none": "还没有基本资料。可以自己填、让 AI 从档案里的文件（例如以前的 Fragebogen、合同）读，或者发 Personalfragebogen 让员工自己填。", "pf_h": "基本资料", "pf_edit": "改基本资料", "pf_add": "＋ 填基本资料", "pf_form_hint": "名字、生日、地址……（税号、社保号、银行账号不在这里，在 Personalfragebogen 里加密保存）。可以先选一份档案里的文件让 AI 读，只填空着的。", "pf_ai_go": "✨ AI 读", "pf_l_last_name": "姓（Familienname）", "pf_l_first_name": "名（Vorname）", "pf_l_birth_name": "出生时的姓（和现在不同才写）", "pf_l_birthday": "生日", "pf_l_birthplace": "出生城市", "pf_l_birth_country": "出生国家", "pf_l_gender": "性别", "pf_l_nationality": "国籍", "pf_l_street": "街道和门牌号", "pf_l_zip": "邮编", "pf_l_city": "城市", "pf_l_phone": "电话", "pf_l_email": "邮箱", "pf_l_entry_date": "入职日", "pf_l_contract": "合同种类", "pf_l_weekly_hours": "每周小时", "pf_l_job_title": "职位", "pf_l_fixed_until": "有期限到（没有就空着）", "pf_l_fam": "婚姻状况", "pf_l_main_job": "这是我的主要工作（Hauptbeschäftigung）", "pf_l_student": "我是在读学生（有 Immatrikulation）", "pf_l_pensioner": "我领养老金（Altersrente）", "pf_l_disabled": "我有重度残疾认定（Schwerbehinderung）", "pf_l_steuer_id": "税号（Steuer-ID，11 位）", "pf_l_stkl": "税级（Steuerklasse）", "pf_l_kinder": "子女免税额（Kinderfreibeträge）", "pf_l_konf": "宗教（教会税）", "pf_l_svnr": "养老保险号（Rentenversicherungsnummer，12 位）", "pf_l_kk_name": "医保公司（Krankenkasse）", "pf_l_kk_type": "医保种类", "pf_l_iban": "IBAN", "pf_l_bic": "BIC", "pf_l_holder": "账户户主", "pf_l_school": "最高的学校毕业", "pf_l_training": "最高的职业培训 / 学历", "pf_l_other_note": "补充说明", "pf_l_other_none": "我没有别的工作", "pf_l_other_jobs": "别的工作", "pf_l_decl_true": "声明 1", "pf_l_decl_refund": "声明 2", "pf_l_decl_mini": "Minijob 声明", "pf_l_decl_privacy": "资料使用", "pf_l_rv_free": "养老保险", "pf_e_empty": "请填「{f}」。", "pf_e_bad": "「{f}」不对，请再看一下（校验码对不上或格式不对）。", "pf_e_latin": "「{f}」请用拉丁字母写（和护照 / 居留卡上一样），德国的表格不能有中文字。", "pf_fb_kind_minijob": "Personalfragebogen（Minijob）", "pf_fb_kind_regular": "Personalfragebogen（正常雇员）", "pf_fb_st_open": "等员工填", "pf_fb_st_returned": "退回了", "pf_fb_st_submitted": "交了，等你看", "pf_fb_st_done": "签完，PDF 在档案里", "pf_fb_st_void": "作废", "pf_fb_void": "作废", "pf_fb_sent": "{t} 发出（{n}）", "pf_fb_subm": "{t} 交的", "pf_fb_ret_why": "退回原因：{r}", "pf_w_svnr_bday": "养老保险号里的生日和填的生日对不上", "pf_w_svnr_letter": "养老保险号里的字母和出生时的姓对不上", "pf_w_svnr_none": "还没有养老保险号：要向 Rentenversicherung 申请（税务师会办）", "pf_w_other_jobs": "有别的工作：请看一下 Minijob 上限和社保", "pf_w_mini_sum": "还有别的 Minijob：两份加起来不能超过上限", "pf_w_minor": "未满 18 岁（Jugendarbeitsschutzgesetz）", "pf_w_pensioner": "领养老金", "pf_w_disabled": "重度残疾认定", "pf_w_pkv": "私人医保：要有医保公司的证明", "pf_w_holder_other": "银行账户不是本人的名字", "pf_fb_review": "看并签字", "pf_fb_done_hint": "PDF 在下面的档案文件里（Minijob / 其他），下载发给税务师。", "pf_fb_none": "还没发过。", "pf_fb_new": "＋ 发 Personalfragebogen", "pf_send_hint": "员工在 App 里填、签字交回；你看过签字，PDF 自动放进档案。入职日和职位必须写。", "pf_job_ph": "例如 Servicekraft、Koch、Küchenhilfe", "pf_send_rv": "包括 RV-Befreiung（员工自己选要不要免交养老保险自付部分）", "pf_send_note": "给员工的一句话（可以不写）", "pf_send_go": "发给员工", "pf_rev_loading": "正在打开…", "pf_fj_n": "工作", "pf_rev_h": "{k}：交上来的", "pf_rev_hint": "这些号码只在这里看得到（加密保存）。对的话签字，PDF 放进档案；不对就写原因退回。", "pf_rev_errs": "还缺 / 不对：{n}。请退回让员工改。", "pf_s1": "1. 个人资料", "pf_s2": "2. 工作", "pf_s3": "3. 税", "pf_s4": "4. 社保", "pf_s5": "5. 银行", "pf_s6": "6. 学历", "pf_s7": "7. 别的工作", "pf_s8": "8. 养老保险（Minijob）", "pf_s9": "声明", "pf_svnr_none": "还没有", "pf_other_none_v": "没有", "pf_rv_h": "RV-Befreiung", "pf_rv_yes": "我申请免交养老保险（Befreiung von der Rentenversicherungspflicht）：工资里不扣养老保险自付部分。", "pf_rv_no": "我不申请免除，照常交养老保险自付部分（约 3,6 %）。", "pf_rev_signed": "员工签字：{t}", "pf_ret_h": "不对？退回给员工", "pf_ret_ph": "写哪一项要改（不用写号码）", "pf_ret_go": "退回", "pf_sign_h": "老板签字", "pf_sign_hint": "签了以后生成 PDF（德文），放进这个人的档案，下载发给税务师。", "pf_sign_hint_rv": "签了以后生成 PDF（德文），多一页 RV-Befreiungsantrag（收到日期、从哪天起生效都写好）。这一页不用寄给 Minijob-Zentrale，放进工资资料；税务师要在 6 周内报给 Minijob-Zentrale。", "pf_bnr": "Betriebsnummer（8 位，在 Minijob 表格 / 税务师的信上）", "pf_boss_name": "签字人", "pf_sig_redo": "重新签", "pf_final_busy": "正在生成 PDF…", "pf_final_go": "签字并生成 PDF", "pf_loading": "正在打开…", "pf_opt": "（可以不填）", "pf_fj_employer": "雇主", "pf_fj_kind": "种类", "pf_fj_since": "从哪天开始", "pf_fj_pay": "每月大约多少欧元（税前）", "pf_fj_hours": "每周几小时", "pf_fill_h": "{k}", "pf_fill_lead": "老板和税务师做工资需要这些资料。号码（税号、社保号、银行）加密保存，只有老板和税务师看得到。\n填完签字交给老板，老板看过签字，PDF 放进你的档案，你也能下载。", "pf_fill_note": "老板说：{n}", "pf_ai_h": "📷 拍照让 AI 先填", "pf_ai_hint": "可以拍：税号的信（Steuer-ID）、养老保险卡或信、医保卡、银行卡、居留卡。最多 4 张。\n照片不保存，AI 只把读到的填进空着的格子，请你每一项再看一遍。", "pf_ai_busy": "AI 正在读…", "pf_ai_pick": "📷 拍照 / 选照片", "pf_h_birth_name": "例如结婚以后改了姓", "pf_h_birthplace": "没有养老保险号时必须写（税务师要帮你申请）", "pf_s2_hint": "这几项老板已经写好了；不对请告诉老板。", "pf_h_steuer_id": "在税务局（Bundeszentralamt für Steuern）的信上，或者以前的工资单上。11 位数字。", "pf_mini_tax": "Steuerklasse 等（Minijob 一般不用填，统一 2 % 税）", "pf_h_svnr": "在养老保险卡（Sozialversicherungsausweis）或 Rentenversicherung 的信上，例如 65 170839 J 003。没有就空着，填出生城市和国家。", "pf_h_kk": "医保卡上的公司名，例如 AOK Rheinland/Hamburg、TK", "pf_h_other_mini": "同时还有别的工作吗（另一个 Minijob、正式工作、短期工）？Minijob 加起来不能超过上限，要告诉我们。", "pf_h_other": "同时还有别的工作吗？", "pf_job_add": "＋ 加一份工作", "pf_rv_explain": "Minijob 也要交养老保险：老板交大部分，你自付一小部分（约 3,6 %，例如 500 € 约 18 €）。交了，这些月份完整算进养老保险的年限，这份工作也给你 Reha 和 Erwerbsminderungsrente 的保障，还能拿 Riester 补贴。\n申请免除：工资多一点，但这些月份只部分算进年限，这份工作不再给你 Reha / Erwerbsminderungsrente 的保障，也不能因此拿 Riester 补贴。申请了不能撤回，对你同时做的所有 Minijob 都有效。", "pf_decl_lead": "请看完下面每一句再勾（德文是正式的，PDF 上是德文）：", "pf_decl_true": "我保证上面填的都完整、真实。地址、银行、税级、医保、别的工作有变化，我马上告诉老板。", "pf_decl_refund": "我知道：如果我故意或严重疏忽地填错、少填，老板因此补交的社保员工部分和我自己该交的工资税，我要还给老板。", "pf_decl_mini": "我知道：所有 Minijob 的工资加起来，每月不能经常超过 {n} €。要开始别的工作，我先告诉老板。", "pf_decl_privacy": "我同意这些资料用来做工作关系和工资（也给税务师）。", "pf_sig_h": "签名", "pf_sig_hint": "用手指在框里签名（和证件上一样）。", "pf_errs_n": "还有 {n} 项要改，红色的地方。", "pf_submit_busy": "正在交…", "pf_submit_go": "签字并交给老板", "pf_submit_hint": "交了以后不能改；有错老板会退回给你改。", "pf_ai_got": "AI 填了 {n} 项，请一项一项核对。", "pf_ai_nothing": "AI 没读到能填的（或者格子已经填了）。照片要清楚、整张拍进去。", "pf_ai_bad": "读到了但校验不对，没填：{f}。请自己对着证件填。", "pf_my_subm": "{k}：已经交了，等老板确认。", "pf_my_todo": "请填 {k}", "pf_my_todo_sub": "做工资要用的资料（大约 10 分钟）。可以拍证件让 AI 先填。", "pf_my_fix": "去改", "pf_my_go": "开始填", "pf_addr_hint": "改了会通知老板（老板再告诉税务师）。名字、生日要改请找老板。", "pf_my_data": "我的资料", "pf_addr_edit": "改地址 / 电话 / 邮箱", "pf_my_data_hint": "搬家了请马上改，工资单和税务局的信寄到这个地址。", "pf_my_none": "还没有资料。", "pf_sent": "发出去了，员工会收到推送。", "pf_void_q": "作废这份 Personalfragebogen？员工就不能再填了（交过的内容还留着）。", "pf_returned": "退回了，员工会收到推送。", "pf_final_q": "签字并生成 PDF？生成后放进这个人的档案。", "pf_final_ok": "PDF 已经放进档案（下面「Minijob / 其他」里），可以下载发给税务师。", "pf_submit_q": "确定交给老板？交了以后不能改。", "pf_submitted": "交了，老板会收到通知。谢谢！", "pf_addr_ok": "改好了，老板会收到通知。", "pf_tag_sub": "资料表等你看", "pf_tag_open": "资料表未交", "pf_sub_h": "员工资料表等你看（{n}）", "pf_ai_person": "AI 还读到了基本资料（{f}）：保存时也存进基本资料（只填空着的）", "pf_ai_person_fail": "文件存好了，基本资料没存上：{e}", "err_HR_BDAY_BAD": "生日不对（要 1930 年以后，至少满 13 岁）。", "err_HR_PERSON_BAD": "基本资料有一项格式不对（性别、合同种类或邮编）。请看一下再存。", "err_HR_PHONE_BAD": "电话号码只能有数字、空格和 + ( ) / -。", "err_HR_EMAIL_BAD": "邮箱地址不对，请检查。", "err_HR_HOURS_BAD": "每周小时要在 0 到 60 之间（例如 8 或 8,5）。", "err_HR_ADDR_EMPTY": "街道、邮编、城市都要填。", "err_HR_FB_BAD": "Personalfragebogen 的数据不对（App 版本太旧？）。请重新打开 App 再试；还不行就告诉老板。", "err_HR_FB_OPEN": "这个人还有一份没完成的 Personalfragebogen。请先等他交、签完，或者把那份作废。", "err_HR_FB_PREFILL": "请写入职日和职位。", "err_HR_FB_KIND": "Minijob 要用 Minijob 版；别的合同种类用正常版。", "err_HR_FB_STATE": "这份 Personalfragebogen 现在不能这样做了（可能已经交了、签完或作废）。请刷新再看。", "err_HR_FB_NOTE": "退回要写原因，员工才知道改哪里。", "err_HR_FB_FIRM": "Betriebsnummer 要 8 位数字；签字人的名字也要写（用拉丁字母，例如 Gong）。", "err_HR_FB_NOT_READY": "Personalfragebogen 还不能用（服务器还没更新）。请过一会儿再试；还不行就告诉老板。", "err_HR_FB_KEY": "交上来的内容解不开（服务器的钥匙换了）。请把这份退回或作废，让员工重新填一次。", "err_HR_FB_INVALID": "还有必填的没填或号码不对。请看红色的地方改好再交。", "pf_minor_rules15": "Jugendarbeitsschutzgesetz（15 岁）：每天最多 8 小时、每周 5 天 40 小时，但最晚 20 点下班（22 点的例外只给 16 岁以上）。还要上全日制学校的（Vollzeitschulpflicht）：只能在学校放假时做，一年最多 4 周。开始前要有医生的 Erstuntersuchung（§ 32）。排班前请先问税务师。", "pf_minor_rules14": "未满 15 岁：基本上不能雇用（Kinderarbeit，§ 5 JArbSchG）。13–14 岁只有很少的轻活例外（例如送报纸、照看孩子），餐厅工作不在里面。请先问税务师。", "pf_l_pension_full": "我已经到了正常退休年龄，领全额养老金（Vollrente wegen Alters nach Erreichen der Regelaltersgrenze）", "pf_w_pension_full": "领全额养老金、已到退休年龄（不交 RV）", "pf_kk_type_gkv_fam": "法定医保（家庭保险，跟父母 / 配偶）", "pf_rv_minor": "你未满 18 岁：申请免交养老保险要父母（监护人）同意、一起签字，App 里不能选。照常交养老保险；如果要免除，请找老板要纸的申请表，父母一起签。", "pf_rv_pension": "你领全额养老金、已到正常退休年龄：本来就不用交养老保险（§ 5 Abs. 4 SGB VI），不用申请免除。", "pf_rv_minor_v": "没申请（未满 18 岁，要监护人签纸的）", "pf_rv_pension_v": "不用（全额养老金、已到退休年龄，本来就免 RV）", "pf_rv_due": "RV-Befreiung：税务师要在下一次工资单、最晚 {d}（收到后 6 周）报给 Minijob-Zentrale，才从收到那个月起生效。签完请马上把 PDF 发给 RHA。", "pf_rv_late": "⚠ 6 周已经过了（{d}）：PDF 上不写回溯的生效日期；Minijob-Zentrale 收到报告的下一个月过完才生效。请尽快发给 RHA。", "err_HR_PERSON_STALE": "基本资料刚被别人改过（例如员工自己改了地址，或者 Fragebogen 刚签完），这次没存，免得盖掉新的。已经换成最新的资料，请再点「改基本资料」改一次。"});
 Object.assign(I18N.de, {"__v265": 1, "pf_yes": "ja", "pf_no": "nein", "pf_pick": "Bitte wählen", "pf_gender_m": "männlich", "pf_gender_w": "weiblich", "pf_gender_d": "divers", "pf_gender_x": "ohne Angabe", "pf_contract_minijob": "Minijob", "pf_contract_student": "Werkstudent/in", "pf_contract_part": "Teilzeit", "pf_contract_full": "Vollzeit", "pf_contract_trainee": "Auszubildende/r", "pf_contract_intern": "Praktikum", "pf_fam_ledig": "ledig", "pf_fam_verheiratet": "verheiratet", "pf_fam_partner": "eingetragene Lebenspartnerschaft", "pf_fam_geschieden": "geschieden", "pf_fam_verwitwet": "verwitwet", "pf_stkl_1": "1", "pf_stkl_2": "2", "pf_stkl_3": "3", "pf_stkl_4": "4", "pf_stkl_5": "5", "pf_stkl_6": "6", "pf_kinder_0": "0", "pf_kinder_0.5": "0,5", "pf_kinder_1": "1", "pf_kinder_1.5": "1,5", "pf_kinder_2": "2", "pf_kinder_2.5": "2,5", "pf_kinder_3": "3", "pf_kinder_3.5": "3,5", "pf_kinder_4": "4", "pf_konf_none": "keine", "pf_konf_ev": "evangelisch", "pf_konf_rk": "römisch-katholisch", "pf_konf_ak": "altkatholisch", "pf_konf_other": "andere", "pf_kk_type_gkv": "gesetzlich pflichtversichert", "pf_kk_type_gkv_frei": "gesetzlich freiwillig versichert", "pf_kk_type_pkv": "privat versichert", "pf_school_none": "ohne Schulabschluss", "pf_school_haupt": "Haupt-/Volksschulabschluss", "pf_school_mittel": "Mittlere Reife / gleichwertig", "pf_school_abitur": "Abitur / Fachabitur", "pf_school_unknown": "Abschluss unbekannt", "pf_training_none": "ohne beruflichen Ausbildungsabschluss", "pf_training_beruf": "anerkannte Berufsausbildung", "pf_training_meister": "Meister / Techniker / Fachschule", "pf_training_bachelor": "Bachelor", "pf_training_master": "Diplom / Magister / Master / Staatsexamen", "pf_training_phd": "Promotion", "pf_training_unknown": "Abschluss unbekannt", "pf_ojkind_mini": "Minijob", "pf_ojkind_regular": "sozialversicherungspflichtig", "pf_ojkind_short": "kurzfristig", "pf_age": "{n} Jahre", "pf_minor_h": "Unter 18 (volljährig am {d})", "pf_minor_rules": "Jugendarbeitsschutzgesetz (16–17 Jahre): höchstens 8 Std. pro Tag und 5 Tage / 40 Std. pro Woche; in Gaststätten bis spätestens 22 Uhr; Schichtzeit mit Pausen höchstens 11 Std.; Pausen: mehr als 6 Std. → 60 Min. (4,5–6 Std. → 30 Min.); mindestens 12 Std. Ruhe zwischen zwei Schichten. Samstag und Sonntag möglich, aber mindestens 2 Sonntage im Monat frei (möglichst jeder zweite); 25.12., 1.1., Ostersonntag und 1.5. frei, 24.12. und 31.12. nicht nach 14 Uhr. Vor Beginn ärztliche Erstuntersuchung (§ 32), Nachuntersuchung nach einem Jahr (§ 33). Bitte beim Dienstplan beachten.", "pf_l_name": "Name", "pf_l_nat": "Staatsangehörigkeit", "pf_l_addr": "Anschrift", "pf_l_contact": "Kontakt", "pf_l_job": "Beschäftigung", "pf_hours_n": "{n} Std./Woche", "pf_since": "seit {d}", "pf_fixed": "befristet bis {d}", "pf_last_change": "Zuletzt geändert: {n} · {t} ({s})", "pf_src_boss": "vom Chef", "pf_src_staff": "von der Person selbst", "pf_src_ai": "per KI aus Dokument", "pf_src_fb": "Personalfragebogen", "pf_per_none": "Noch keine Stammdaten. Selbst eintragen, per KI aus einem Dokument der Akte lesen (z. B. alter Fragebogen, Vertrag) oder einen Personalfragebogen senden.", "pf_h": "Stammdaten", "pf_edit": "Stammdaten ändern", "pf_add": "＋ Stammdaten eintragen", "pf_form_hint": "Name, Geburtsdatum, Anschrift … (Steuer-ID, Sozialversicherungsnummer und Bankdaten stehen nicht hier, sondern verschlüsselt im Personalfragebogen). Du kannst die KI ein Dokument aus der Akte lesen lassen – sie füllt nur leere Felder.", "pf_ai_go": "✨ KI lesen", "pf_l_last_name": "Familienname", "pf_l_first_name": "Vorname", "pf_l_birth_name": "Geburtsname (falls abweichend)", "pf_l_birthday": "Geburtsdatum", "pf_l_birthplace": "Geburtsort", "pf_l_birth_country": "Geburtsland", "pf_l_gender": "Geschlecht", "pf_l_nationality": "Staatsangehörigkeit", "pf_l_street": "Straße und Hausnummer", "pf_l_zip": "PLZ", "pf_l_city": "Ort", "pf_l_phone": "Telefon", "pf_l_email": "E-Mail", "pf_l_entry_date": "Eintrittsdatum", "pf_l_contract": "Beschäftigungsart", "pf_l_weekly_hours": "Wochenstunden", "pf_l_job_title": "Tätigkeit", "pf_l_fixed_until": "Befristet bis (leer = unbefristet)", "pf_l_fam": "Familienstand", "pf_l_main_job": "Dies ist meine Hauptbeschäftigung", "pf_l_student": "Ich bin immatrikulierte/r Student/in", "pf_l_pensioner": "Ich beziehe eine Altersrente", "pf_l_disabled": "Ich bin schwerbehindert", "pf_l_steuer_id": "Steuerliche Identifikationsnummer (11 Ziffern)", "pf_l_stkl": "Steuerklasse", "pf_l_kinder": "Kinderfreibeträge", "pf_l_konf": "Konfession (Kirchensteuer)", "pf_l_svnr": "Rentenversicherungsnummer (12 Zeichen)", "pf_l_kk_name": "Krankenkasse", "pf_l_kk_type": "Art der Krankenversicherung", "pf_l_iban": "IBAN", "pf_l_bic": "BIC", "pf_l_holder": "Kontoinhaber/in", "pf_l_school": "Höchster Schulabschluss", "pf_l_training": "Höchste Berufsausbildung", "pf_l_other_note": "Bemerkung", "pf_l_other_none": "Ich habe keine weitere Beschäftigung", "pf_l_other_jobs": "Weitere Beschäftigungen", "pf_l_decl_true": "Erklärung 1", "pf_l_decl_refund": "Erklärung 2", "pf_l_decl_mini": "Minijob-Erklärung", "pf_l_decl_privacy": "Datenverarbeitung", "pf_l_rv_free": "Rentenversicherung", "pf_e_empty": "Bitte „{f}“ ausfüllen.", "pf_e_bad": "„{f}“ stimmt nicht – bitte prüfen (Prüfziffer oder Format falsch).", "pf_e_latin": "„{f}“ bitte in lateinischen Buchstaben (wie im Pass / Aufenthaltstitel).", "pf_fb_kind_minijob": "Personalfragebogen (Minijob)", "pf_fb_kind_regular": "Personalfragebogen (Neueinstellung)", "pf_fb_st_open": "wartet auf Person", "pf_fb_st_returned": "zurückgegeben", "pf_fb_st_submitted": "abgegeben – bitte prüfen", "pf_fb_st_done": "fertig, PDF in der Akte", "pf_fb_st_void": "ungültig", "pf_fb_void": "Ungültig machen", "pf_fb_sent": "gesendet {t} ({n})", "pf_fb_subm": "abgegeben {t}", "pf_fb_ret_why": "Zurückgegeben: {r}", "pf_w_svnr_bday": "Geburtsdatum in der Rentenversicherungsnummer passt nicht zum Geburtsdatum", "pf_w_svnr_letter": "Buchstabe in der Rentenversicherungsnummer passt nicht zum Geburtsnamen", "pf_w_svnr_none": "Noch keine Rentenversicherungsnummer: muss beantragt werden (Steuerbüro)", "pf_w_other_jobs": "Weitere Beschäftigung: Minijob-Grenze und Sozialversicherung prüfen", "pf_w_mini_sum": "Weiterer Minijob: zusammen nicht über der Verdienstgrenze", "pf_w_minor": "Unter 18 (Jugendarbeitsschutzgesetz)", "pf_w_pensioner": "bezieht Altersrente", "pf_w_disabled": "schwerbehindert", "pf_w_pkv": "privat versichert: Nachweis der Versicherung nötig", "pf_w_holder_other": "Konto lautet nicht auf den eigenen Namen", "pf_fb_review": "Prüfen und unterschreiben", "pf_fb_done_hint": "Das PDF liegt unten in der Akte (Minijob / Sonstiges) – herunterladen und ans Steuerbüro schicken.", "pf_fb_none": "Noch keiner gesendet.", "pf_fb_new": "＋ Personalfragebogen senden", "pf_send_hint": "Die Person füllt in der App aus und unterschreibt; du prüfst und unterschreibst, das PDF kommt automatisch in die Akte. Eintrittsdatum und Tätigkeit sind Pflicht.", "pf_job_ph": "z. B. Servicekraft, Koch, Küchenhilfe", "pf_send_rv": "Mit Antrag auf Befreiung von der Rentenversicherungspflicht (die Person entscheidet selbst)", "pf_send_note": "Nachricht an die Person (optional)", "pf_send_go": "Senden", "pf_rev_loading": "Wird geöffnet …", "pf_fj_n": "Beschäftigung", "pf_rev_h": "{k}: Angaben", "pf_rev_hint": "Die Nummern sind nur hier sichtbar (verschlüsselt gespeichert). Stimmt alles: unterschreiben, das PDF kommt in die Akte; sonst mit Grund zurückgeben.", "pf_rev_errs": "Fehlt / falsch: {n}. Bitte zurückgeben.", "pf_s1": "1. Persönliche Angaben", "pf_s2": "2. Beschäftigung", "pf_s3": "3. Steuer", "pf_s4": "4. Sozialversicherung", "pf_s5": "5. Bankverbindung", "pf_s6": "6. Schul- und Berufsausbildung", "pf_s7": "7. Weitere Beschäftigungen", "pf_s8": "8. Rentenversicherung (Minijob)", "pf_s9": "Erklärungen", "pf_svnr_none": "noch keine", "pf_other_none_v": "keine", "pf_rv_h": "Befreiung RV-Pflicht", "pf_rv_yes": "Ich beantrage die Befreiung von der Rentenversicherungspflicht.", "pf_rv_no": "Ich beantrage keine Befreiung und zahle den Eigenanteil zur Rentenversicherung.", "pf_rev_signed": "Unterschrieben von der Person: {t}", "pf_ret_h": "Nicht richtig? Zurückgeben", "pf_ret_ph": "Welche Angabe soll geändert werden (bitte keine Nummern hineinschreiben)", "pf_ret_go": "Zurückgeben", "pf_sign_h": "Unterschrift Arbeitgeber", "pf_sign_hint": "Danach wird das PDF erstellt und in die Akte gelegt – herunterladen und ans Steuerbüro senden.", "pf_sign_hint_rv": "Danach wird das PDF erstellt, mit einer Seite Befreiungsantrag (Eingangsdatum und „wirkt ab“ sind eingetragen). Diese Seite nicht an die Minijob-Zentrale schicken, sondern zu den Entgeltunterlagen; das Steuerbüro meldet die Befreiung innerhalb von 6 Wochen.", "pf_bnr": "Betriebsnummer (8 Ziffern)", "pf_boss_name": "Unterzeichnet von", "pf_sig_redo": "Neu unterschreiben", "pf_final_busy": "PDF wird erstellt …", "pf_final_go": "Unterschreiben und PDF erstellen", "pf_loading": "Wird geöffnet …", "pf_opt": "(optional)", "pf_fj_employer": "Arbeitgeber", "pf_fj_kind": "Art", "pf_fj_since": "seit", "pf_fj_pay": "Verdienst pro Monat (brutto, ca.)", "pf_fj_hours": "Stunden pro Woche", "pf_fill_h": "{k}", "pf_fill_lead": "Chef und Steuerbüro brauchen diese Angaben für die Lohnabrechnung. Die Nummern (Steuer-ID, Sozialversicherung, Bank) werden verschlüsselt gespeichert und sind nur für Chef und Steuerbüro sichtbar.\nAusfüllen, unterschreiben, abgeben – nach der Unterschrift des Chefs liegt das PDF in deiner Akte.", "pf_fill_note": "Nachricht vom Chef: {n}", "pf_ai_h": "📷 Fotos – die KI füllt vor", "pf_ai_hint": "Möglich: Brief mit der Steuer-ID, Sozialversicherungsausweis oder Brief der Rentenversicherung, Krankenkassenkarte, Bankkarte, Aufenthaltstitel. Max. 4 Fotos.\nDie Fotos werden nicht gespeichert; die KI füllt nur leere Felder – bitte alles prüfen.", "pf_ai_busy": "KI liest …", "pf_ai_pick": "📷 Foto aufnehmen / wählen", "pf_h_birth_name": "z. B. nach Heirat geändert", "pf_h_birthplace": "Pflicht, wenn noch keine Rentenversicherungsnummer (wird beantragt)", "pf_s2_hint": "Vom Chef eingetragen; wenn etwas nicht stimmt, bitte Bescheid geben.", "pf_h_steuer_id": "Steht im Brief des Bundeszentralamts für Steuern oder auf einer alten Lohnabrechnung.", "pf_mini_tax": "Steuerklasse usw. (bei Minijob meist nicht nötig – Pauschalsteuer)", "pf_h_svnr": "Auf dem Sozialversicherungsausweis oder Brief der Rentenversicherung, z. B. 65 170839 J 003. Keine? Leer lassen und Geburtsort / -land angeben.", "pf_h_kk": "Name auf der Krankenkassenkarte, z. B. AOK, TK", "pf_h_other_mini": "Hast du gleichzeitig eine andere Beschäftigung (weiterer Minijob, Hauptjob, kurzfristig)? Minijobs werden zusammengerechnet.", "pf_h_other": "Hast du gleichzeitig eine andere Beschäftigung?", "pf_job_add": "＋ Beschäftigung hinzufügen", "pf_rv_explain": "Auch im Minijob gibt es Rentenversicherung: der Arbeitgeber zahlt den Großteil, du einen kleinen Eigenanteil (ca. 3,6 %, z. B. 18 € bei 500 €). Dann zählen die Monate voll für die Rente, du bist über diesen Job für Reha und Erwerbsminderungsrente abgesichert und kannst Riester-Förderung bekommen.\nMit Befreiung: mehr netto, aber die Monate zählen nur anteilig für die Wartezeit, dieser Job sichert dich nicht für Reha und Erwerbsminderungsrente ab, und er begründet keine Riester-Förderung. Die Befreiung ist nicht widerrufbar und gilt für alle gleichzeitigen Minijobs.", "pf_decl_lead": "Bitte jede Erklärung lesen und ankreuzen:", "pf_decl_true": "Ich versichere, dass die vorstehenden Angaben vollständig sind und der Wahrheit entsprechen. Änderungen – insbesondere der Anschrift, der Bankverbindung, der Steuermerkmale, der Krankenkasse und weiterer Beschäftigungen – teile ich dem Arbeitgeber unverzüglich mit.", "pf_decl_refund": "Mir ist bekannt, dass ich bei vorsätzlich oder grob fahrlässig unrichtigen oder unvollständigen Angaben die vom Arbeitgeber nachzuentrichtenden Arbeitnehmeranteile zur Sozialversicherung sowie die von mir geschuldete Lohnsteuer zu erstatten habe.", "pf_decl_mini": "Mir ist bekannt, dass das Arbeitsentgelt aus allen geringfügig entlohnten Beschäftigungen zusammengerechnet wird und die Verdienstgrenze ({n} € monatlich) nicht regelmäßig überschreiten darf. Ich teile jede weitere Beschäftigung vor deren Aufnahme dem Arbeitgeber mit.", "pf_decl_privacy": "Ich bin damit einverstanden, dass diese Angaben für die Durchführung des Arbeitsverhältnisses und die Lohnabrechnung (auch durch das beauftragte Steuerbüro) verarbeitet werden.", "pf_sig_h": "Unterschrift", "pf_sig_hint": "Mit dem Finger im Feld unterschreiben.", "pf_errs_n": "Noch {n} Angaben fehlen oder stimmen nicht (rot markiert).", "pf_submit_busy": "Wird gesendet …", "pf_submit_go": "Unterschreiben und abgeben", "pf_submit_hint": "Nach dem Abgeben nicht mehr änderbar; bei Fehlern gibt der Chef ihn zurück.", "pf_ai_got": "Die KI hat {n} Felder ausgefüllt – bitte jedes prüfen.", "pf_ai_nothing": "Die KI konnte nichts Neues lesen (oder die Felder sind schon ausgefüllt). Bitte scharf und vollständig fotografieren.", "pf_ai_bad": "Gelesen, aber Prüfziffer falsch (nicht eingetragen): {f}. Bitte selbst eintragen.", "pf_my_subm": "{k}: abgegeben, wartet auf den Chef.", "pf_my_todo": "Bitte ausfüllen: {k}", "pf_my_todo_sub": "Angaben für die Lohnabrechnung (ca. 10 Minuten). Die KI kann aus Fotos vorausfüllen.", "pf_my_fix": "Korrigieren", "pf_my_go": "Ausfüllen", "pf_addr_hint": "Der Chef wird benachrichtigt (und informiert das Steuerbüro). Name oder Geburtsdatum ändert der Chef.", "pf_my_data": "Meine Daten", "pf_addr_edit": "Adresse / Telefon / E-Mail ändern", "pf_my_data_hint": "Bitte nach einem Umzug sofort ändern – Lohnabrechnung und Behördenpost gehen an diese Adresse.", "pf_my_none": "Noch keine Daten.", "pf_sent": "Gesendet – die Person bekommt eine Mitteilung.", "pf_void_q": "Diesen Personalfragebogen ungültig machen? Die Person kann ihn dann nicht mehr ausfüllen (Abgegebenes bleibt gespeichert).", "pf_returned": "Zurückgegeben – die Person bekommt eine Mitteilung.", "pf_final_q": "Unterschreiben und PDF erstellen? Es wird in die Akte gelegt.", "pf_final_ok": "PDF in der Akte abgelegt (unten unter Minijob / Sonstiges) – herunterladen und ans Steuerbüro senden.", "pf_submit_q": "Jetzt abgeben? Danach nicht mehr änderbar.", "pf_submitted": "Abgegeben – der Chef wird benachrichtigt. Danke!", "pf_addr_ok": "Gespeichert – der Chef wird benachrichtigt.", "pf_tag_sub": "Fragebogen prüfen", "pf_tag_open": "Fragebogen offen", "pf_sub_h": "Personalfragebögen zu prüfen ({n})", "pf_ai_person": "Die KI hat auch Stammdaten gelesen ({f}): beim Speichern in die Stammdaten übernehmen (nur leere Felder)", "pf_ai_person_fail": "Dokument gespeichert, Stammdaten nicht: {e}", "err_HR_BDAY_BAD": "Geburtsdatum ungültig (ab 1930, mindestens 13 Jahre alt).", "err_HR_PERSON_BAD": "Eine Angabe hat ein falsches Format (Geschlecht, Beschäftigungsart oder PLZ). Bitte prüfen.", "err_HR_PHONE_BAD": "Telefonnummer: nur Ziffern, Leerzeichen und + ( ) / -.", "err_HR_EMAIL_BAD": "E-Mail-Adresse ungültig, bitte prüfen.", "err_HR_HOURS_BAD": "Wochenstunden zwischen 0 und 60 (z. B. 8 oder 8,5).", "err_HR_ADDR_EMPTY": "Straße, PLZ und Ort sind Pflicht.", "err_HR_FB_BAD": "Daten des Personalfragebogens ungültig (App veraltet?). Bitte App neu öffnen; sonst dem Chef Bescheid geben.", "err_HR_FB_OPEN": "Für diese Person ist noch ein Personalfragebogen offen. Erst abschließen oder ungültig machen.", "err_HR_FB_PREFILL": "Bitte Eintrittsdatum und Tätigkeit angeben.", "err_HR_FB_KIND": "Für Minijobs die Minijob-Fassung, sonst die normale Fassung wählen.", "err_HR_FB_STATE": "Das geht bei diesem Personalfragebogen gerade nicht (schon abgegeben, fertig oder ungültig). Bitte neu laden.", "err_HR_FB_NOTE": "Bitte einen Grund angeben, damit die Person weiß, was zu ändern ist.", "err_HR_FB_FIRM": "Betriebsnummer (8 Ziffern) und Name der unterzeichnenden Person (lateinische Buchstaben) angeben.", "err_HR_FB_NOT_READY": "Der Personalfragebogen geht noch nicht (Server noch nicht aktualisiert). Bitte später erneut; sonst dem Chef Bescheid geben.", "err_HR_FB_KEY": "Die abgegebenen Angaben lassen sich nicht entschlüsseln (Server-Schlüssel geändert). Bitte zurückgeben oder ungültig machen und neu ausfüllen lassen.", "err_HR_FB_INVALID": "Pflichtangaben fehlen oder eine Nummer stimmt nicht. Bitte die roten Felder korrigieren.", "pf_minor_rules15": "Jugendarbeitsschutzgesetz (15 Jahre): höchstens 8 Std. pro Tag, 5 Tage / 40 Std. pro Woche, aber nur bis 20 Uhr (die 22-Uhr-Ausnahme für Gaststätten gilt erst ab 16). Noch vollzeitschulpflichtig: nur in den Schulferien, höchstens 4 Wochen im Jahr. Vor Beginn ärztliche Erstuntersuchung (§ 32). Vor dem Einplanen bitte mit dem Steuerbüro klären.", "pf_minor_rules14": "Unter 15: Beschäftigung grundsätzlich verboten (Kinderarbeit, § 5 JArbSchG). Für 13–14-Jährige gibt es nur wenige Ausnahmen für leichte Tätigkeiten (z. B. Zeitungen austragen, Babysitten); Gastronomie gehört nicht dazu. Bitte mit dem Steuerbüro klären.", "pf_l_pension_full": "Ich beziehe eine Vollrente wegen Alters und habe die Regelaltersgrenze erreicht", "pf_w_pension_full": "Vollrente nach Regelaltersgrenze (RV-frei)", "pf_kk_type_gkv_fam": "gesetzlich familienversichert", "pf_rv_minor": "Du bist unter 18: Für die Befreiung von der Rentenversicherung müssen deine Eltern (Erziehungsberechtigten) zustimmen und mit unterschreiben – das geht nicht in der App. Du zahlst den Eigenanteil; wenn du die Befreiung willst, frag nach dem Papierformular.", "pf_rv_pension": "Du beziehst eine Vollrente nach Erreichen der Regelaltersgrenze: Du bist in der Rentenversicherung ohnehin versicherungsfrei (§ 5 Abs. 4 SGB VI); eine Befreiung ist nicht nötig.", "pf_rv_minor_v": "nicht beantragt (minderjährig – nur mit Zustimmung der Erziehungsberechtigten)", "pf_rv_pension_v": "nicht nötig (Vollrente nach Regelaltersgrenze, RV-frei)", "pf_rv_due": "RV-Befreiung: Das Steuerbüro muss sie mit der nächsten Abrechnung, spätestens bis {d} (6 Wochen nach Eingang), der Minijob-Zentrale melden – nur dann wirkt sie ab dem Eingangsmonat. PDF nach dem Unterschreiben gleich an RHA schicken.", "pf_rv_late": "⚠ Die Sechs-Wochen-Frist ({d}) ist abgelaufen: Im PDF steht kein rückwirkendes Datum; die Befreiung wirkt erst nach Ablauf des Monats, der auf den Eingang der Meldung bei der Minijob-Zentrale folgt. Bitte schnell an RHA schicken.", "err_HR_PERSON_STALE": "Die Stammdaten wurden inzwischen geändert (z. B. Adresse vom Mitarbeiter oder Personalfragebogen unterschrieben) – nicht gespeichert, damit nichts Neues überschrieben wird. Die aktuellen Daten sind jetzt geladen; bitte noch einmal „Stammdaten ändern“ tippen."});
+Object.assign(I18N.zh, {"__v266": 1, "pf_l_steuer_none": "还没有税号（信还没到）", "pf_h_steuer_none": "勾了也可以交。信到了以后，把号码告诉老板补上。", "pf_steuer_none_v": "以后补（wird nachgereicht）", "pf_w_steuer_none": "还没有税号：员工的信还没到，号码以后补（PDF 上写「wird nachgereicht」）。这段时间怎么算税（例如先按 Steuerklasse 6）请问税务师。", "err_INV_SALES_PENDING": "昨天的销量还没导入（一般上午到，最晚 15:00 左右），现在完成的话，昨天卖掉的瓶数会算成「少了」。你数的数已经存好了，不会丢；请晚一点再点「完成盘点」。"});   // v266：税号以后补、盘点等销量导入
+Object.assign(I18N.de, {"__v266": 1, "pf_l_steuer_none": "Steuer-ID noch nicht erhalten (Brief noch nicht da)", "pf_h_steuer_none": "Du kannst trotzdem abschicken. Sobald der Brief da ist, die Nummer beim Chef nachreichen.", "pf_steuer_none_v": "wird nachgereicht", "pf_w_steuer_none": "Noch keine Steuer-ID: Der Brief ist noch nicht da, die Nummer wird nachgereicht (im PDF steht „wird nachgereicht“). Wie bis dahin abgerechnet wird (z. B. vorläufig Steuerklasse 6), bitte mit dem Steuerbüro klären.", "err_INV_SALES_PENDING": "Die Verkäufe von gestern sind noch nicht importiert (kommen meist vormittags, spätestens gegen 15:00). Jetzt abschließen würde die gestern verkauften Flaschen als Fehlmenge zählen. Deine gezählten Mengen sind gespeichert, nichts geht verloren – bitte später noch einmal auf „Inventur abschließen“ tippen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2860,7 +2862,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=96'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=97'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4258,12 +4260,14 @@ const STATE_KEEP = new Set(['en', 'lang', 'personal', 'token', 'me', 'viewAs', '
   'pushOn', 'viewCache', 'vcT', 'cacheShown', 'perf', 'perfT', 'storeSel', 'geoStore', 'lastErr', 'printOnClose', 'printTitle', 'printSeq', 'fromTab', 'pendingQr']);   // v206：扫了储位二维码再登录，登录后还要打开（二维码是设备上的网址，不跟人走）
 function resetPersonState(){
   if (state.sopF) sopFollowClose();
+  try { closePrintView(true); } catch(e){}   // v266：打印页（小费分配表、员工档案）一起关掉，不执行上一个人留下的「关掉以后」（也清掉 printOnClose，还在读的打印页作废）
   { const o = document.getElementById('tcpO'); if (o){ o.remove(); document.body.style.overflow = ''; } }   // v262：「说一句」的窗口也关掉（共用手机：下一个人看不到上一个人说的话、照片、卡片和老板的清单）
   ['#pinDlg', '#shiftDlg', '#photoDlg', '#fbDlg', '#tkDlg', '#rsDlg'].forEach(q => { const dlg = $(q); if (dlg && dlg.open) dlg.close(); });
   Object.keys(state).forEach(k => { if (!STATE_KEEP.has(k)) delete state[k]; });
   Object.assign(state, { week: mondayOf(bizToday()), form: blankForm(), entryCache: {}, menu: false, adminSub: 'requests', staffEdit: null, staffList: [],
     entryMode: 'bon', bon: blankBon(), planWeek: addDays(mondayOf(today()), 7), planSub: 'edit', plan: null, shiftEdit: null, receipts: [], notices: [], annPending: [], tasks: null, tasksAt: 0 });
   MINE.key = null;
+  try { TKW.gen++; TKW.seq++; TKW.busy = 0; TKW.pend = null; TKW.cam = 0; TKW.defer = null; } catch(e){}   // v266：上一个人还在路上的任务写，回来时不写进这个人的页面
   try { [ARV_URL, INV_URLS, TF_URLS].forEach(o => Object.keys(o).forEach(k => delete o[k])); } catch(e){}   // v231：巡店的照片（老板拍的）也不留
   try { clearInterval(OPN_TICK); OPN_TICK = null; } catch(e){}   // v231：「开门前做完」每分钟换字的计时   // v206（网页 2/4）：上一个人的任务照片 / 物品照片链接不留给下一个人
   try { [DOC_URLS, SOP_URLS, SOP_FOLLOW].forEach(o => Object.keys(o).forEach(k => delete o[k])); } catch(e){}   // v206（网页 3/4）：证件照片链接（个人信息）、SOP 照片链接也不留
@@ -4381,6 +4385,8 @@ function rateFor(d){ return state.rates.find(r => r.valid_from <= d) || null; }
 //   路上那一份过了 RPC_HOLD_MS 还没回来：不再等它，马上重新要（等着的人最多等到那时候）。
 //   要的时候是谁（state.token），回来时换了人（退出、换人登录、老板开始 / 结束查看）就不写进来。
 const TL = { run: null, next: null, at: 0, w: 0 };
+const TKW = { seq: 0, busy: 0, gen: 0, pend: null, cam: 0, defer: null, wd: 120000 };   // v266：任务的写（打勾 / 拍照 / 提交给老板）：seq 开始的次数、busy 还在路上的、gen 换人就加一、pend 等最后一个写回来再读的，见 tkDone；
+//   cam 点了「拍照」的时间（相机开着，tkCamOpen）、defer 相机开着时没画的那一次（相机关了再画）、wd 一个写最多等多久（过了当它出错，见 tkW）
 const tlLeft = () => Math.max(0, TL.at + RPC_HOLD_MS - Date.now());
 function loadTasks(o){
   if (TL.run && !tlLeft()){ TL.run = null; TL.next = null; }   // 卡住了：当它不在
@@ -4395,7 +4401,7 @@ function loadTasks(o){
 function tlStart(){ TL.at = Date.now(); TL.w = rpcQ.w; const p = loadTasks0(); TL.run = p; const end = () => { if (TL.run === p) TL.run = null; }; p.then(end, end); return p; }
 async function loadTasks0(){
   if (!state.me || state.me.is_kitchen){ state.tasks = null; state.closing = null; return; }
-  const who = state.token;
+  const who = state.token, kw = TKW.seq, kb = TKW.busy;   // v266：还有写在路上、开始以后又打了勾 / 拍了照：店里的任务、我负责的、漏做不用这一份（可能是打勾之前读的），等 tkReload 的
   const NO = Symbol();
   const [tk, cl, lb, ld, ob, oc, nm, cat, ms, au, dc, cdm, mrs, so] = await Promise.all([soft(rpc('my_tasks', tok()), NO), soft(rpc('my_store_tasks', tok()), NO),   // v31 之前没有；v71：收店任务
     state.me.is_admin ? null : soft(rpc('my_library', tok()), null),   // v79：资料（要确认的放进「今天」）
@@ -4414,10 +4420,11 @@ async function loadTasks0(){
   //   从来没读到（或换了人）才是 null：页面上写「没读到 · 重试」
   const same = state.tasksWho === who;
   if (tk === NO){ if (!same) state.tasks = null; } else { state.tasks = tk; state.tasksAt = Date.now(); }
-  if (cl !== NO) state.closing = cl || []; else if (!same) state.closing = null;
-  state.closingErr = cl === NO;
-  if (lb) state.lib = lb; if (ld !== NO) state.led = ld; else if (!same) state.led = null; state.onb = ob || []; state.onbChkMine = oc;
-  if (ms !== NO) state.misses = ms || []; else if (!same) state.misses = [];
+  const kOk = TKW.seq === kw && !kb;   // v266：开始时有写在路上：那个写回来以后自己会读（tkDone）
+  if (kOk){ if (cl !== NO) state.closing = cl || []; else if (!same) state.closing = null;
+    state.closingErr = cl === NO; }
+  if (lb) state.lib = lb; if (kOk){ if (ld !== NO) state.led = ld; else if (!same) state.led = null; } state.onb = ob || []; state.onbChkMine = oc;
+  if (kOk){ if (ms !== NO) state.misses = ms || []; else if (!same) state.misses = []; }
   if (au !== NO) state.audits = au || []; else if (!same) state.audits = [];   // v149
   if (tk !== NO || cl !== NO) state.tasksWho = who;
   if (dc) state.myDocs = dc;   // v156；v206：读失败留着上次的（以前设成空：证件卡、「更多」里的入口都没了，页面说「你不用交」）
@@ -4425,8 +4432,71 @@ async function loadTasks0(){
   if (cdm) state.cdMine = cdm;   // v194：出错时留着上次的
   if (mrs) state.missRes = mrs;   // v196
   if (so && so !== NO) state.soToday = so;   // v231：读失败留着上次的
-  if (nmLeadOnly()){ state.named = nm; state.tfCat = cat; }
+  if (nmLeadOnly()){ if (kOk) state.named = nm; state.tfCat = cat; }
+  if (!kOk){ if (TKW.busy) TKW.pend = { ...(TKW.pend || {}), misses: true }; else tkBg(TKW.seq, { misses: true }); }   // v266：店里的任务、我负责的、交代的事、漏做没用这一份：等写回来以后读（写已经回来了：现在读）
 }
+// v266（检查 2026-12-06 #11）：打勾、拍照、「AI 看错了」以后不再整页重新读 14 样：
+//   ① 数据库返回的这个任务现在的状态马上换上（tkApply）；② 后台只重新读店里的任务（负责人再读「我负责的」、交代的事；补做昨天的再读漏做）（tkReload）。
+//   整页重新读只在进入「今天」页、下拉刷新时做。
+//   几个写同时在路上（拍照等 AI 时又勾了一项）：每个回来的状态都换上（后回来的盖前面的），最后一个写回来以后才后台读一次（读的是所有写以后的），
+//   所以先开始、后回来的照片不会被丢掉。换了人（退出、换人登录、老板开始 / 结束查看）：回来的不写进来、不提示、不画（gen / token 不同）。
+// 一个写过了 TKW.wd（120 秒）还没回来：当它出错（busy 减一、读一次），不然整页读一直不用店里的任务；真的回来了照样换上，但不再减一（settled）
+function tkW(k){ TKW.busy++; const w = { seq: ++TKW.seq, who: state.token, gen: TKW.gen, settled: false };
+  setTimeout(() => { if (!w.settled) tkDone(w, null, k); }, TKW.wd); return w; }
+// 写回来（出错时 st = null）。返回 'gone'：换了人，什么都不做；true：已经换上、后台会读；false：没法换上，调用的自己整页读
+function tkDone(w, st, k){
+  if (w.gen !== TKW.gen || state.token !== w.who) return 'gone';
+  if (!w.settled){ w.settled = true; TKW.busy = Math.max(0, TKW.busy - 1); }   // 等太久已经算过一次（tkW）：不再减
+  const ok = !!(st && k && tkApply(st));
+  if (k && (ok || !st)) TKW.pend = TKW.pend ? { ...k, misses: k.misses || TKW.pend.misses } : k;   // 出错的也读一次（前面一次读可能因为这个写开始而作废了）
+  if (!TKW.busy && TKW.pend){ const p = TKW.pend; TKW.pend = null; tkBg(TKW.seq, p); }   // 最后一个写回来了：读一次
+  return ok;
+}
+function tkApply(st){
+  if (!st || !st.def_id) return false;
+  let n = 0;
+  const upd = x => { if (!x || x.def_id !== st.def_id || x.day !== st.day) return;
+    const keep = { status: x.status, late_days: x.late_days }; Object.assign(x, st);   // 列表里多的键（status、late_days、负责人的 once 信息）留着
+    x.status = st.completed_at && keep.status !== 'upcoming' ? 'done' : keep.status; if (keep.late_days !== undefined) x.late_days = keep.late_days; n++; };
+  (state.closing || []).forEach(upd); ((state.led || {}).tasks || []).forEach(upd);
+  return n > 0;
+}
+async function tkReload(seq, o){
+  const me = state.me, who = state.token, NO = Symbol(); if (!me || me.is_kitchen) return false;
+  const [cl, ld, nm, ms] = await Promise.all([soft(rpc('my_store_tasks', tok()), NO),
+    (me.leads || []).length && !me.is_admin ? soft(rpc('my_led_tasks', tok()), NO) : NO,
+    nmLeadOnly() ? soft(rpc('task_named_list', tok()), NO) : NO,
+    o && o.misses ? soft(rpc('my_task_misses', tok()), NO) : NO]);   // 补做昨天的：漏做红卡上的「已补做」
+  if (state.token !== who || !state.me || TKW.seq !== seq || TKW.busy) return false;   // 读的时候又开始写了：等那个写回来再读
+  if (cl !== NO){ state.closing = cl || []; state.closingErr = false; }
+  if (ld !== NO) state.led = ld; if (nm !== NO) state.named = nm; if (ms !== NO) state.misses = ms || [];
+  return true;
+}
+// 这个任务现在的样子（比较读回来以前和以后：一样就不再画）
+const tkRunJ = o => { const f = x => x.def_id === o.def && x.day === o.day && x.status !== 'upcoming';
+  return JSON.stringify((state.closing || []).find(f) || ((state.led || {}).tasks || []).find(f) || null); };
+function tkBg(seq, o){
+  const was = o.def ? tkRunJ(o) : '';
+  tkReload(seq, o).then(ok => { if (!ok){ if (o.misses && TKW.busy) TKW.pend = { ...(TKW.pend || {}), misses: true }; return; }   // 读的时候又开始写了：漏做红卡也要等那个写回来再读，别丢
+    refreshTodayBadge();
+    if (!o.def || tkRunJ(o) === was) return;   // 读回来的和已经换上的一样：不重画（重画会换掉页面，正在用的拍照按钮就没了）
+    if (tkCamOpen()){ TKW.defer = o; return; }   // 相机开着：现在重画，拍好的照片会传不上去 → 相机关了再画（tkCamEnd）
+    tkRedraw(o);
+  }).catch(() => {});
+}
+function tkRedraw(o){
+  const r = state.taskOpen, a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'file';
+  if (state.tab === 'today' && r && r.def === o.def && r.day === o.day && !typing && !$('#photoDlg[open]')) keepScroll(render);   // 还在这个任务页、没在写字：用读回来的再画一次
+}
+// 相机（选照片）开着：点了任务的「拍照」以后 120 秒内，还没选好、没取消
+const tkCamOpen = () => !!TKW.cam && Date.now() - TKW.cam < 120000;
+function tkCamEnd(draw){ TKW.cam = 0; const o = TKW.defer; TKW.defer = null; if (o && draw) tkRedraw(o); }
+document.addEventListener('click', ev => { const l = ev.target && ev.target.closest && ev.target.closest('label.tk-cam'); if (l && !l.classList.contains('busy')) { TKW.cam = Date.now(); TKW.defer = null; } }, true);
+document.addEventListener('cancel', ev => { if (ev.target && ev.target.dataset && ev.target.dataset.taskitem) tkCamEnd(true); }, true);   // 取消了选照片
+// 回到页面（相机 / 选照片关了）：8 秒内没收到照片 = 多半取消了 → 只当相机关了，不马上重画（慢手机传大照片可能还在路上）；读回来的已经在 state 里，下次画就有
+function tkCamBack(){ const at = TKW.cam; if (!at || Date.now() - at < 800) return; setTimeout(() => { if (TKW.cam === at) tkCamEnd(false); }, 8000); }
+window.addEventListener('focus', tkCamBack);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tkCamBack(); });
 // v39：同一天、同一家店有几个班（午班 + 晚班）→ 合成一张卡；全部交了才算完成
 function viewTasks(){
   const ts = ((state.tasks && state.tasks.tasks) || []).filter(k => LOCK_ON || k.kind !== 'lock_round'), out = [], groups = {};   // v69
@@ -5772,8 +5842,9 @@ async function viewReconHome(){
   let o, S, H;
   try {
     const fresh = state.tasksAt && Date.now() - state.tasksAt < 5000;   // v102：刚启动时已经要过，不再要一次
-    [H, , , state.areaStatus, state.disputesOpen] = await Promise.all([Promise.all([reconHome(state.reconDayPick === bizToday() ? state.reconDay : null), loadBonAtt(), loadAiRev()]).then(x => x[0]), fresh ? null : loadTasks({ join: true }) /* v191 */, loadWeekTodo(),
-      soft(rpc('area_status', tok()), null), soft(rpc('list_disputes', { ...tok(), p_status: 'open' }), []),
+    asLoad();   // v266：区域状态不放进一起等的那一组（快到 3 秒上限），先画页面，到了再补上
+    [H, , , state.disputesOpen] = await Promise.all([Promise.all([reconHome(state.reconDayPick === bizToday() ? state.reconDay : null), loadBonAtt(), loadAiRev()]).then(x => x[0]), fresh ? null : loadTasks({ join: true }) /* v191 */, loadWeekTodo(),
+      soft(rpc('list_disputes', { ...tok(), p_status: 'open' }), []),
       soft(rpc('envelopes_pending_list', { ...tok(), p_before: null }), null).then(x => { if (x) state.envPendAll = x; }),
       soft(rpc('recon_imports', { ...tok(), p_from: addDays(bizToday(), -8) }), null).then(x => { state.repImp = x; }),
       soft(rpc('admin_task_flows', tok()), null).then(x => { state.homeFlows = x; }),
@@ -5806,10 +5877,23 @@ async function viewReconHome(){
     + disputesHTML(state.disputesOpen)   // v89
     + stores.map(rcCardHTML).join('')
     + soHomeHTML()   // v231：今天售罄
-    + areaStatusHTML(state.areaStatus)
+    + `<div id="asBox">${areaStatusHTML(state.areaStatus)}</div>`   // v266：先用上次的（同一个人），新的到了 asLoad 再换
     + ((o.envelopes_older || []).length ? `<h3 class="negc">${esc(t('rk_older'))}</h3>` + envPendHTML(o.envelopes_older) : '')
     + (mine.length ? `<h3>${esc(t('rk_my_tasks'))}</h3>` + mine.map(taskCardHTML).join('') : '');
   refreshTodayBadge();
+}
+// v266：「今天」页的区域状态（老板 / 主管两边的情况）单独要：不挡整页；到了以后还在「今天」首页、还是同一个人才补上（也更新存着的页面）。
+//   读不出来（例如超过 3 秒）时和以前一样不显示这一块，上次读到的留着。
+function asLoad(){
+  const tk = state.token, seq = state.asSeq = (state.asSeq || 0) + 1;
+  soft(rpc('area_status', tok()), null).then(S => {
+    if (state.token !== tk || state.asSeq !== seq || !state.me) return;   // 换了人 / 又开始了新的一次
+    if (S) state.areaStatus = S;
+    const box = $('#asBox'); if (!box || state.tab !== 'today' || state.recon || !S) return;
+    box.innerHTML = areaStatusHTML(S);
+    const mm = $('#main'), key = viewKey();
+    if (key && mm && !mm.classList.contains('stale') && !mm.querySelector('.loading')) vcPut(key, mm.innerHTML);
+  });
 }
 async function viewReconDay(){
   const R = state.recon;
@@ -6211,18 +6295,21 @@ function tkAskHTML(c){
     <div class="row" style="gap:8px"><button class="btn" data-act="task-answer" data-a="yes">${esc(askOpt(c, 'yes'))}</button><button class="btn ghost" data-act="task-answer" data-a="no">${esc(askOpt(c, 'no'))}</button></div></div>`;
 }
 async function taskUpload(input){
-  const f = input.files && input.files[0]; if (!f) return;
-  const c = tkOpenRun(); if (!c) return;
-  const it = c.items.find(x => x.id === input.dataset.taskitem); if (!it) return;
+  const f = input.files && input.files[0];
+  const c = f && tkOpenRun(), it = c && c.items.find(x => x.id === input.dataset.taskitem);
+  tkCamEnd(!it); if (!it) return;   // v266：相机关了：没拍成的话补画等着的那一次；拍了的话最后会画
   document.querySelectorAll('.tk-cam').forEach(b => b.classList.add('busy'));
   toast(t(it.ai ? 'tk_uploading_ai' : 'lk_uploading'));
+  const k = { def: c.def_id, day: c.day, misses: c.day < bizToday() }, w = tkW(k);   // v266：压缩之前就算开始写（后台读回来不重画，拍照按钮一直是灰的）
   try {
-    const img = await compressImage(f, 1280, 0.75);
-    const r = await callTasks({ action: 'task_photo', def_id: c.def_id, item_id: it.id, day: c.day, image: img });
-    await loadTasks();
+    let r;
+    try { const img = await compressImage(f, 1280, 0.75); r = await callTasks({ action: 'task_photo', def_id: c.def_id, item_id: it.id, day: c.day, image: img }); }
+    catch(e){ if (tkDone(w, null, k) === 'gone') return; throw e; }
+    const d = tkDone(w, r && r.state, k); if (d === 'gone') return;   // v266：换了人：不提示、不画
+    if (!d) await loadTasks();   // v266：先用返回的状态画，后台只读店里的任务
     if (r && r.ai && r.ai.ok === false){ const m0 = (r.ai.msgs || [])[0], x = m0 ? String(state.lang === 'de' ? enT(m0.de) || m0.zh : m0.zh || m0.de).replace(/[。.！!]\s*$/, '') : '';   // v260（AI 建议 2026-12-05-coldbox-ai-missed）：第一句就说哪里不对 + 怎么办
       toast(x ? t('tk_ai_problem2', { x }) : t('tk_ai_problem'), true); }
-    else if (r && r.state && r.state.completed_at){ tkLeave(); toast(t('tk_all_done')); annAfterWork(); }   // v115：做完了，有空看公告；v152：回到来的地方
+    else if (r && r.state && r.state.completed_at){ tkLeave(); state.tasksAt = 0; toast(t('tk_all_done')); annAfterWork(); }   // v266：tasksAt = 0：带教清单等要重新读；v115：做完了，有空看公告；v152：回到来的地方
     else toast(t('lk_saved', { n: state.lang === 'de' ? enT(it.name_de) : it.name_zh }));
     render();
   } catch(e){ toast(errText(e), true); render(); }
@@ -9929,7 +10016,8 @@ function pfReviewHTML(R){
   const jobs = (D.other_jobs || []).map((j, i) => row('pf_fj_n', `${i + 1}. ${j.employer}${j.kind ? ' · ' + t('pf_ojkind_' + j.kind) : ''}${j.since ? ' · ' + paDate(j.since) : ''}${j.pay ? ' · ' + j.pay + ' €' : ''}${j.hours ? ' · ' + t('pf_hours_n', { n: j.hours }) : ''}`)).join('');
   return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('pf_rev_h', { k: t('pf_fb_kind_' + fb.kind) }))}</div>
     <div class="small muted" style="margin:4px 0">${esc(t('pf_rev_hint'))}</div>
-    ${(R.warn || []).length ? `<div class="infobox" style="text-align:left;margin:8px 0">${R.warn.map(w => `<div class="small">⚠️ ${esc(t('pf_w_' + w))}</div>`).join('')}</div>` : ''}
+    ${(R.warn || []).includes('steuer_none') || (D.steuer_none && !D.steuer_id) ? `<div class="warnbox" style="text-align:left;margin:8px 0">⚠️ ${esc(t('pf_w_steuer_none'))}</div>` : ''}
+    ${(R.warn || []).filter(w => w !== 'steuer_none').length ? `<div class="infobox" style="text-align:left;margin:8px 0">${R.warn.filter(w => w !== 'steuer_none').map(w => `<div class="small">⚠️ ${esc(t('pf_w_' + w))}</div>`).join('')}</div>` : ''}
     ${(R.errs || []).length ? `<div class="small negc" style="margin:6px 0">${esc(t('pf_rev_errs', { n: R.errs.map(e => t('pf_l_' + e.split(':')[0])).join(', ') }))}</div>` : ''}
     ${sec('pf_s1', row('pf_l_last_name', D.last_name) + row('pf_l_first_name', D.first_name) + row('pf_l_birth_name', D.birth_name) + row('pf_l_birthday', paDate(D.birthday))
       + row('pf_l_birthplace', [D.birthplace, D.birth_country].filter(Boolean).join(', ')) + row('pf_l_gender', D.gender ? t('pf_gender_' + D.gender) : '') + row('pf_l_nationality', D.nationality)
@@ -9937,7 +10025,7 @@ function pfReviewHTML(R){
     ${sec('pf_s2', row('pf_l_entry_date', paDate(pre.entry_date)) + row('pf_l_job_title', pre.job_title) + row('pf_l_contract', pre.contract ? t('pf_contract_' + pre.contract) : '')
       + row('pf_l_weekly_hours', pre.weekly_hours != null ? String(pre.weekly_hours).replace('.', ',') : '') + row('pf_l_fixed_until', pre.fixed_until ? paDate(pre.fixed_until) : t('pa_unlimited'))
       + (mini ? '' : row('pf_l_main_job', yn(D.main_job))) + row('pf_l_student', yn(D.student)) + row('pf_l_pensioner', yn(D.pensioner)) + (D.pensioner ? row('pf_l_pension_full', yn(D.pension_full)) : '') + row('pf_l_disabled', yn(D.disabled)))}
-    ${sec('pf_s3', row('pf_l_steuer_id', D.steuer_id) + row('pf_l_stkl', D.stkl) + row('pf_l_kinder', D.kinder) + row('pf_l_konf', D.konf ? t('pf_konf_' + D.konf) : ''))}
+    ${sec('pf_s3', row('pf_l_steuer_id', D.steuer_id || (D.steuer_none ? t('pf_steuer_none_v') : '')) + row('pf_l_stkl', D.stkl) + row('pf_l_kinder', D.kinder) + row('pf_l_konf', D.konf ? t('pf_konf_' + D.konf) : ''))}
     ${sec('pf_s4', row('pf_l_svnr', D.svnr || t('pf_svnr_none')) + row('pf_l_kk_name', D.kk_name) + row('pf_l_kk_type', D.kk_type ? t('pf_kk_type_' + D.kk_type) : ''))}
     ${sec('pf_s5', row('pf_l_iban', String(D.iban || '').replace(/(.{4})/g, '$1 ').trim()) + row('pf_l_bic', D.bic) + row('pf_l_holder', D.holder))}
     ${sec('pf_s6', row('pf_l_school', D.school ? t('pf_school_' + D.school) : '') + row('pf_l_training', D.training ? t('pf_training_' + D.training) : ''))}
@@ -9976,7 +10064,7 @@ function pfCheck(G){
   Object.keys(PF_TXT).forEach(k => { if (d[k] && !pfLatinOk(d[k])) bad(k, 'latin'); });
   const need = ['last_name', 'first_name', 'birthday', 'gender', 'nationality', 'street', 'zip', 'city', 'steuer_id', 'kk_name', 'iban', 'holder', 'school', 'training'];
   need.push('kk_type'); if (kind === 'regular') need.push('stkl', 'fam');
-  need.forEach(k => { if (!String(d[k] ?? '').trim()) bad(k, 'empty'); });
+  need.filter(k => !(k === 'steuer_id' && d.steuer_none === true)).forEach(k => { if (!String(d[k] ?? '').trim()) bad(k, 'empty'); });   // v266：「还没有税号」可以不填（和文件服务 v58 一样；填了号码照样校验）
   if (d.birthday && (d.birthday < '1930-01-01' || pfAgeAt(d.birthday, bizToday()) < 13)) bad('birthday', 'bad');
   if (d.zip && !/^[0-9A-Za-z -]{3,10}$/.test(d.zip.trim())) bad('zip', 'bad');
   if (d.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email.trim())) bad('email', 'bad');
@@ -10052,6 +10140,7 @@ function viewFb(){
     <div class="small muted">${esc(t('pf_s2_hint'))}</div>
     ${mini ? '' : chk('main_job', t('pf_l_main_job'))}${chk('student', t('pf_l_student'))}${chk('pensioner', t('pf_l_pensioner'))}${d.pensioner ? chk('pension_full', t('pf_l_pension_full')) : ''}${chk('disabled', t('pf_l_disabled'))}
     ${h('pf_s3')}${inp('steuer_id', { im: 'numeric', max: 14, hint: 'pf_h_steuer_id' })}
+    <label class="check small" style="margin-top:8px;align-items:flex-start"><input type="checkbox" data-fk="steuer_none" ${d.steuer_none ? 'checked' : ''}> <span>${esc(t('pf_l_steuer_none'))}<div class="small muted" style="margin-top:2px">${esc(t('pf_h_steuer_none'))}</div></span></label>
     ${mini ? `<details style="margin-top:8px"><summary class="small" style="cursor:pointer">${esc(t('pf_mini_tax'))}</summary>` : ''}
       ${sel('stkl', ['1', '2', '3', '4', '5', '6'], { opt: mini })}${sel('kinder', ['0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4'], { opt: 1 })}${sel('konf', ['none', 'ev', 'rk', 'ak', 'other'], { opt: 1 })}
     ${mini ? '</details>' : ''}
@@ -15435,7 +15524,8 @@ async function ctFinishGo(){
     S.count = null; S.levels = null; S.lvNew = C.id; S.lvWait = C.id; invGo('levels');
     callTasks({ action: 'inv_ai_count', count_id: C.id }).then(() => {}, () => { S.lvAiFail = C.id; }).then(() => { if (S.lvWait === C.id) S.lvWait = null; if (state.tab === 'inv' && invS().view === 'levels') viewInvLevels(); }); }   // v206：AI 小结没写成要说一声（以前什么都不说）
   catch(e){ if (String(e && e.message) === 'INV_COUNT_DONE') ctFinishClosed(S, C, await soft(rpc('inv_count', { ...tok(), p_id: C.id }), null));   // v254：点了两次 / 别的手机先完成了
-    else toast(errText(e), true); }
+    else { if (String(e && e.message) === 'INV_SALES_PENDING'){ const dlg = $('#photoDlg'); if (dlg.open) dlg.close(); }   // v266（数据库 v192）：昨天的销量还没导入：关掉确认窗，数照样留着
+      toast(errText(e), true); } }
   S.ctFin = false; ctFinBtns(false);
 }
 // 从「还有 N 种没填」的名单点一种饮料：关掉名单，跳到它的那一行
@@ -22094,15 +22184,21 @@ document.addEventListener('click', async ev => {
     case 'ta-rec-close': state.taRec = null; render(); window.scrollTo(0, 0); break;
     case 'task-check': {
       const c = tkOpenRun(); if (!c) break; el.disabled = true;
-      try { const st = await rpc('task_item_check', { ...tok(), p_def: c.def_id, p_item: el.dataset.item, p_day: c.day }); await loadTasks();
-        if (st && st.completed_at){ tkLeave(); toast(t('tk_all_done')); callPush('task_due'); annAfterWork(); render(); window.scrollTo(0, 0); } else { toast(t('saved')); keepScroll(render); } }   // v149：抽查到的话马上推给查的人
+      const k = { def: c.def_id, day: c.day, misses: c.day < bizToday() }, w = tkW(k);   // v266
+      try { let st; try { st = await rpc('task_item_check', { ...tok(), p_def: c.def_id, p_item: el.dataset.item, p_day: c.day }); } catch(e){ if (tkDone(w, null, k) === 'gone') break; throw e; }
+        const d = tkDone(w, st, k); if (d === 'gone') break;   // v266：换了人：不提示、不画
+        if (!d) await loadTasks();   // v266：先用返回的状态画，后台只读店里的任务
+        if (st && st.completed_at){ tkLeave(); state.tasksAt = 0; toast(t('tk_all_done')); callPush('task_due'); annAfterWork(); render(); window.scrollTo(0, 0); } else { toast(t('saved')); keepScroll(render); } }   // v149：抽查到的话马上推给查的人
       catch(e){ toast(errText(e), true); el.disabled = false; }
       break;
     }
     case 'task-override': {
       el.disabled = true;   // v158（老板 2026-11-09）：提交给老板确认：这一项算做完，确认之前不受罚（不再问「确定吗」）
-      try { const st = await rpc('task_item_override', { ...tok(), p_row: el.dataset.id }); await loadTasks();
-        if (st && st.completed_at){ tkLeave(); toast(t('tk_sent_boss')); annAfterWork(); render(); window.scrollTo(0, 0); } else { toast(t('tk_sent_boss')); keepScroll(render); } }
+      const c0 = tkOpenRun(), k = c0 ? { def: c0.def_id, day: c0.day, misses: c0.day < bizToday() } : null, w = tkW(k);   // v266
+      try { let st; try { st = await rpc('task_item_override', { ...tok(), p_row: el.dataset.id }); } catch(e){ if (tkDone(w, null, k) === 'gone') break; throw e; }
+        const d = tkDone(w, st, k); if (d === 'gone') break;   // v266：换了人：不提示、不画
+        if (!d) await loadTasks();   // v266
+        if (st && st.completed_at){ tkLeave(); state.tasksAt = 0; toast(t('tk_sent_boss')); annAfterWork(); render(); window.scrollTo(0, 0); } else { toast(t('tk_sent_boss')); keepScroll(render); } }
       catch(e){
         if (String(e && e.message) === 'NOT_FOUND'){ toast(t('tk_ovr_gone'), true); await soft(loadTasks(), null); keepScroll(render); break; }   // v200：多半是已经提交过了，或者这张不是自己拍的：说清楚，并刷新这一页
         toast(errText(e), true); el.disabled = false; }
