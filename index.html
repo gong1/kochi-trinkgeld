@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v267';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v268';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2842,6 +2842,8 @@ Object.assign(I18N.zh, {"__v266": 1, "pf_l_steuer_none": "还没有税号（信�
 Object.assign(I18N.de, {"__v266": 1, "pf_l_steuer_none": "Steuer-ID noch nicht erhalten (Brief noch nicht da)", "pf_h_steuer_none": "Du kannst trotzdem abschicken. Sobald der Brief da ist, die Nummer beim Chef nachreichen.", "pf_steuer_none_v": "wird nachgereicht", "pf_w_steuer_none": "Noch keine Steuer-ID: Der Brief ist noch nicht da, die Nummer wird nachgereicht (im PDF steht „wird nachgereicht“). Wie bis dahin abgerechnet wird (z. B. vorläufig Steuerklasse 6), bitte mit dem Steuerbüro klären.", "err_INV_SALES_PENDING": "Die Verkäufe von gestern sind noch nicht importiert (kommen meist vormittags, spätestens gegen 15:00). Jetzt abschließen würde die gestern verkauften Flaschen als Fehlmenge zählen. Deine gezählten Mengen sind gespeichert, nichts geht verloren – bitte später noch einmal auf „Inventur abschließen“ tippen."});
 Object.assign(I18N.zh, {"__v267": 1, "be_gone_tag": "已停用", "be_gone_drop": "去掉", "be_gone_drop_q": "确定把 {n}（已停用）从这张 Bon 上去掉？他这次的那份会分给这张 Bon 上的其他人。只在他当初是被误选的时候才这样做。", "so_task_how_long_k": "这个任务不用打勾：打开「🚫 今天售罄」，菜都有就点「今天的菜都有 ✓」；有菜没了就点「有菜没了」标出来，再点下面的大按钮核对好——任务会自己打勾。Lightspeed 由前场（水吧）改，后厨不用改。", "be_gone_box": "{n} 已停用，他这次的那份照旧保留（不会分给别人）。", "login_locked_left": "PIN 连续输错太多次，账号锁定了：还要等 {x}（{t} 以后可以再试）。每再被锁一次，锁的时间加倍（最长 24 小时）。想不起 PIN 就别再猜：点下面「忘记 PIN？」，或者直接找老板重置 PIN。", "login_locked_left0": "PIN 连续输错太多次，账号锁定了：还要等 {x}。每再被锁一次，锁的时间加倍（最长 24 小时）。想不起 PIN 就别再猜：点下面「忘记 PIN？」，或者直接找老板重置 PIN。", "dur_m": "{m} 分钟", "dur_h": "{h} 小时", "dur_hm": "{h} 小时 {m} 分钟", "login_tries_left": "再错 {n} 次就会锁定。", "pinreq_lockout": "24 小时内输错 PIN 被锁了 {n} 次（可能是本人忘了 PIN，也可能有人在试）。确认是本人要求才重置，不然点「忽略」。", "so_k_q": "开门前看一眼：今天的菜都有吗？", "so_confirmed_k": "✓ {t} {n} 核对好了", "so_k_q_some": "现在标着没了的菜（有了就点「有货了」）：", "so_k_ok": "今天的菜都有 ✓", "so_k_ok_n": "✓ 对，就这些没了（{n} 样）", "so_k_some": "有菜没了", "so_k_more": "＋ 还有别的菜没了", "so_k_back_note": "App 看到 {n} 样可能又有货了：{l}。有空在下面点「有货了」或「还是售罄」（不挡核对）。", "so_k_ls_front": "Lightspeed 由前场（水吧）一起改，你不用改。", "so_bar_k_h": "后厨今天没了的菜（Lightspeed 里也要标售罄）", "so_bar_k_none": "后厨核对过了：今天的菜都有。", "so_bar_k_wait": "后厨还没核对：后厨标了没了的菜会推送给你，再到 Lightspeed 里改。"});   // v267：停用的人留在 Bon 上、登录锁定越锁越久、后厨售罄一键核对
 Object.assign(I18N.de, {"__v267": 1, "be_gone_tag": "deaktiviert", "be_gone_drop": "Entfernen", "be_gone_drop_q": "{n} (deaktiviert) wirklich von diesem Bon entfernen? Sein/ihr Anteil geht dann an die anderen auf diesem Bon. Nur machen, wenn die Person damals versehentlich gewählt wurde.", "so_task_how_long_k": "Diese Aufgabe nicht abhaken: „🚫 Heute ausverkauft“ öffnen. Ist alles da → „Heute sind alle Gerichte da ✓“ tippen; fehlt etwas → „Etwas ist aus“ tippen, markieren und unten groß bestätigen – die Aufgabe hakt sich selbst ab. Lightspeed passt der Service (Bar) an, die Küche nicht.", "be_gone_box": "{n} ist deaktiviert – sein/ihr Anteil an diesem Bon bleibt unverändert (wird nicht an andere verteilt).", "login_locked_left": "Zu viele falsche PINs – das Konto ist gesperrt: noch {x} (ab {t} wieder möglich). Jede weitere Sperre dauert doppelt so lang (höchstens 24 Stunden). Wenn du die PIN nicht mehr weißt, bitte nicht weiter raten: unten auf „PIN vergessen?“ tippen oder den Chef bitten, die PIN zurückzusetzen.", "login_locked_left0": "Zu viele falsche PINs – das Konto ist gesperrt: noch {x}. Jede weitere Sperre dauert doppelt so lang (höchstens 24 Stunden). Wenn du die PIN nicht mehr weißt, bitte nicht weiter raten: unten auf „PIN vergessen?“ tippen oder den Chef bitten, die PIN zurückzusetzen.", "dur_m": "{m} Min.", "dur_h": "{h} Std.", "dur_hm": "{h} Std. {m} Min.", "login_tries_left": "Noch {n} Fehlversuch(e), dann wird gesperrt.", "pinreq_lockout": "In 24 Stunden {n}× wegen falscher PIN gesperrt (vielleicht PIN vergessen, vielleicht probiert jemand). Nur zurücksetzen, wenn die Person selbst darum bittet – sonst „Ignorieren“ tippen.", "so_k_q": "Vor dem Öffnen kurz prüfen: Sind heute alle Gerichte da?", "so_confirmed_k": "✓ Geprüft {t} von {n}", "so_k_q_some": "Gerade als ausverkauft markiert (wieder da? → „Wieder da“ tippen):", "so_k_ok": "Heute sind alle Gerichte da ✓", "so_k_ok_n": "✓ Ja, nur diese sind aus ({n})", "so_k_some": "Etwas ist aus", "so_k_more": "＋ Noch etwas ist aus", "so_k_back_note": "Laut App sind {n} Artikel vielleicht wieder da: {l}. Bitte unten „Wieder da“ oder „Noch ausverkauft“ tippen (blockiert das Prüfen nicht).", "so_k_ls_front": "Lightspeed passt der Service (Bar) mit an – das musst du nicht machen.", "so_bar_k_h": "Heute in der Küche aus (auch in Lightspeed sperren)", "so_bar_k_none": "Küche hat geprüft: heute sind alle Gerichte da.", "so_bar_k_wait": "Küche hat noch nicht geprüft: Was die Küche als aus markiert, kommt als Push – dann in Lightspeed anpassen."});
+Object.assign(I18N.zh, {"__v268": 1, "tk_ai_next": "重拍，或者提交给老板确认。两样都不做，到期后第二天早上 9 点系统会自动交给老板确认（老板看得到是你没理 AI 提示）。", "arv_hint": "员工提交给你确认的任务照片；员工没处理的，到期后第二天早上 9 点系统也会自动交过来（标「自动交的」）。点「没问题」就不算员工的问题；点「确实有问题」和以前点「AI 看错了」一样算（这个任务重新每次拍照），自动交的另记一笔「没理 AI 提示」。都不算漏做。", "arv_auto": "自动交的 · 员工没处理", "ts_p_aiauto": "没理 AI 提示 {n} 次（自动交给老板、确认有问题）", "tk_ai_next_miss": "重拍，或者提交给老板确认。两样都不做，这一项就算没做完，会记漏做（还有没做完的项或没回答的问题，系统不会自动交）。", "ta_rec_aiauto": "没理 AI 提示 {n} 次（系统自动交给老板、老板确认有问题）"});   // v268：AI 有问题没人管 → 第二天 9 点自动交给老板（数据库 v194）
+Object.assign(I18N.de, {"__v268": 1, "tk_ai_next": "Neu fotografieren oder an den Chef zur Prüfung schicken. Wenn du beides nicht machst, schickt das System es nach Ablauf der Frist am nächsten Morgen um 9 Uhr automatisch an den Chef (er sieht, dass du nicht auf den KI-Hinweis reagiert hast).", "arv_hint": "Aufgabenfotos, die dir zur Prüfung geschickt wurden; Fotos, um die sich niemand gekümmert hat, schickt das System nach Ablauf der Frist am nächsten Morgen um 9 Uhr automatisch (markiert „automatisch“). „Kein Problem“ zählt nicht gegen die Person. „Wirklich ein Problem“ zählt wie früher „KI irrt sich“ (die Aufgabe muss wieder jedes Mal fotografiert werden), bei automatischen zusätzlich als „KI-Hinweis ignoriert“. Beides zählt nicht als „nicht erledigt“.", "arv_auto": "automatisch · KI-Hinweis nicht beachtet", "ts_p_aiauto": "KI-Hinweis ignoriert: {n} (automatisch an den Chef, Problem bestätigt)", "tk_ai_next_miss": "Neu fotografieren oder an den Chef zur Prüfung geben. Ohne eins von beiden ist der Punkt nicht erledigt und wird als versäumt gezählt (solange noch ein Punkt oder eine Frage offen ist, schickt das System nichts automatisch).", "ta_rec_aiauto": "KI-Hinweis nicht beachtet: {n}× (automatisch an den Chef geschickt, vom Chef als Problem bestätigt)"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2864,7 +2866,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=98'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=99'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -5700,7 +5702,7 @@ function aiRevHTML(){
   const L = state.aiRev || [], nm = (x, k) => x[k + (state.lang === 'de' ? '_de' : '_zh')] || '';
   if (L.length) setTimeout(aiRevImgs, 0);
   return `<div id="ai-rev">${L.length ? h3i(esc(t('arv_title', { n: L.length })), t('arv_hint'), 'warnc') + `<div class="list">${L.map(x => { const u = ARV_URL[x.row_id], msg = (x.msgs || []).map(m => state.lang === 'de' ? m.de : m.zh).join(' ');
-    return `<div class="item"><div class="top"><div><strong>${esc(nm(x, 'task'))}</strong> ${storeTag(x.store)}<div class="meta">${esc(x.by || '')} · ${esc(fmtDateTime(x.at))}${nm(x, 'item') && nm(x, 'item') !== nm(x, 'task') ? ' · ' + esc(nm(x, 'item')) : ''}</div></div></div>
+    return `<div class="item"><div class="top"><div><strong>${esc(nm(x, 'task'))}</strong> ${storeTag(x.store)}<div class="meta">${esc(x.by || '')} · ${esc(fmtDateTime(x.at))}${nm(x, 'item') && nm(x, 'item') !== nm(x, 'task') ? ' · ' + esc(nm(x, 'item')) : ''}${x.auto ? ` · <span class="warnc">${esc(t('arv_auto'))}</span>` : ''}</div></div></div>
       ${msg ? `<div class="warnbox" style="margin:8px 0 0;text-align:left">⚠ ${esc(msg)}</div>` : ''}
       <img data-arv="${esc(x.row_id)}" ${u && Date.now() - u.at < 48e4 ? `src="${esc(u.url)}"` : ''} alt="" style="display:block;width:100%;max-height:320px;object-fit:contain;border-radius:8px;margin-top:8px;background:var(--line)">
       <div class="acts" style="margin-top:8px;align-items:center"><button class="btn sm" style="width:auto;flex:1" type="button" data-act="arv-ok" data-id="${esc(x.row_id)}">${esc(t('arv_ok'))}</button><button class="btn ghost sm" style="width:auto;flex:1" type="button" data-act="arv-bad" data-id="${esc(x.row_id)}">${esc(t('arv_bad'))}</button><button class="link" type="button" style="flex:none;white-space:nowrap" data-act="task-photo" data-id="${esc(x.row_id)}">${esc(t('arv_big'))}</button></div></div>`; }).join('')}</div>` : ''}</div>`;
@@ -6167,6 +6169,11 @@ function tkResBtn(x){
 }
 function tkOpenRun(){ const o = state.taskOpen; return o && ((state.closing || []).find(x => x.def_id === o.def && x.day === o.day && x.status !== 'upcoming')
   || ((state.led || {}).tasks || []).find(x => x.def_id === o.def && x.day === o.day && x.status !== 'upcoming')); }   // v95：负责人「我自己做」
+// v268：别的项都做完（或也是 AI 有问题的照片）、问题也回答了 → 第二天 9 点会自动交给老板；否则照旧记漏做（同数据库 v194 _task_ai_auto_submit）
+function tkAiAutoOk(c, it){
+  return (c.items || []).every(x => x === it || x.done || (x.last && x.last.ai && x.last.ai.ok === false && !x.last.override && x.last.evidence === 'photo'))
+    && (!c.ask || !!c.answer);
+}
 function renderTaskRun(){
   const c = tkOpenRun();
   if (!c){ state.taskOpen = null; $('#main').innerHTML = `<div class="empty">${esc(t('tk_gone'))}</div>`; return; }
@@ -6180,7 +6187,7 @@ function renderTaskRun(){
     const st = it.done ? `<div class="meta num"><span class="pos">✓</span> ${esc(t('tk_item_by', { t: fmtDateTime(l.done_at), n: l.by || '' }))}${l.evidence === 'check' && !c.need_result ? ' · ' + esc(t('tk_item_checked')) : ''}${l.override ? ' · ' + esc(tkRevTag(l)) : ''}</div>` : '';
     const other = flagged && l.by_id && l.by_id !== state.me.id;   // （v260 挪到 msgs 前面）
     const msgs = flagged ? (l.ai.msgs || []).map(m => `<div>⚠ ${esc(state.lang === 'de' ? enT(m.de) : m.zh)}</div>`).join('')
-      + (!other && !ro ? `<div class="small" style="margin-top:6px;font-weight:600">${esc(t('tk_ai_next'))}</div>` : '') : '';   // v260：两样都不做 = 没做完、会记漏做   // v200（AI 建议 2026-11-14）：同事拍的照片只有他自己能提交给老板（数据库只认拍照的人），别人只能等他或重拍
+      + (!other && !ro ? `<div class="small" style="margin-top:6px;font-weight:600">${esc(t(tkAiAutoOk(c, it) ? 'tk_ai_next' : 'tk_ai_next_miss'))}</div>` : '') : '';   // v260：两样都不做 = 没做完、会记漏做   // v200（AI 建议 2026-11-14）：同事拍的照片只有他自己能提交给老板（数据库只认拍照的人），别人只能等他或重拍
     const acts = ro ? (it.done && l.evidence === 'photo' ? `<button class="link" data-act="task-photo" data-id="${l.row_id}">${esc(t('lk_view'))}</button>` : '')   // v206（tasks-6）：查看模式只能看照片
       : flagged ? cam(it, t('tk_retake')) + (other ? `<div class="meta" style="flex:1 1 45%">${esc(t('tk_ovr_other', { n: l.by || '?' }))}</div>`
         : `<button class="btn ghost" style="flex:1 1 45%" data-act="task-override" data-id="${l.row_id}">${esc(t('tk_override'))}</button>`)
@@ -6696,7 +6703,7 @@ function tsHTML(){
   const person = p => { const miss = +p.missed_solo + +p.missed_shared, bad = +p.missed_solo > 0, a = aiP(p.staff_id);
     const lines = [t('ts_p_line', { a: p.turns, b: p.done, c: p.done_other }),
       miss ? t('ts_p_miss', { a: p.missed_solo, b: p.missed_shared }) + (+p.late ? t('ts_p_late', { n: p.late }) : '') : '',
-      +p.helped ? t('ts_p_help', { n: p.helped }) : '', +p.ai_flag || +p.ai_override ? t('ts_p_ai', { a: p.ai_flag, b: p.ai_override }) : '',
+      +p.helped ? t('ts_p_help', { n: p.helped }) : '', +p.ai_flag || +p.ai_override ? t('ts_p_ai', { a: p.ai_flag, b: p.ai_override }) : '', +p.ai_auto ? t('ts_p_aiauto', { n: p.ai_auto }) : '',   // v268
       +p.msgs ? t('ts_p_msg', { a: p.msgs, b: p.msgs_read }) : '',
       +p.made_up || +p.audit_ok || +p.audit_false || +p.miss_notes ? t('ts_p_audit', { m: +p.made_up || 0, a: +p.audit_ok || 0, b: +p.audit_false || 0, c: +p.miss_acked || 0, d: +p.miss_notes || 0 }) : '',
       +p.miss_pts || +p.miss_pending || +p.miss_excused ? t('ts_p_pts', { a: +p.miss_pts || 0, b: +p.miss_pending || 0, c: +p.miss_excused || 0 }) : '',   // v149；v196：算进评价的、待判定、不算
@@ -19476,6 +19483,7 @@ async function viewTaRec(){
     ${miss || n('miss_excused') ? line(t('ta_rec_pts', { a: n('miss_pts') }), n('miss_pts') > 0) + line(t('ta_rec_pts2', { a: n('miss_pending'), b: n('miss_open'), c: n('miss_excused') })) + (n('missed_shared') ? `<div class="meta small muted">${esc(t('ta_rec_pts_hint'))}</div>` : '') : ''}
     ${n('miss_notes') ? line(t('ta_rec_ack', { a: n('miss_notes'), b: n('miss_acked') })) : ''}
     ${n('ai_flag') || n('ai_override') ? line(t('ta_rec_ai', { a: n('ai_flag'), b: n('ai_override') })) : ''}
+    ${n('ai_auto') ? line(t('ta_rec_aiauto', { n: n('ai_auto') }), true) : ''}
     ${n('audit_ok') || n('audit_false') ? line(t('ta_rec_audit', { a: n('audit_ok'), b: n('audit_false') }), n('audit_false') > 0) : ''}
     ${n('helped') ? line(t('ta_rec_help', { a: n('helped') })) : ''}
     ${n('open_n') > 0 ? line(t('ta_rec_open', { a: n('open_late'), b: n('open_late_pts') }), n('open_late') > 0) + `<div class="meta small muted">${esc(t('ta_rec_open_hint'))}</div>` : ''}
