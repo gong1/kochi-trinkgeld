@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v270';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v271';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2844,6 +2844,8 @@ Object.assign(I18N.zh, {"__v267": 1, "be_gone_tag": "已停用", "be_gone_drop":
 Object.assign(I18N.de, {"__v267": 1, "be_gone_tag": "deaktiviert", "be_gone_drop": "Entfernen", "be_gone_drop_q": "{n} (deaktiviert) wirklich von diesem Bon entfernen? Sein/ihr Anteil geht dann an die anderen auf diesem Bon. Nur machen, wenn die Person damals versehentlich gewählt wurde.", "so_task_how_long_k": "Diese Aufgabe nicht abhaken: „🚫 Heute ausverkauft“ öffnen. Ist alles da → „Heute sind alle Gerichte da ✓“ tippen; fehlt etwas → „Etwas ist aus“ tippen, markieren und unten groß bestätigen – die Aufgabe hakt sich selbst ab. Lightspeed passt der Service (Bar) an, die Küche nicht.", "be_gone_box": "{n} ist deaktiviert – sein/ihr Anteil an diesem Bon bleibt unverändert (wird nicht an andere verteilt).", "login_locked_left": "Zu viele falsche PINs – das Konto ist gesperrt: noch {x} (ab {t} wieder möglich). Jede weitere Sperre dauert doppelt so lang (höchstens 24 Stunden). Wenn du die PIN nicht mehr weißt, bitte nicht weiter raten: unten auf „PIN vergessen?“ tippen oder den Chef bitten, die PIN zurückzusetzen.", "login_locked_left0": "Zu viele falsche PINs – das Konto ist gesperrt: noch {x}. Jede weitere Sperre dauert doppelt so lang (höchstens 24 Stunden). Wenn du die PIN nicht mehr weißt, bitte nicht weiter raten: unten auf „PIN vergessen?“ tippen oder den Chef bitten, die PIN zurückzusetzen.", "dur_m": "{m} Min.", "dur_h": "{h} Std.", "dur_hm": "{h} Std. {m} Min.", "login_tries_left": "Noch {n} Fehlversuch(e), dann wird gesperrt.", "pinreq_lockout": "In 24 Stunden {n}× wegen falscher PIN gesperrt (vielleicht PIN vergessen, vielleicht probiert jemand). Nur zurücksetzen, wenn die Person selbst darum bittet – sonst „Ignorieren“ tippen.", "so_k_q": "Vor dem Öffnen kurz prüfen: Sind heute alle Gerichte da?", "so_confirmed_k": "✓ Geprüft {t} von {n}", "so_k_q_some": "Gerade als ausverkauft markiert (wieder da? → „Wieder da“ tippen):", "so_k_ok": "Heute sind alle Gerichte da ✓", "so_k_ok_n": "✓ Ja, nur diese sind aus ({n})", "so_k_some": "Etwas ist aus", "so_k_more": "＋ Noch etwas ist aus", "so_k_back_note": "Laut App sind {n} Artikel vielleicht wieder da: {l}. Bitte unten „Wieder da“ oder „Noch ausverkauft“ tippen (blockiert das Prüfen nicht).", "so_k_ls_front": "Lightspeed passt der Service (Bar) mit an – das musst du nicht machen.", "so_bar_k_h": "Heute in der Küche aus (auch in Lightspeed sperren)", "so_bar_k_none": "Küche hat geprüft: heute sind alle Gerichte da.", "so_bar_k_wait": "Küche hat noch nicht geprüft: Was die Küche als aus markiert, kommt als Push – dann in Lightspeed anpassen."});
 Object.assign(I18N.zh, {"__v268": 1, "tk_ai_next": "重拍，或者提交给老板确认。两样都不做，到期后第二天早上 9 点系统会自动交给老板确认（老板看得到是你没理 AI 提示）。", "arv_hint": "员工提交给你确认的任务照片；员工没处理的，到期后第二天早上 9 点系统也会自动交过来（标「自动交的」）。点「没问题」就不算员工的问题；点「确实有问题」和以前点「AI 看错了」一样算（这个任务重新每次拍照），自动交的另记一笔「没理 AI 提示」。都不算漏做。", "arv_auto": "自动交的 · 员工没处理", "ts_p_aiauto": "没理 AI 提示 {n} 次（自动交给老板、确认有问题）", "tk_ai_next_miss": "重拍，或者提交给老板确认。两样都不做，这一项就算没做完，会记漏做（还有没做完的项或没回答的问题，系统不会自动交）。", "ta_rec_aiauto": "没理 AI 提示 {n} 次（系统自动交给老板、老板确认有问题）"});   // v268：AI 有问题没人管 → 第二天 9 点自动交给老板（数据库 v194）
 Object.assign(I18N.de, {"__v268": 1, "tk_ai_next": "Neu fotografieren oder an den Chef zur Prüfung schicken. Wenn du beides nicht machst, schickt das System es nach Ablauf der Frist am nächsten Morgen um 9 Uhr automatisch an den Chef (er sieht, dass du nicht auf den KI-Hinweis reagiert hast).", "arv_hint": "Aufgabenfotos, die dir zur Prüfung geschickt wurden; Fotos, um die sich niemand gekümmert hat, schickt das System nach Ablauf der Frist am nächsten Morgen um 9 Uhr automatisch (markiert „automatisch“). „Kein Problem“ zählt nicht gegen die Person. „Wirklich ein Problem“ zählt wie früher „KI irrt sich“ (die Aufgabe muss wieder jedes Mal fotografiert werden), bei automatischen zusätzlich als „KI-Hinweis ignoriert“. Beides zählt nicht als „nicht erledigt“.", "arv_auto": "automatisch · KI-Hinweis nicht beachtet", "ts_p_aiauto": "KI-Hinweis ignoriert: {n} (automatisch an den Chef, Problem bestätigt)", "tk_ai_next_miss": "Neu fotografieren oder an den Chef zur Prüfung geben. Ohne eins von beiden ist der Punkt nicht erledigt und wird als versäumt gezählt (solange noch ein Punkt oder eine Frage offen ist, schickt das System nichts automatisch).", "ta_rec_aiauto": "KI-Hinweis nicht beachtet: {n}× (automatisch an den Chef geschickt, vom Chef als Problem bestätigt)"});
+Object.assign(I18N.zh, {"__v271": 1, "pay_open_ready": "现在打开", "pay_sk_icloud": "还没从 iCloud 下载 → Finder 里右键「立即下载」，再重新选文件夹", "pay_icloud_n": "有 {n} 个文件还没从 iCloud 下载，没读到（见下面「跳过的文件」）→ Finder 里右键「立即下载」，等下载完再重新选文件夹。", "err_PAY_ICLOUD": "选的文件都还没从 iCloud 下载，读不到。请在 Finder 里右键「立即下载」，等下载完再重新选文件夹。", "pay_name_bad": "员工号对得上，但名字对不上（工资单：{a}，App：{b}），生日也核对不了：请确认是这个人，或者选别人。", "pay_map_people": "Pers.-Nr. #{b} 在选中的月份里配给了不同的人（{n}）：一个员工号只能是一个人。请把选错的那几行改过来。", "pay_map_nos": "{n} 在选中的月份里配上了不同的 Pers.-Nr.（{a}）：一个人只能有一个员工号。请核对是不是选错了人。", "pay_how_carry": "和其他月份同一个 Pers.-Nr. 选的人一样", "pay_m_too_many": "这个月有 {n} 份要发布，一次最多 {max} 份（数据库一次只收 {max} 份，出错时整个月才能都不生效）。请先把一部分人选「— 不发布这个人 —」，发布后再选回来，发布剩下的。", "err_PAY_RED": "这个月还有红色的要处理（配对或员工号不对），这个月没有上传。改好后再点发布。", "pay_open_again": "浏览器挡住了新窗口：请再点一次「打开」。", "pay_my_shared": "这是店里共用的手机：为了保护你的个人信息，这里不能打开工资单。请在自己的手机上登录后打开。", "pay_left_h": "这些人已离职，App 里收不到 → 打包下载，发给他或打印给他：", "pay_list_err": "工资单列表没读到：{e}", "pa_tab_pay": "💶 工资单", "admin_labor": "💶 人工成本", "pay_lead": "把税务师 RHA 发来的工资单 PDF 一次全选进来（可以选整个文件夹，例如「03_工资与工时」）。App 自己认出每个人、每个月的工资单，去掉重复的，再放进每个人的档案。员工在「更多 → 我的档案」里看、下载自己的。", "pay_privacy": "🔒 文件只在这台设备上读。发布时只上传每个人自己的那几页；整月的 PDF、Lohnjournal、Beitragsnachweis 这些页不上传。", "pay_pick_dir": "📁 选文件夹（电脑）", "pay_pick_files": "📄 选 PDF 文件", "pay_dir_hint": "选文件夹只在电脑上能用；手机上请用「选 PDF 文件」。", "pay_loading_libs": "正在加载读 PDF 的工具…", "pay_reading": "正在读文件 {a} / {b} …（全部在这台设备上）", "pay_found": "读了 {f} 个文件：找到 {n} 份工资单（{m} 个月），{s} 个文件跳过了。", "pay_m_n": "{n} 份", "pay_st_new": "新", "pay_st_newver": "新版本", "pay_st_already": "已在 App 里", "pay_m_new": "新 {n}", "pay_m_newver": "新版本 {n}", "pay_m_already": "已在 App {n}", "pay_m_red": "要处理 {n}", "pay_rc_ok": "对账 ✓", "pay_rc_bad": "对账 ✗", "pay_rc_none_t": "没法对账", "pay_rc_none": "这个月没有 Lohnjournal 合计（Summen），不能对账。", "pay_rc_bad_f": "每个人加起来和 Lohnjournal 合计对不上：{f}。可能这个月有更正版工资单，或者少选了文件。请核对。", "pay_f_gross": "总工资（Brutto）", "pay_f_sv_ag": "雇主社保", "pay_f_payout": "实发", "pay_f_u1": "U1", "pay_f_u2": "U2", "pay_f_insolv": "破产金分摊（Insolvenzgeld）", "pay_f_pausch": "2% 统一税（Pauschsteuer）", "pay_m_in_app": "这个月 App 里已经有 {n} 份。", "pay_people": "看每个人（{n}）", "pay_who_pick": "请选是谁", "pay_who_skip": "— 不发布这个人 —", "pay_how_no": "按员工号认的", "pay_how_name": "按名字认的，请核对", "pay_how_guess": "只是按名字猜的：请确认是这个人，或者选别人。", "pay_how_many": "有几个人名字像：请选是谁。", "pay_how_none": "App 里找不到这个人：请选是谁；这个人不在 App 里（例如早就离职了）就选「不发布这个人」。", "pay_ok_btn": "✓ 是这个人", "pay_bday_bad": "生日对不上（工资单 {a}，App {b}）：请确认是这个人，或者选别人。", "pay_no_mis": "员工号对不上：App 里 {n} 是 #{a}，工资单上是 #{b}。App 里的号错了就点「改成 #{b}」；否则请选别人。", "pay_no_fix": "改成 #{b}", "pay_no_fix_q": "把 {n} 的员工号从 #{a} 改成 #{b}？", "pay_no_taken": "工资单上的员工号 #{b} 在 App 里是 {n} 的：请核对是不是选错了人。", "pay_dup": "这个月有两份工资单都选了 {n}：请把其中一份改成别人。", "pay_lstb_only": "只有 Lohnsteuerbescheinigung", "pay_prev": "预览", "pay_ver_h": "这个月有 {n} 个不同版本，已经选好更正版 / 最新打印的（可以换）：", "pay_ver_print": "打印日 {d}", "pay_ver_neu": "（更正版）", "pay_ver_amt": "金额不同", "pay_skipped_h": "跳过的文件（{n}）", "pay_sk_not_pdf": "不是 PDF", "pay_sk_no_payslip": "不是工资单（工时表、报表、退款单等）", "pay_sk_other_company": "别的公司的工资单", "pay_sk_duplicate": "重复（同样的工资单在别的文件里）", "pay_sk_read_error": "读不了（文件坏了？）", "pay_sk_encrypted_unreadable": "加密了，打不开", "pay_pub_btn": "发布选中的月份（{n} 份）", "pay_pub_q": "要发布 {n} 份工资单（{m} 个月，{p} 个人）。\n每个人只能看到自己的；员工会收到推送。\n发布后不能删除，只有发错了人时能作废。继续？", "pay_pick_month": "请先勾选要发布的月份。", "pay_red_block": "这几个月还有红色的要处理，先改好再发布：{m}", "pay_nothing_new": "选中的月份没有新的工资单（都已经在 App 里了）。", "pay_up_prog": "{m}：拆分、上传 {a} / {b} …", "pay_pub_prog": "{m}：发布中 …", "pay_done": "发布了 {a} 份，跳过 {b} 份（App 里已经有）。", "pay_done_nos": "记上了 {n} 个员工号。", "pay_done_filled": "基本资料补了 {n} 个人（只填空着的）。", "pay_done_err": "停在这里：{e} 前面的月份已经发布了；改好后再点发布，已经发过的会自动跳过。", "pay_bad_fields": "{n}：工资单上的 {f} 格式不对，没填进基本资料。", "pay_diff_h": "工资单和 App 的基本资料不一样（{n} 个人）", "pay_diff_lead": "App 里已经填的没有改。要用工资单上的，点「用工资单的」。", "pay_diff_row": "{f}：App「{a}」 · 工资单「{b}」", "pay_diff_use": "用工资单的", "pay_diff_use_all": "这个人全部用工资单的", "pay_diff_done": "已改", "pay_again": "重新选文件", "pay_err_file": "上传的文件不对或者已经用过了。请点「重新选文件」，再发布一次。", "pa_no_h": "员工号（Personalnummer，和工资单上的一样）", "pa_no_none": "还没有", "pa_no_hint": "填税务师给的号（工资单上的 Pers.-Nr.）。空着保存 = 删掉这个号。", "pa_no_clear_q": "确定删掉 {n} 的员工号？", "pa_no_saved": "员工号已保存。", "pay_list_h": "💶 工资单（{n}）", "pay_bundle": "打包下载全部工资单", "pay_bundle_busy": "正在打包…", "pay_bundle_done": "已下载 {n} 份工资单（一个 PDF）。", "pay_none_yet": "还没有工资单。", "pay_v": "第 {n} 版", "pay_superseded": "已更正", "pay_voided": "已作废", "pay_open": "打开", "pay_up_by": "{n} 发布 · {t}", "pay_no_amounts": "没读到金额", "pay_void": "作废", "pay_void_h": "作废这份工资单", "pay_void_hint": "只用于发错了人：作废后员工就看不到了，作废不能撤回。工资单有更正不要作废，直接发布新版本（员工能看到旧版标着「已更正」）。", "pay_void_ph": "为什么作废（例如：发给了错的人）", "pay_void_why": "作废原因：{r}", "pay_voided_ok": "已作废。", "pa_no_sug_h": "从协议里带出员工号", "pa_no_sug_lead": "这些人在签过的协议里写了员工号，App 里还没有。对的话点「用」。以后发布工资单时也会自动记上。", "pa_no_use": "用", "pa_no_use_all": "全部用（{n} 个）", "pa_no_later": "以后再说", "pa_no_open": "打开档案", "pa_no_used": "员工号已保存（{n} 个）。", "pa_no_c_two": "{n}：协议里有两个号（{a}），最新的是 #{b}。请在他的档案里填对的号。", "pa_no_c_share": "#{no} 在协议里写给了几个人（{n}）：请在各人档案里填对的号。", "pa_no_c_taken": "{n}：协议里是 #{no}，可这个号在 App 里已经是 {b} 的。请核对。", "pay_n_row": "工资单 {n} 份 · 最新 {m}", "pay_my_h": "💶 工资单", "pay_my_none": "还没有工资单。老板发布以后你会收到通知。", "pay_my_old": "已更正，请看新版", "pay_my_lstb": "里面也有 Lohnsteuerbescheinigung（工资税证明）。", "pay_my_lstb_only": "Lohnsteuerbescheinigung（工资税证明）", "pay_my_print": "工资单也可以在店里请老板打印。", "lab_lead": "从发布的工资单算：雇主成本 = 总工资 + 雇主社保 + U1 + U2 + 破产金分摊 + 2% 统一税；每个人每个月用最新的那版。按店是按排班小时分的（估算）。销售净额和销售页一样。", "lab_from": "从", "lab_to": "到", "lab_go": "看", "lab_q_12": "最近 12 个月", "lab_q_y": "今年", "lab_q_ly": "去年", "lab_cost": "人工成本", "lab_sales": "销售净额", "lab_ratio": "人工占销售", "lab_people": "人数", "lab_months_n": "{n} 个月有工资单", "lab_sv": "社保 + 分摊 + 统一税", "lab_sv_sub": "雇主在工资以外付的", "lab_hours": "工资单上的工时", "lab_hours_s": "工资单工时", "lab_sched_h": "排班小时", "lab_cost_h": "每小时成本", "lab_missing": "{n} 份工资单没读到金额，没算进成本。", "lab_col_m": "月", "lab_col_n": "人", "lab_col_rc": "对账", "lab_col_months": "月数", "lab_rc_hint": "对账：✓ = 每个人加起来和 Lohnjournal 合计一分不差；✗ = 对不上（点这个月看哪一项）；– = 没有 Lohnjournal。每小时成本只算有工时的人。点一个月看细节。", "lab_contract_h": "按合同种类", "lab_c_sub": "{n} 人·月 · {h}", "lab_c_minijob": "Minijob", "lab_c_student": "Werkstudent（学生工）", "lab_c_regular": "正常（交社保）", "lab_c_trainee": "学徒（Azubi）", "lab_c_other": "其他", "lab_c_unknown": "不知道（工资单上没写）", "lab_store_h": "按店", "lab_store_hint": "按店：每个人的成本按他这个月在各店排班的小时分（估算）；没有排班的放在「没有排班」。", "lab_none": "没有排班", "lab_person_h": "每个人（{n}）", "lab_mj_h": "Minijob 年度上限 {y}", "lab_mj_lead": "每月上限 {c}，一年 {y}。", "lab_mj_assumed": "（{y} 年的上限还没公布，先按 633 € 算）", "lab_mj_nocap": "这一年没有上限数据。", "lab_mj_used": "已用", "lab_mj_left": "剩下", "lab_mj_proj": "全年预计", "lab_mj_legend": "⏰ 剩下的比一个月平均还少 · ⚠️ 照这样全年会超 · ⛔ 已经超了。请和税务师商量。", "lab_stu_h": "Werkstudent：上课期间一周超过 20 小时", "lab_stu_lead": "按排班算；上课期间大概按 10/1–2/15、4/15–7/15（估算，不是学校的真实日期）。超过 20 小时可能失去学生社保优惠，请核对。", "lab_stu_none": "没有超过 20 小时的周。", "lab_m_h": "看一个月", "lab_cost_parts": "工资 {g} · 社保 {s} · 分摊和统一税 {u}", "lab_rc_ok": "每个人加起来和 Lohnjournal 合计一分不差。", "lab_rc_bad": "和 Lohnjournal 合计对不上（可能有更正版工资单还没发布，或者缺人）：", "lab_rc_row": "{f}：工资单加起来 {a}，Lohnjournal {b}", "lab_ai_h": "✨ AI 小结", "lab_ai_go": "✨ AI 分析这个月", "lab_ai_again": "✨ AI 重新分析", "lab_ai_busy": "AI 正在分析…（大约 20 秒）", "lab_ai_none": "这个月还没有 AI 小结。", "lab_ai_at": "{n} · {t}", "lab_empty": "这段时间还没有发布的工资单。先在「员工 → 档案 → 💶 工资单」里上传。", "err_PAY_WHO": "这个员工不对（找不到，或者是后厨小费账户）。请重新选人。", "err_STAFF_NO_BAD": "员工号只能是 1 到 99999 的数字。请改一下再保存。", "err_STAFF_NO_TAKEN": "这个员工号已经是别人的了。请先核对是谁的号，把错的那个人改掉再保存。", "err_STAFF_NO_TAKEN_n": "员工号 #{no} 已经是 {n} 的了。请先在 {n} 的档案里核对，改掉错的那个再试。", "err_PAY_NO_MISMATCH": "工资单上的员工号和 App 里这个人的员工号不一样。请核对是不是选错了人，或者先改这个人的员工号。", "err_PAY_NO_MISMATCH_n": "工资单上的员工号 #{b} 和 App 里的 #{a} 不一样，这个月一份都没发布。请核对是不是选错了人，或者先改员工号。", "err_PAY_PERIOD_BAD": "工资单的月份不对（只能是 2020 年 1 月到下个月），这个月一份都没发布。请检查文件。", "err_PAY_BAD": "工资单的数据不对（大小、页数或金额读错了），这个月一份都没发布。请重新选文件再试；还不行就截图发给 Claude。", "err_PAY_TOO_MANY": "一个月一次最多发布 60 份。请把这个月的一部分人先选「— 不发布这个人 —」，分两次发布。", "err_PAY_VOIDED": "这份已经作废了。请刷新页面。", "err_PAY_VOID_REASON": "请写作废原因（3 到 300 个字）。", "err_PAY_RANGE": "最多看 36 个月，而且「到」不能早于「从」。请改一下月份。", "err_PAY_AI_EMPTY": "这个月还没有发布的工资单，AI 没法分析。请先发布这个月的工资单。", "err_PAY_AI_BAD": "AI 没写出中德文小结。请再点一次。", "err_PAY_NOT_READY": "系统还没升级（数据库 v196 / 文件服务 v61），工资单和人工成本暂时不能用。请等升级完成后再试。", "err_PAY_AI_FAILED": "AI 这次没分析成功（可能太忙）。请过一会儿再点一次。", "err_PAY_NO_DATA": "这个月读不到数据。请刷新页面再试。", "err_PAY_LIB_LOAD": "读 PDF 的工具没加载成功（网络问题，或者浏览器太旧）。请检查网络后再试；还不行请用电脑上最新的 Chrome / Safari。", "err_PAY_NO_FILES": "没有选到文件。请再选一次（里面要有 PDF）。", "err_PAY_SPLIT": "这份工资单拆不出来（PDF 读不了）。请重新选文件再试；还不行就把这个人设成「不发布」，截图发给 Claude。", "err_PAY_FILE_MISSING": "有一份工资单的文件打不开。请刷新页面再试；还不行就截图发给 Claude。"});
+Object.assign(I18N.de, {"__v271": 1, "pay_open_ready": "Jetzt öffnen", "pay_sk_icloud": "Noch nicht aus iCloud geladen → im Finder Rechtsklick „Jetzt laden“, dann den Ordner neu auswählen", "pay_icloud_n": "{n} Dateien sind noch nicht aus iCloud geladen und wurden nicht gelesen (siehe „Übersprungene Dateien“ unten) → im Finder Rechtsklick „Jetzt laden“, warten bis alles geladen ist, dann den Ordner neu auswählen.", "err_PAY_ICLOUD": "Die gewählten Dateien sind noch nicht aus iCloud geladen und lassen sich nicht lesen. Bitte im Finder Rechtsklick „Jetzt laden“, warten bis alles geladen ist, dann den Ordner neu auswählen.", "pay_name_bad": "Die Personalnummer passt, aber der Name nicht (Abrechnung: {a}, App: {b}), und das Geburtsdatum lässt sich nicht prüfen: bitte bestätigen, dass es diese Person ist, oder jemand anderen wählen.", "pay_map_people": "Pers.-Nr. #{b} ist in den gewählten Monaten verschiedenen Personen zugeordnet ({n}): eine Personalnummer gehört nur zu einer Person. Bitte die falschen Zeilen korrigieren.", "pay_map_nos": "{n} ist in den gewählten Monaten mit verschiedenen Pers.-Nr. verbunden ({a}): eine Person hat nur eine Personalnummer. Bitte prüfen, ob die falsche Person gewählt wurde.", "pay_how_carry": "Wie in einem anderen Monat für dieselbe Pers.-Nr. gewählt", "pay_m_too_many": "In diesem Monat sind {n} Abrechnungen zu veröffentlichen, höchstens {max} auf einmal (die Datenbank nimmt nur {max} pro Vorgang, damit bei einem Fehler der ganze Monat nicht gilt). Bitte einen Teil auf „— Diese Person nicht veröffentlichen —“ stellen, veröffentlichen, dann zurückstellen und den Rest veröffentlichen.", "err_PAY_RED": "In diesem Monat ist noch etwas rot (Zuordnung oder Personalnummer stimmt nicht); der Monat wurde nicht hochgeladen. Bitte korrigieren und nochmal veröffentlichen.", "pay_open_again": "Der Browser hat das neue Fenster blockiert: bitte nochmal auf „Öffnen“ tippen.", "pay_my_shared": "Das ist ein gemeinsames Handy im Laden: zum Schutz deiner Daten lassen sich Lohnabrechnungen hier nicht öffnen. Bitte auf dem eigenen Handy anmelden und öffnen.", "pay_left_h": "Ausgeschieden – bekommt die Abrechnung nicht in der App. Bitte als PDF senden oder ausdrucken:", "pay_list_err": "Die Lohnabrechnungen konnten nicht geladen werden: {e}", "pa_tab_pay": "💶 Lohnabrechnungen", "admin_labor": "💶 Personalkosten", "pay_lead": "Wähle die Lohnabrechnungs-PDFs vom Steuerbüro RHA auf einmal aus (auch einen ganzen Ordner, z. B. „03_工资与工时“). Die App erkennt jede Person und jeden Monat, entfernt Doppelte und legt jede Abrechnung in die Personalakte der Person. Die Mitarbeitenden sehen und laden ihre eigenen unter „Mehr → Meine Personalakte“.", "pay_privacy": "🔒 Die Dateien werden nur auf diesem Gerät gelesen. Beim Veröffentlichen werden nur die Seiten der jeweiligen Person hochgeladen; die Monats-PDF, Lohnjournal, Beitragsnachweis usw. werden nicht hochgeladen.", "pay_pick_dir": "📁 Ordner wählen (Computer)", "pay_pick_files": "📄 PDF-Dateien wählen", "pay_dir_hint": "Ordner wählen geht nur am Computer; am Handy bitte „PDF-Dateien wählen“.", "pay_loading_libs": "PDF-Werkzeug wird geladen …", "pay_reading": "Lese Datei {a} / {b} … (alles auf diesem Gerät)", "pay_found": "{f} Dateien gelesen: {n} Abrechnungen ({m} Monate) gefunden, {s} Dateien übersprungen.", "pay_m_n": "{n} Abrechnungen", "pay_st_new": "neu", "pay_st_newver": "neue Version", "pay_st_already": "schon in der App", "pay_m_new": "neu {n}", "pay_m_newver": "neue Version {n}", "pay_m_already": "schon da {n}", "pay_m_red": "zu klären {n}", "pay_rc_ok": "Abgleich ✓", "pay_rc_bad": "Abgleich ✗", "pay_rc_none_t": "kein Abgleich", "pay_rc_none": "Für diesen Monat gibt es keine Lohnjournal-Summen – kein Abgleich möglich.", "pay_rc_bad_f": "Die Summe der Abrechnungen weicht von der Lohnjournal-Summe ab: {f}. Vielleicht gibt es eine korrigierte Abrechnung oder es fehlen Dateien. Bitte prüfen.", "pay_f_gross": "Brutto", "pay_f_sv_ag": "SV-AG-Anteil", "pay_f_payout": "Auszahlung", "pay_f_u1": "U1", "pay_f_u2": "U2", "pay_f_insolv": "Insolvenzgeld-Umlage", "pay_f_pausch": "2 % Pauschsteuer", "pay_m_in_app": "Für diesen Monat sind schon {n} in der App.", "pay_people": "Einzeln ansehen ({n})", "pay_who_pick": "Bitte Person wählen", "pay_who_skip": "— Diese Person nicht veröffentlichen —", "pay_how_no": "über die Personalnummer erkannt", "pay_how_name": "über den Namen erkannt – bitte prüfen", "pay_how_guess": "Nur nach dem Namen geraten: bitte bestätigen oder eine andere Person wählen.", "pay_how_many": "Mehrere Personen passen zum Namen: bitte wählen.", "pay_how_none": "Person nicht in der App gefunden: bitte wählen; ist die Person nicht in der App (z. B. längst ausgeschieden), „Diese Person nicht veröffentlichen“ wählen.", "pay_ok_btn": "✓ Ja, diese Person", "pay_bday_bad": "Geburtsdatum passt nicht (Abrechnung {a}, App {b}): bitte bestätigen oder eine andere Person wählen.", "pay_no_mis": "Personalnummer passt nicht: in der App hat {n} #{a}, auf der Abrechnung steht #{b}. Ist die Nummer in der App falsch, „Auf #{b} ändern“ tippen; sonst eine andere Person wählen.", "pay_no_fix": "Auf #{b} ändern", "pay_no_fix_q": "Personalnummer von {n} von #{a} auf #{b} ändern?", "pay_no_taken": "Die Personalnummer #{b} von der Abrechnung gehört in der App zu {n}: bitte prüfen, ob die richtige Person gewählt ist.", "pay_dup": "In diesem Monat ist {n} für zwei Abrechnungen gewählt: bitte bei einer die richtige Person wählen.", "pay_lstb_only": "nur Lohnsteuerbescheinigung", "pay_prev": "Vorschau", "pay_ver_h": "Für diesen Monat gibt es {n} verschiedene Versionen; vorausgewählt ist die Korrektur bzw. die zuletzt gedruckte (änderbar):", "pay_ver_print": "Druckdatum {d}", "pay_ver_neu": " (Korrektur)", "pay_ver_amt": "andere Beträge", "pay_skipped_h": "Übersprungene Dateien ({n})", "pay_sk_not_pdf": "kein PDF", "pay_sk_no_payslip": "keine Lohnabrechnung (Stundenzettel, Berichte, Erstattungen …)", "pay_sk_other_company": "Abrechnung einer anderen Firma", "pay_sk_duplicate": "doppelt (gleiche Abrechnung in einer anderen Datei)", "pay_sk_read_error": "nicht lesbar (Datei beschädigt?)", "pay_sk_encrypted_unreadable": "verschlüsselt, lässt sich nicht öffnen", "pay_pub_btn": "Ausgewählte Monate veröffentlichen ({n})", "pay_pub_q": "{n} Lohnabrechnungen veröffentlichen ({m} Monate, {p} Personen)?\nJede Person sieht nur ihre eigenen; die Mitarbeitenden bekommen eine Benachrichtigung.\nVeröffentlichte Abrechnungen lassen sich nicht löschen, nur stornieren, wenn sie an die falsche Person gingen. Fortfahren?", "pay_pick_month": "Bitte zuerst die Monate ankreuzen, die veröffentlicht werden sollen.", "pay_red_block": "In diesen Monaten gibt es noch rot markierte Punkte – bitte zuerst klären: {m}", "pay_nothing_new": "In den ausgewählten Monaten gibt es keine neuen Abrechnungen (alle schon in der App).", "pay_up_prog": "{m}: aufteilen und hochladen {a} / {b} …", "pay_pub_prog": "{m}: wird veröffentlicht …", "pay_done": "{a} veröffentlicht, {b} übersprungen (schon in der App).", "pay_done_nos": "{n} Personalnummern eingetragen.", "pay_done_filled": "Stammdaten bei {n} Personen ergänzt (nur leere Felder).", "pay_done_err": "Hier abgebrochen: {e} Die Monate davor sind veröffentlicht; nach der Korrektur einfach nochmal veröffentlichen – schon Veröffentlichtes wird übersprungen.", "pay_bad_fields": "{n}: {f} auf der Abrechnung hat ein ungültiges Format und wurde nicht in die Stammdaten übernommen.", "pay_diff_h": "Abrechnung und Stammdaten in der App weichen ab ({n} Personen)", "pay_diff_lead": "Bereits eingetragene Daten wurden nicht geändert. Um die Angabe von der Abrechnung zu übernehmen, „Von der Abrechnung übernehmen“ tippen.", "pay_diff_row": "{f}: App „{a}“ · Abrechnung „{b}“", "pay_diff_use": "Von der Abrechnung übernehmen", "pay_diff_use_all": "Alles von der Abrechnung übernehmen", "pay_diff_done": "geändert", "pay_again": "Dateien neu auswählen", "pay_err_file": "Die hochgeladene Datei passt nicht oder wurde schon verwendet. Bitte „Dateien neu auswählen“ tippen und nochmal veröffentlichen.", "pa_no_h": "Personalnummer (wie auf der Lohnabrechnung)", "pa_no_none": "noch keine", "pa_no_hint": "Die Nummer vom Steuerbüro eintragen (Pers.-Nr. auf der Abrechnung). Leer speichern = Nummer löschen.", "pa_no_clear_q": "Personalnummer von {n} wirklich löschen?", "pa_no_saved": "Personalnummer gespeichert.", "pay_list_h": "💶 Lohnabrechnungen ({n})", "pay_bundle": "Alle Lohnabrechnungen als eine PDF herunterladen", "pay_bundle_busy": "Wird zusammengestellt …", "pay_bundle_done": "{n} Lohnabrechnungen heruntergeladen (eine PDF).", "pay_none_yet": "Noch keine Lohnabrechnungen.", "pay_v": "Version {n}", "pay_superseded": "korrigiert", "pay_voided": "storniert", "pay_open": "Öffnen", "pay_up_by": "veröffentlicht von {n} · {t}", "pay_no_amounts": "Beträge nicht gelesen", "pay_void": "Stornieren", "pay_void_h": "Diese Lohnabrechnung stornieren", "pay_void_hint": "Nur wenn sie an die falsche Person ging: danach sieht der Mitarbeiter sie nicht mehr; das lässt sich nicht rückgängig machen. Bei einer Korrektur nicht stornieren, sondern die neue Version veröffentlichen (die alte bleibt als „korrigiert“ sichtbar).", "pay_void_ph": "Warum stornieren (z. B. an die falsche Person)", "pay_void_why": "Storniert: {r}", "pay_voided_ok": "Storniert.", "pa_no_sug_h": "Personalnummern aus den Vereinbarungen übernehmen", "pa_no_sug_lead": "Bei diesen Personen steht in einer unterschriebenen Vereinbarung eine Personalnummer, in der App fehlt sie noch. Wenn sie stimmt, „Übernehmen“ tippen. Beim Veröffentlichen von Lohnabrechnungen wird sie sonst auch automatisch eingetragen.", "pa_no_use": "Übernehmen", "pa_no_use_all": "Alle übernehmen ({n})", "pa_no_later": "Später", "pa_no_open": "Akte öffnen", "pa_no_used": "{n} Personalnummern gespeichert.", "pa_no_c_two": "{n}: zwei Nummern in den Vereinbarungen ({a}), die neueste ist #{b}. Bitte in der Akte die richtige eintragen.", "pa_no_c_share": "#{no} steht in Vereinbarungen bei mehreren Personen ({n}): bitte in jeder Akte die richtige Nummer eintragen.", "pa_no_c_taken": "{n}: in der Vereinbarung steht #{no}, diese Nummer hat in der App aber schon {b}. Bitte prüfen.", "pay_n_row": "{n} Lohnabrechnungen · zuletzt {m}", "pay_my_h": "💶 Lohnabrechnungen", "pay_my_none": "Noch keine Lohnabrechnungen. Du bekommst eine Benachrichtigung, sobald der Chef sie veröffentlicht.", "pay_my_old": "korrigiert – bitte neue Version ansehen", "pay_my_lstb": "Enthält auch die Lohnsteuerbescheinigung.", "pay_my_lstb_only": "Lohnsteuerbescheinigung", "pay_my_print": "Auf Wunsch druckt der Chef sie im Restaurant aus.", "lab_lead": "Berechnet aus den veröffentlichten Lohnabrechnungen: Arbeitgeberkosten = Brutto + SV-AG-Anteil + U1 + U2 + Insolvenzgeld-Umlage + 2 % Pauschsteuer; je Person und Monat zählt die neueste Version. Die Aufteilung nach Filiale erfolgt nach geplanten Stunden (Schätzung). Der Nettoumsatz ist derselbe wie auf der Umsatzseite.", "lab_from": "Von", "lab_to": "Bis", "lab_go": "Anzeigen", "lab_q_12": "Letzte 12 Monate", "lab_q_y": "Dieses Jahr", "lab_q_ly": "Letztes Jahr", "lab_cost": "Personalkosten", "lab_sales": "Nettoumsatz", "lab_ratio": "Personalkostenquote", "lab_people": "Personen", "lab_months_n": "{n} Monate mit Abrechnungen", "lab_sv": "SV-AG + Umlagen + Pauschsteuer", "lab_sv_sub": "zusätzlich zum Brutto", "lab_hours": "Stunden lt. Abrechnung", "lab_hours_s": "Std. lt. Abr.", "lab_sched_h": "Geplante Std.", "lab_cost_h": "Kosten je Std.", "lab_missing": "Bei {n} Abrechnungen wurden keine Beträge gelesen – sie fehlen in den Kosten.", "lab_col_m": "Monat", "lab_col_n": "Pers.", "lab_col_rc": "Abgl.", "lab_col_months": "Monate", "lab_rc_hint": "Abgleich: ✓ = Summe der Personen stimmt auf den Cent mit dem Lohnjournal; ✗ = weicht ab (Monat antippen); – = kein Lohnjournal. Kosten je Stunde nur für Personen mit Stunden. Monat antippen für Details.", "lab_contract_h": "Nach Beschäftigungsart", "lab_c_sub": "{n} Personenmonate · {h}", "lab_c_minijob": "Minijob", "lab_c_student": "Werkstudent/in", "lab_c_regular": "sozialversicherungspflichtig", "lab_c_trainee": "Azubi", "lab_c_other": "Sonstige", "lab_c_unknown": "unbekannt (nicht auf der Abrechnung)", "lab_store_h": "Nach Filiale", "lab_store_hint": "Filialen: die Kosten jeder Person werden nach ihren geplanten Stunden je Filiale in diesem Monat aufgeteilt (Schätzung); ohne Schichten unter „ohne Schichtplan“.", "lab_none": "ohne Schichtplan", "lab_person_h": "Pro Person ({n})", "lab_mj_h": "Minijob-Jahresgrenze {y}", "lab_mj_lead": "Monatsgrenze {c}, im Jahr {y}.", "lab_mj_assumed": "(Grenze für {y} noch nicht bekannt, gerechnet mit 633 €)", "lab_mj_nocap": "Für dieses Jahr ist keine Grenze hinterlegt.", "lab_mj_used": "verbraucht", "lab_mj_left": "übrig", "lab_mj_proj": "Prognose Jahr", "lab_mj_legend": "⏰ Rest kleiner als ein Monatsdurchschnitt · ⚠️ bei diesem Tempo über der Jahresgrenze · ⛔ schon überschritten. Bitte mit dem Steuerbüro sprechen.", "lab_stu_h": "Werkstudent: über 20 Std. pro Woche in der Vorlesungszeit", "lab_stu_lead": "Nach Schichtplan; Vorlesungszeit ungefähr 01.10.–15.02. und 15.04.–15.07. (Schätzung, nicht die echten Semesterdaten). Über 20 Stunden kann das Werkstudentenprivileg entfallen – bitte prüfen.", "lab_stu_none": "Keine Woche über 20 Stunden.", "lab_m_h": "Ein Monat im Detail", "lab_cost_parts": "Brutto {g} · SV-AG {s} · Umlagen + Pauschst. {u}", "lab_rc_ok": "Die Summe der Personen stimmt auf den Cent mit dem Lohnjournal.", "lab_rc_bad": "Weicht vom Lohnjournal ab (vielleicht fehlt eine Korrektur oder eine Person):", "lab_rc_row": "{f}: Summe Abrechnungen {a}, Lohnjournal {b}", "lab_ai_h": "✨ KI-Zusammenfassung", "lab_ai_go": "✨ KI analysiert diesen Monat", "lab_ai_again": "✨ KI neu analysieren lassen", "lab_ai_busy": "KI analysiert … (ca. 20 Sekunden)", "lab_ai_none": "Für diesen Monat gibt es noch keine KI-Zusammenfassung.", "lab_ai_at": "{n} · {t}", "lab_empty": "In diesem Zeitraum gibt es noch keine veröffentlichten Lohnabrechnungen. Bitte zuerst unter „Mitarbeitende → Akte → 💶 Lohnabrechnungen“ hochladen.", "err_PAY_WHO": "Diese Person passt nicht (nicht gefunden oder das Küchen-Trinkgeldkonto). Bitte die Person neu wählen.", "err_STAFF_NO_BAD": "Die Personalnummer muss eine Zahl von 1 bis 99999 sein. Bitte korrigieren und neu speichern.", "err_STAFF_NO_TAKEN": "Diese Personalnummer hat schon jemand anderes. Bitte prüfen, wem sie gehört, die falsche korrigieren und dann neu speichern.", "err_STAFF_NO_TAKEN_n": "Die Personalnummer #{no} hat schon {n}. Bitte zuerst in der Akte von {n} prüfen, die falsche korrigieren und es dann nochmal versuchen.", "err_PAY_NO_MISMATCH": "Die Personalnummer auf der Abrechnung passt nicht zu der Person in der App. Bitte prüfen, ob die richtige Person gewählt ist, oder zuerst die Personalnummer korrigieren.", "err_PAY_NO_MISMATCH_n": "Personalnummer #{b} auf der Abrechnung passt nicht zu #{a} in der App – für diesen Monat wurde nichts veröffentlicht. Bitte prüfen, ob die richtige Person gewählt ist, oder zuerst die Nummer korrigieren.", "err_PAY_PERIOD_BAD": "Der Monat der Abrechnung ist ungültig (nur Januar 2020 bis nächster Monat) – für diesen Monat wurde nichts veröffentlicht. Bitte die Datei prüfen.", "err_PAY_BAD": "Die Daten der Abrechnung sind ungültig (Größe, Seitenzahl oder Beträge falsch gelesen) – für diesen Monat wurde nichts veröffentlicht. Bitte die Dateien neu auswählen; wenn es wieder nicht klappt, einen Screenshot an Claude schicken.", "err_PAY_TOO_MANY": "Höchstens 60 Abrechnungen pro Monat auf einmal. Bitte einen Teil der Personen auf „— Diese Person nicht veröffentlichen —“ stellen und in zwei Schritten veröffentlichen.", "err_PAY_VOIDED": "Diese Abrechnung ist schon storniert. Bitte die Seite neu laden.", "err_PAY_VOID_REASON": "Bitte einen Grund für das Stornieren angeben (3 bis 300 Zeichen).", "err_PAY_RANGE": "Höchstens 36 Monate, und „Bis“ darf nicht vor „Von“ liegen. Bitte die Monate ändern.", "err_PAY_AI_EMPTY": "Für diesen Monat gibt es noch keine veröffentlichten Abrechnungen – die KI kann nichts analysieren. Bitte zuerst die Abrechnungen dieses Monats veröffentlichen.", "err_PAY_AI_BAD": "Die KI hat keine Zusammenfassung auf Chinesisch und Deutsch geschrieben. Bitte nochmal tippen.", "err_PAY_NOT_READY": "Das System ist noch nicht aktualisiert (Datenbank v196 / Dateidienst v61) – Lohnabrechnungen und Personalkosten gehen noch nicht. Bitte nach dem Update nochmal versuchen.", "err_PAY_AI_FAILED": "Die KI-Analyse hat diesmal nicht geklappt (evtl. überlastet). Bitte später nochmal tippen.", "err_PAY_NO_DATA": "Für diesen Monat konnten keine Daten gelesen werden. Bitte die Seite neu laden und nochmal versuchen.", "err_PAY_LIB_LOAD": "Das PDF-Werkzeug konnte nicht geladen werden (Netzwerk oder zu alter Browser). Bitte Verbindung prüfen und nochmal versuchen; sonst am Computer mit aktuellem Chrome / Safari.", "err_PAY_NO_FILES": "Keine Dateien ausgewählt. Bitte nochmal auswählen (es müssen PDFs dabei sein).", "err_PAY_SPLIT": "Diese Abrechnung ließ sich nicht heraustrennen (PDF nicht lesbar). Bitte die Dateien neu auswählen; wenn es wieder nicht klappt, die Person auf „nicht veröffentlichen“ setzen und einen Screenshot an Claude schicken.", "err_PAY_FILE_MISSING": "Eine Lohnabrechnungs-Datei lässt sich nicht öffnen. Bitte die Seite neu laden und nochmal versuchen; sonst einen Screenshot an Claude schicken."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2866,7 +2868,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=101'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=102'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4109,6 +4111,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
 ['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
 const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search admin_hr_list admin_hr_person'.split(' '));   // v255：档案（打开时记一笔谁看了）
+['admin_pay_ctx', 'admin_pay_list', 'admin_pay_stats', 'admin_staff_no_suggest'].forEach(f => RPC_LOOK.add(f));   // v271：工资单、人工成本（数据库 v196；会记日志，所以不合并）
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
 function rpcSlot(){ if (rpcQ.n < RPC_MAX){ rpcQ.n++; return Promise.resolve(); } return new Promise(r => rpcQ.wait.push(r)); }
 function rpcFree(){ const nx = rpcQ.wait.shift(); if (nx) nx(); else rpcQ.n--; }
@@ -4159,7 +4162,8 @@ async function rpcSend(fn, args){
     const code = String(error.message || '').trim();
     if (code === 'AUTH_REQUIRED'){ if (state.viewAs && state.token === state.viewAs.token){ exitView(); throw new Error(code); } logoutLocal(); render(); }
     if (code === 'MUST_CHANGE_PIN' && state.me){ state.me.must_change_pin = true; authStore().set('me', state.me); render(); }
-    throw new Error(code);
+    const x = new Error(code); if (error.details) x.details = error.details;   // v271：数据库的 detail（JSON：是谁、哪个月）
+    throw x;
   }
   return data;
 }
@@ -9424,7 +9428,7 @@ const docFileOut = f => ({ path: f.path, kind: f.kind, name: f.name, bytes: f.by
 async function docLoadFiles(){
   const now = Date.now(), fresh = p => DOC_URLS[p] && now - DOC_URLS[p].at < 50 * 60e3;
   const need = [...new Set([...document.querySelectorAll('[data-df]')].map(e => e.dataset.df).filter(p => !fresh(p)))];
-  if (need.length) try { const r = await callTasks({ action: 'doc_file_urls', paths: need.slice(0, 30) }); Object.entries(r.urls || {}).forEach(([p, u]) => { if (u) DOC_URLS[p] = { url: u, at: now }; }); } catch(e){}
+  for (let i = 0; i < need.length && i < 90; i += 30) try { const r = await callTasks({ action: 'doc_file_urls', paths: need.slice(i, i + 30) }); Object.entries(r.urls || {}).forEach(([p, u]) => { if (u) DOC_URLS[p] = { url: u, at: now }; }); } catch(e){ break; }   // v271：多于 30 个分几次
   document.querySelectorAll('[data-df]').forEach(e => { const u = DOC_URLS[e.dataset.df]; if (!u) return;
     if (e.tagName === 'IMG'){ if (e.getAttribute('src') !== u.url) e.src = u.url; } else if (e.getAttribute('href') !== u.url){ e.href = u.url; e.classList.remove('off'); } });
 }
@@ -9490,7 +9494,7 @@ function viewDocs(){
     ${D.docs.some(docTodo) ? `<div class="small ${D.late ? 'negc' : ''}" style="margin-bottom:12px">${esc(t(D.late ? 'doc_late' : 'doc_due', { t: dayLabel(D.deadline) }))}</div>` : ''}${D.docs.map(docCardHTML).join('')}` : '';
   const todo = D.started && D.docs.some(docTodo);
   $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2>` + (state.viewAs ? `<div class="infobox" style="margin-bottom:10px">${esc(t('view_only_look'))}</div>` : '')
-    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + pfMyTopHTML() + paMyHTML('top') + (todo ? certs : '') + paMyHTML() + (todo ? '' : certs) + pfMyDataHTML();
+    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + pfMyTopHTML() + paMyHTML('top') + (todo ? certs : '') + payMyHTML() + paMyHTML() + (todo ? '' : certs) + pfMyDataHTML();   // v271：工资单
   docLoadFiles();
 }
 // 老板：管理 → 证件
@@ -9594,6 +9598,7 @@ function paKeep(){
     o[p[p.length - 1]] = e.type === 'checkbox' ? e.checked : e.value; });
   const S = state.paSign; if (S && !S.sigData && $('#paSig') && (state.sigInk || 0) > 4) S.sigData = sigExport('paSig');   // v256：重画前留住老板刚签的名
   const R = state.paFbRev; if (R && !R.sigData && $('#paFbSig') && (state.sigInk || 0) > 4) R.sigData = sigExport('paFbSig');   // v265：Fragebogen 老板签名
+  const pb = $('#paPayBox'); if (pb) state.paPayOpen = pb.open; const ni = $('#paNoIn'); if (ni && state.paNoEd) state.paNoEd.v = ni.value;   // v271
 }
 const paIn = (key, F, k, type, extra) => `<input class="input" ${type ? `type="${type}"` : ''} data-pk="${key}:${k}" value="${esc(F[k] || '')}" ${extra || ''}>`;
 const paLbl = s => `<label class="small muted" style="display:block;margin-top:8px">${esc(s)}</label>`;
@@ -9639,20 +9644,22 @@ function paInstrTxt(I, long){
 async function paAdminLoad(){
   if (state.paTab === 'certs') state.paTab = 'people';   // v258：「卫生证件」一栏没有了
   const tab = state.paTab || 'people';
-  if (state.paPid){ const [p, D] = await Promise.all([rpc('admin_hr_person', { ...tok(), p_staff: state.paPid }), rpc('admin_docs', tok()).catch(() => state.docAdm || null)]);
-    state.paP = p; state.docAdm = D; return paPersonHTML(); }
+  if (state.paPid){ const pid = state.paPid, [p, D, pay] = await Promise.all([rpc('admin_hr_person', { ...tok(), p_staff: pid }), rpc('admin_docs', tok()).catch(() => state.docAdm || null),
+      payRpc('admin_pay_list', { ...tok(), p_staff: pid }).then(L => ({ L }), e => ({ L: null, err: e && e.message === 'PAY_NOT_READY' ? null : payErrText(e) }))]);   // v271：这个人的工资单（数据库 v196 之前：不显示；别的错：显示 + 重试）
+    state.paP = p; state.docAdm = D; state.paPay = pay.L; state.paPayErr = pay.err || null; state.paPayFor = pay.L || pay.err ? pid : null; return paPersonHTML(); }
   // v258：卫生证件不再单独一栏，员工列表和个人页都要用（点 §43 / HACCP 直接打开处理窗口）
-  const [L, D] = await Promise.all([rpc('admin_hr_list', tok()), rpc('admin_docs', tok()).catch(() => state.docAdm || null)]);
-  state.paL = L; state.docAdm = D;
-  return paTabsHTML() + (tab === 'batch' ? paBatchHTML() : tab === 'bulk' ? paBulkHTML() : paPeopleHTML());
+  const [L, D, G] = await Promise.all([rpc('admin_hr_list', tok()), rpc('admin_docs', tok()).catch(() => state.docAdm || null),
+    tab === 'people' && !state.paNoSugHide ? soft(payRpc('admin_staff_no_suggest', tok()), null) : Promise.resolve(state.paNoSug || null)]);   // v271：从协议里带出员工号
+  state.paL = L; state.docAdm = D; state.paNoSug = G;
+  return paTabsHTML() + (tab === 'batch' ? paBatchHTML() : tab === 'bulk' ? paBulkHTML() : tab === 'pay' ? payUpHTML() : paPeopleHTML());
 }
 function paTabsHTML(){
   const tab = state.paTab || 'people', L = state.paL || {};
-  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk', 'pay'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.new || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${L.new.length}</span>` : ''}</button>`).join('')}</div>`;
 }
 async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
-  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
+  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, pay: payUpHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paPeopleHTML(){
   const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
   const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
@@ -9660,8 +9667,8 @@ function paPeopleHTML(){
   const con = r => { const c = r.contract; if (!c) return t('pa_no_contract');
     return t('pa_contract_ok') + (c.valid_until ? ' · ' + t('pa_until') + ' ' + paDate(c.valid_until) : ' · ' + t('pa_unlimited')) + (c.probation_until && c.probation_until >= ymd(new Date()) ? ' · ' + t('pa_prob') + ' ' + paDate(c.probation_until) : ''); };
   const row = r => `<button class="item" data-act="pa-person" data-id="${r.id}" style="display:block;width:100%;text-align:left;cursor:pointer">
-    <div class="top"><div><strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}${r.minor ? `<span class="tag pend">U18</span>` : ''}${r.fb && r.fb.st === 'submitted' ? `<span class="tag pend">${esc(t('pf_tag_sub'))}</span>` : r.fb && ['open', 'returned'].includes(r.fb.st) ? `<span class="tag off">${esc(t('pf_tag_open'))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
-    <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs || r.instr ? `<div class="meta">${esc(certTxt(r.certs))}${r.certs && r.instr ? ' · ' : ''}${r.instr ? `<span class="${instrBad(r) ? 'negc' : ''}">${esc(instrTxt(r))}</span>` : ''}</div>` : ''}</button>`;
+    <div class="top"><div>${payNoTag(r.staff_no)}<strong>${esc(r.name)}</strong>${r.is_admin ? `<span class="tag off">${esc(t('pa_boss'))}</span>` : ''}${r.left_on ? `<span class="tag off">${esc(t('pa_left', { d: paDate(r.left_on) }))}</span>` : ''}${r.minor ? `<span class="tag pend">U18</span>` : ''}${r.fb && r.fb.st === 'submitted' ? `<span class="tag pend">${esc(t('pf_tag_sub'))}</span>` : r.fb && ['open', 'returned'].includes(r.fb.st) ? `<span class="tag off">${esc(t('pf_tag_open'))}</span>` : ''}</div><span class="small muted num">${esc(t('pa_n_files', { n: r.n }))}</span></div>
+    <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs || r.instr ? `<div class="meta">${esc(certTxt(r.certs))}${r.certs && r.instr ? ' · ' : ''}${r.instr ? `<span class="${instrBad(r) ? 'negc' : ''}">${esc(instrTxt(r))}</span>` : ''}</div>` : ''}${r.pay_n ? `<div class="meta">${esc(t('pay_n_row', { n: r.pay_n, m: monthLabel(r.pay_last) }))}</div>` : ''}</button>`;
   const IA = (L.alerts || []).filter(a => a.kind === 'instr').sort((a, b) => (a.due ? 1 : 0) - (b.due ? 1 : 0) || String(a.due).localeCompare(String(b.due)));   // v258：Unterweisung 合成一块
   const ia = IA.length ? `<div class="item"><div class="small muted" style="margin-bottom:6px">${esc(t('pa_instr_hint'))}</div><div class="chips" style="gap:6px">${IA.map(a =>
     `<button class="dchip ${a.days == null || a.days < 0 ? 'bad' : 'pend'}" data-act="pa-person" data-id="${a.staff_id}">${esc(a.name)} · ${esc(paInstrTxt({ st: a.days == null ? 'none' : a.days < 0 ? 'expired' : 'soon', until: a.due }, true))}</button>`).join('')}</div></div>` : '';
@@ -9670,7 +9677,7 @@ function paPeopleHTML(){
   const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
   const nAl = (L.alerts || []).filter(a => a.kind !== 'instr').length;
   const fbSub = rows.filter(r => r.fb && r.fb.st === 'submitted');   // v265：交上来的 Personalfragebogen
-  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>
+  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>${paNoSugHTML()}
     ${fbSub.length ? `<h3 style="margin:10px 0 6px">${esc(t('pf_sub_h', { n: fbSub.length }))}</h3><div class="chips" style="gap:6px;margin-bottom:6px">${fbSub.map(r => `<button class="dchip pend" data-act="pa-person" data-id="${r.id}">${esc(r.name)}</button>`).join('')}</div>` : ''}
     ${docsAdminHTML({ inPa: true })}
     ${nw ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
@@ -9710,7 +9717,7 @@ function paPersonHTML(){
     ${certs ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_certs'))}</div><div class="chips" style="gap:6px">${certs}</div></div>` : ''}
     ${I ? `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">Unterweisung</div><div class="small ${iBad ? 'negc' : ''}">${esc(paInstrTxt(I, true))}${I.st !== 'ok' ? ' · ' + esc(t('pa_instr_need')) : ''}</div>
       ${I.st !== 'ok' && !F ? `<button class="link" data-act="pa-add" data-id="${P.id}" data-cat="instruction" style="margin-top:4px">${esc(t('pa_instr_add'))}</button>` : ''}</div>` : ''}
-    ${pfPersonBlockHTML(P)}${pfFbBlockHTML(P)}
+    ${pfPersonBlockHTML(P)}${pfFbBlockHTML(P)}${payPersonHTML(P)}
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0">
       ${F ? '' : `<button class="btn" data-act="pa-add" data-id="${P.id}" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t('pa_add'))}</button>`}
       <button class="btn ghost" data-act="pa-leave" style="width:auto;flex:0 0 auto;white-space:nowrap;padding:0 16px">${esc(t(P.left_on ? 'pa_leave_edit' : 'pa_leave'))}</button>
@@ -9831,13 +9838,13 @@ function paSignTpl(S, k){
   S.kind = k; S.title_de = T.title_de; S.tpl_de = T.de; S.tpl_zh = T.zh;
   S.title = k === 'none' ? '' : `工资调整 / Lohnanpassung ${y}`.trim();
 }
-const paSignPeople = () => (state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin);
+const paSignPeople = () => payNoSort((state.loginStaff || []).filter(x => !x.is_kitchen && !x.is_admin));   // v271：按员工号排
 function paSignHTML(){
   const S = state.paSign = state.paSign || paSignNew(), people = paSignPeople(), has = k => (S.tpl_de || '').includes('{' + k + '}');
   const first = S.rows[0] || { legal_name: '', staff_no: '' };
   const row = (r, i) => `<div class="item" style="padding:10px">
       <div class="row" style="gap:6px;align-items:center"><span class="small muted num" style="flex:0 0 auto">${i + 1}.</span>
-        <select class="input" data-pk="paSign:${i}:staff_id" style="flex:1"><option value="">${esc(t('pa_sign_pick_who'))}</option>${people.map(x => `<option value="${x.id}" ${r.staff_id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+        <select class="input" data-pk="paSign:${i}:staff_id" style="flex:1"><option value="">${esc(t('pa_sign_pick_who'))}</option>${people.map(x => `<option value="${x.id}" ${r.staff_id === x.id ? 'selected' : ''}>${x._no != null ? '#' + esc(x._no) + ' ' : ''}${esc(x.name)}</option>`).join('')}</select>
         <button class="link danger" data-act="pa-sign-rm" data-i="${i}" style="flex:0 0 auto">✕</button></div>
       <div class="row" style="gap:6px;margin-top:6px"><input class="input" data-pk="paSign:${i}:legal_name" maxlength="80" placeholder="${esc(t('pa_sign_legal'))}" value="${esc(r.legal_name || '')}" style="flex:2">
         <input class="input" data-pk="paSign:${i}:staff_no" maxlength="20" placeholder="${esc(t('pa_sign_nr'))}" value="${esc(r.staff_no || '')}" style="flex:1"></div></div>`;
@@ -10228,6 +10235,1168 @@ async function pfSaveAiPerson(F, staffId){
   catch(e){ toast(t('pf_ai_person_fail', { e: errText(e) }), true); }
 }
 const pfAiPersonHTML = (key, F) => F.person && Object.keys(F.person).some(k => PF_KEYS.includes(k) && F.person[k]) ? `<label class="check small" style="margin-top:10px;align-items:flex-start"><input type="checkbox" data-pk="${key}:person_ok" ${F.person_ok ? 'checked' : ''}> <span>${esc(t('pf_ai_person', { f: PF_KEYS.filter(k => F.person[k]).map(k => t('pf_l_' + k)).join(', ') }))}</span></label>` : '';
+
+// ============ v271：员工号 + 工资单进 App + 工资单上的基本资料 + 人工成本（数据库 v196 / 文件服务 tasks v61，老板 2026-12-09「全部一起做」）============
+// 老板选整个文件夹（或几个 PDF）：全部在这台设备上读（pdf.js），认出每个人每个月的工资单、去掉重复的；发布时只把每个人自己那几页（@cantoo/pdf-lib 拆出来）
+// 传进 staff_docs，整月的 PDF、Lohnjournal、Beitragsnachweis 不上传。员工在「更多 → 我的档案」里看自己的。工资单发布后不能改（BAG 9 AZR 48/24），更正 = 新版本，发错人 = 作废。
+// ---------- 读工资单（kochi-local-test/v196/payparse.js，原样放进来） ----------
+/* ===== 工资单读取 / Lohnabrechnungen lesen (v196 / web v271) =====
+ * Runs fully in the browser; nothing is uploaded here. Plain script (no modules), embed into index.html.
+ *
+ * payScan(files, libs, onProgress) -> Promise<{ items, totals, skipped }>
+ *   files : [{ name, path, lastModified, bytes: Uint8Array }]  (path = relative path in the picked folder;
+ *           instead of `bytes` a File/Blob in `blob` works too: read on demand, not kept in memory)
+ *   libs  : { pdfjsLib, PDFLib }  pdfjsLib with GlobalWorkerOptions.workerSrc set (one shared worker is used per scan);
+ *           PDFLib (@cantoo/pdf-lib) is only needed by paySplit
+ *   onProgress(doneFiles, totalFiles)  optional, called after every file
+ *
+ *   item (one person + one month; the chosen version, plus all versions in item.versions):
+ *     key 'YYYY-MM#persNo' · persNo int · period 'YYYY-MM' · company (sender line, must match PAY_COMPANY_RE)
+ *     name (top line of the address block) · nameTokens [..] · street · zip · city
+ *     birthday 'YYYY-MM-DD' · entry / exit 'YYYY-MM-DD' or null · pgrs int or null · contract 'minijob' (109) |
+ *       'student' (106) | 'trainee' (102) | null (101 / other / none)
+ *     hasLstb · lstbOnly (LStB page without a payslip that month) · pages [{fileIdx, page}] (1-based page numbers;
+ *       payslip Blatt pages in order, then LStB pages; may span files when the LStB came as its own file)
+ *     textHash  sha256 hex of the normalised text (sorted whitespace tokens) of the payslip pages (LStB pages if lstbOnly)
+ *     src (path of the file the pages come from) · files [all paths where this identical version was found]
+ *     lastModified (of src) · firstSeen (earliest lastModified of `files`) · printDate 'YYYY-MM-DD' (DATEV run date
+ *       printed at the top) · reissue ("neu"/"update"/"korrigiert" in any of `files`) · chosen bool
+ *     umlagenFrom: path when u1/u2/insolv/pausch were taken from another version with the same gross and SV-AG
+ *     amounts { gross, net, payout, sv_ag, hours, rate, u1, u2, insolv, pausch }: euros (2 decimals) or null
+ *       gross = Gesamt-Brutto of the month, net = Netto-Verdienst, payout = Auszahlungsbetrag,
+ *       sv_ag = SV-AG-Anteil (printed in cents on the Konto line), hours = sum of Lohnart 1000/2200 "Std" quantities
+ *       (all Blatt pages incl. Nachberechnung lines), rate = factor of the largest such line,
+ *       u1 / u2 / insolv / pausch (2 % Pauschsteuer) = this person's Lohnjournal rows of the same file (0 when the
+ *       person is in the journal without a value, null when the file has no journal)
+ *     versions: [same fields + amountsDiffer] oldest first, the chosen one last in practice. Chosen = reissue first,
+ *       then the later printDate, then the later firstSeen.
+ *   totals: { 'YYYY-MM': { gross, sv_ag (KV+RV+AV+PV-AG), payout, u1, u2, insolv, pausch, n (Arbeitnehmer aus
+ *       Lohnabrechnung), nPaid (davon mit Entgelt), src, srcIsChosen } } from "Summen aus Lohnabrechnung" of the file
+ *       that holds the chosen payslips (another file of that month if it has none; srcIsChosen=false); null if not found
+ *   skipped: [{ name, path, reason: 'not_pdf'|'no_payslip'|'other_company'|'duplicate'|'read_error'|'encrypted_unreadable',
+ *       detail }]  (a file appears here only when it contributed nothing; duplicate detail = 'Pers.-Nr. N YYYY-MM = <path>')
+ *   Dedupe: same Pers.-Nr. + month and every page of a candidate already contained in another one (page text hash),
+ *   or the same payslip text → duplicate. Different payslip text → versions.
+ *
+ * paySplit(item, files, libs [, opts]) -> Promise<Uint8Array>
+ *   item = an item or one entry of item.versions. Output = new unencrypted PDF with exactly item.pages.
+ *   opts.cache (a Map) may be passed across calls so a big monthly PDF is decrypted/parsed only once.
+ *
+ * DATEV layout used (A4 portrait payslips, landscape journal; points, y from the bottom; pages re-scaled by other
+ * programs are mapped back with two printed labels as anchors):
+ *   payslip: "*Pers.-Nr. N*" marker, "für <Monat> <Jahr>" + print date + Blatt at the top, sender x≈66 y≈690–706,
+ *   address block x≈66 y≈605–640, Personal-Nr./Geburtsdatum row y≈772, PGRS row y≈748, Eintritt/Austritt y≈724,
+ *   Lohnart lines y≈380–540, Gesamt-Brutto on the "Steuer/Sozialversicherung" row (y≈365), Netto-Verdienst on the
+ *   "Verdienstbescheinigung" row (y≈245), Konto row (y≈77): SV-AG-Anteil (cents, right edge ≈345) and
+ *   Auszahlungsbetrag (right edge ≈561). Totals are printed on the last Blatt only. Early 2025 files print the labels
+ *   as an image: fixed positions are used then.
+ *   Lohnjournal: 3 rows per person (cents), value columns found by their right edge; "Summen aus Lohnabrechnung".
+ */
+var PAY_COMPANY_RE = /GLL\s*International\s*GmbH/i;
+var PAY_MONTHS = { jan: 1, feb: 2, 'mär': 3, mae: 3, mar: 3, mrz: 3, apr: 4, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, nov: 11, dez: 12 };
+// full names and DATEV abbreviations ("für Mrz 2025")
+var PAY_MON_RE = '(Januar|Februar|M(?:ä|ae|a)rz|Mrz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sept|Sep|Okt|Nov|Dez)\\.?';
+var PAY_MARKER_RE = /\*\s*Pers\.\s*-?\s*Nr\.?\s*(\d{1,6})\s*\*/g;
+var PAY_REISSUE_RE = /(^|[^a-zäöüß])(neu|update|korrigiert|korrektur)([^a-zäöüß]|$)/i;
+
+function _payPad(n) { return (n < 10 ? '0' : '') + n; }
+function _payMoney(s) { // "1.234,56" / "1.234,56-" / "-12,00" -> euros (number) or null
+  var m = String(s).trim().match(/^(-)?(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})(-)?$/);
+  if (!m) return null;
+  var c = parseInt(m[2].replace(/\./g, ''), 10) * 100 + parseInt(m[3], 10);
+  if (m[1] || m[4]) c = -c;
+  return c / 100;
+}
+function _payCents(s) { // journal / Konto line: cents without comma, thousands dots: "12.34567" = 12.345,67; "12345-"
+  var t = String(s).trim();
+  if (/,\d{2}-?$/.test(t)) return _payMoney(t);
+  var m = t.match(/^(-)?(\d{1,3}(?:\.\d{3})*\.\d{5}|\d+)(-)?$/);
+  if (!m) return null;
+  var c = parseInt(m[2].replace(/\./g, ''), 10);
+  if (m[1] || m[3]) c = -c;
+  return c / 100;
+}
+function _payRound(v) { return v == null ? null : Math.round(v * 100) / 100; }
+function _payMonth(name) { return PAY_MONTHS[String(name).toLowerCase().slice(0, 3)] || null; }
+function _payD6(s, periodYear) { // DDMMYY -> YYYY-MM-DD (entry/exit: 20YY unless that is > period year + 1)
+  var m = String(s).match(/^(\d{2})(\d{2})(\d{2})$/); if (!m) return null;
+  var d = +m[1], mo = +m[2], y = 2000 + (+m[3]);
+  if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
+  if (y > (periodYear || 2100) + 1) y -= 100;
+  return y + '-' + m[2] + '-' + m[1];
+}
+function _payBirth6(s, periodYear) { // DDMMYY -> birthday, nobody younger than 13
+  var m = String(s).match(/^(\d{2})(\d{2})(\d{2})$/); if (!m) return null;
+  var d = +m[1], mo = +m[2], y = 2000 + (+m[3]);
+  if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
+  if (y > (periodYear || new Date().getFullYear()) - 13) y -= 100;
+  return y + '-' + m[2] + '-' + m[1];
+}
+function _payPathPeriod(path) { // "2025-12_04_…" / "12.2025" in the path
+  var p = String(path || ''), m = p.match(/(20\d{2})-(0[1-9]|1[0-2])(?!\d)/);
+  if (m) return m[1] + '-' + m[2];
+  m = p.match(/(?:^|[^\d])(0[1-9]|1[0-2])[._](20\d{2})(?!\d)/);
+  return m ? m[2] + '-' + m[1] : null;
+}
+async function _paySha(str) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
+}
+async function _payBytes(f) {
+  if (f.bytes) return f.bytes instanceof Uint8Array ? f.bytes : new Uint8Array(f.bytes);
+  if (f.blob) return new Uint8Array(await f.blob.arrayBuffer());
+  throw new Error('no bytes');
+}
+
+// text items of one page in upright coordinates: {s, x, y, r}  (r = right edge)
+async function _payPageItems(page) {
+  var vp = page.getViewport({ scale: 1 }), m = vp.transform;
+  var tc = await page.getTextContent();
+  var out = [];
+  for (var i = 0; i < tc.items.length; i++) {
+    var it = tc.items[i];
+    if (!it || typeof it.str !== 'string' || !it.str.trim()) continue;
+    var t = it.transform;
+    var X = m[0] * t[4] + m[2] * t[5] + m[4], Y = m[1] * t[4] + m[3] * t[5] + m[5];
+    var s = it.str.replace(/\s+/g, ' ').trim(), r = X + (it.width || 0);
+    // rn = right edge of the digits (DATEV prints a trailing minus outside the column)
+    var lastD = it.str.search(/\d[^\d]*$/), rn = r;
+    if (/\d-$/.test(s) && lastD >= 0 && it.str.length) rn = X + (r - X) * (lastD + 1) / it.str.length;
+    out.push({ s: s, x: X, y: vp.height - Y, r: r, rn: rn });
+  }
+  return { items: out, landscape: vp.width > vp.height };
+}
+function _payRows(items, tol) { // group items into rows (top to bottom), items left to right
+  var s = items.slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }), rows = [];
+  for (var i = 0; i < s.length; i++) {
+    var r = rows.length ? rows[rows.length - 1] : null;
+    if (r && Math.abs(r.y - s[i].y) <= (tol || 2)) r.it.push(s[i]); else rows.push({ y: s[i].y, it: [s[i]] });
+  }
+  rows.forEach(function (r) { r.it.sort(function (a, b) { return a.x - b.x; }); });
+  return rows;
+}
+function _payNormPage(items) { // order-free normalised page text: sorted whitespace tokens
+  var toks = [];
+  items.forEach(function (i) { i.s.split(' ').forEach(function (t) { if (t) toks.push(t); }); });
+  toks.sort();
+  return toks.join(' ');
+}
+function _payFind(items, re) { for (var i = 0; i < items.length; i++) if (re.test(items[i].s)) return items[i]; return null; }
+
+// Pages re-saved/printed by other programs (e.g. macOS Preview "fit to page") are scaled and shifted:
+// map them back onto the DATEV grid with two printed labels as anchors (title top left, "Auszahlungsbetrag" bottom right).
+function _payAnchorFix(items) {
+  var t = items.filter(function (i) { return /^Abrechnung\b/.test(i.s) && i.y > 700 && i.x < 120; })[0];
+  var a = items.filter(function (i) { return /^Auszahlungsbetrag/.test(i.s) && i.y < 200 && i.x > 400; })[0];
+  if (!t || !a || a.x === t.x || a.y === t.y) return items;
+  var sx = (507.9 - 45.1) / (a.x - t.x), sy = (89.9 - 796.5) / (a.y - t.y);
+  if (!(sx > 0.8 && sx < 1.25 && sy > 0.8 && sy < 1.25)) return items;
+  if (Math.abs(sx - 1) < 0.004 && Math.abs(sy - 1) < 0.004 && Math.abs(t.x - 45.1) < 1.5 && Math.abs(t.y - 796.5) < 1.5) return items;
+  function X(v) { return 45.1 + (v - t.x) * sx; }
+  return items.map(function (i) { return { s: i.s, x: X(i.x), y: 796.5 + (i.y - t.y) * sy, r: X(i.r), rn: X(i.rn) }; });
+}
+function _payJoinRow(items, y, x0, x1, dy) {
+  return items.filter(function (i) { return Math.abs(i.y - y) <= (dy || 3) && i.x >= x0 && i.x < x1; })
+    .sort(function (a, b) { return a.x - b.x; }).map(function (i) { return i.s; }).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+// ---- payslip page ----
+function _paySlipPage(items, text, persNo) {
+  items = _payAnchorFix(items);
+  var res = { persNo: persNo, period: null, blatt: null, company: null, addr: [], birthday: null, persNo2: null,
+    pgrs: null, entryRaw: null, exitRaw: null, gross: null, net: null, sv_ag: null, payout: null, lines: [] };
+  var fu = items.filter(function (i) { return i.y > 780; }).map(function (i) { return { i: i, m: i.s.match(new RegExp('^für\\s+' + PAY_MON_RE + '\\s+(\\d{4})$')) }; })
+    .filter(function (o) { return o.m; })[0];
+  var fm = fu ? fu.m : text.match(new RegExp('für\\s+' + PAY_MON_RE + '\\s+(\\d{4})'));
+  if (fm) res.period = fm[2] + '-' + _payPad(_payMonth(fm[1]));
+  var topY = fu ? fu.i.y : 796.5;
+  var bl = items.filter(function (i) { return i.x > 545 && Math.abs(i.y - topY) <= 3 && /^\d{1,3}$/.test(i.s); })[0];
+  if (bl) res.blatt = +bl.s;
+  var pd = _payJoinRow(items, topY, 440, 545).match(/(\d{2})\.(\d{2})\.(\d{4})/); // DATEV print date of this run
+  res.printDate = pd ? pd[3] + '-' + pd[2] + '-' + pd[1] : null;
+  // sender (company) line: top row of the small sender box
+  var snd = items.filter(function (i) { return i.x > 58 && i.x < 200 && i.y > 686 && i.y < 708; }).sort(function (a, b) { return b.y - a.y; });
+  if (snd.length) res.company = _payJoinRow(snd, snd[0].y, 58, 200, 1.5).split('*')[0].trim();
+  // address block
+  var adr = items.filter(function (i) { return i.x > 58 && i.x < 300 && i.y > 598 && i.y < 645; });
+  var adrRows = _payRows(adr, 2).filter(function (r) { return r.it[0].x < 74; });
+  res.addr = adrRows.map(function (r) { return r.it.map(function (i) { return i.s; }).join(' ').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  // Personal-Nr. / Geburtsdatum row
+  var prm = _payJoinRow(items, 772, 40, 140).match(/^(\d{1,6})\s+(\d{6})\b/);
+  if (prm) { res.persNo2 = +prm[1]; res.birthRaw = prm[2]; }
+  // PGRS row: "PGRS BGRS Um SV-Tg" (KK % may be its own item or glued in front)
+  var pg = items.filter(function (i) { return i.x > 40 && i.x < 420 && Math.abs(i.y - 748.2) <= 3; }).sort(function (a, b) { return a.x - b.x; }).map(function (i) { return i.s; }).join(' ');
+  var pm = pg.match(/(\d{3})\s+\d{4}\s+\d(?:\s+\d{1,2})?\s*$/);
+  if (pm) res.pgrs = +pm[1];
+  // Eintritt / Austritt
+  var ea = items.filter(function (i) { return i.x > 320 && i.x < 400 && Math.abs(i.y - 724.2) <= 3; }).map(function (i) { return i.s; }).join(' ').match(/^(\d{6})(?:\s+(\d{6}))?$/);
+  if (ea) { res.entryRaw = ea[1]; res.exitRaw = ea[2] || null; }
+  // amounts (rows anchored on labels when printed, fixed rows otherwise)
+  function rowY(label, def) { var l = _payFind(items, label); return l ? l.y : def; }
+  function valAt(y, right, parse) {
+    var c = items.filter(function (i) { return Math.abs(i.y - y) <= 3 && Math.abs(i.rn - right) <= 6 && parse(i.s) != null; });
+    return c.length === 1 ? parse(c[0].s) : null;
+  }
+  res.gross = valAt(rowY(/^Steuer\/Sozialversicherung$/, 364.9), 561.4, _payMoney);
+  res.net = valAt(rowY(/^Verdienstbescheinigung$/, 245), 561.4, _payMoney);
+  var ky = rowY(/^Konto$/, 77.1);
+  res.payout = valAt(ky, 561.4, _payMoney);
+  res.sv_ag = valAt(ky, 345.4, _payCents);
+  // Lohnart lines (hours: Lohnart 1000 Stundenlohn / 2200 Aushilfslohn, unit Std)
+  var top = rowY(/^Lohnart$/, 546), bottom = rowY(/^Gesamt-Brutto$/, 378);
+  _payRows(items.filter(function (i) { return i.y < top - 3 && i.y > bottom + 3; }), 2).forEach(function (r) {
+    var first = r.it[0], m = first && first.x < 60 && first.s.match(/^(\d{4})\b/);
+    if (!m) return;
+    var unit = r.it.filter(function (i) { return i.x > 250 && i.x < 285; }).map(function (i) { return i.s; }).join(' ');
+    var qty = r.it.filter(function (i) { return Math.abs(i.rn - 327.4) <= 6; }).map(function (i) { return _payMoney(i.s); })[0];
+    var fac = r.it.filter(function (i) { return Math.abs(i.rn - 381.4) <= 6; }).map(function (i) { return _payMoney(i.s); })[0];
+    res.lines.push({ code: +m[1], unit: unit, qty: qty == null ? null : qty, rate: fac == null ? null : fac });
+  });
+  return res;
+}
+
+// ---- LStB page (Ausdruck der elektronischen Lohnsteuerbescheinigung) ----
+function _payLstbPage(items, text, persNo) {
+  var res = { persNo: persNo, year: null, endMonth: null, company: null, addr: [], birthday: null };
+  var y = text.match(/Lohnsteuerbescheinigung\s+für\s+(\d{4})/); if (y) res.year = +y[1];
+  var z = text.match(/(\d{2})\.(\d{2})\.\s*-\s*(\d{2})\.(\d{2})\./); if (z) res.endMonth = +z[4];
+  var snd = items.filter(function (i) { return i.x > 58 && i.x < 74 && i.y > 686 && i.y < 708; }).sort(function (a, b) { return b.y - a.y; });
+  if (snd.length) res.company = snd[0].s.split('*')[0].trim();
+  var adr = items.filter(function (i) { return i.x > 58 && i.x < 74 && i.y > 598 && i.y < 645; });
+  res.addr = _payRows(adr, 2).map(function (r) { return r.it.map(function (i) { return i.s; }).join(' ').trim(); }).filter(Boolean);
+  var gl = _payFind(items, /^Geburtsdatum:?$/);
+  if (gl) {
+    var b = items.filter(function (i) { return Math.abs(i.y - gl.y) <= 3 && i.x > gl.x && /^\d{2}\.\d{2}\.\d{4}$/.test(i.s); })[0];
+    if (b) { var p = b.s.split('.'); res.birthday = p[2] + '-' + p[1] + '-' + p[0]; }
+  }
+  return res;
+}
+
+// ---- Lohnjournal page (landscape) ----
+var PAY_J_COLS = { // right edges of the value columns (points, upright landscape page)
+  r1: { 823: 'gross', 745: 'u1', 511: 'kv_b', 571: 'rv_b', 631: 'av_b', 691: 'pv_b' },
+  r2: { 823: 'netded', 745: 'u2', 229: 'tax_b', 307: 'lst' },
+  r3: { 823: 'payout', 745: 'insolv', 229: 'pausch_b', 307: 'pausch', 511: 'kv', 571: 'rv', 631: 'av', 691: 'pv' }
+};
+function _payJRow(row, cols) {
+  var o = {};
+  (row ? row.it : []).forEach(function (i) {
+    if (i.x < 160) return;
+    var v = _payCents(i.s); if (v == null) return;
+    for (var k in cols) if (Math.abs(i.rn - (+k)) <= 8) { o[cols[k]] = v; break; }
+  });
+  return o;
+}
+function _payJournalPage(items, text) {
+  var res = { period: null, company: null, persons: [], sums: null, n: null, nPaid: null };
+  var pm = text.match(new RegExp(PAY_MON_RE + '\\s+(\\d{4})'));
+  var head = items.filter(function (i) { return i.y > 470 && i.x > 100 && i.x < 200; });
+  var hp = head.map(function (i) { return i.s.match(new RegExp('^' + PAY_MON_RE + '\\s+(\\d{4})$')); }).filter(Boolean)[0] || pm;
+  if (hp) res.period = hp[2] + '-' + _payPad(_payMonth(hp[1]));
+  var c = items.filter(function (i) { return i.y > 505 && i.x > 300 && i.x < 420; }).sort(function (a, b) { return b.y - a.y; })[0];
+  if (c) res.company = c.s.split('*')[0].trim();
+  var rows = _payRows(items.filter(function (i) { return i.y < 465 && i.y > 60; }), 2);
+  function rowAt(y) { for (var k = 0; k < rows.length; k++) if (Math.abs(rows[k].y - y) <= 2.5) return rows[k]; return null; }
+  rows.forEach(function (r) {
+    var f = r.it[0];
+    if (!f || f.x > 50) return;
+    var pn = f.s.match(/^(\d{1,6})(\s+\S+)?$/);
+    var isSum = /^Summen aus Lohnabrechnung/.test(f.s);
+    if (!pn && !isSum) return;
+    var r2 = rowAt(r.y - 9), r3 = rowAt(r.y - 18);
+    var o = Object.assign({}, _payJRow(r, PAY_J_COLS.r1), _payJRow(r2, PAY_J_COLS.r2), _payJRow(r3, PAY_J_COLS.r3));
+    o.rows = (r2 ? 1 : 0) + (r3 ? 1 : 0) + 1;
+    if (isSum) res.sums = o; else { o.persNo = +pn[1]; res.persons.push(o); }
+  });
+  var an = rows.filter(function (r) { return r.it.some(function (i) { return /^aus Lohnabrechnung$/.test(i.s); }); })[0];
+  if (an) {
+    var nums = an.it.map(function (i) { return i.s.match(/^(\d+)\b/); }).filter(Boolean).map(function (m) { return +m[1]; });
+    if (nums.length) { res.n = nums[0]; res.nPaid = nums.length > 1 ? nums[nums.length - 1] : null; }
+  }
+  return res;
+}
+function _payJournalLike(items) { // label-less journal pages (image forms): person blocks at x≈37 with rows −9/−18
+  var rows = _payRows(items, 2), hit = 0;
+  rows.forEach(function (r) {
+    var f = r.it[0];
+    if (f && f.x < 50 && /^\d{1,6}(\s+\S+)?$/.test(f.s) && rows.some(function (q) { return Math.abs(q.y - (r.y - 18)) <= 2.5 && q.it[0] && Math.abs(q.it[0].x - 79) < 6; })) hit++;
+  });
+  return hit >= 1;
+}
+
+// ---- read one file ----
+async function _payReadFile(f, idx, libs, worker) {
+  var out = { idx: idx, slips: [], lstbs: [], journal: [], error: null, company: [], pages: 0 };
+  var bytes = await _payBytes(f), doc = null, task = null;
+  try { // a copy: pdf.js transfers the buffer to its worker
+    var opt = { data: f.bytes ? bytes.slice() : bytes, password: '', isEvalSupported: false, disableFontFace: true, useSystemFonts: false, stopAtErrors: false };
+    if (worker) opt.worker = worker; // one shared worker for the whole folder (a new worker per file is ~20x slower)
+    task = libs.pdfjsLib.getDocument(opt);
+    doc = await task.promise;
+  } catch (e) {
+    try { if (task) await task.destroy(); } catch (e2) { }
+    out.error = (e && (e.name === 'PasswordException' || /password/i.test(e.message || ''))) ? 'encrypted_unreadable' : 'read_error';
+    out.detail = String((e && e.message) || e).slice(0, 160);
+    return out;
+  }
+  try {
+    out.pages = doc.numPages;
+    for (var p = 1; p <= doc.numPages; p++) {
+      var page = await doc.getPage(p);
+      var pi = await _payPageItems(page);
+      var items = pi.items, text = items.map(function (i) { return i.s; }).join(' ');
+      var marks = []; text.replace(PAY_MARKER_RE, function (_, n) { marks.push(+n); return _; });
+      var isL = /Lohnsteuerbescheinigung/.test(text);
+      if (!pi.landscape && marks.length === 1 && isL) {
+        out.lstbs.push({ page: p, norm: _payNormPage(items), d: _payLstbPage(items, text, marks[0]) });
+      } else if (!pi.landscape && marks.length === 1 && (text.indexOf('Abrechnung der Brutto/Netto-Bezüge') >= 0 || new RegExp('für\\s+' + PAY_MON_RE + '\\s+\\d{4}').test(text))) {
+        out.slips.push({ page: p, norm: _payNormPage(items), d: _paySlipPage(items, text, marks[0]) });
+      } else if (pi.landscape && (/Lohnjournal/.test(text) || _payJournalLike(items))) {
+        out.journal.push(_payJournalPage(items, text));
+      }
+      if (page.cleanup) page.cleanup();
+    }
+  } catch (e) {
+    out.error = 'read_error'; out.detail = String((e && e.message) || e).slice(0, 160);
+  } finally {
+    try { await task.destroy(); } catch (e) { } // PDFDocumentProxy.destroy() no longer exists in pdf.js 5+
+  }
+  return out;
+}
+
+function _payContract(pgrs) { return pgrs === 109 ? 'minijob' : pgrs === 106 ? 'student' : pgrs === 102 ? 'trainee' : null; }
+
+// candidate = one person + one period inside one file
+function _payBuildCands(rf, f) {
+  var by = {}, order = [];
+  var periods = {};
+  rf.slips.forEach(function (s) { if (s.d.period) periods[s.d.period] = (periods[s.d.period] || 0) + 1; });
+  var main = Object.keys(periods).sort(function (a, b) { return periods[b] - periods[a]; })[0] || null;
+  var jPeriods = rf.journal.map(function (j) { return j.period; }).filter(Boolean);
+  if (!main && jPeriods.length) main = jPeriods[0];
+  function get(pn, per) {
+    var k = pn + '|' + per;
+    if (!by[k]) { by[k] = { persNo: pn, period: per, fileIdx: rf.idx, slips: [], lstbs: [] }; order.push(k); }
+    return by[k];
+  }
+  rf.slips.forEach(function (s) { if (s.d.period) get(s.d.persNo, s.d.period).slips.push(s); });
+  rf.lstbs.forEach(function (l) {
+    var per = main;
+    if (!per) per = _payPathPeriod(f.name) || _payPathPeriod(f.path);
+    if (!per && l.d.year && l.d.endMonth) per = l.d.year + '-' + _payPad(l.d.endMonth);
+    if (per) get(l.d.persNo, per).lstbs.push(l);
+  });
+  return order.map(function (k) { return by[k]; });
+}
+
+function _payFillCand(c, rf, f) {
+  c.slips.sort(function (a, b) { return (a.d.blatt || 0) - (b.d.blatt || 0) || a.page - b.page; });
+  c.lstbs.sort(function (a, b) { return a.page - b.page; });
+  var first = c.slips[0] ? c.slips[0].d : null, lb = c.lstbs[0] ? c.lstbs[0].d : null;
+  var head = first || lb;
+  c.company = head.company || null;
+  var addr = head.addr || [];
+  c.name = addr[0] || null;
+  c.nameTokens = c.name ? c.name.split(' ').filter(Boolean) : [];
+  var zi = -1;
+  for (var i = addr.length - 1; i > 0; i--) if (/^\d{5}\s+\S/.test(addr[i])) { zi = i; break; }
+  c.street = zi > 1 ? addr[zi - 1] : null;
+  c.zip = zi > 0 ? addr[zi].slice(0, 5) : null;
+  c.city = zi > 0 ? addr[zi].slice(5).trim() : null;
+  var py = +c.period.slice(0, 4);
+  c.birthday = first && first.birthRaw ? _payBirth6(first.birthRaw, py) : (lb ? lb.birthday : null);
+  c.entry = first && first.entryRaw ? _payD6(first.entryRaw, py) : null;
+  c.exit = first && first.exitRaw ? _payD6(first.exitRaw, py) : null;
+  c.pgrs = first ? first.pgrs : null;
+  c.printDate = first ? first.printDate : null;
+  c.contract = _payContract(c.pgrs);
+  c.hasLstb = c.lstbs.length > 0;
+  c.lstbOnly = c.slips.length === 0;
+  c.pages = c.slips.map(function (s) { return { fileIdx: c.fileIdx, page: s.page }; }).concat(c.lstbs.map(function (s) { return { fileIdx: c.fileIdx, page: s.page }; }));
+  c.src = f.path || f.name; c.lastModified = f.lastModified || 0;
+  c.reissue = PAY_REISSUE_RE.test(c.src);
+  c.wholeMonth = rf.journal.length > 0;
+  // amounts: totals from the last Blatt that has them; hours over all Blatt pages
+  var a = { gross: null, net: null, payout: null, sv_ag: null, hours: null, rate: null, u1: null, u2: null, insolv: null, pausch: null };
+  for (var j = c.slips.length - 1; j >= 0; j--) {
+    var d = c.slips[j].d;
+    if (d.gross != null || d.payout != null) { a.gross = d.gross; a.net = d.net; a.payout = d.payout; a.sv_ag = d.sv_ag; break; }
+  }
+  var hrs = 0, hit = false, best = null;
+  c.slips.forEach(function (s) {
+    s.d.lines.forEach(function (l) {
+      if ((l.code === 1000 || l.code === 2200) && /^Std/.test(l.unit) && l.qty != null) {
+        hrs += l.qty; hit = true;
+        if (l.qty > 0 && l.rate != null && (!best || l.qty > best.qty)) best = l;
+      }
+    });
+  });
+  if (hit) { a.hours = _payRound(hrs); a.rate = best ? best.rate : null; }
+  // Umlagen / Pauschsteuer from the Lohnjournal of the same file and period
+  rf.journal.forEach(function (jp) {
+    if (jp.period && jp.period !== c.period) return;
+    if (jp.company && !PAY_COMPANY_RE.test(jp.company)) return;
+    jp.persons.forEach(function (p) {
+      if (p.persNo !== c.persNo) return;
+      c.jHits = (c.jHits || 0) + 1;
+      ['u1', 'u2', 'insolv', 'pausch'].forEach(function (k) { if (p[k] != null) a[k] = _payRound((a[k] || 0) + p[k]); });
+      c.journal = p;
+    });
+  });
+  if (c.jHits) ['u1', 'u2', 'insolv', 'pausch'].forEach(function (k) { if (a[k] == null) a[k] = 0; });
+  c.amounts = a;
+}
+
+async function payScan(files, libs, onProgress) {
+  var skipped = [], cands = [], reads = [];
+  var worker = null;
+  try { if (libs.pdfjsLib.PDFWorker && typeof Worker !== 'undefined') worker = new libs.pdfjsLib.PDFWorker({ name: 'payscan' }); } catch (e) { worker = null; }
+  try {
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i], nm = f.name || String(f.path || '').split('/').pop();
+    if (!/\.pdf$/i.test(nm)) { skipped.push({ name: nm, path: f.path || nm, reason: 'not_pdf', detail: '' }); if (onProgress) onProgress(i + 1, files.length); continue; }
+    var rf;
+    try { rf = await _payReadFile(f, i, libs, worker); } catch (e) { rf = { idx: i, error: 'read_error', detail: String((e && e.message) || e).slice(0, 160), slips: [], lstbs: [], journal: [] }; }
+    reads[i] = rf;
+    if (rf.error) { skipped.push({ name: nm, path: f.path || nm, reason: rf.error, detail: rf.detail || '' }); if (onProgress) onProgress(i + 1, files.length); continue; }
+    var fc = _payBuildCands(rf, f), own = 0, other = 0, otherName = '';
+    for (var k = 0; k < fc.length; k++) {
+      var c = fc[k];
+      _payFillCand(c, rf, f);
+      c.fileSlips = fc.length; c.dups = [];
+      if (!c.company || !PAY_COMPANY_RE.test(c.company)) { other++; otherName = c.company || '?'; continue; }
+      var norm = (c.slips.length ? c.slips : c.lstbs).map(function (s) { return s.norm; }).join('\f');
+      c.textHash = await _paySha(norm);
+      c.pageHashes = [];
+      for (var q = 0; q < c.slips.length; q++) c.pageHashes.push(await _paySha(c.slips[q].norm));
+      for (q = 0; q < c.lstbs.length; q++) c.pageHashes.push(await _paySha(c.lstbs[q].norm));
+      own++; cands.push(c);
+    }
+    rf.own = own;
+    if (!own) skipped.push({ name: nm, path: f.path || nm, reason: other ? 'other_company' : 'no_payslip', detail: other ? otherName : '' });
+    if (onProgress) onProgress(i + 1, files.length);
+  }
+  } finally { try { if (worker) worker.destroy(); } catch (e) { } }
+
+  // group by person + period; dedupe (page set contained in a richer candidate) and versions (different payslip text)
+  var groups = {}, gorder = [];
+  cands.forEach(function (c) { var k = c.period + '#' + c.persNo; if (!groups[k]) { groups[k] = []; gorder.push(k); } groups[k].push(c); });
+  var used = {}, dupOf = {};
+  var items = [];
+  gorder.sort();
+  for (var g = 0; g < gorder.length; g++) {
+    var list = groups[gorder[g]].slice().sort(function (a, b) {
+      return (b.pages.length - a.pages.length) || ((b.wholeMonth ? 1 : 0) - (a.wholeMonth ? 1 : 0)) || (b.fileSlips - a.fileSlips) || (a.src < b.src ? -1 : a.src > b.src ? 1 : 0);
+    });
+    var kept = [], lstbExtra = [];
+    list.forEach(function (c) {
+      var host = kept.filter(function (k) { return c.pageHashes.every(function (h) { return k.pageHashes.indexOf(h) >= 0; }); })[0] ||
+        (c.lstbOnly ? null : kept.filter(function (k) { return k.textHash === c.textHash; })[0]); // same payslip, other LStB page
+      if (host) { host.dups.push(c); dupOf[c.fileIdx] = dupOf[c.fileIdx] || []; dupOf[c.fileIdx].push({ c: c, host: host }); return; }
+      if (c.lstbOnly && kept.some(function (k) { return !k.lstbOnly; })) { lstbExtra.push(c); return; }
+      kept.push(c);
+    });
+    // a separate LStB file: attach its pages to the versions that have none
+    lstbExtra.forEach(function (l) {
+      var tgt = kept.filter(function (k) { return !k.hasLstb && !k.lstbOnly; });
+      if (!tgt.length) { kept[0].dups.push(l); dupOf[l.fileIdx] = dupOf[l.fileIdx] || []; dupOf[l.fileIdx].push({ c: l, host: kept[0] }); return; }
+      tgt.forEach(function (k) { k.pages = k.pages.concat(l.pages); k.hasLstb = true; k.pageHashes = k.pageHashes.concat(l.pageHashes); });
+      used[l.fileIdx] = true;
+    });
+    // every file a version was found in: "neu"/"update" in any of their paths marks the reissue; the earliest
+    // File.lastModified is when that version first arrived (the owner's later per-person splits do not count)
+    kept.forEach(function (k) {
+      var all = [k].concat(k.dups);
+      k.files = all.map(function (o) { return o.src; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      k.reissue = k.files.some(function (p) { return PAY_REISSUE_RE.test(p); });
+      k.firstSeen = Math.min.apply(null, all.map(function (o) { return o.lastModified || 0; }));
+    });
+    function newer(a, b) { // >0 when a is newer
+      return ((a.printDate || '') > (b.printDate || '') ? 1 : (a.printDate || '') < (b.printDate || '') ? -1 : 0) || ((a.firstSeen || 0) - (b.firstSeen || 0));
+    }
+    kept.sort(function (a, b) { return newer(a, b) || (a.src < b.src ? -1 : 1); });
+    // chosen: reissue ("neu" in the file/folder name) first, then the later DATEV print date, then the later file date
+    var chosen = kept.slice().sort(function (a, b) { return ((b.reissue ? 1 : 0) - (a.reissue ? 1 : 0)) || newer(b, a); })[0];
+    // the same payslip found again in a file that also has the journal: take the Umlagen from there
+    kept.forEach(function (k) {
+      if (k.jHits) return;
+      var twin = list.filter(function (o) { return o !== k && o.textHash === k.textHash && o.jHits; })[0];
+      if (twin) ['u1', 'u2', 'insolv', 'pausch'].forEach(function (f2) { k.amounts[f2] = twin.amounts[f2]; });
+    });
+    // a reissue without journal whose gross and SV-AG did not change: the Umlagen (U1/U2/Insolvenzgeld = % of the SV gross)
+    // and the Pauschsteuer of the other version still apply
+    kept.forEach(function (k) {
+      if (k.jHits || k.amounts.u1 != null) return;
+      var same = kept.filter(function (o) {
+        return o !== k && o.jHits && ['gross', 'sv_ag'].every(function (f2) { return o.amounts[f2] != null && o.amounts[f2] === k.amounts[f2]; });
+      })[0];
+      if (same) { ['u1', 'u2', 'insolv', 'pausch'].forEach(function (f2) { k.amounts[f2] = same.amounts[f2]; }); k.umlagenFrom = same.src; }
+    });
+    kept.forEach(function (k) { used[k.fileIdx] = true; });
+    var vers = kept.map(function (k) {
+      var v = _payPublic(k, k === chosen);
+      v.amountsDiffer = ['gross', 'net', 'payout', 'sv_ag', 'hours', 'rate'].some(function (f2) { return k.amounts[f2] !== chosen.amounts[f2]; });
+      return v;
+    });
+    var top = _payPublic(chosen, true);
+    top.versions = vers;
+    items.push(top);
+  }
+  // files that only held duplicates
+  Object.keys(dupOf).forEach(function (fi) {
+    if (used[fi]) return;
+    var f = files[fi], d = dupOf[fi][0];
+    skipped.push({ name: f.name, path: f.path || f.name, reason: 'duplicate', detail: 'Pers.-Nr. ' + d.c.persNo + ' ' + d.c.period + ' = ' + d.host.src });
+  });
+
+  // company totals per period (Lohnjournal "Summen aus Lohnabrechnung")
+  var totals = {};
+  var periods = {};
+  items.forEach(function (it) { periods[it.period] = true; });
+  Object.keys(periods).forEach(function (per) {
+    var cnt = {};
+    items.forEach(function (it) { if (it.period === per && !it.lstbOnly) cnt[it.pages[0].fileIdx] = (cnt[it.pages[0].fileIdx] || 0) + 1; });
+    var srcIdx = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    var t = null, from = null;
+    function sumsOf(fi) {
+      var rf = reads[fi]; if (!rf) return null;
+      var js = rf.journal.filter(function (j) { return j.period === per && (!j.company || PAY_COMPANY_RE.test(j.company)); });
+      var s = js.filter(function (j) { return j.sums; })[0];
+      if (!s) return null;
+      var n = js.filter(function (j) { return j.n != null; })[0];
+      return { s: s.sums, n: n ? n.n : null, nPaid: n ? n.nPaid : null };
+    }
+    for (var z = 0; z < srcIdx.length && !t; z++) { t = sumsOf(+srcIdx[z]); if (t) from = +srcIdx[z]; }
+    var chosenFile = srcIdx.length ? +srcIdx[0] : null;
+    if (!t) { // chosen file has no journal: newest other file of this period with one
+      var other = reads.map(function (r, fi) { return r && !r.error ? fi : -1; }).filter(function (fi) { return fi >= 0 && sumsOf(fi); })
+        .sort(function (a, b) { return (files[b].lastModified || 0) - (files[a].lastModified || 0); })[0];
+      if (other != null) { t = sumsOf(other); from = other; }
+    }
+    var s = t ? t.s : {};
+    function sv(o) { return o.kv == null && o.rv == null && o.av == null && o.pv == null ? null : _payRound((o.kv || 0) + (o.rv || 0) + (o.av || 0) + (o.pv || 0)); }
+    totals[per] = {
+      gross: s.gross != null ? s.gross : null, sv_ag: t ? sv(s) : null, payout: s.payout != null ? s.payout : null,
+      u1: s.u1 != null ? s.u1 : null, u2: s.u2 != null ? s.u2 : null, insolv: s.insolv != null ? s.insolv : null,
+      pausch: s.pausch != null ? s.pausch : (t ? 0 : null), n: t ? t.n : null, nPaid: t ? t.nPaid : null,
+      src: from != null ? (files[from].path || files[from].name) : null, srcIsChosen: from != null && from === chosenFile
+    };
+  });
+  return { items: items, totals: totals, skipped: skipped };
+}
+
+function _payPublic(c, chosen) {
+  return {
+    key: c.period + '#' + c.persNo, persNo: c.persNo, period: c.period, company: c.company,
+    name: c.name, nameTokens: c.nameTokens, street: c.street, zip: c.zip, city: c.city,
+    birthday: c.birthday, entry: c.entry, exit: c.exit, pgrs: c.pgrs, contract: c.contract,
+    hasLstb: c.hasLstb, lstbOnly: c.lstbOnly, pages: c.pages.slice(), textHash: c.textHash,
+    src: c.src, files: (c.files || [c.src]).slice(0, 20), lastModified: c.lastModified, firstSeen: c.firstSeen || c.lastModified,
+    printDate: c.printDate || null, reissue: !!c.reissue, chosen: !!chosen, umlagenFrom: c.umlagenFrom || null,
+    amounts: Object.assign({}, c.amounts)
+  };
+}
+
+async function paySplit(item, files, libs, opts) {
+  var PDFLib = libs.PDFLib, cache = (opts && opts.cache) || new Map();
+  var out = await PDFLib.PDFDocument.create();
+  var i = 0, pages = item.pages || [];
+  if (!pages.length) throw new Error('PAY_NO_PAGES');
+  while (i < pages.length) {
+    var fi = pages[i].fileIdx, run = [];
+    while (i < pages.length && pages[i].fileIdx === fi) { run.push(pages[i].page - 1); i++; }
+    var src = cache.get(fi);
+    if (!src) {
+      var b = await _payBytes(files[fi]);
+      src = await PDFLib.PDFDocument.load(b.slice(), { password: '', ignoreEncryption: false, updateMetadata: false });
+      cache.set(fi, src);
+    }
+    var cp = await out.copyPages(src, run);
+    cp.forEach(function (p) { out.addPage(p); });
+  }
+  out.setTitle('Lohnabrechnung ' + item.period);
+  out.setProducer('Kochi'); out.setCreator('Kochi');
+  out.setCreationDate(new Date()); out.setModificationDate(new Date());
+  return await out.save({ useObjectStreams: true });
+}
+// ---------- PDF 工具：只在要用时从 CDN 加载（版本固定 + SRI） ----------
+var PAY_LIBS = null, PAY_PDFLIB = null;
+async function payLoadPdfLib(){
+  if (window.PDFLib) return window.PDFLib;
+  if (!PAY_PDFLIB) PAY_PDFLIB = new Promise((ok, bad) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js';
+    s.integrity = 'sha384-BcRbGROz3cx4LSKcOw2L5YxAxiJPWIEmXRMrYbXu87aSiU5uMQ4qB9v8FEjrBhhq';
+    s.crossOrigin = 'anonymous'; s.onload = () => ok(window.PDFLib); s.onerror = () => { PAY_PDFLIB = null; s.remove(); bad(new Error('PAY_LIB_LOAD')); };
+    document.head.appendChild(s);
+  });
+  const L = await PAY_PDFLIB; if (!L) throw new Error('PAY_LIB_LOAD'); return L;
+}
+async function payLoadLibs(){
+  if (PAY_LIBS) return PAY_LIBS;
+  try {
+    // pdf.js 6 只有 ES 模块：先带 integrity 下载（哈希不对浏览器会拒绝），再从 Blob 地址 import；worker 也用校验过的 Blob 地址
+    const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/';
+    const sriBlobUrl = async (url, sri) => { const r = await fetch(url, { mode: 'cors', credentials: 'omit', integrity: sri }); if (!r.ok) throw new Error('PAY_LIB_LOAD');
+      return URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'text/javascript' })); };
+    const pdfjsLib = await import(await sriBlobUrl(base + 'pdf.min.mjs', 'sha384-8Nzt4NtLKsO5Ksqwrdc+JzLh0297H8590bi0lcBPKcMRxReio/DNZsRsiBMZydqe'));
+    pdfjsLib.GlobalWorkerOptions.workerSrc = await sriBlobUrl(base + 'pdf.worker.min.mjs', 'sha384-h2OX4gf3I6e1sZFfB/7wpAKzqaygzUba1e7GWT5x1gZqWrNDRIrSERQHlEFPSfu+');
+    const PDFLib = await payLoadPdfLib();
+    return PAY_LIBS = { pdfjsLib, PDFLib };
+  } catch(e){ throw new Error('PAY_LIB_LOAD'); }
+}
+// 旧数据库（还没有 v196 的函数）→ PAY_NOT_READY
+const payNotReady = e => /Could not find the function|PGRST202|42883|does not exist/i.test(String((e && e.message) || ''));
+async function payRpc(fn, args){ try { return await rpc(fn, args); } catch(e){ if (payNotReady(e)) throw new Error('PAY_NOT_READY'); throw e; } }
+// 报错：数据库在 details 里写了是谁、哪个月（JSON）
+function payErrText(e, no){   // no：打的员工号（数据库 details 里没有 staff_no 时用）
+  const m = String((e && e.message) || ''); let d = null; try { d = e && e.details ? JSON.parse(e.details) : null; } catch(x){ d = null; }
+  if (!d || typeof d !== 'object') d = null;
+  const who = d && (d.staff || d.period) ? [d.staff, /^\d{4}-\d{2}$/.test(d.period || '') ? monthLabel(d.period) : ''].filter(Boolean).join(' · ') + ' – ' : '';
+  if (m === 'STAFF_NO_TAKEN' && d && d.taken_by) return who + t('err_STAFF_NO_TAKEN_n', { n: d.taken_by, no: d.staff_no != null ? d.staff_no : no != null ? no : '' });
+  if (m === 'PAY_NO_MISMATCH' && d && d.app_no != null) return who + t('err_PAY_NO_MISMATCH_n', { a: d.app_no, b: d.pay_no });
+  if (m === 'DOC_FILE_BAD' || m === 'PHOTO_DUPLICATE') return who + t('pay_err_file');
+  return who + errText(e);
+}
+const payBase = p => String(p || '').split('/').pop().slice(0, 200);
+const payNoTag = n => n != null ? `<span class="small muted num" style="margin-right:6px">#${esc(n)}</span>` : '';
+const payNorm = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const payToks = s => payNorm(String(s || '').replace(/^\s*(herrn?|frau)\s+/i, '')).split(' ').filter(Boolean);
+const paySame = (a, b) => a.length > 0 && a.length === b.length && [...a].sort().join(' ') === [...b].sort().join(' ');
+
+const payBd = s => s && s.birthday ? String(s.birthday).slice(0, 10) : '';
+// 名字对得上：全名 / 法定名字完全一样，或者显示名的每个词都在工资单的名字里
+const payNameOk = (it, s) => { const tk = payToks(it.name), disp = payToks(s.name);
+  return paySame(tk, payToks([s.first_name, s.last_name].filter(Boolean).join(' '))) || paySame(tk, payToks(s.legal_name)) || (disp.length > 0 && disp.every(x => tk.includes(x))); };
+// 提醒：生日对不上 → bday；按员工号配上、但名字和生日都对不上 → name（v271 审查：协议里的员工号打错了，工资单会发给别人）
+function payWarn(it, s, how){
+  if (!s) return null;
+  if (it.birthday && payBd(s) && it.birthday !== payBd(s)) return 'bday';
+  if (how === 'no' && !payNameOk(it, s) && !(it.birthday && payBd(s) === it.birthday)) return 'name';
+  return null;
+}
+// ---------- 配对：Pers.-Nr. = App 的员工号（名字或生日也要对得上）；没有 → 按名字（法定名字 / 显示名、变音、重音）和生日猜 ----------
+function payMatch(it, staff){
+  const bd = payBd;
+  const no = staff.find(s => s.staff_no === it.persNo);
+  if (no) return { sid: no.id, how: 'no', warn: payWarn(it, no, 'no'), cands: null };
+  const tk = payToks(it.name);
+  const score = s => {
+    if (it.birthday && bd(s) && it.birthday !== bd(s)) return 0;   // 生日不一样：肯定不是
+    const full = payToks([s.first_name, s.last_name].filter(Boolean).join(' ')), legal = payToks(s.legal_name), disp = payToks(s.name);
+    const sameBd = !!(it.birthday && bd(s) === it.birthday);
+    if (paySame(tk, full) || paySame(tk, legal)) return sameBd ? 3 : 2;
+    if (sameBd && disp.concat(full, legal).some(x => tk.includes(x))) return 2;
+    if (disp.length && disp.every(x => tk.includes(x))) return 1;
+    return 0;
+  };
+  const C = staff.map(s => ({ s, v: score(s) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  if (!C.length) return { sid: null, how: 'none', warn: null, cands: null };
+  if (C.length > 1 && C[0].v === C[1].v) return { sid: null, how: 'many', warn: null, cands: C.filter(x => x.v === C[0].v).map(x => x.s.id) };
+  return { sid: C[0].s.id, how: C[0].v >= 2 ? 'name' : 'guess', warn: null, cands: null };
+}
+const payVer = (it, row) => (it.versions && row && it.versions[row.vi]) || it;
+function payStatus(have, sid, v){
+  const ex = have.filter(p => p.staff_id === sid && p.period === v.period && !p.voided);
+  return ex.some(p => p.sha256 === v.textHash) ? 'already' : ex.length ? 'newver' : 'new';
+}
+// 读完 / 员工号改了 / 手动选了人以后：没手动选过的行重新配对。
+// 手动选的人、「✓ 是这个人」带到所有月份里同一个 Pers.-Nr. 的行（v271 审查：不用每个月点一次）
+function payBuild(S){
+  const staff = (S.ctx || {}).staff || [], byId = new Map(staff.map(s => [s.id, s])), items = S.res.items || [];
+  items.forEach(it => { if (!S.rows[it.key]) S.rows[it.key] = { vi: it.versions ? Math.max(0, it.versions.findIndex(v => v.chosen)) : -1 }; });
+  const pick = new Map();   // Pers.-Nr. → 手动选的人（第一个）；两行选了不同的人 → payMonths 标红
+  items.forEach(it => { const r = S.rows[it.key]; if (r.manual && !r.skip && r.sid && byId.has(r.sid) && !pick.has(it.persNo)) pick.set(it.persNo, { sid: r.sid, ok: !!r.ok }); });
+  const skipNo = new Set();   // 老板在一个月选了「不发布这个人」→ 别的月份同一个 Pers.-Nr. 也不发布（v271 浏览器测试：以前离职、App 里没有的人不用每个月点一次）
+  items.forEach(it => { const r = S.rows[it.key]; if (r.manual && r.skip) skipNo.add(it.persNo); });
+  items.forEach(it => { const r = S.rows[it.key]; if (r.manual) return;
+    if (r.skipC) Object.assign(r, { skip: false, skipC: false });   // 跟着别的月份跳过的，先放开，下面重新算
+    if (r.skip) return;
+    const P = pick.get(it.persNo);
+    if (P) Object.assign(r, { sid: P.sid, how: 'carry', ok: P.ok, cands: null, warn: payWarn(payVer(it, r), byId.get(P.sid), 'carry') });
+    else if (skipNo.has(it.persNo)) Object.assign(r, payMatch(it, staff), { skip: true, skipC: true, sid: null, ok: false, warn: null });
+    else Object.assign(r, payMatch(it, staff), { ok: false });
+  });
+}
+const PAY_MAX = 60;   // admin_pay_publish 一次最多 60 份；一个月一次（全部生效或全部不生效）
+// 一行红色的原因（有就不能发布这个月）
+function payIssues(x, staff, cnt, X){
+  const r = x.row, out = [];
+  if (r.skip) return out;
+  if (!r.sid || !x.s) return [r.how === 'many' ? 'many' : 'none'];
+  if (r.how === 'guess' && !r.manual) out.push('guess');
+  if (r.warn === 'bday' && !r.ok) out.push('bday');   // 只有「✓ 是这个人」能去掉（手动选人也要重新核对生日）
+  if (r.warn === 'name' && !r.ok) out.push('name');
+  if (X && (X.byNo.get(x.v.persNo) || new Set()).size > 1) out.push('mapp');   // 选中的月份里：同一个 Pers.-Nr. 配了两个人
+  if (X && (X.bySid.get(r.sid) || new Set()).size > 1) out.push('mapn');   // 一个人配了两个 Pers.-Nr.
+  if (x.s.staff_no != null && x.s.staff_no !== x.v.persNo) out.push('nomis');
+  if (x.s.staff_no == null && staff.some(y => y.staff_no === x.v.persNo && y.id !== x.s.id)) out.push('taken');
+  if ((cnt.get(r.sid) || 0) > 1) out.push('dup');
+  return out;
+}
+const PAY_SUMS = ['gross', 'sv_ag', 'payout', 'u1', 'u2', 'insolv', 'pausch'];
+// 对账：这个月每个人（选中的版本）加起来 = Lohnjournal 的 Summen（一分不差）
+function payRecon(S, m, rows){
+  const T = ((S.res || {}).totals || {})[m]; if (!T || PAY_SUMS.every(k => T[k] == null)) return null;
+  const sum = k => rows.reduce((a, x) => a + (x.v.lstbOnly ? 0 : Math.round(+(((x.v.amounts || {})[k]) || 0) * 100)), 0);
+  const bad = PAY_SUMS.filter(k => T[k] != null && sum(k) !== Math.round(T[k] * 100));
+  return { ok: !bad.length, bad };
+}
+function payTot(S, m){
+  const T = ((S.res || {}).totals || {})[m]; if (!T || PAY_SUMS.every(k => T[k] == null)) return null;
+  const o = { period: m, n: T.n == null ? null : T.n, src_name: payBase(T.src) }; PAY_SUMS.forEach(k => { o[k] = T[k] == null ? null : Math.round(T[k] * 100) / 100; });
+  return o;
+}
+function payMonths(S){
+  const staff = (S.ctx || {}).staff || [], byId = new Map(staff.map(s => [s.id, s])), have = (S.ctx || {}).payslips || [], G = new Map();
+  (S.res.items || []).forEach(it => { const row = S.rows[it.key], v = payVer(it, row), sid = row.skip ? null : row.sid;
+    if (!G.has(it.period)) G.set(it.period, []);
+    G.get(it.period).push({ it, row, v, s: sid ? byId.get(sid) || null : null, st: sid ? payStatus(have, sid, v) : null }); });
+  const E = [...G.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  E.forEach(([m]) => { if (!S.months[m]) S.months[m] = { sel: !have.some(p => p.period === m && !p.voided) }; });   // 默认：App 里还没有这个月的
+  // 选中的所有月份一起看：一个 Pers.-Nr. 只能是一个人，一个人只能有一个 Pers.-Nr.（不然发布到一半数据库才报错）；还没确认的猜测不算（它自己就是红的，不挡别的月份）
+  const X = { byNo: new Map(), bySid: new Map() }, add = (Q, k, v) => { if (!Q.has(k)) Q.set(k, new Set()); Q.get(k).add(v); };
+  E.forEach(([m, rows]) => { if (S.months[m].sel) rows.forEach(x => { if (x.row.sid && !x.row.skip && !(x.row.how === 'guess' && !x.row.manual)){ add(X.byNo, x.v.persNo, x.row.sid); add(X.bySid, x.row.sid, x.v.persNo); } }); });
+  return E.map(([m, rows]) => {
+    rows.sort((a, b) => a.it.persNo - b.it.persNo);
+    const M = S.months[m], cnt = new Map(); rows.forEach(x => { if (x.row.sid && !x.row.skip) cnt.set(x.row.sid, (cnt.get(x.row.sid) || 0) + 1); });
+    rows.forEach(x => { x.iss = payIssues(x, staff, cnt, M.sel ? X : null);
+      if (x.iss.includes('mapp')) x.mapP = [...X.byNo.get(x.v.persNo)].map(id => (byId.get(id) || {}).name || '?');
+      if (x.iss.includes('mapn')) x.mapN = [...X.bySid.get(x.row.sid)].sort((a, b) => a - b); });
+    const todo = rows.filter(x => x.row.sid && !x.row.skip && x.s && x.st !== 'already');
+    return { m, rows, sel: !!M.sel, red: rows.filter(x => x.iss.length).length, big: todo.length > PAY_MAX, rc: payRecon(S, m, rows), todo,
+      inApp: have.filter(p => p.period === m && !p.voided && !p.superseded).length,
+      n: { new: rows.filter(x => x.st === 'new').length, newver: rows.filter(x => x.st === 'newver').length, already: rows.filter(x => x.st === 'already').length } };
+  });
+}
+// 重画前存下：哪个月打开着
+function payKeep(){ const S = state.payUp; if (!S) return; document.querySelectorAll('details[data-paymon]').forEach(d => { S.open[d.dataset.paymon] = d.open; });
+  const sk = $('#paySkip'); if (sk) S.skipOpen = sk.open; }
+function payRedraw(){ if (state.tab !== 'admin' || state.adminSub !== 'docs' || state.paTab !== 'pay' || state.paPid) return; payKeep(); paRedrawLocal(true); }
+function payProg(s){ const S = state.payUp; if (S) S.prog = s; const e = $('#payProg'); if (e) e.textContent = s; else payRedraw(); }
+
+// ---------- 老板：档案 → 💶 工资单 ----------
+function payRowHTML(x, staff, busy){
+  const dis = busy ? 'disabled' : '';   // 发布中不能改人、版本
+  const it = x.it, r = x.row, v = x.v, red = x.iss.length > 0, s = x.s;
+  const opt = s0 => `<option value="${s0.id}" ${!r.skip && r.sid === s0.id ? 'selected' : ''}>${s0.staff_no != null ? '#' + esc(s0.staff_no) + ' ' : ''}${esc(s0.name)}${s0.is_admin ? ' · ' + esc(t('pa_boss')) : ''}${s0.active && !s0.left_on ? '' : ' · ' + esc(t('pa_former'))}</option>`;
+  const how = r.skip ? '' : r.manual ? '' : r.how === 'no' ? t('pay_how_no') : r.how === 'name' ? t('pay_how_name') : r.how === 'carry' ? t('pay_how_carry') : '';
+  const iss = x.iss.map(k => {
+    if (k === 'none') return esc(t('pay_how_none'));
+    if (k === 'many') return esc(t('pay_how_many'));
+    const okb = ` <button class="link" data-act="pay-ok" data-k="${esc(it.key)}" ${dis}>${esc(t('pay_ok_btn'))}</button>`;
+    if (k === 'guess') return esc(t('pay_how_guess')) + okb;
+    if (k === 'bday') return esc(t('pay_bday_bad', { a: paDate(it.birthday), b: paDate(s && s.birthday) })) + okb;
+    if (k === 'name') return esc(t('pay_name_bad', { a: v.name || it.name || '?', b: s.name })) + okb;
+    if (k === 'mapp') return esc(t('pay_map_people', { b: v.persNo, n: (x.mapP || []).join('、') }));
+    if (k === 'mapn') return esc(t('pay_map_nos', { n: s.name, a: (x.mapN || []).map(n => '#' + n).join(' / ') }));
+    if (k === 'nomis') return esc(t('pay_no_mis', { n: s.name, a: s.staff_no, b: v.persNo })) + ` <button class="link" data-act="pay-no-fix" data-k="${esc(it.key)}" ${dis}>${esc(t('pay_no_fix', { b: v.persNo }))}</button>`;
+    if (k === 'taken') return esc(t('pay_no_taken', { b: v.persNo, n: (staff.find(y => y.staff_no === v.persNo) || {}).name || '?' }));
+    if (k === 'dup') return esc(t('pay_dup', { n: s.name }));
+    return '';
+  }).map(h => `<div class="small negc" style="margin-top:4px">${h}</div>`).join('');
+  const vers = (it.versions || []).length > 1 ? `<div class="small muted" style="margin-top:6px">${esc(t('pay_ver_h', { n: it.versions.length }))}</div>
+    <select class="input" data-payver="${esc(it.key)}" ${dis}>${it.versions.map((w, i) => `<option value="${i}" ${i === r.vi ? 'selected' : ''}>${esc([w.printDate ? t('pay_ver_print', { d: paDate(w.printDate) }) : '', payBase(w.src) + (w.reissue ? t('pay_ver_neu') : ''), w.amountsDiffer ? t('pay_ver_amt') : ''].filter(Boolean).join(' · '))}</option>`).join('')}</select>` : '';
+  const stTag = x.st ? `<span class="tag ${x.st === 'already' ? 'off' : x.st === 'newver' ? 'pend' : 'ok'}">${esc(t('pay_st_' + x.st))}</span>` : '';
+  return `<div class="item" ${red ? 'style="border-left:3px solid var(--neg)"' : r.skip ? 'style="opacity:.6"' : ''}>
+    <div class="top"><div><span class="num muted">#${esc(it.persNo)}</span> <strong>${esc(it.name || '?')}</strong>${v.lstbOnly ? `<span class="tag off">${esc(t('pay_lstb_only'))}</span>` : v.hasLstb ? `<span class="tag off">+ LStB</span>` : ''}${stTag}</div>
+      <button class="link" data-act="pay-prev" data-k="${esc(it.key)}">${esc(t('pay_prev'))}</button></div>
+    <select class="input" data-payrow="${esc(it.key)}" style="margin-top:6px" ${dis}><option value="" ${!r.sid && !r.skip ? 'selected' : ''}>${esc(t('pay_who_pick'))}</option><option value="skip" ${r.skip ? 'selected' : ''}>${esc(t('pay_who_skip'))}</option>${staff.map(opt).join('')}</select>
+    ${how ? `<div class="small muted" style="margin-top:4px">${esc(how)}</div>` : ''}${iss}${vers}</div>`;
+}
+// 一个月的每个人：只在这个月打开时才画（v271 审查：24 个月 × 30 人 × 40 个选项太慢）
+const payRowsHTML = (M, staff, busy) => `<div class="list" style="margin-top:6px">${M.rows.map(x => payRowHTML(x, staff, busy)).join('')}</div>`;
+function payMonOpen(d){
+  const S = state.payUp, m = d.dataset.paymon; if (!S || S.st !== 'ready') return; S.open[m] = d.open;
+  if (!d.open || d.querySelector('.list')) return;
+  const M = payMonths(S).find(x => x.m === m); if (M) d.insertAdjacentHTML('beforeend', payRowsHTML(M, (S.ctx || {}).staff || [], !!S.busy));
+}
+function payMonthHTML(M, S, staff, busy){
+  const S0 = S.open || {}, rc = M.rc, open = S0[M.m] || (S0[M.m] === undefined && (M.red || M.big));
+  const tags = [M.n.new ? `<span class="tag ok">${esc(t('pay_m_new', { n: M.n.new }))}</span>` : '', M.n.newver ? `<span class="tag pend">${esc(t('pay_m_newver', { n: M.n.newver }))}</span>` : '',
+    M.n.already ? `<span class="tag off">${esc(t('pay_m_already', { n: M.n.already }))}</span>` : '', M.red ? `<span class="tag bad">${esc(t('pay_m_red', { n: M.red }))}</span>` : '',
+    rc ? `<span class="tag ${rc.ok ? 'ok' : 'bad'}">${esc(t(rc.ok ? 'pay_rc_ok' : 'pay_rc_bad'))}</span>` : `<span class="tag off">${esc(t('pay_rc_none_t'))}</span>`].join('');
+  return `<div class="sheet" style="margin:8px 0;padding-top:10px;padding-bottom:10px">
+    <label class="check" style="margin:0"><input type="checkbox" data-paym="${M.m}" ${M.sel ? 'checked' : ''} ${busy ? 'disabled' : ''}> <strong>${esc(monthLabel(M.m))}</strong> <span class="small muted">${esc(t('pay_m_n', { n: M.rows.length }))}</span></label>
+    <div style="margin:4px 0 0 -6px">${tags}</div>
+    ${M.inApp ? `<div class="small muted" style="margin-top:4px">${esc(t('pay_m_in_app', { n: M.inApp }))}</div>` : ''}
+    ${M.big ? `<div class="small negc" style="margin-top:4px">${esc(t('pay_m_too_many', { n: M.todo.length, max: PAY_MAX }))}</div>` : ''}
+    ${rc && !rc.ok ? `<div class="small negc" style="margin-top:4px">${esc(t('pay_rc_bad_f', { f: rc.bad.map(k => t('pay_f_' + k)).join(', ') }))}</div>` : !rc ? `<div class="small muted" style="margin-top:4px">${esc(t('pay_rc_none'))}</div>` : ''}
+    <details data-paymon="${M.m}" ${open ? 'open' : ''} style="margin-top:6px"><summary class="small" style="cursor:pointer">${esc(t('pay_people', { n: M.rows.length }))}</summary>
+      ${open ? payRowsHTML(M, staff, busy) : ''}</details></div>`;
+}
+function payResultHTML(S){
+  const R = S.pub; if (!R) return '';
+  const staff = (S.ctx || {}).staff || [], nm = id => (staff.find(s => s.id === id) || {}).name || '?';
+  const fv = (f, v) => v == null || v === '' ? '–' : /^(birthday|entry_date)$/.test(f) ? paDate(v) : f === 'contract' ? t('pf_contract_' + v) : String(v);
+  const by = new Map(); (R.diffs || []).forEach(d => { if (!by.has(d.staff_id)) by.set(d.staff_id, []); by.get(d.staff_id).push(d); });
+  const diffs = [...by.entries()].map(([sid, L]) => `<div class="item"><strong>${esc(nm(sid))}</strong>
+      ${L.map(d => `<div class="small" style="margin-top:4px">${esc(t('pay_diff_row', { f: t('pf_l_' + d.field), a: fv(d.field, d.app), b: fv(d.field, d.pay) }))} ${d.done ? `<span class="tag ok">${esc(t('pay_diff_done'))}</span>` : `<button class="link" data-act="pay-diff" data-sid="${sid}" data-f="${esc(d.field)}" ${R.diffBusy ? 'disabled' : ''}>${esc(t('pay_diff_use'))}</button>`}</div>`).join('')}
+      ${L.filter(d => !d.done).length > 1 ? `<button class="btn ghost" data-act="pay-diff" data-sid="${sid}" style="margin-top:6px" ${R.diffBusy ? 'disabled' : ''}>${esc(t('pay_diff_use_all'))}</button>` : ''}</div>`).join('');
+  return `<div class="infobox" style="text-align:left;margin:10px 0">
+    <div class="small">${esc(t('pay_done', { a: R.published, b: R.skipped }))}${R.nos ? ' ' + esc(t('pay_done_nos', { n: R.nos })) : ''}${R.filled ? ' ' + esc(t('pay_done_filled', { n: R.filled })) : ''}</div>
+    ${(R.bad || []).map(b => `<div class="small muted">${esc(t('pay_bad_fields', { n: nm(b.staff_id), f: (b.fields || []).map(f => t('pf_l_' + f)).join(', ') }))}</div>`).join('')}
+    ${R.err ? `<div class="small negc" style="margin-top:6px">${esc(t('pay_done_err', { e: R.err }))}</div>` : ''}
+    ${(R.left || []).length ? `<div class="small warnc" style="margin-top:8px">${esc(t('pay_left_h'))}</div>${R.left.map(sid => `<div class="small" style="margin-top:4px">${esc(nm(sid))} <button class="link" data-act="pay-bundle-for" data-id="${sid}" ${state.payBundleBusy ? 'disabled' : ''}>${esc(t(state.payBundleBusy ? 'pay_bundle_busy' : 'pay_bundle'))}</button></div>`).join('')}` : ''}</div>
+    ${diffs ? `<h3 style="margin:14px 0 6px">${esc(t('pay_diff_h', { n: by.size }))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('pay_diff_lead'))}</div><div class="list">${diffs}</div>` : ''}`;
+}
+function payUpHTML(){
+  const S = state.payUp || {}, busy = S.st === 'busy' || S.busy;
+  const pick = `<div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">
+      <label class="btn" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center" ${busy ? 'disabled' : ''}>${esc(t('pay_pick_dir'))}<input type="file" webkitdirectory directory multiple hidden data-payfiles="dir" ${busy ? 'disabled' : ''}></label>
+      <label class="btn ghost" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center" ${busy ? 'disabled' : ''}>${esc(t('pay_pick_files'))}<input type="file" accept="application/pdf,.pdf" multiple hidden data-payfiles="files" ${busy ? 'disabled' : ''}></label></div>
+    <div class="small muted">${esc(t('pay_dir_hint'))}</div>`;
+  const head = `<div class="small muted" style="margin-bottom:8px">${esc(t('pay_lead'))}</div><div class="infobox" style="text-align:left;margin-bottom:6px"><div class="small">${esc(t('pay_privacy'))}</div></div>`;
+  if (S.st === 'busy') return head + `<div class="loading" id="payProg">${esc(S.prog || t('pay_loading_libs'))}</div>`;
+  if (S.st !== 'ready') return head + pick + (S.err ? `<div class="small negc" style="margin-top:10px">${esc(S.err)}</div>` : '');
+  const staff = (S.ctx || {}).staff || [], months = payMonths(S), res = S.res || {}, sk = res.skipped || [];
+  const nTodo = months.filter(M => M.sel).reduce((a, M) => a + M.todo.length, 0);
+  const skBy = {}; sk.forEach(x => { (skBy[x.reason] = skBy[x.reason] || []).push(x); });
+  return head + `<div class="small" style="margin:8px 0">${esc(t('pay_found', { f: S.files.length, n: (res.items || []).length, m: months.length, s: sk.length }))}</div>
+    ${payResultHTML(S)}
+    ${S.busy ? `<div class="loading" id="payProg" style="padding:16px 0">${esc(S.prog || '')}</div>` : ''}
+    ${S.ic ? `<div class="small negc" style="margin:8px 0">${esc(t('pay_icloud_n', { n: S.ic }))}</div>` : ''}
+    ${months.map(M => payMonthHTML(M, S, staff, !!S.busy)).join('')}
+    ${sk.length ? `<details id="paySkip" ${S.skipOpen ? 'open' : ''} style="margin:12px 0"><summary class="small" style="cursor:pointer">${esc(t('pay_skipped_h', { n: sk.length }))}</summary>
+      ${Object.entries(skBy).map(([k, L]) => `<div class="small" style="margin-top:8px;font-weight:600">${esc(t('pay_sk_' + k))} (${L.length})</div>${L.map(x => `<div class="small muted" style="overflow-wrap:anywhere">${esc(x.path || x.name)}${x.detail && k !== 'read_error' ? ' · ' + esc(x.detail) : ''}</div>`).join('')}`).join('')}</details>` : ''}
+    <div class="tkx-sticky"><button class="btn" data-act="pay-pub" ${busy || !nTodo ? 'disabled' : ''}>${esc(S.busy ? t('doc_busy') : t('pay_pub_btn', { n: nTodo }))}</button></div>
+    <button class="btn ghost" data-act="pay-again" style="margin-top:10px" ${busy ? 'disabled' : ''}>${esc(t('pay_again'))}</button>`;
+}
+// 选好文件：读、认、去重
+async function payPick(list){
+  const S = state.payUp = { st: 'busy', prog: t('pay_loading_libs'), open: {}, months: {}, rows: {} }, who = state.token;
+  payRedraw();
+  try {
+    const files = [], ic = [];
+    [...list].forEach(f => { const p = f.webkitRelativePath || f.name, b = p.split('/').pop();
+      if (/\.icloud$/i.test(b)) ic.push({ name: b.replace(/^\./, '').replace(/\.icloud$/i, ''), path: p, reason: 'icloud', detail: '' });   // 还没从 iCloud 下载（v271 审查：不能默默漏掉）
+      else if (!/(^|\/)\./.test(p)) files.push({ name: f.name, path: p, lastModified: f.lastModified, blob: f }); });   // .DS_Store 之类不算
+    if (!files.length) throw new Error(ic.length ? 'PAY_ICLOUD' : 'PAY_NO_FILES');
+    const [libs, ctx] = await Promise.all([payLoadLibs(), payRpc('admin_pay_ctx', tok())]);
+    if (state.payUp !== S || state.token !== who) return;
+    payProg(t('pay_reading', { a: 0, b: files.length }));
+    let last = 0;
+    const res = await payScan(files, libs, (a, b) => { if (a < b && Date.now() - last < 200) return; last = Date.now(); const e = $('#payProg'); if (e) e.textContent = t('pay_reading', { a, b }); });
+    if (state.payUp !== S || state.token !== who) return;
+    res.skipped = (res.skipped || []).concat(ic);
+    Object.assign(S, { files, libs, ctx, res, ic: ic.length, st: 'ready', prog: '' });
+    payBuild(S);
+  } catch(e){ if (state.payUp !== S) return; S.st = 'idle'; S.err = payErrText(e); }
+  payRedraw();
+}
+// 发给数据库的一份
+function payItem(x, path, bytes){
+  const v = x.v, A = v.amounts || {}, am = {};
+  ['gross', 'net', 'payout', 'sv_ag', 'u1', 'u2', 'insolv', 'pausch', 'hours', 'rate'].forEach(k => { if (A[k] != null && isFinite(A[k])) am[k] = Math.round(A[k] * 100) / 100; });
+  if (Object.keys(am).length && v.pgrs) am.pgrs = v.pgrs;
+  return { staff_id: x.row.sid, staff_no: v.persNo, period: v.period, path, bytes, sha256: v.textHash, pages: (v.pages || []).length, has_lstb: !!v.hasLstb, lstb_only: !!v.lstbOnly,
+    src_name: payBase(v.src), amounts: v.lstbOnly || !Object.keys(am).length ? null : am,
+    person: v.lstbOnly ? null : { name: v.name || '', birthday: v.birthday || '', street: v.street || '', zip: v.zip || '', city: v.city || '', entry_date: v.entry || '', ...(v.pgrs ? { pgrs: v.pgrs } : {}) } };
+}
+// 发布：一个月一个月来，新的月份先（数据库用最新的工资单补基本资料）：拆 → 3 个一批上传 → admin_pay_publish（一个月一次，最多 60 份；出错整个月不生效）
+// 上传前再查一次红色。出错时已经上传、没发布的文件留在私有的 staff_docs 里（App 打不开；已知、接受，见 SYSTEM.md）
+async function payPublish(){
+  const S = state.payUp; if (!S || S.busy || S.st !== 'ready') return;
+  payKeep();
+  const months = payMonths(S).filter(M => M.sel);
+  if (!months.length) return toast(t('pay_pick_month'), true);
+  const red = months.filter(M => M.red || M.big);
+  if (red.length) return toast(t('pay_red_block', { m: red.map(M => monthLabel(M.m)).join('、') }), true);
+  const todo = months.filter(M => M.todo.length || payTot(S, M.m)).sort((a, b) => b.m.localeCompare(a.m))   // 新的月份先
+    .map(M => ({ m: M.m, todo: M.todo.map(x => ({ ...x, row: { ...x.row } })) }));   // 先记下选的人和版本
+  const n = todo.reduce((a, M) => a + M.todo.length, 0), ppl = new Set(todo.flatMap(M => M.todo.map(x => x.row.sid))).size;
+  if (!n) return toast(t('pay_nothing_new'), true);
+  if (!confirm(t('pay_pub_q', { n, m: todo.filter(M => M.todo.length).length, p: ppl }))) return;
+  const who = state.token, R = S.pub = { published: 0, skipped: 0, nos: 0, filled: 0, bad: [], diffs: [], err: null, sids: [] };
+  S.busy = true; payRedraw();
+  try {
+    for (const M of todo){
+      const F = payMonths(S).find(y => y.m === M.m);   // 上传前再查一次（红色、太多）
+      if (!F || F.red || F.big){ const er = new Error('PAY_RED'); er.details = JSON.stringify({ period: M.m }); throw er; }
+      const keys = new Set(F.todo.map(x => x.it.key)), list = M.todo.filter(x => keys.has(x.it.key) && x.st !== 'already');   // 已经发布过的不再上传
+      const items = [], cache = new Map();   // 同一个整月 PDF 只解密一次
+      for (let i = 0; i < list.length; i += 3){
+        payProg(t('pay_up_prog', { m: monthLabel(M.m), a: i, b: list.length }));
+        const part = list.slice(i, i + 3), blobs = [];
+        for (const x of part){ let u8; try { u8 = await paySplit(x.v, S.files, S.libs, { cache }); } catch(e){ const er = new Error('PAY_SPLIT'); er.details = JSON.stringify({ staff: x.s.name, period: M.m }); throw er; }
+          blobs.push(new Blob([u8], { type: 'application/pdf' })); }
+        const up = await callTasks({ action: 'doc_upload_urls', files: blobs.map(b => ({ type: 'application/pdf', size: b.size })) });
+        for (let j = 0; j < part.length; j++){ const u = (up.files || [])[j]; if (!u) throw new Error('TASK_UPLOAD_FAILED');
+          const { error } = await sb.storage.from('staff_docs').uploadToSignedUrl(u.path, u.token, blobs[j], { contentType: 'application/pdf' });
+          if (error) throw new Error('TASK_UPLOAD_FAILED');
+          items.push(payItem(part[j], u.path, blobs[j].size)); }
+        if (state.token !== who || state.payUp !== S) return;
+      }
+      cache.clear();
+      const tot = payTot(S, M.m);
+      if (!items.length && !tot) continue;
+      if (items.length > PAY_MAX){ const er = new Error('PAY_TOO_MANY'); er.details = JSON.stringify({ period: M.m }); throw er; }
+      payProg(t('pay_pub_prog', { m: monthLabel(M.m) }));
+      const r = await payRpc('admin_pay_publish', { ...tok(), p_items: items, p_totals: tot ? [tot] : null }) || {};
+      R.published += (r.published || []).length; R.skipped += (r.skipped || []).length; R.nos += (r.staff_no_set || []).length;
+      R.filled += (r.person_filled || []).length; R.bad.push(...(r.person_bad || [])); R.diffs.push(...(r.diffs || []));
+      R.sids.push(...(r.published || []).map(p => p.staff_id));
+      if (state.token !== who || state.payUp !== S) return;
+    }
+  } catch(e){ R.err = payErrText(e); }
+  S.busy = false; S.prog = '';
+  try { S.ctx = await payRpc('admin_pay_ctx', tok()); payBuild(S); } catch(e){}
+  if (state.payUp !== S) return;
+  // 同一个人同一项只留第一次（新的月份先发，第一次就是最新的工资单）
+  const seen = new Map(); R.diffs.forEach(d => { const k = d.staff_id + '|' + d.field; if (!seen.has(k)) seen.set(k, d); }); R.diffs = [...seen.values()];
+  // 已经离职的人：App 里收不到（登录不了、没有推送）→ 老板打包下载或打印给他（v271 审查）
+  const st0 = (S.ctx || {}).staff || []; R.left = [...new Set(R.sids)].filter(id => (st0.find(s => s.id === id) || {}).active === false);
+  if (R.published) callPush('doc_due');   // 推送「新工资单」（数据库 8–21 点才发，一人一天一条）
+  toast(R.err ? R.err : t('pay_done', { a: R.published, b: R.skipped }), !!R.err);
+  payRedraw(); window.scrollTo(0, 0);
+}
+// 工资单上的基本资料和 App 不一样：老板点「用工资单的」→ 整份基本资料 set（带 base：中间有人改过就不存）
+async function payDiffApply(sid, field){
+  const S = state.payUp, R = S && S.pub; if (!R || R.diffBusy) return;
+  const D = R.diffs.filter(d => d.staff_id === sid && !d.done && (!field || d.field === field)); if (!D.length) return;
+  R.diffBusy = true; payRedraw();
+  try {
+    const P = await rpc('admin_hr_person', { ...tok(), p_staff: sid }), X = (P && P.person) || {};
+    const out = Object.fromEntries(PF_KEYS.map(k => [k, X[k] == null ? '' : String(X[k])]));
+    D.forEach(d => { out[d.field] = String(d.pay == null ? '' : d.pay); });
+    await rpc('admin_hr_person_save', { ...tok(), p_staff: sid, p_person: out, p_mode: 'set', p_base: X.at ? String(X.at) : '' });
+    D.forEach(d => { d.done = true; }); toast(t('da_saved'));
+  } catch(e){ toast(errText(e), true); }
+  R.diffBusy = false; payRedraw();
+}
+// 老板在下拉里选了人：手动；生日按选的人重新核对（只有「✓ 是这个人」能去掉）；带到其他月份同一个 Pers.-Nr.
+function payPickRow(key, v){
+  const S = state.payUp, r = S && !S.busy && S.rows[key], it = r && ((S.res || {}).items || []).find(x => x.key === key); if (!it) return;
+  const s = v && v !== 'skip' ? ((S.ctx || {}).staff || []).find(y => y.id === v) : null;
+  Object.assign(r, { manual: true, ok: false, skip: v === 'skip', sid: s ? s.id : null, how: s ? 'manual' : v === 'skip' ? r.how : 'none', cands: null, warn: s ? payWarn(payVer(it, r), s, 'manual') : null });
+  payBuild(S); payRedraw();
+}
+// 工资单上的员工号和 App 不一样，老板确认 App 的错了：改成工资单上的
+async function payNoFix(key){
+  const S = state.payUp, it = S && S.res && (S.res.items || []).find(x => x.key === key), row = it && S.rows[key];
+  const s = row && ((S.ctx || {}).staff || []).find(y => y.id === row.sid); if (!s) return;
+  if (!confirm(t('pay_no_fix_q', { n: s.name, a: s.staff_no, b: it.persNo }))) return;
+  try { await payRpc('admin_staff_no_set', { ...tok(), p_staff: s.id, p_no: it.persNo }); S.ctx = await payRpc('admin_pay_ctx', tok()); payBuild(S); toast(t('pa_no_saved')); }
+  catch(e){ toast(payErrText(e, it.persNo), true); }
+  payRedraw();
+}
+async function payPreview(key, w){
+  const S = state.payUp, it = S && S.res && (S.res.items || []).find(x => x.key === key);
+  if (!it){ if (w) w.close(); return; }
+  try { const u8 = await paySplit(payVer(it, S.rows[key]), S.files, S.libs), url = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' }));
+    if (w && !w.closed) w.location.href = url;
+    else { const a = document.createElement('a'); a.href = url; a.download = 'Lohnabrechnung_' + it.period + '.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
+    setTimeout(() => URL.revokeObjectURL(url), 300000); }
+  catch(e){ if (w) w.close(); toast(payErrText(e), true); }
+}
+
+// ---------- 老板：个人页里的员工号 + 工资单 ----------
+function payPersonHTML(P){
+  const E = state.paNoEd && state.paNoEd.id === P.id ? state.paNoEd : null;
+  const no = P.staff_no === undefined ? '' : `<div style="margin:10px 0"><div class="small muted" style="margin-bottom:4px">${esc(t('pa_no_h'))}</div>
+    ${E ? `<div class="row" style="gap:6px;align-items:center"><input class="input" id="paNoIn" inputmode="numeric" maxlength="5" value="${esc(E.v ?? (P.staff_no ?? ''))}" style="flex:1">
+        <button class="btn" data-act="pa-no-save" style="width:auto;flex:0 0 auto;padding:0 14px" ${E.busy ? 'disabled' : ''}>${esc(t('save'))}</button>
+        <button class="btn ghost" data-act="pa-no-cancel" style="width:auto;flex:0 0 auto;padding:0 14px">${esc(t('cancel'))}</button></div><div class="small muted" style="margin-top:4px">${esc(t('pa_no_hint'))}</div>`
+      : `<span class="${P.staff_no != null ? 'num' : 'small muted'}">${P.staff_no != null ? '#' + esc(P.staff_no) : esc(t('pa_no_none'))}</span> <button class="link" data-act="pa-no-edit">${esc(t('edit'))}</button>`}</div>`;
+  const L = state.paPay && state.paPayFor === P.id ? state.paPay : null;
+  if (!L) return no + (state.paPayErr && state.paPayFor === P.id ? `<div class="small negc" style="margin:10px 0">${esc(t('pay_list_err', { e: state.paPayErr }))} <button class="link" data-act="pay-list-retry">${esc(t('retry_btn'))}</button></div>` : '');
+  const live = L.filter(p => !p.voided);
+  const row = p => `<div class="item" ${p.voided || p.superseded ? 'style="opacity:.6"' : ''}><div class="top"><div><strong>${esc(monthLabel(p.period))}</strong>${p.version > 1 ? `<span class="tag off">${esc(t('pay_v', { n: p.version }))}</span>` : ''}${p.superseded ? `<span class="tag off">${esc(t('pay_superseded'))}</span>` : ''}${p.voided ? `<span class="tag bad">${esc(t('pay_voided'))}</span>` : ''}${p.lstb_only ? `<span class="tag off">${esc(t('pay_lstb_only'))}</span>` : p.has_lstb ? '<span class="tag off">+ LStB</span>' : ''}${p.has_amounts || p.lstb_only ? '' : `<span class="tag pend">${esc(t('pay_no_amounts'))}</span>`}</div>
+      ${payOpenBtn(p)}</div>
+    <div class="meta num">${esc(t('pay_up_by', { n: p.by || '', t: fmtDateTime(p.at) }))}${p.src_name ? ' · ' + esc(p.src_name) : ''}</div>
+    ${p.voided ? `<div class="small muted">${esc(t('pay_void_why', { r: p.void_reason || '' }))}</div>` : `<button class="link danger" data-act="pay-void" data-id="${p.id}" style="margin-top:4px">${esc(t('pay_void'))}</button>`}</div>`;
+  return no + `<details ${state.paPayOpen ? 'open' : ''} id="paPayBox" style="margin:12px 0"><summary style="font-weight:600;cursor:pointer">${esc(t('pay_list_h', { n: live.length }))}</summary>
+    ${live.length ? `<button class="btn ghost" data-act="pay-bundle" style="margin:8px 0" ${state.payBundleBusy ? 'disabled' : ''}>${esc(t(state.payBundleBusy ? 'pay_bundle_busy' : 'pay_bundle'))}</button>` : ''}
+    ${L.length ? `<div class="list" style="margin-top:6px">${L.map(row).join('')}</div>` : `<div class="small muted" style="margin-top:6px">${esc(t('pay_none_yet'))}</div>`}</details>`;
+}
+// 打包下载：这个人每个月最新的那份（含 Lohnsteuerbescheinigung）合成一个 PDF（离职时用）
+async function payBundle(sid){   // sid：发布结果里离职的人（不在他的个人页）
+  if (state.payBundleBusy) return;
+  const live = A => (A || []).filter(p => !p.voided && !p.superseded).sort((a, b) => a.period.localeCompare(b.period) || a.version - b.version);
+  let P = state.paP || {}, L = live(state.paPay);
+  if (!sid && !L.length) return;
+  state.payBundleBusy = true; paRedrawLocal(true);
+  try {
+    if (sid){ P = ((((state.payUp || {}).ctx || {}).staff) || []).find(s => s.id === sid) || {}; L = live(await payRpc('admin_pay_list', { ...tok(), p_staff: sid })); if (!L.length) throw new Error('PAY_FILE_MISSING'); }
+    const PDFLib = await payLoadPdfLib(), urls = {};
+    for (let i = 0; i < L.length; i += 30){ const r = await callTasks({ action: 'doc_file_urls', paths: L.slice(i, i + 30).map(p => p.path) }); Object.assign(urls, r.urls || {}); }
+    const out = await PDFLib.PDFDocument.create();
+    for (const p of L){ const u = urls[p.path]; if (!u) throw new Error('PAY_FILE_MISSING');
+      const r = await fetch(u); if (!r.ok) throw new Error('PAY_FILE_MISSING');
+      const src = await PDFLib.PDFDocument.load(new Uint8Array(await r.arrayBuffer()), { password: '' });
+      (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg)); }
+    out.setTitle('Lohnabrechnungen'); out.setProducer('Kochi'); out.setCreator('Kochi');
+    const url = URL.createObjectURL(new Blob([await out.save({ useObjectStreams: true })], { type: 'application/pdf' })), a = document.createElement('a');
+    a.href = url; a.download = `Lohnabrechnungen_${String(P.name || '').replace(/[^\p{L}\p{N}]+/gu, '_')}_${L[0].period}_${L[L.length - 1].period}.pdf`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(t('pay_bundle_done', { n: L.length }));
+  } catch(e){ toast(e && e.message === 'PAY_LIB_LOAD' || e && e.message === 'PAY_FILE_MISSING' ? errText(e) : payErrText(e), true); }
+  state.payBundleBusy = false; paRedrawLocal(true);
+}
+// 作废（只用于发错了人）
+function payVoidDraw(){
+  const S = state.payVoid, dlg = $('#photoDlg'); if (!S) return;
+  const p = (state.paPay || []).find(x => x.id === S.id); if (!p){ state.payVoid = null; if (dlg.open) dlg.close(); return; }
+  dlg.innerHTML = `<h3 style="margin-top:0">${esc(t('pay_void_h'))}</h3><div class="small"><strong>${esc((state.paP || {}).name || '')}</strong> · ${esc(monthLabel(p.period))}${p.version > 1 ? ' · ' + esc(t('pay_v', { n: p.version })) : ''}</div>
+    <div class="small muted" style="margin-top:6px">${esc(t('pay_void_hint'))}</div>
+    <textarea class="input" id="payVoidWhy" rows="2" maxlength="300" placeholder="${esc(t('pay_void_ph'))}" style="margin-top:8px">${esc(S.why || '')}</textarea>
+    <button class="btn danger" data-act="pay-void-save" style="margin-top:10px" ${S.busy ? 'disabled' : ''}>${esc(t('pay_void'))}</button>
+    <button class="btn ghost" data-act="pay-dlg-close" style="margin-top:8px">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+}
+// 「从协议里带出员工号」（只给还没有员工号的人；有冲突的单独列出来，老板自己在档案里填）
+function paNoSugHTML(){
+  const G = state.paNoSug; if (!G || state.paNoSugHide) return '';
+  const S = G.suggest || [], C = G.conflicts || []; if (!S.length && !C.length) return '';
+  const cl = c => c.kind === 'person_two_numbers' ? t('pa_no_c_two', { n: c.name, a: (c.numbers || []).map(x => '#' + x).join(' / '), b: c.latest })
+    : c.kind === 'number_two_people' ? t('pa_no_c_share', { no: c.staff_no, n: (c.people || []).map(x => x.name).join('、') })
+    : t('pa_no_c_taken', { n: c.name, no: c.staff_no, b: (c.taken_by || {}).name || '?' });
+  const go = c => c.staff_id || ((c.people || [])[0] || {}).staff_id;
+  return `<div class="sheet" style="margin-bottom:12px"><div class="grp-t">${esc(t('pa_no_sug_h'))}</div><div class="small muted" style="margin:4px 0 8px">${esc(t('pa_no_sug_lead'))}</div>
+    ${S.map(x => `<div class="row" style="align-items:center;gap:8px;margin:6px 0"><div class="small" style="flex:1">${esc(x.name)} → <strong class="num">#${esc(x.staff_no)}</strong>${x.active ? '' : ` <span class="tag off">${esc(t('pa_former'))}</span>`}</div>
+      <button class="link" data-act="pa-no-use" data-id="${x.staff_id}" data-no="${esc(x.staff_no)}" style="flex:0 0 auto">${esc(t('pa_no_use'))}</button></div>`).join('')}
+    ${C.map(c => `<div class="small negc" style="margin:6px 0">${esc(cl(c))} ${go(c) ? `<button class="link" data-act="pa-person" data-id="${go(c)}">${esc(t('pa_no_open'))}</button>` : ''}</div>`).join('')}
+    <div class="row" style="gap:8px;margin-top:8px">${S.length > 1 ? `<button class="btn" data-act="pa-no-use-all" ${state.paNoBusy ? 'disabled' : ''}>${esc(t('pa_no_use_all', { n: S.length }))}</button>` : ''}<button class="btn ghost" data-act="pa-no-hide">${esc(t('pa_no_later'))}</button></div></div>`;
+}
+async function paNoUse(list){
+  if (state.paNoBusy) return; state.paNoBusy = true; let ok = 0, err = null;
+  for (const x of list){ try { await payRpc('admin_staff_no_set', { ...tok(), p_staff: x.staff_id, p_no: +x.staff_no }); ok++; } catch(e){ err = x.name + ': ' + payErrText(e, x.staff_no); } }
+  state.paNoBusy = false;
+  if (err) toast(err, true); else toast(t('pa_no_used', { n: ok }));
+  await paRedraw();
+}
+// 排班 / 协议的选人：按员工号排（没有的在后面，原来的顺序）；名字前面写 #号
+const paNoMap = () => new Map(((state.paL || {}).rows || []).map(r => [r.id, r.staff_no]));
+function payNoSort(list){ const M = paNoMap(); return list.map((x, i) => ({ ...x, _no: M.get(x.id) ?? null, _i: i }))
+  .sort((a, b) => (a._no == null) - (b._no == null) || (a._no || 0) - (b._no || 0) || a._i - b._i); }
+
+// ---------- 员工：更多 → 我的档案 → 💶 工资单 ----------
+// 工资单的「打开」：点的时候才要这一份的链接（v271 审查：画页面时不签链接，「看过」的记录才准）
+const payOpenBtn = p => `<button class="link" data-act="pay-open" data-path="${esc(p.path)}" style="flex:0 0 auto">📄 ${esc(t('pay_open'))}</button>`;
+function payOpen(path, el){
+  if (!path) return;
+  const c = DOC_URLS[path];
+  if (c && Date.now() - c.at < 50 * 60e3){ delete DOC_URLS[path]; window.open(c.url, '_blank', 'noopener'); return; }   // 上次新窗口被挡住时留下的
+  if (el && isStandalone()){   // 装在手机主屏幕上（iOS 不能先开空窗口再放链接）：先拿链接，按钮变成真的链接，再点一下打开
+    el.disabled = true;
+    callTasks({ action: 'doc_file_urls', paths: [path] }).then(r => {
+      const u = ((r || {}).urls || {})[path]; if (!u) throw new Error('PAY_FILE_MISSING');
+      const a = document.createElement('a'); a.className = 'link'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '📄 ' + t('pay_open_ready'); el.replaceWith(a);
+    }).catch(e => { el.disabled = false; toast(payErrText(e), true); });
+    return;
+  }
+  const w = window.open('', '_blank');   // 先开窗口（还在点的那一下里），拿到链接再放进去
+  if (w) try { w.opener = null; } catch(e){}
+  callTasks({ action: 'doc_file_urls', paths: [path] }).then(r => {
+    const u = ((r || {}).urls || {})[path]; if (!u) throw new Error('PAY_FILE_MISSING');
+    if (w && !w.closed) w.location.href = u; else { DOC_URLS[path] = { url: u, at: Date.now() }; toast(t('pay_open_again')); }
+  }).catch(e => { if (w) try { w.close(); } catch(x){} toast(payErrText(e), true); });
+}
+function payMyHTML(){
+  const L = (((state.myDocs || {}).hr || {}).pay);
+  if (!Array.isArray(L)) return '';   // 数据库还没升级：不显示
+  const own = !!state.personal;   // 店里共用的手机：不能打开（v271 审查：下一个人会看到打开过的 PDF）
+  return `<h3 style="margin:16px 0 6px">${esc(t('pay_my_h'))}</h3>
+    ${L.length && !own ? `<div class="small warnc" style="margin-bottom:6px">${esc(t('pay_my_shared'))}</div>` : ''}
+    ${L.length ? `<div class="list">${L.map(p => `<div class="item" ${p.superseded ? 'style="opacity:.6"' : ''}><div class="top"><div><strong>${esc(monthLabel(p.period))}</strong>${p.version > 1 ? `<span class="tag off">${esc(t('pay_v', { n: p.version }))}</span>` : ''}${p.superseded ? `<span class="tag off">${esc(t('pay_superseded'))}</span>` : ''}</div>
+        ${own ? payOpenBtn(p) : ''}</div>
+      ${p.superseded ? `<div class="small muted">${esc(t('pay_my_old'))}</div>` : ''}${p.lstb_only ? `<div class="small muted">${esc(t('pay_my_lstb_only'))}</div>` : p.has_lstb ? `<div class="small muted">${esc(t('pay_my_lstb'))}</div>` : ''}</div>`).join('')}</div>`
+      : `<div class="small muted">${esc(t('pay_my_none'))}</div>`}
+    <div class="small muted" style="margin-top:6px">${esc(t('pay_my_print'))}</div>`;
+}
+
+// ---------- 老板：管理 → 💶 人工成本 ----------
+const labE = x => x == null ? '–' : (+x).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const labE2 = x => x == null ? '–' : (+x).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const labP = r => r == null ? '–' : (r * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' %';
+const labH = h => h == null ? '–' : (+h).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' h';
+const labAdd = (m, n) => { const [y, mo] = m.split('-').map(Number), d = new Date(y, mo - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+function labS(){
+  if (!state.lab){ const to = labAdd(bizToday().slice(0, 7), -1); state.lab = { from: labAdd(to, -11), to, data: null, m: null }; }
+  return state.lab;
+}
+function labPaint(){ const a = state.tab === 'admin' && state.adminSub === 'labor' && $('#asub'); if (!a) return; const y = window.scrollY; a.innerHTML = labHTML(); window.scrollTo(0, y); }
+async function labLoad(){
+  const L = labS(), my = L.seq = (L.seq || 0) + 1, stale = () => state.lab !== L || L.seq !== my;   // 快速点两个范围：只用最后一次的结果
+  L.busy = true; L.err = null; labPaint();
+  try { const d = await payRpc('admin_pay_stats', { ...tok(), p_from: L.from, p_to: L.to }); if (stale()) return;
+    L.data = d; const ms = (d.months || []).filter(x => x.n > 0); if (!ms.some(x => x.m === L.m)) L.m = ms.length ? ms[ms.length - 1].m : null; }
+  catch(e){ if (stale()) return; L.err = payErrText(e); }
+  L.busy = false; labPaint();
+}
+function labHTML(){
+  if (state.viewAs || !state.me || !state.me.is_admin) return '';
+  const L = labS(), D = L.data, q = k => `<button data-act="lab-q" data-k="${k}">${esc(t('lab_q_' + k))}</button>`;
+  const head = `<div class="small muted" style="margin-bottom:10px">${esc(t('lab_lead'))}</div>
+    <div class="row" style="gap:6px;align-items:flex-end;flex-wrap:wrap"><div style="flex:1;min-width:120px">${paLbl(t('lab_from'))}<input class="input" type="month" id="lab-from" value="${esc(L.from)}" min="2020-01"></div>
+      <div style="flex:1;min-width:120px">${paLbl(t('lab_to'))}<input class="input" type="month" id="lab-to" value="${esc(L.to)}" min="2020-01"></div>
+      <button class="btn" data-act="lab-apply" style="width:auto;flex:0 0 auto;padding:0 16px" ${L.busy ? 'disabled' : ''}>${esc(t('lab_go'))}</button></div>
+    <div class="seg xs" style="margin:8px 0 12px">${q('12')}${q('y')}${q('ly')}</div>`;
+  if (L.err) return head + `<div class="small negc">${esc(L.err)}</div><button class="btn ghost" data-act="lab-apply" style="margin-top:10px">${esc(t('retry_btn'))}</button>`;
+  if (!D) return head + `<div class="loading">${esc(t('loading'))}</div>`;
+  const T = D.total || {}, M = D.months || [], withPay = M.filter(x => x.n > 0);
+  if (!withPay.length) return head + (L.busy ? `<div class="loading">${esc(t('loading'))}</div>` : `<div class="empty">${esc(t('lab_empty'))}</div>`);
+  const card = (lbl, v, sub) => `<div class="sd-card"><div class="small muted">${esc(lbl)}</div><div class="sd-v num">${v}</div>${sub ? `<div class="small muted">${sub}</div>` : ''}</div>`;
+  const missing = M.reduce((a, x) => a + (+x.missing || 0), 0), maxC = Math.max(1, ...M.map(x => +x.cost || 0));
+  const rcCell = x => !x.reconcile ? '<span class="muted">–</span>' : x.reconcile.ok ? '<span class="sd-ok">✓</span>' : '<span class="negc">✗</span>';
+  const months = `<div class="sheet scroll"><table class="num sd-mt"><tr><th>${esc(t('lab_col_m'))}</th><th class="r">${esc(t('lab_col_n'))}</th><th class="r">${esc(t('lab_cost'))}</th><th style="min-width:70px"></th><th class="r">${esc(t('lab_ratio'))}</th><th class="r">${esc(t('lab_cost_h'))}</th><th class="r">${esc(t('lab_col_rc'))}</th></tr>
+    ${M.slice().reverse().map(x => `<tr data-act="lab-m" data-m="${x.m}" style="cursor:pointer${x.m === L.m ? ';background:var(--celadon-soft)' : ''}"><td>${esc(monthLabel(x.m))}${x.missing ? ' <span class="tag pend">!</span>' : ''}</td><td class="r">${x.n || '–'}</td><td class="r">${x.n ? labE(x.cost) : '–'}</td>
+      <td><div class="sd-ht"><div style="width:${Math.round((+x.cost || 0) * 100 / maxC)}%"></div></div></td><td class="r">${labP(x.ratio)}</td><td class="r">${labE2(x.cost_h)}</td><td class="r">${x.n ? rcCell(x) : ''}</td></tr>`).join('')}</table>
+    <div class="small muted" style="margin-top:6px">${esc(t('lab_rc_hint'))}</div></div>`;
+  // 按合同种类、按店：把每个月加起来
+  const bc = {}; M.forEach(x => Object.entries(x.by_contract || {}).forEach(([k, v]) => { const o = bc[k] || (bc[k] = { n: 0, cost: 0, hours: 0 }); o.n += +v.n || 0; o.cost += +v.cost || 0; o.hours += +v.hours || 0; }));
+  const bcK = ['minijob', 'student', 'regular', 'trainee', 'other', 'unknown'].filter(k => bc[k]), bcMax = Math.max(1, ...bcK.map(k => bc[k].cost));
+  const contracts = bcK.length ? `<div class="sheet"><div class="sd-bt">${esc(t('lab_contract_h'))}</div><div class="sd-hb">${bcK.map(k => `<div class="sd-hr"><div class="sd-hl">${esc(t('lab_c_' + k))}</div><div class="sd-ht"><div style="width:${Math.max(1, Math.round(bc[k].cost * 100 / bcMax))}%"></div></div>
+      <div class="sd-hv num">${labE(bc[k].cost)}<br><small>${esc(t('lab_c_sub', { n: bc[k].n, h: labH(bc[k].hours) }))}</small></div></div>`).join('')}</div></div>` : '';
+  const ST = ['Flingern', 'Bismarck', 'none'], st = {}; ST.forEach(k => { st[k] = { cost: 0, h: 0, sales: 0 }; });
+  withPay.forEach(x => ST.forEach(k => { const v = (x.stores || {})[k] || {}; st[k].cost += +v.cost || 0; st[k].h += +v.sched_h || 0; st[k].sales += +v.sales_net || 0; }));   // 只算有工资单的月份（销售也是）
+  const stores = `<div class="sheet scroll"><div class="sd-bt">${esc(t('lab_store_h'))}</div><table class="num"><tr><th></th><th class="r">${esc(t('lab_cost'))}</th><th class="r">${esc(t('lab_sched_h'))}</th><th class="r">${esc(t('lab_sales'))}</th><th class="r">${esc(t('lab_ratio'))}</th></tr>
+    ${ST.filter(k => k !== 'none' || st.none.cost).map(k => `<tr><td>${esc(k === 'none' ? t('lab_none') : k)}</td><td class="r">${labE(st[k].cost)}</td><td class="r">${k === 'none' ? '' : labH(st[k].h)}</td><td class="r">${k === 'none' ? '' : labE(st[k].sales)}</td><td class="r">${k === 'none' ? '' : labP(st[k].sales ? st[k].cost / st[k].sales : null)}</td></tr>`).join('')}</table>
+    <div class="small muted" style="margin-top:6px">${esc(t('lab_store_hint'))}</div></div>`;
+  const people = (D.people || []).length ? `<details class="sheet" style="padding-top:10px;padding-bottom:10px"><summary class="sd-bt" style="cursor:pointer;margin:0">${esc(t('lab_person_h', { n: D.people.length }))}</summary><div class="scroll" style="margin-top:8px"><table class="num sd-mt"><tr><th></th><th>${esc(t('pf_l_contract'))}</th><th class="r">${esc(t('lab_col_months'))}</th><th class="r">${esc(t('lab_hours'))}</th><th class="r">${esc(t('lab_cost'))}</th><th class="r">${esc(t('lab_cost_h'))}</th></tr>
+    ${D.people.map(p => `<tr><td>${payNoTag(p.staff_no)}${esc(p.name)}${p.active ? '' : ` <span class="tag off">${esc(t('pa_former'))}</span>`}</td><td>${esc(t('lab_c_' + (p.contract || 'unknown')))}</td><td class="r">${p.months}</td><td class="r">${labH(p.hours)}</td><td class="r">${labE(p.cost)}</td><td class="r">${labE2(p.cost_h)}</td></tr>`).join('')}</table></div></details>` : '';
+  const MJ = D.minijob || {}, mjR = MJ.rows || [];
+  const mj = mjR.length ? `<div class="sheet scroll"><div class="sd-bt">${esc(t('lab_mj_h', { y: MJ.year }))}</div>
+    <div class="small muted" style="margin-bottom:6px">${esc(MJ.cap_month == null ? t('lab_mj_nocap') : t('lab_mj_lead', { c: labE(MJ.cap_month), y: labE(MJ.cap) }) + (MJ.cap_assumed ? ' ' + t('lab_mj_assumed', { y: MJ.year }) : ''))}</div>
+    <table class="num sd-mt"><tr><th></th><th class="r">${esc(t('lab_col_months'))}</th><th class="r">${esc(t('lab_mj_used'))}</th><th class="r">${esc(t('lab_mj_left'))}</th><th class="r">${esc(t('lab_mj_proj'))}</th></tr>
+    ${mjR.map(r => `<tr class="${r.over || r.proj_over ? 'negc' : r.flag ? 'warnc' : ''}"><td>${payNoTag(r.staff_no)}${esc(r.name)}${r.over ? ' ⛔' : r.proj_over ? ' ⚠️' : r.flag ? ' ⏰' : ''}</td><td class="r">${r.months}</td><td class="r">${labE(r.used)}</td><td class="r">${labE(r.remaining)}</td><td class="r">${labE(r.projected)}</td></tr>`).join('')}</table>
+    <div class="small muted" style="margin-top:6px">${esc(t('lab_mj_legend'))}</div></div>` : '';
+  const SR = (D.student || {}).rows || [];
+  const stu = `<div class="sheet"><div class="sd-bt">${esc(t('lab_stu_h'))}</div><div class="small muted" style="margin-bottom:6px">${esc(t('lab_stu_lead'))}</div>
+    ${SR.length ? SR.map(r => `<div class="small warnc">${payNoTag(r.staff_no)}${esc(r.name)} · ${esc(r.week)} (${esc(paDate(r.from))}) · ${esc(labH(r.hours))}</div>`).join('') : `<div class="small">${esc(t('lab_stu_none'))}</div>`}</div>`;
+  return head + `${L.busy ? `<div class="small muted" style="margin-bottom:6px">${esc(t('loading'))}</div>` : ''}
+    <div class="sd-cards">${card(t('lab_cost'), labE(T.cost))}${card(t('lab_ratio'), labP(T.ratio), esc(t('lab_sales')) + ' ' + labE(withPay.reduce((a, x) => a + (+x.sales_net || 0), 0)))}${card(t('lab_people'), T.people ?? '–', esc(t('lab_months_n', { n: T.months_with_pay || 0 })))}${card(t('lab_sv'), labE((+T.sv_ag || 0) + (+T.umlagen || 0) + (+T.pausch || 0)), esc(t('lab_sv_sub')))}</div>
+    ${missing ? `<div class="sd-al" style="margin-top:10px">${esc(t('lab_missing', { n: missing }))}</div>` : ''}
+    <div class="sd-box">${months}</div>${labMonthHTML(L)}${contracts}${stores}${mj}${stu}${people}`;
+}
+// 一个月的细节：按店、对账、每个人、AI 小结
+function labMonthHTML(L){
+  const M = ((L.data || {}).months || []), x = M.find(y => y.m === L.m); if (!x) return '';
+  const opts = M.filter(y => y.n > 0).slice().reverse().map(y => `<option value="${y.m}" ${y.m === L.m ? 'selected' : ''}>${esc(monthLabel(y.m))}</option>`).join('');
+  const rc = x.reconcile, A = x.ai;
+  const rcHTML = !rc ? `<div class="small muted">${esc(t('pay_rc_none'))}</div>` : rc.ok ? `<div class="small"><span class="sd-ok">✓</span> ${esc(t('lab_rc_ok'))}</div>`
+    : `<div class="small negc">${esc(t('lab_rc_bad'))}</div>${Object.entries(rc.diff || {}).map(([k, v]) => `<div class="small negc">${esc(t('lab_rc_row', { f: k === 'n' ? t('lab_people') : t('pay_f_' + k), a: k === 'n' ? v.pay : labE2(v.pay), b: k === 'n' ? v.tot : labE2(v.tot) }))}</div>`).join('')}`;
+  const stores = ['Flingern', 'Bismarck', 'none'].map(k => [k, (x.stores || {})[k] || {}]).filter(([k, v]) => k !== 'none' || v.cost).map(([k, v]) =>
+    `<div class="sd-li"><div class="sd-ln">${esc(k === 'none' ? t('lab_none') : k)}</div><div class="num">${labE(v.cost)}${k === 'none' ? '' : `<br><small class="muted">${esc(t('lab_ratio'))} ${labP(v.ratio)} · ${esc(labH(v.sched_h))}</small>`}</div></div>`).join('');
+  const ppl = (x.people || []).map(p => `<tr><td>${payNoTag(p.staff_no)}${esc(p.name)}${p.has_amounts ? '' : ` <span class="tag pend">${esc(t('pay_no_amounts'))}</span>`}</td><td>${esc(t('lab_c_' + (p.contract || 'unknown')))}</td><td class="r">${labH(p.hours)}</td><td class="r">${labH(p.sched_h)}</td><td class="r">${labE(p.cost)}</td><td class="r">${labE2(p.cost_h)}</td></tr>`).join('');
+  return `<div class="sheet" style="margin-top:10px"><div class="row" style="gap:8px;align-items:center"><div class="sd-bt" style="flex:1;margin:0">${esc(t('lab_m_h'))}</div><select class="input" id="lab-msel" style="flex:0 1 180px">${opts}</select></div>
+    <div class="sd-cards" style="margin-top:10px"><div class="sd-card"><div class="small muted">${esc(t('lab_cost'))}</div><div class="sd-v num">${labE(x.cost)}</div><div class="small muted">${esc(t('lab_cost_parts', { g: labE(x.gross), s: labE(x.sv_ag), u: labE((+x.umlagen || 0) + (+x.pausch || 0)) }))}</div></div>
+      <div class="sd-card"><div class="small muted">${esc(t('lab_ratio'))}</div><div class="sd-v num">${labP(x.ratio)}</div><div class="small muted">${esc(t('lab_sales'))} ${labE(x.sales_net)}</div></div></div>
+    <div style="margin-top:10px">${stores}</div><div class="small muted" style="margin:4px 0 8px">${esc(t('lab_store_hint'))}</div>
+    ${rcHTML}${x.missing ? `<div class="small warnc" style="margin-top:4px">${esc(t('lab_missing', { n: x.missing }))}</div>` : ''}
+    ${ppl ? `<div class="scroll" style="margin-top:10px"><table class="num sd-mt"><tr><th></th><th>${esc(t('pf_l_contract'))}</th><th class="r">${esc(t('lab_hours_s'))}</th><th class="r">${esc(t('lab_sched_h'))}</th><th class="r">${esc(t('lab_cost'))}</th><th class="r">${esc(t('lab_cost_h'))}</th></tr>${ppl}</table></div>` : ''}
+    <div class="sd-ai open" style="margin-top:12px;padding:10px 12px"><div style="font-weight:700">${esc(t('lab_ai_h'))}</div>
+      ${A ? `<div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(state.lang === 'de' ? A.de : A.zh)}</div><div class="meta num">${esc(t('lab_ai_at', { n: A.by || '', t: fmtDateTime(A.at) }))}</div>` : `<div class="small muted" style="margin-top:6px">${esc(t('lab_ai_none'))}</div>`}
+      ${L.aiBusy === x.m ? `<div class="loading" style="padding:12px 0">${esc(t('lab_ai_busy'))}</div>` : `<button class="btn ghost" data-act="lab-ai" data-m="${x.m}" style="margin-top:8px" ${L.aiBusy ? 'disabled' : ''}>${esc(t(A ? 'lab_ai_again' : 'lab_ai_go'))}</button>`}</div></div>`;
+}
+async function labAi(m){
+  const L = labS(); if (L.aiBusy) return; L.aiBusy = m; labPaint();
+  try { const r = await callTasks({ action: 'pay_ai', month: m }); const x = ((L.data || {}).months || []).find(y => y.m === m);
+    if (x && r) x.ai = { zh: r.zh, de: r.de, model: r.model, at: r.at, by: (state.me || {}).name || '' }; }
+  catch(e){ toast(payErrText(e), true); }
+  L.aiBusy = null; labPaint();
+}
 
 // 选好文件：一个人的表格 / 发给多人 → 加进去（一个人的：传完自动叫 AI 读）；一次传很多份 → 每个文件一份，挨个让 AI 读
 async function paChosen(key, files){
@@ -18276,7 +19445,7 @@ function admMoreHTML(){
     + b('inv-settings', '', t('inv_settings')) + ADMIN_MORE.map(k => b('admin-more', `data-sub="${k}"`, t('admin_' + k), state.adminSub === k)).join('') + `</div>`;
 }
 async function viewAdmin(){
-  const subs = ['requests', 'feedback', 'ai', 'sales', 'notice', 'library', 'sop', 'tasks', 'staff', 'archive'].concat(ADMIN_MORE.includes(state.adminSub) ? [state.adminSub] : []);   // 不常用的在「⋯」菜单（网页 v31）
+  const subs = ['requests', 'feedback', 'ai', 'sales', 'labor', 'notice', 'library', 'sop', 'tasks', 'staff', 'archive'].concat(ADMIN_MORE.includes(state.adminSub) ? [state.adminSub] : []);   // 不常用的在「⋯」菜单（网页 v31）
   // v165（老板 2026-11-10）：新人、证件、垫付收进「员工」：顶部只留「员工」（数字是这四项加起来），进去最上面一排切换
   const STAFF_GRP = ['staff', 'onb', 'docs', 'expense', 'conduct'], inGrp = STAFF_GRP.includes(state.adminSub);
   const tag = n => n ? ` <span class="tag pend" style="margin:0 0 0 4px">${n}</span>` : '';
@@ -18354,6 +19523,8 @@ async function viewAdmin(){
       sdReset();   // v216：每次进来重读（v240：和员工的「更多 → 📊 销售」共用）
       el().innerHTML = sdHTML();
       await sdLoad();
+    } else if (state.adminSub === 'labor'){   // v271：人工成本（数据库 v196）
+      el().innerHTML = labHTML(); await labLoad();
     } else if (state.adminSub === 'expense'){   // v67：垫付
       el().innerHTML = await expAdminHTML();
     } else if (state.adminSub === 'notice'){   // v64：公告
@@ -18572,7 +19743,7 @@ function staffAdminHTML(){
         `<div class="list">${list.map((s, i) => !s.is_active ? '' : `<div class="item"><div class="top" style="align-items:center"><div style="flex:1"><strong style="font-size:17px">${esc(s.name)}</strong>
           <button class="mv" style="float:right" data-act="staff-move" data-i="${i}" data-dir="1" aria-label="${esc(t('down'))}" ${i===list.length-1?'disabled':''}>↓</button>
           <button class="mv" style="float:right;margin-right:6px" data-act="staff-move" data-i="${i}" data-dir="-1" aria-label="${esc(t('up'))}" ${i===0?'disabled':''}>↑</button>
-          <div style="margin:4px 0 0 -6px">${!s.is_active?`<span class="tag off">${esc(t('inactive'))}</span>`:''}${s.is_kitchen?`<span class="tag k">${esc(t('is_kitchen'))}</span>`:`<span class="tag">${esc(t('grp_' + (s.main_role || 'service')))}</span>`}${s.is_tip_manager?`<span class="tag m">${esc(t('is_manager'))}</span>`:''}${s.is_admin?`<span class="tag m">${esc(t('is_admin'))}</span>`:''}${['front', 'kitchen'].map(a => { const ss = (s.areas || []).filter(x => x.area === a).map(x => x.store[0]); return ss.length ? `<span class="tag m">${esc(t('sup_' + a) + ' ' + ss.join('·'))}</span>` : ''; }).join('')}${s.is_scheduler?`<span class="tag m">${esc(t('is_scheduler'))}</span>`:''}${s.is_kitchen_scheduler?`<span class="tag m">${esc(t('is_kitchen_scheduler'))}</span>`:''}${s.must_change_pin?`<span class="tag pend">${esc(t('needs_pin'))}</span>`:''}${pushTag(s)}</div>${(s.ls_ids || []).length ? `<div class="meta">Lightspeed ${(s.ls_ids).map(b => esc(lsText(b)) + (b.confirmed ? '' : ` <span class="tag pend">${esc(t('ls_pending'))}</span>`)).join(' · ')}</div>` : ''}</div></div>
+          <div style="margin:4px 0 0 -6px">${s.staff_no != null ? `<span class="tag off num">#${esc(s.staff_no)}</span>` : ''}${!s.is_active?`<span class="tag off">${esc(t('inactive'))}</span>`:''}${s.is_kitchen?`<span class="tag k">${esc(t('is_kitchen'))}</span>`:`<span class="tag">${esc(t('grp_' + (s.main_role || 'service')))}</span>`}${s.is_tip_manager?`<span class="tag m">${esc(t('is_manager'))}</span>`:''}${s.is_admin?`<span class="tag m">${esc(t('is_admin'))}</span>`:''}${['front', 'kitchen'].map(a => { const ss = (s.areas || []).filter(x => x.area === a).map(x => x.store[0]); return ss.length ? `<span class="tag m">${esc(t('sup_' + a) + ' ' + ss.join('·'))}</span>` : ''; }).join('')}${s.is_scheduler?`<span class="tag m">${esc(t('is_scheduler'))}</span>`:''}${s.is_kitchen_scheduler?`<span class="tag m">${esc(t('is_kitchen_scheduler'))}</span>`:''}${s.must_change_pin?`<span class="tag pend">${esc(t('needs_pin'))}</span>`:''}${pushTag(s)}</div>${(s.ls_ids || []).length ? `<div class="meta">Lightspeed ${(s.ls_ids).map(b => esc(lsText(b)) + (b.confirmed ? '' : ` <span class="tag pend">${esc(t('ls_pending'))}</span>`)).join(' · ')}</div>` : ''}</div></div>
           ${cdc[s.id] ? `<div class="meta small ${cdc[s.id].open ? 'warnc' : ''}">${esc(t('cd_count', { n: cdc[s.id].month }) + (cdc[s.id].open ? ' · ' + t('cd_count_open', { n: cdc[s.id].open }) : ''))}</div>` : ''}
           <div class="acts"><button class="link" data-act="staff-edit" data-json="${esc(JSON.stringify(s))}">${esc(t('edit'))}</button>
           ${s.is_admin ? '' : `<button class="link" data-act="view-as" data-id="${s.id}" data-name="${esc(s.name)}">${esc(t('view_as'))}</button>`}
@@ -22587,6 +23758,49 @@ document.addEventListener('click', async ev => {
     }
     // v111：SOP
     case 'more-sop': state.sop = { view: 'list', q: '' }; render(); window.scrollTo(0, 0); break;
+    // v271：员工号 + 工资单 + 人工成本（数据库 v196 / tasks v61）
+    case 'pay-again': state.payUp = null; payRedraw(); break;
+    case 'pay-ok': { const S = state.payUp, r = S && !S.busy && S.rows[el.dataset.k]; if (!r) break; r.manual = true; r.ok = true; payBuild(S); payRedraw(); break; }   // 也带到其他月份同一个 Pers.-Nr.
+    case 'pay-open': payOpen(el.dataset.path, el); break;   // 工资单：点的时候才要链接
+    case 'pay-list-retry': await paRedraw(); break;
+    case 'pay-bundle-for': payBundle(el.dataset.id); break;
+    case 'pay-prev': { const w = window.open('', '_blank'); payPreview(el.dataset.k, w); break; }   // 先开窗口（还在点的那一下里），拆好再放进去
+    case 'pay-pub': payPublish(); break;
+    case 'pay-no-fix': payNoFix(el.dataset.k); break;
+    case 'pay-diff': payDiffApply(el.dataset.sid, el.dataset.f || null); break;
+    case 'pa-no-edit': paKeep(); state.paNoEd = { id: (state.paP || {}).id }; paRedrawLocal(true); { const i = $('#paNoIn'); if (i) i.focus(); } break;
+    case 'pa-no-cancel': state.paNoEd = null; paRedrawLocal(true); break;
+    case 'pa-no-save': {
+      const E = state.paNoEd, P = state.paP || {}, i = $('#paNoIn'); if (!E || E.busy || !i) break;
+      const v = i.value.trim().replace(/^#/, ''); E.v = i.value;
+      if (v && !/^\d{1,5}$/.test(v)){ toast(t('err_STAFF_NO_BAD'), true); break; }
+      if (!v && P.staff_no == null){ state.paNoEd = null; paRedrawLocal(true); break; }
+      if (!v && !confirm(t('pa_no_clear_q', { n: P.name || '' }))) break;
+      E.busy = true; paRedrawLocal(true);
+      try { await payRpc('admin_staff_no_set', { ...tok(), p_staff: P.id, p_no: v ? +v : null }); state.paNoEd = null; toast(t('pa_no_saved')); await paRedraw(); }
+      catch(e){ E.busy = false; paRedrawLocal(true); toast(payErrText(e, v), true); }
+      break;
+    }
+    case 'pa-no-use': { const x = ((state.paNoSug || {}).suggest || []).find(y => y.staff_id === el.dataset.id); if (x) paNoUse([x]); break; }
+    case 'pa-no-use-all': paNoUse(((state.paNoSug || {}).suggest || []).slice()); break;
+    case 'pa-no-hide': state.paNoSugHide = true; paRedrawLocal(true); break;
+    case 'pay-bundle': payBundle(); break;
+    case 'pay-void': $('#photoDlg').innerHTML = ''; state.payVoid = { id: el.dataset.id }; payVoidDraw(); break;
+    case 'pay-void-save': {
+      const S = state.payVoid, w = $('#payVoidWhy'); if (!S || S.busy) break; if (w) S.why = w.value;
+      if ((S.why || '').trim().length < 3){ toast(t('err_PAY_VOID_REASON'), true); break; }
+      S.busy = true; payVoidDraw();
+      try { await payRpc('admin_pay_void', { ...tok(), p_id: S.id, p_reason: S.why.trim() }); state.payVoid = null; $('#photoDlg').close(); toast(t('pay_voided_ok')); state.paPayOpen = true; await paRedraw(); }
+      catch(e){ if (state.payVoid){ S.busy = false; payVoidDraw(); } toast(payErrText(e), true); }
+      break;
+    }
+    case 'pay-dlg-close': state.payVoid = null; $('#photoDlg').close(); break;
+    case 'lab-apply': { const L = labS(), f = ($('#lab-from') || {}).value, to = ($('#lab-to') || {}).value; if (/^\d{4}-\d{2}$/.test(f || '')) L.from = f; if (/^\d{4}-\d{2}$/.test(to || '')) L.to = to; labLoad(); break; }
+    case 'lab-q': { const L = labS(), k = el.dataset.k, cur = bizToday().slice(0, 7), y = +cur.slice(0, 4);
+      if (k === 'y'){ L.from = y + '-01'; L.to = cur; } else if (k === 'ly'){ L.from = (y - 1) + '-01'; L.to = (y - 1) + '-12'; } else { L.to = labAdd(cur, -1); L.from = labAdd(L.to, -11); }
+      labLoad(); break; }
+    case 'lab-m': { labS().m = el.dataset.m; labPaint(); const b = $('#lab-msel'); if (b) b.closest('.sheet').scrollIntoView({ block: 'start', behavior: 'smooth' }); break; }
+    case 'lab-ai': labAi(el.dataset.m); break;
     // v255：员工档案（数据库 v183 / tasks v52）
     case 'pa-tab': paKeep(); state.paTab = el.dataset.k; state.paPid = null; state.paForm = null; await paRedraw(); break;
     // v265：基本资料 + Personalfragebogen（数据库 v191 / tasks v56）
@@ -25451,6 +26665,11 @@ document.addEventListener('change', async ev => {
   if (ev.target.id === 'tf-ask-yes' || ev.target.id === 'tf-ask-no'){ tfSync(); tfRedraw(); return; }   // v231：回答的名字改了，对照图的「回答…时」跟着变
   if (ev.target.dataset && ev.target.dataset.audphoto){ audPhoto(ev.target); return; }   // v149：抽查的照片
   if (ev.target.dataset && ev.target.dataset.tfatt && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files]; ev.target.value = ''; tfAttChosen(fs); return; }   // v128：附照片
+  if (ev.target.dataset && ev.target.dataset.payfiles !== undefined){ const fs = [...(ev.target.files || [])]; ev.target.value = ''; if (fs.length) payPick(fs); return; }   // v271：工资单（文件夹 / 文件）
+  if (ev.target.dataset && ev.target.dataset.payrow){ payPickRow(ev.target.dataset.payrow, ev.target.value); return; }   // v271：手动选人（重新核对生日，带到同一个 Pers.-Nr.）
+  if (ev.target.dataset && ev.target.dataset.payver){ const S = state.payUp, r = S && !S.busy && S.rows[ev.target.dataset.payver]; if (r){ r.vi = +ev.target.value || 0; payRedraw(); } return; }
+  if (ev.target.dataset && ev.target.dataset.paym){ const S = state.payUp, m = ev.target.dataset.paym; if (S && !S.busy){ (S.months[m] = S.months[m] || {}).sel = ev.target.checked; payRedraw(); } return; }
+  if (ev.target.id === 'lab-msel'){ labS().m = ev.target.value; labPaint(); return; }   // v271：人工成本看哪个月
   if (ev.target.dataset && ev.target.dataset.pafile && ev.target.files && ev.target.files.length){ const fs = [...ev.target.files], k = ev.target.dataset.pafile; ev.target.value = ''; paChosen(k, fs); return; }   // v255：档案
   if (ev.target.dataset && ev.target.dataset.pk && /:(category|title)$/.test(ev.target.dataset.pk)){   // v255：老板改了类别 / 标题：AI 再读也不盖掉；类别变了（合同多两个日期）重画
     const o = state[ev.target.dataset.pk.split(':')[0]]; if (o && !o.items) o.touched = true;
@@ -25578,6 +26797,7 @@ document.addEventListener('toggle', ev => { if (ev.target.id === 'cd-rules' && s
   const ah = ev.target.dataset && ev.target.dataset.aih; if (ah){ const S = invS(); (S.aihOpen = S.aihOpen || {})[ah] = ev.target.open; }   // v180
   const orr = ev.target.dataset && ev.target.dataset.ordrest; if (orr) invS().ordRest = ev.target.open ? orr : null;
   const c = ev.target.dataset && ev.target.dataset.lvc; if (c){ const S = invS(); (S.lvOpen = S.lvOpen || {})[c] = ev.target.open; if (!ev.target.open && S.lvNew === c) S.lvNew = null; }   // v179：盘点结果打开着的，页面刷新后还打开着
+  if (ev.target.dataset && ev.target.dataset.paymon) payMonOpen(ev.target);   // v271：打开一个月时才画每个人
 }, true);
 document.addEventListener('input', ev => {
   const id = ev.target.id;
