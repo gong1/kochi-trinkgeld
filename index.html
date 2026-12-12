@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v280';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v281';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -9663,12 +9663,12 @@ function docsAdminHTML(o){   // v258：o.inPa = 放在「档案 → 员工」最
     if (DOC_TYPES.some(k => docTodo(r[k]))) M.push(r); else if (DOC_TYPES.every(k => ['ok', 'exempt'].includes(r[k].status))) OK.push(r); });
   P.sort((a, b) => String(a.r[a.k].submitted_at).localeCompare(String(b.r[b.k].submitted_at)));
   M.sort((a, b) => (b.past_due ? 1 : 0) - (a.past_due ? 1 : 0) || String(a.deadline).localeCompare(String(b.deadline)));
-  const row = (r, due) => `<div class="item"><strong>${esc(r.name)}</strong><div class="chips" style="gap:6px;margin-top:6px">${DOC_TYPES.map(k => docChip(r, k)).join('')}</div>
+  const row = (r, due) => `<div class="item">${paNoOf(r.id)}<strong>${esc(r.name)}</strong><div class="chips" style="gap:6px;margin-top:6px">${DOC_TYPES.map(k => docChip(r, k)).join('')}</div>
     ${due && D.started_at && !r.is_admin ? `<div class="meta num ${r.past_due ? 'negc' : ''}" style="margin-top:6px">${esc(t(r.past_due ? 'da_late' : 'da_due', { t: dayLabel(r.deadline) }))}${r.push ? '' : ' · ' + esc(t('da_nopush'))}</div>` : ''}</div>`;
   if (!state.docAdm) return '';   // v258：读不到证件（网络）时员工列表照样显示
   return `${D.started_at ? (o && o.inPa ? '' : `<div class="small muted" style="margin-bottom:10px">${esc(t('da_sum', { a: P.length, b: M.length, c: OK.length }))}</div>`)
       : `<div class="infobox" style="text-align:left">${esc(t('da_nostart'))}<button class="btn" data-act="doc-start" data-n="${M.length}" style="margin-top:10px">${esc(t('da_start', { n: M.length }))}</button></div>`}
-    ${P.length ? `<h3 style="margin:14px 0 6px">${esc(t(o && o.inPa ? 'pa_cert_pend_h' : 'da_pending', { n: P.length }))}</h3><div class="list">${P.map(({ r, k }) => `<div class="item"><div class="top"><div><strong>${esc(r.name)}</strong> · ${esc(t('doc_s_' + k))}</div><button class="link" data-act="doc-open" data-id="${r.id}" data-type="${k}">${esc(t('da_view'))}</button></div><div class="meta num">${esc(fmtDateTime(r[k].submitted_at))}</div></div>`).join('')}</div>` : ''}
+    ${P.length ? `<h3 style="margin:14px 0 6px">${esc(t(o && o.inPa ? 'pa_cert_pend_h' : 'da_pending', { n: P.length }))}</h3><div class="list">${P.map(({ r, k }) => `<div class="item"><div class="top"><div>${paNoOf(r.id)}<strong>${esc(r.name)}</strong> · ${esc(t('doc_s_' + k))}</div><button class="link" data-act="doc-open" data-id="${r.id}" data-type="${k}">${esc(t('da_view'))}</button></div><div class="meta num">${esc(fmtDateTime(r[k].submitted_at))}</div></div>`).join('')}</div>` : ''}
     ${M.length ? (o && o.inPa && M.length > 5   // v258：在员工页里，多于 5 个人就先收起来（下面每个人那一行也写着 §43 / HACCP）
       ? `<details style="margin:14px 0 0"><summary style="font-weight:600;cursor:pointer">${esc(t('pa_cert_miss_h', { n: M.length }))}</summary><div class="list" style="margin-top:8px">${M.map(r => row(r, true)).join('')}</div></details>`
       : `<h3 style="margin:14px 0 6px">${esc(t(o && o.inPa ? 'pa_cert_miss_h' : 'da_missing', { n: M.length }))}</h3><div class="list">${M.map(r => row(r, true)).join('')}</div>`) : ''}
@@ -9696,7 +9696,7 @@ function docDlgDraw(){
   else if (st === 'ok') acts = btn('doc-mode', t('da_reject'), 'ghost', 'data-m="reject"') + btn('doc-reset', t('da_reset'), 'ghost');
   else if (st === 'exempt') acts = btn('doc-reset', t('da_reset'), 'ghost');
   else acts = btn('doc-mode', t('da_mark'), '', 'data-m="mark"') + btn('doc-mode', t('da_exempt'), 'ghost', 'data-m="exempt"') + (st === 'expired' || st === 'rejected' ? btn('doc-reset', t('da_reset'), 'ghost') : '');
-  dlg.innerHTML = `<h3 style="margin-top:0">${esc(r.name)} · ${esc(t('doc_t_' + k))}</h3>
+  dlg.innerHTML = `<h3 style="margin-top:0">${paNoOf(r.id)}${esc(r.name)} · ${esc(t('doc_t_' + k))}</h3>
     <div class="small"><span class="tag ${docCls(st) === 'ok' ? 'm' : docCls(st) || 'off'}" style="margin-left:0">${esc(t('doc_st_' + st))}</span> ${x.at ? `<span class="muted num">${esc(t('da_by', { n: x.by || '', t: fmtDateTime(x.at) }))}</span>` : ''}</div>
     ${st === 'rejected' ? `<div class="small negc" style="margin-top:6px">${esc(t('doc_reason', { r: x.reason || '' }))}</div>` : ''}${st === 'exempt' ? `<div class="small muted" style="margin-top:6px">${esc(x.reason || '')}</div>` : ''}
     ${x.valid_until ? `<div class="small muted num">${esc(t('doc_valid', { t: dayLabel(x.valid_until) }))}</div>` : x.issued_on ? `<div class="small muted num">${esc(dayLabel(x.issued_on))}</div>` : ''}
@@ -9848,14 +9848,14 @@ function paPeopleHTML(){
     <div class="meta">${esc(con(r))}${r.ack_open ? ` · <span class="negc">${esc(t('pa_ack_n', { n: r.ack_open }))}</span>` : ''}</div>${r.certs || r.instr ? `<div class="meta">${esc(certTxt(r.certs))}${r.certs && r.instr ? ' · ' : ''}${r.instr ? `<span class="${instrBad(r) ? 'negc' : ''}">${esc(instrTxt(r))}</span>` : ''}</div>` : ''}${r.pay_n ? `<div class="meta">${esc(t('pay_n_row', { n: r.pay_n, m: monthLabel(r.pay_last) }))}</div>` : ''}</button>`;
   const IA = (L.alerts || []).filter(a => a.kind === 'instr').sort((a, b) => (a.due ? 1 : 0) - (b.due ? 1 : 0) || String(a.due).localeCompare(String(b.due)));   // v258：Unterweisung 合成一块
   const ia = IA.length ? `<div class="item"><div class="small muted" style="margin-bottom:6px">${esc(t('pa_instr_hint'))}</div><div class="chips" style="gap:6px">${IA.map(a =>
-    `<button class="dchip ${a.days == null || a.days < 0 ? 'bad' : 'pend'}" data-act="pa-person" data-id="${a.staff_id}">${esc(a.name)} · ${esc(paInstrTxt({ st: a.days == null ? 'none' : a.days < 0 ? 'expired' : 'soon', until: a.due }, true))}</button>`).join('')}</div></div>` : '';
-  const al = (L.alerts || []).filter(a => a.kind !== 'instr').map(a => `<div class="item"><button class="link" data-act="pa-person" data-id="${a.staff_id}" style="text-align:left"><strong>${esc(a.name)}</strong> · ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(a.category), d: paDate(a.due) }))}</button>
+    `<button class="dchip ${a.days == null || a.days < 0 ? 'bad' : 'pend'}" data-act="pa-person" data-id="${a.staff_id}">${paNoOf(a.staff_id)}${esc(a.name)} · ${esc(paInstrTxt({ st: a.days == null ? 'none' : a.days < 0 ? 'expired' : 'soon', until: a.due }, true))}</button>`).join('')}</div></div>` : '';
+  const al = (L.alerts || []).filter(a => a.kind !== 'instr').map(a => `<div class="item"><button class="link" data-act="pa-person" data-id="${a.staff_id}" style="text-align:left">${paNoOf(a.staff_id)}<strong>${esc(a.name)}</strong> · ${esc(a.kind === 'probation' ? t('pa_al_prob', { d: paDate(a.due) }) : t('pa_al_exp', { c: paCat(a.category), d: paDate(a.due) }))}</button>
     <div class="meta ${a.days <= 7 ? 'negc' : ''}">${esc(paDays(a.days))}${a.kind === 'probation' ? ' · ' + esc(t('pa_al_prob_hint')) : ''}</div></div>`).join('');
-  const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
+  const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left">${paNoOf(n.staff_id)}<strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
   const nAl = (L.alerts || []).filter(a => a.kind !== 'instr').length;
   const fbSub = rows.filter(r => r.fb && r.fb.st === 'submitted');   // v265：交上来的 Personalfragebogen
   return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>${taxHTML()}${chgAdminHTML()}${paToFileHTML()}${paNoSugHTML()}
-    ${fbSub.length ? `<h3 style="margin:10px 0 6px">${esc(t('pf_sub_h', { n: fbSub.length }))}</h3><div class="chips" style="gap:6px;margin-bottom:6px">${fbSub.map(r => `<button class="dchip pend" data-act="pa-person" data-id="${r.id}">${esc(r.name)}</button>`).join('')}</div>` : ''}
+    ${fbSub.length ? `<h3 style="margin:10px 0 6px">${esc(t('pf_sub_h', { n: fbSub.length }))}</h3><div class="chips" style="gap:6px;margin-bottom:6px">${fbSub.map(r => `<button class="dchip pend" data-act="pa-person" data-id="${r.id}">${payNoTag(r.staff_no)}${esc(r.name)}</button>`).join('')}</div>` : ''}
     ${docsAdminHTML({ inPa: true })}
     ${nw && !L.to_file ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
     ${ia ? `<h3 style="margin:14px 0 6px">${esc(t('pa_instr_h', { n: IA.length }))}</h3><div class="list">${ia}</div>` : ''}
@@ -9967,7 +9967,7 @@ function paPersonHTML(){
   const certs = (P.certs || []).map(x => dr && dr[x.type] ? docChip(dr, x.type) : `<span class="tag ${docCls(x.status) === 'ok' ? 'm' : docCls(x.status) || 'off'}" style="margin-left:0;margin-right:6px">${esc(t('doc_s_' + x.type))} · ${esc(t('doc_st_' + x.status))}</span>`).join('');
   const I = P.instr, iBad = I && ['none', 'expired'].includes(I.st);
   return `<button class="link" data-act="pa-back" style="margin:2px 0 10px">← ${esc(t('pa_back'))}</button>
-    <h2 style="margin:4px 0">${esc(P.name || '')}</h2>
+    <h2 style="margin:4px 0">${P.staff_no != null ? payNoTag(P.staff_no) : paNoOf(P.id)}${esc(P.name || '')}</h2>
     <div class="small muted">${P.left_on ? esc(t('pa_left_full', { d: paDate(P.left_on) })) + (P.left_note ? ' · ' + esc(P.left_note) : '') : esc(t(P.active ? 'pa_active' : 'pa_inactive'))}</div>
     ${P.left_on ? `<div class="infobox" style="text-align:left;margin:8px 0">${esc(t('pa_keep_hint'))}</div>` : ''}
     ${al ? `<div style="margin:8px 0">${al}</div>` : ''}
@@ -10608,7 +10608,7 @@ function taxHTML(){
   const gl = (G.connected ? `<div class="small" style="margin:6px 0">✅ ${esc(t('tax_gmail_on', { e: from }))}${view ? '' : ` · <button class="link" data-act="tax-gmail-on" ${busy ? 'disabled' : ''}>${esc(t(busy === 'gmail' ? 'tax_gmail_busy' : 'tax_gmail_re'))}</button> · <button class="link danger" data-act="tax-gmail-off" ${busy ? 'disabled' : ''}>${esc(t('tax_gmail_off'))}</button>`}</div>`
     : `<div class="small muted" style="margin:6px 0">${esc(t('tax_gmail_why', { e: from }))}</div>${view ? '' : `<button class="btn ghost" style="height:42px;font-size:15px;margin-bottom:6px" data-act="tax-gmail-on" ${busy ? 'disabled' : ''}>${esc(t(busy === 'gmail' ? 'tax_gmail_busy' : 'tax_gmail_connect'))}</button>`}`)
     + (state.taxGmailWait && !G.connected && !view ? `<div class="small" style="margin:2px 0 8px">${esc(t('tax_gmail_back_hint'))} <button class="link" data-act="tax-reload">${esc(t('tax_refresh'))}</button></div>` : '');
-  const sentRow = x => `<div class="item"><div class="top"><div><strong>${esc(x.name || '')}</strong> · ${esc(t('tax_k_' + x.kind))}</div>${!view && ['manual', 'mail'].includes(x.via) ? `<button class="link" data-act="tax-unmark" data-k="${esc(taxKey(x))}">${esc(t('undo'))}</button>` : ''}</div>
+  const sentRow = x => `<div class="item"><div class="top"><div>${x.staff_no != null ? payNoTag(x.staff_no) : paNoOf(x.staff_id)}<strong>${esc(x.name || '')}</strong> · ${esc(t('tax_k_' + x.kind))}</div>${!view && ['manual', 'mail'].includes(x.via) ? `<button class="link" data-act="tax-unmark" data-k="${esc(taxKey(x))}">${esc(t('undo'))}</button>` : ''}</div>
       <div class="meta small">${esc(t(x.via === 'mail' ? 'tax_via_mail' : 'tax_via_manual', { d: fmtDateTime(x.at) }))}</div></div>`;
   const mU = m => m.status !== 'sent' && m.error === 'TAX_GMAIL_UNSURE';   // 审查第 2 轮 W2：Gmail 没回答 ≠「没发出」
   const mailRow = m => `<div class="item"><div class="top"><div><strong>${esc(m.subject || '')}</strong></div><span class="tag ${m.status === 'sent' ? 'm' : mU(m) ? 'pend' : 'bad'}">${esc(t(m.status === 'sent' ? 'tax_m_sent' : mU(m) ? 'tax_m_unsure' : 'tax_m_failed'))}</span></div>
@@ -10939,7 +10939,7 @@ function chgAdminHTML(){
   const act = all.filter(r => !old(r)), older = all.filter(old);
   const R = state.chgRev, nSub = act.filter(r => r.state === 'submitted').length;
   const row = r => { const S = r.summary || {};
-    return `<div class="item"><div class="top"><div><button class="link" data-act="pa-person" data-id="${esc(r.staff_id || '')}" style="text-align:left"><strong>${esc(r.name || S.name || '')}</strong></button><span class="tag ${CHG_ST_CLS[r.state] || 'off'}">${esc(t('chg_st_' + r.state))}</span></div><span class="small muted num">${esc(fmtDateTime(r.at))}</span></div>
+    return `<div class="item"><div class="top"><div><button class="link" data-act="pa-person" data-id="${esc(r.staff_id || '')}" style="text-align:left">${r.staff_no != null ? payNoTag(r.staff_no) : paNoOf(r.staff_id)}<strong>${esc(r.name || S.name || '')}</strong></button><span class="tag ${CHG_ST_CLS[r.state] || 'off'}">${esc(t('chg_st_' + r.state))}</span></div><span class="small muted num">${esc(fmtDateTime(r.at))}</span></div>
       <div class="meta">${esc(chgSumTxt({ ...S, types: r.types || S.types, valid_from: r.valid_from || S.valid_from }))}</div>
       ${r.state === 'returned' && r.reason ? `<div class="small negc">${esc(t('chg_ret_why', { r: r.reason }))}</div>` : ''}
       ${r.state !== 'submitted' ? '' : R && R.id === r.id ? chgRevHTML(R) : state.viewAs ? '' : `<button class="btn ghost" style="height:42px;font-size:15px;margin-top:8px" data-act="chg-view" data-id="${esc(r.id)}">${esc(t('chg_view'))}</button>`}</div>`; };
@@ -11855,6 +11855,7 @@ function payErrText(e, no){   // no：打的员工号（数据库 details 里没
 }
 const payBase = p => String(p || '').split('/').pop().slice(0, 200);
 const payNoTag = n => n != null ? `<span class="small muted num" style="margin-right:6px">#${esc(n)}</span>` : '';
+const paNoOf = id => { const r = ((state.paL || {}).rows || []).find(x => x.id === id); return r ? payNoTag(r.staff_no) : ''; };   // v281（老板反馈 2026-12-12「员工显示的时候把员工号码加上去」）：档案页上所有名字前面都有 #号码
 const payNorm = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const payToks = s => payNorm(String(s || '').replace(/^\s*(herrn?|frau)\s+/i, '')).split(' ').filter(Boolean);
