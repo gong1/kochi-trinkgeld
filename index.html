@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v275';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v276';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2852,6 +2852,8 @@ Object.assign(I18N.zh, {"__v274": 1, "fo_h": "📁 要放进文件夹（{n}）",
 Object.assign(I18N.de, {"__v274": 1, "fo_h": "📁 In den Ordner legen ({n})", "fo_hint": "Herunterladen, in iCloud unter „01_员工档案“ in den Ordner der Person legen, dann „✓ Im Ordner“ tippen. Ein Fehltipp lässt sich rückgängig machen.", "fo_new": "neu", "fo_n_photo": "{n} Foto(s)", "fo_n_pdf": "{n} PDF", "fo_merge": "wird beim Herunterladen zu einem PDF", "fo_to": "Ablegen in: {f}", "fo_no_no": "(in der App noch keine Personalnummer – Ordner nach Namen suchen)", "fo_dl": "⬇ Herunterladen", "fo_busy": "Wird vorbereitet …", "fo_done": "✓ Im Ordner", "fo_got": "Heruntergeladen: „{f}“ (im Ordner „Downloads“). Nach dem Ablegen im Ordner der Person „✓ Im Ordner“ tippen und die Datei aus „Downloads“ löschen.", "fo_done_toast": "{n}: im Ordner abgelegt", "fo_recent_h": "Zuletzt abgelegt ({n}) · Fehltipp hier rückgängig machen", "fo_filed_line": "markiert von {by} · {d}", "fo_sign": "Unterschriebene Vereinbarung", "fo_fb": "Unterschriebener Personalfragebogen", "fo_save": "Speichern und als abgelegt markieren", "fo_skip": "Ohne Datum, als abgelegt markieren", "fo_skip_permit": "Unbefristet, als abgelegt markieren", "err_FO_PDF_LOCKED": "Ein PDF lässt sich nicht öffnen (Passwort oder beschädigt) und daher nicht zusammenfügen. Bitte auf den Namen tippen, die Akte öffnen und dieses PDF einzeln im Ordner speichern.", "err_FO_FILE_TYPE": "Eine Datei lässt sich nicht öffnen (weder PDF noch Foto, oder beschädigt) und daher nicht zusammenfügen. Bitte auf den Namen tippen, die Akte öffnen und die Datei einzeln im Ordner speichern.", "err_FO_NO_FILE": "Hier gibt es keine Datei zum Herunterladen. Bitte auf den Namen tippen und die Akte ansehen.", "err_HR_FILED_BAD": "Dieser Eintrag steht nicht mehr auf der Liste (vielleicht gerade storniert oder zurückgewiesen). Bitte die Seite neu laden.", "fo_rm_h": "⚠ Aus dem Ordner löschen ({n})", "fo_rm_hint": "Schon im Ordner, aber danach storniert oder zurückgewiesen: bitte diese Datei aus dem Ordner der Person löschen (auch aus „Downloads“), dann „✓ Aus dem Ordner gelöscht“ tippen.", "fo_why_voided": "storniert", "fo_why_rejected": "Nachweis zurückgewiesen", "fo_filed_on": "abgelegt am {d}", "fo_gone": "✓ Aus dem Ordner gelöscht", "fo_gone_toast": "{n}: aus dem Ordner gelöscht", "fo_shared_q": "Dieses Gerät ist nicht als dein eigenes Handy angemeldet: die Datei bleibt hier gespeichert und andere können sie öffnen. Trotzdem herunterladen?\nNach dem Ablegen bitte aus „Downloads“ löschen.", "fo_share": "📤 In „Dateien“ sichern", "fo_share_hint": "PDF ist fertig. „📤 In „Dateien“ sichern“ → „In Dateien sichern“ → iCloud Drive › 01_员工档案 › Ordner der Person."});
 Object.assign(I18N.zh, {"__v275": 1, "nb_acct": "🌱 新来的员工（新人期）", "nb_acct_hint": "勾上 = 这个人有 4 周新人期（从第一个班起算，可以延长 2 周，带教考核通过就提前结束）：没做完的任务不算，只提醒点名 / 交给这个人的、每人一份的，和没有老员工一起负责的任务；老板发现没做照样算。不在排班里的账号不设。在「管理 → 新人」里可以延长、结束或者以后再设。", "nb_h": "🌱 新人期（{n}）", "nb_hint": "新人期从第一个班起 4 周（可以延长 2 周，带教考核通过就提前结束）。这段时间：没做完的任务不算（老板发现没做、点名 / 交给这个人的照样算）；任务推送只推点名 / 交给这个人的、每人一份的，和没有老员工一起负责的；证件 / 档案的推送一天最多一条（9–21 点，几条合成一条）。从第 3 周起没做的，会算进带教考核的任务记录。", "nb_none": "现在没有新人。新建账号时勾「新来的员工」，或者在这里设。", "nb_row_on": "第 {n} 个班 · 从 {a} 起 · 到 {b}", "nb_row_noshift": "从 {a} 起 · 还没排班（排了班才开始算 4 周）", "nb_row_ext": "（延长过）", "nb_row_off": "{d} 起不是新人了（{w}）", "nb_why_exam": "带教考核通过", "nb_why_until": "新人期满了", "nb_why_boss": "老板结束的", "nb_due_tag": "快到了", "nb_learn": "学习中没做（不算）：{n} 次", "nb_solo": "只有这个人负责", "nb_counted": "照样算的：{n} 次（老板发现没做 / 点名交给这个人的）", "nb_plan": "带教：{m}", "nb_noplan": "还没开始带教", "nb_extend": "延长 2 周", "nb_extend_q": "{n} 的新人期延长到 {d}？", "nb_end": "结束新人期", "nb_end_q": "{n} 从明天起不再是新人：没做完的任务照常算，所有任务提醒照常收。结束吗？", "nb_set_open": "＋ 设为新人", "nb_set_who": "谁", "nb_set_day": "从哪天起", "nb_set_hint": "最早 14 天前。往回设时，那以后还没判过的漏做都改成「学习中」（不算）。", "nb_set_save": "设为新人", "nb_set_none": "没有可以设的人（停用的、老板账号、厨房共用账号不能设）。", "nb_set_ok": "{n} 现在是新人了", "nb_set_ok_k": "{n} 现在是新人了（{k} 次漏做改成不算）", "nb_ext_ok": "{n} 的新人期延长到 {d}", "nb_end_ok": "{n} 从明天起不是新人了", "nb_todo": "🌱 {n} 的新人期到 {d}：延长还是结束？", "nb_staff_line": "🌱 新人期 · 第 {n} 个班 · 到 {d}：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_line0": "🌱 新人期：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_line_first": "🌱 新人期 · 第一个班 {f} · 到 {d}：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_last": "🌱 今天是你新人期的最后一天。明天起没做完的任务照常算，所有任务提醒也照常收。", "nb_row_first": "第一个班 {f} · 从 {a} 起 · 到 {b}", "nb_find_who0": "{n}（还没上过班）", "err_NB_ENDING": "这个人的新人期已经结束了（明天起不是新人），不能再延长。要继续当新人：明天起在这里重新设为新人。", "nb_done_txt": "🎉 你的新人期结束了（{w}）。从今天起，没做完的任务照常算，所有任务提醒也照常收。", "nb_find_q": "{n}还在新人期。新人期里漏做不算，但老板发现没做照样算（会推送、记进统计）。还是要记吗？", "nb_find_who": "{n}（第 {k} 个班）", "mr_auto_newbie": "系统自动不算：那天还在新人期（学习中）", "oe_tr_nb": "其中 {n} 次是 {d} 起（新人期第 3 周起）没做的：员工那边不算，考核这里照样算。", "hint_env_no_label_nb": "📣 信封上什么都不用写。把你今天的 Bon（打印的报告）和钱包里的全部现金一起放进信封，直接投进保险柜。现金点清楚，在 App 里输入。", "hint_opn_staff_nb": "到店后的任务要在开门前做完，时间写在任务旁边（橙色 = 快开门了，红色 = 已经开门）。开门后才做会记一次「开门后才做」，不算漏做。", "hint_opn_sched_nb": "班次时间里可以填开门时间。至少一个人要比开门早 1 小时到；没人早到的班标红。", "hint_ref_form_nb": "对照图放在「怎么算完成」下面。每张选一个意思（这里 / 做好的样子 / 到这样就要处理），写一句说明，AI 就按它看员工的照片。", "hint_so_staff_nb": "「今天售罄」——水吧和后厨开门前对着库存核对好，你在这里看今天哪些没有、哪些又有了。有变动 App 会通知你。", "err_NB_STAFF_BAD": "这个人不能设为新人（已经停用、是老板账号或者厨房共用账号）。请选别人。", "err_NB_DAY_BAD": "开始日不对：最早 14 天前，不能早于建账号那天、上一次新人期结束那天，也不能是以后的日子；已经延长或结束过的新人期不能再往前挪。请重新选日子。", "err_NB_NOT_ON": "这个人现在不是新人（可能刚结束了）。请刷新页面再看。", "err_NB_NO_SHIFT": "还没排班：新人期从第一个班起才算 4 周，现在不用延长。排了班以后再延长。", "err_NB_STALE": "新人期刚被改过（可能点了两次；延长只能一次）。请刷新页面再看。"});   // v275：新人模式第 1 次（新人期）
 Object.assign(I18N.de, {"__v275": 1, "nb_acct": "🌱 Neu im Team (Startphase)", "nb_acct_hint": "Angehakt = 4 Wochen Startphase ab der ersten Schicht (um 2 Wochen verlängerbar, endet früher mit bestandener Prüfung): nicht erledigte Aufgaben zählen nicht, Erinnerungen nur für zugeteilte Aufgaben, die eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen; vom Chef festgestellte zählen trotzdem. Konten, die nicht im Dienstplan sind, bekommen keine. Unter „Verwaltung → Neue“ verlängern, beenden oder später setzen.", "nb_h": "🌱 Startphase ({n})", "nb_hint": "Die Startphase dauert 4 Wochen ab der ersten Schicht (um 2 Wochen verlängerbar, endet früher mit bestandener Prüfung). In dieser Zeit zählen nicht erledigte Aufgaben nicht (vom Chef festgestellte und zugeteilte schon); Aufgaben-Nachrichten nur für zugeteilte Aufgaben, die eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen; höchstens eine Nachricht pro Tag zu Nachweisen / Akte (9–21 Uhr, mehrere zusammengefasst). Ab Woche 3 zählt Nicht-Erledigtes in der Aufgabenbilanz der Einarbeitungsprüfung.", "nb_none": "Zurzeit niemand in der Startphase. Beim Anlegen „Neu im Team“ anhaken oder hier setzen.", "nb_row_on": "{n}. Schicht · ab {a} · bis {b}", "nb_row_noshift": "ab {a} · noch keine Schicht (die 4 Wochen beginnen mit der ersten Schicht)", "nb_row_ext": "(verlängert)", "nb_row_off": "ab {d} nicht mehr in der Startphase ({w})", "nb_why_exam": "Prüfung bestanden", "nb_why_until": "Zeit abgelaufen", "nb_why_boss": "vom Chef beendet", "nb_due_tag": "endet bald", "nb_learn": "In der Startphase nicht erledigt (zählt nicht): {n}×", "nb_solo": "nur diese Person zuständig", "nb_counted": "Zählt trotzdem: {n}× (vom Chef festgestellt / zugeteilt)", "nb_plan": "Eingearbeitet von: {m}", "nb_noplan": "Noch keine Einarbeitung gestartet", "nb_extend": "Um 2 Wochen verlängern", "nb_extend_q": "Startphase von {n} bis {d} verlängern?", "nb_end": "Startphase beenden", "nb_end_q": "{n} ist ab morgen nicht mehr in der Startphase: nicht erledigte Aufgaben zählen normal, alle Aufgaben-Nachrichten kommen wieder. Beenden?", "nb_set_open": "＋ In Startphase setzen", "nb_set_who": "Wer", "nb_set_day": "Ab welchem Tag", "nb_set_hint": "Frühestens vor 14 Tagen. Rückwirkend werden alle noch nicht entschiedenen „nicht erledigt“ ab diesem Tag zu „in der Startphase“ (zählt nicht).", "nb_set_save": "In Startphase setzen", "nb_set_none": "Niemand verfügbar (inaktive, Chef- und gemeinsame Küchenkonten gehen nicht).", "nb_set_ok": "{n} ist jetzt in der Startphase", "nb_set_ok_k": "{n} ist jetzt in der Startphase ({k}× nicht erledigt zählt jetzt nicht)", "nb_ext_ok": "Startphase von {n} bis {d} verlängert", "nb_end_ok": "{n} ist ab morgen nicht mehr in der Startphase", "nb_todo": "🌱 Startphase von {n} bis {d}: verlängern oder beenden?", "nb_staff_line": "🌱 Startphase · {n}. Schicht · bis {d}: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_line0": "🌱 Startphase: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_line_first": "🌱 Startphase · erste Schicht {f} · bis {d}: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_last": "🌱 Heute ist der letzte Tag deiner Startphase. Ab morgen zählen nicht erledigte Aufgaben normal und alle Aufgaben-Erinnerungen kommen wieder.", "nb_row_first": "Erste Schicht {f} · ab {a} · bis {b}", "nb_find_who0": "{n} (noch keine Schicht)", "err_NB_ENDING": "Die Startphase dieser Person ist schon beendet (ab morgen nicht mehr neu) und kann nicht verlängert werden. Soll sie weiter neu sein: ab morgen hier wieder als neu setzen.", "nb_done_txt": "🎉 Deine Startphase ist vorbei ({w}). Ab heute zählen nicht erledigte Aufgaben normal, und alle Aufgaben-Nachrichten kommen wieder.", "nb_find_q": "{n} ist noch in der Startphase. Nicht Erledigtes zählt da nicht, vom Chef Festgestelltes aber schon (Nachricht + Statistik). Trotzdem eintragen?", "nb_find_who": "{n} ({k}. Schicht)", "mr_auto_newbie": "Automatisch nicht gezählt: an dem Tag noch in der Startphase", "oe_tr_nb": "Davon {n}× ab {d} (ab Woche 3 der Startphase) nicht erledigt: zählt für die Person nicht, für die Prüfung schon.", "hint_env_no_label_nb": "📣 Auf den Umschlag musst du nichts schreiben. Deinen heutigen Bon (den ausgedruckten Bericht) und das ganze Bargeld aus dem Portemonnaie zusammen in den Umschlag und direkt in den Tresor. Das Bargeld zählen und in der App eingeben.", "hint_opn_staff_nb": "Aufgaben bei Dienstbeginn bis zur Öffnung erledigen – die Zeit steht daneben (orange = gleich Öffnung, rot = schon geöffnet). Danach wird „erst nach der Öffnung erledigt“ vermerkt, zählt nicht als nicht erledigt.", "hint_opn_sched_nb": "Bei den Schichtzeiten gibt es Öffnungszeiten. Mindestens eine Person 1 Std. vor Öffnung einplanen; Schichten ohne frühe Person sind rot markiert.", "hint_ref_form_nb": "Vergleichsfotos stehen unter „Wann ist es erledigt“. Pro Foto eine Bedeutung wählen (Hier / So soll es aussehen / Ab hier handeln) und kurz beschreiben – danach prüft die KI die Fotos.", "hint_so_staff_nb": "„Heute ausverkauft“ – Bar und Küche gleichen vor der Öffnung mit dem Bestand ab; hier siehst du, was heute fehlt oder wieder da ist. Bei Änderungen kommt eine Nachricht.", "err_NB_STAFF_BAD": "Diese Person kann nicht in der Startphase gesetzt werden (inaktiv, Chef-Konto oder gemeinsames Küchenkonto). Bitte jemand anderen wählen.", "err_NB_DAY_BAD": "Starttag ungültig: frühestens vor 14 Tagen, nicht vor dem Anlegen des Kontos oder dem Ende der letzten Startphase, nicht in der Zukunft; eine schon verlängerte oder beendete Startphase lässt sich nicht nach vorn verschieben. Bitte anderen Tag wählen.", "err_NB_NOT_ON": "Diese Person ist gerade nicht in der Startphase (vielleicht gerade beendet). Bitte Seite neu laden.", "err_NB_NO_SHIFT": "Noch keine Schicht: die 4 Wochen beginnen erst mit der ersten Schicht, Verlängern ist noch nicht nötig. Nach dem Einplanen verlängern.", "err_NB_STALE": "Die Startphase wurde gerade geändert (vielleicht doppelt getippt; verlängern geht nur einmal). Bitte Seite neu laden."});
+Object.assign(I18N.zh, {"__v276": 1, "tax_h": "📤 交给税务师（{n}）", "tax_hint": "员工的资料变了、要告诉税务师的（地址、人事问卷、学生证明、签好的协议、员工报的资料变化、离职）都列在这里。勾上要交的 →「✉ 写邮件」：App 写好邮件，你看过收件人、内容、附件，点「确认发送」才会发出去，不会自动发。自己已经交了的点「✓ 已交」。", "tax_load_err": "「交给税务师」没读到：{e}", "tax_none": "现在没有要交给税务师的。", "tax_pick": "放进邮件", "tax_pick_none": "没有勾要交的。请先勾上要放进邮件的那几件。", "tax_k_addr": "地址变了", "tax_k_fb": "人事问卷", "tax_k_student": "学生证明", "tax_k_sign": "签了的协议", "tax_k_chg": "资料变化", "tax_k_leave": "离职", "tax_addr_line": "旧：{a} → 新：{b}", "tax_name_line": "名字：{a} → {b}", "tax_rv_due": "RV-Befreiung：最晚 {d} 报给 Minijob-Zentrale（还有 {n} 天）", "tax_rv_late": "RV-Befreiung：报给 Minijob-Zentrale 的期限 {d} 已经过了，请马上交给税务师", "tax_leave_line": "最后一天：{d}", "tax_pre": "上线前的：交过了就点 ✓", "tax_mark": "✓ 已交", "tax_marked": "{n}：已标成交给税务师", "tax_mail_btn": "✉ 写邮件（{n} 件）", "tax_draft_busy": "正在写邮件…", "tax_gmail_on": "已连接 {e}", "tax_gmail_off": "断开", "tax_gmail_off_q": "断开 Gmail？断开以后 App 不能再用 {e} 发信（已经发出的不受影响）；要发时再连一次。", "tax_gmail_off_ok": "Gmail 已断开", "tax_gmail_connect": "连接 Gmail（只能发信）", "tax_gmail_busy": "正在打开 Google…", "tax_gmail_why": "连接以后，App 只能用 {e} 发信，不能读你的邮件；随时可以断开。", "tax_gmail_ok": "Gmail 已连接：以后「写邮件」可以直接从 App 发（每封都要你先看过、点「确认发送」）。", "tax_gmail_err": "Gmail 没有连上：{e}", "tax_recent_h": "最近交给税务师的（{n}）", "tax_via_mail": "{d} · 邮件", "tax_via_manual": "{d} · 手动", "tax_mails_h": "最近的邮件（{n}）", "tax_m_sent": "已发出", "tax_m_failed": "没发出", "tax_m_line": "{d} · {n} 件", "tax_todo": "📤 {n} 件要交给税务师", "chg_todo": "📝 {n} 个员工报了资料变化", "tax_back": "不发，回到清单", "tax_rev_h": "✉ 给税务师的邮件（{n} 件）", "tax_rev_warn": "发出去以前请看清楚：收件人、内容、附件。", "tax_rev_gone": "这几件刚变了，不在这封邮件里：{n}", "tax_rev_nogmail": "还没连接 Gmail（或者授权失效了）：可以「用邮件 App 打开」，附件下载以后自己加上；发完回来点「✓ 已经发了」。也可以先回到清单点「连接 Gmail」。", "tax_to": "收件人", "tax_from": "发件人", "tax_subj": "主题", "tax_body": "正文（可以改）", "tax_att_h": "附件（{n} 个，{s}）", "tax_att_none": "没有附件", "tax_att_dl": "⬇ 下载", "tax_send_go": "确认发送", "tax_sending": "正在发…", "tax_send_q": "把这封邮件发给 {to}？", "tax_sent_ok": "已发出，{n} 件标成已交给税务师（发出的邮件在你的 Gmail「已发送」里）", "tax_changed_who": "变了的：{n}", "tax_mailto": "用邮件 App 打开", "tax_copy": "📋 复制正文", "tax_copied": "正文已复制", "tax_copy_fail": "没能复制（浏览器不让）。请在上面的正文里长按 → 全选 → 拷贝。", "tax_mailto_more": "（正文太长，后面的请从 App 里复制过来）", "tax_mailto_hint": "邮件 App 打开以后：附件请另外加（上面每个附件点「⬇ 下载」），看过再发。发完回来点下面的「✓ 已经发了」。", "tax_done_all": "✓ 已经发了：这 {n} 件都标成已交", "tax_done_all_q": "这 {n} 件都标成「已交给税务师」？（真的发了才点）", "tax_done_all_ok": "{n} 件标成已交给税务师", "tax_done_all_part": "{n} 件标成已交；有的没标上：{e}", "tax_pay_warn": "⚠️ {n} 在 {d} 自己改了地址（{s}），工资单上的可能是旧地址。", "tax_pay_warn0": "⚠️ {n} 最近自己改了地址（{s}），工资单上的可能是旧地址。", "tax_pay_open": "还没交给税务师", "tax_pay_sent": "{d} 已交给税务师", "tax_pay_q1": "{n} 最近自己在 App 里改了地址，工资单上的可能是旧的。还是用工资单上的？", "tax_pay_q": "{n} 最近自己在 App 里改了地址，工资单上的可能是旧的。地址和名字也用工资单上的吗？\n（「取消」= 地址和名字不动，别的照样用工资单的）", "chg_h": "📝 员工报的资料变化（{n}）", "chg_hint": "员工自己报的银行账户、税号、税卡等级、医保这些变化。点「看」核对（号码只在这里显示，每次打开都记一笔）；对了点「确认」→ App 生成 PDF，放进上面的「交给税务师」；不对就退回，写清楚原因。", "chg_load_err": "员工报的资料变化没读到：{e}", "chg_st_submitted": "等你看", "chg_st_returned": "退回了", "chg_st_done": "已确认", "chg_st_void": "作废", "chg_view": "看", "chg_rev_loading": "正在打开…", "chg_rev_h": "资料变化", "chg_rev_hint": "左边是以前的（人事问卷里的，没有就是 –），右边是员工现在报的。", "chg_iban_show": "显示全部", "chg_iban_hide": "只显示后 4 位", "chg_rev_signed": "员工签名：{t}", "chg_rev_ok_hint": "确认以后：App 生成「Änderungsmitteilung」PDF 放进这个人的档案（只有老板看），并放进「交给税务师」；员工收到推送（银行账户只写后 4 位）。", "chg_final_go": "确认（生成 PDF，放进交给税务师）", "chg_final_busy": "正在生成 PDF…", "chg_final_q": "确认 {n} 报的资料变化，生成 PDF 放进「交给税务师」？", "chg_final_ok": "已确认：PDF 放进了档案，「交给税务师」里多了一件", "chg_ret_h": "不对，退回", "chg_ret_ph": "写清楚哪里不对、要怎么改（员工看得到）", "chg_ret_go": "退回给员工", "chg_ret_q": "退回给员工？员工会收到推送，看到你写的原因。", "chg_ret_ok": "已退回，员工会收到推送", "chg_ret_why": "老板退回：{r}", "chg_from": "自 {d} 起", "chg_my_h": "📝 报告资料变化", "chg_my_hint": "银行账户、税号（信到了）、税卡等级、医保、婚姻状况、孩子、教会税、其他工作、学生身份有变化，在这里报；老板确认后交给税务师。地址在上面「我的资料」里改。", "chg_new": "📝 报告资料变化", "chg_own": "资料变化里要填税号、银行账号，只能在自己的手机上填：请在自己的手机上登录，登录时勾选「{o}」。", "chg_already_sub": "你已经有一份交给老板的资料变化，等老板看完再报新的；急的话直接告诉老板。", "chg_pick_h": "什么变了？（可以勾几项）", "chg_t_bank": "银行账户", "chg_t_steuer_id": "税号（Steuer-ID）", "chg_t_stkl": "税卡等级（Steuerklasse）", "chg_t_kk": "医保（Krankenkasse）", "chg_t_fam": "婚姻状况", "chg_t_kinder": "孩子（Kinderfreibeträge）", "chg_t_konf": "教会税（Konfession）", "chg_t_jobs": "其他工作", "chg_t_student": "学生身份", "chg_ai_h": "📷 拍信 / 卡，让 AI 帮你填", "chg_ai_hint": "拍税号的信、医保卡、银行卡（最多 4 张）。照片不保存；AI 只填上面勾了的、空着的格子，号码校验不过的不填。填好以后自己再看一遍。", "chg_ai_pick": "📷 拍照 / 选照片", "chg_l_fam_since": "从哪天起（婚姻状况）", "chg_l_student": "现在是学生吗？", "chg_l_student_until": "学生证明有效到", "chg_l_valid_from": "从哪天起生效", "chg_l_ok": "以上都对", "chg_l_types": "变了的项目", "chg_h_valid_from": "例如新账户从哪天起用、结婚是哪天。最早 90 天前，最晚 60 天以后。", "chg_h_jobs": "把现在所有别的工作都写上（没变的也写）；没有别的工作了就勾下面这一项。", "chg_h_student": "学生证明（Immatrikulationsbescheinigung）请照旧在上面「交文件」里交一份。", "chg_stu_yes": "是，我是在读学生（有 Immatrikulation）", "chg_stu_no": "不是了（毕业了 / 不读了）", "chg_ok": "以上都对", "chg_e_ok": "请勾「以上都对」。", "chg_e_types": "请至少勾一项变了的。", "chg_e_valid_from": "「从哪天起生效」不对：最早 90 天前，最晚 60 天以后。", "chg_sig_hint": "用手指签名（和人事问卷一样，是你的电子签名）。", "chg_submit_go": "交给老板", "chg_submit_busy": "正在交…", "chg_submit_q": "交给老板？交了以后不能改；老板退回了才能改。", "chg_submitted": "已交给老板。老板确认后交给税务师，你会收到推送。", "chg_cancel_q": "不报了？填的不会保存。", "chg_mst_submitted": "已交", "chg_mst_returned": "退回了", "chg_mst_done": "已确认", "chg_mst_void": "作废", "chg_my_sub": "已交给老板，等老板看", "chg_my_ret": "老板退回：{r}", "chg_my_done": "老板已确认 · {d}", "chg_my_void": "作废了", "chg_my_fix": "改一下再交", "err_TAX_NOT_READY": "「交给税务师」还没开通（服务器还没更新）。请等更新完再试；现在可以照旧下载文件、自己发邮件。", "err_TAX_ITEM_BAD": "这件已经不在「交给税务师」的清单上了（可能刚被处理了）。请刷新页面再看。", "err_TAX_ALREADY": "这件已经标成「已交给税务师」了（可能点了两次）。请刷新页面再看。", "err_TAX_NOT_SENT": "这件现在不是「已交」，不用撤销。请刷新页面再看。", "err_TAX_MAIL_LIMIT": "今天已经用 App 发了 20 封给税务师的邮件（上限，防止出错时一直发），今天 App 不能再写或发。请明天再发；急的话在 Gmail 里自己写，发完在清单上点「✓ 已交」。", "err_TAX_ITEM_CHANGED": "邮件里有的资料刚变了（员工又改了、已经交了或者作废了），这封没有发。清单已经刷新，请重新点「写邮件」再看一遍。", "err_TAX_GMAIL_NOT_CONNECTED": "还没连接 Gmail，这封没有发。请先在清单上面点「连接 Gmail（只能发信）」，或者用「用邮件 App 打开」自己发。", "err_TAX_GMAIL_NOT_SET": "还没连接 Gmail：服务器上还没设好 Google 的钥匙（GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET）。请在 Supabase → Edge Functions → Secrets 里加上这两个，再点「连接 Gmail」；现在可以用「用邮件 App 打开」自己发。", "err_TAX_GMAIL_EXPIRED": "Gmail 授权失效了（可能在 Google 账号里移除了 Kochi Team），这封没有发。请回到清单，在上面点「连接 Gmail」（或「重新连接」）连好再发，或者用「用邮件 App 打开」自己发。", "err_TAX_GMAIL_WRONG": "登录的 Google 账号不对（要用「交给税务师」上面写的那个公司账号，不是私人的 Gmail），没有连上、什么都没存。请再点「连接 Gmail」，在 Google 的页面上选那个账号。", "err_TAX_GMAIL_NO_REFRESH": "Google 没给长期的授权（以前连过一次）。请先在 Google 账号 → 安全 → 第三方连接里移除 Kochi Team，再点「连接 Gmail」连一次。", "err_TAX_GMAIL_STATE": "连接 Gmail 的链接过期了（超过 10 分钟）或者不对，没有连上。请回到 App 再点一次「连接 Gmail」。", "err_TAX_GMAIL_DENIED": "在 Google 的页面上没有同意（或者取消了），所以没有连上。要连的话再点一次「连接 Gmail」，选同意。", "err_TAX_MAIL_TOO_BIG": "附件加起来超过 18 MB（Gmail 一封最多 25 MB，附件发的时候会变大），这封没有发。请点上面的「不放进这封」去掉几件，分两封发。", "err_TAX_GMAIL_FAILED": "Gmail 没收这封邮件（Google 那边出错），这封没有发。请过几分钟再试一次；还不行就用「用邮件 App 打开」自己发。", "err_TAX_FILE_MISSING": "有一个附件打不开（文件不见了），这封没有发。请点名字进这个人的档案看一下这份文件，告诉 Claude。", "err_TAX_CONFIRM": "发邮件要先看过、点「确认发送」。请重新点「写邮件」。", "err_TAX_SUBJECT_BAD": "主题要 3–200 个字。请改一下主题。", "err_TAX_BODY_BAD": "正文要 10–20000 个字。请改一下正文。", "err_NO_AUTH": "登录过期了。请退出再登录一次。", "err_NOT_ADMIN": "只有老板（不是查看模式、不是店里共用的登录）能做这一步。请用老板自己的账号登录再试。", "err_HR_CHG_NOT_READY": "「报告资料变化」还没开通（服务器还没更新）。请过一会儿再试，或者直接告诉老板。", "err_HR_CHG_OWN_PHONE": "资料变化里要填税号、银行账号，只能在自己的手机上填：请在自己的手机上登录，登录时勾选「这是我自己的手机，保持登录」。", "err_HR_CHG_OPEN": "你已经有一份交给老板、还没确认的资料变化。等老板确认或者退回以后再报新的；急的话直接告诉老板。", "err_HR_CHG_STATE": "这份资料变化刚被处理了（确认了、退回了或者作废了）。请刷新页面再看。", "err_HR_CHG_LIMIT": "今天已经交了 3 次资料变化，明天再交；急的话直接告诉老板。", "err_HR_CHG_TYPES": "请至少勾一项变了的。", "err_HR_CHG_DATE": "「从哪天起生效」不对：最早 90 天前，最晚 60 天以后。请改一下日子。", "err_HR_CHG_INVALID": "有几项没填或者不对（看红字）。请改好再交。", "err_HR_CHG_REASON": "退回要写原因（2–300 个字），员工照着改。", "err_HR_CHG_KEY": "服务器的钥匙换了，这份资料变化打不开。请退回，让员工重新填一次。", "chg_key_lost": "上次交的打不开了（服务器的钥匙换了），请重新填一次。", "chg_w_bank_check": "银行账户变了：请当面或打电话和本人确认一下（防止别人冒充改账户）。", "chg_w_holder_other": "账户持有人的名字里没有这个员工的姓，请问清楚是不是本人的账户。", "chg_w_old_unknown": "有的项目以前没有记录（没有人事问卷），左边是 –。", "chg_w_old_key": "以前的资料有的打不开（服务器的钥匙换了），左边可能不全。", "chg_w_pkv": "私人医保（PKV）：工资单要另外处理，交给税务师时请写一句。", "chg_w_other_jobs": "有别的工作：税务师要看 Minijob 额度和社保，请确认写全了。", "chg_w_errs": "这份里有几项不对（{f}），确认会失败：请退回，让员工改好再交。", "tax_gmail_cb_fail": "连接时出错了（Google 或服务器，代码 {c}）。请过几分钟再点一次「连接 Gmail」；还不行请告诉 Claude。", "tax_sent_unrec": "邮件已经发出去了，但 App 没记上（数据库出错）。请不要再发一次：在清单上把这封里的几件点「✓ 已交」（发信时员工又改了的那一件，新的内容不在这封里，不要点）。", "err_TAX_GMAIL_KEY": "服务器的 Gmail 钥匙出错了，这封没有发。请在清单上面「断开」再「连接 Gmail」一次；现在可以用「用邮件 App 打开」自己发。", "err_TAX_GMAIL_SCOPE": "在 Google 的页面上没有勾「发送电子邮件」，所以 App 不能发信，没有连上。请再点「连接 Gmail」，把这一项勾上。", "err_TAX_GMAIL_NO_EMAIL": "Google 没告诉 App 是哪个账号，没有连上。请再点一次「连接 Gmail」；还不行请告诉 Claude。", "err_TAX_MAIL_BAD": "邮件记录没存上（App 的问题）。请截图告诉 Claude。", "err_TAX_GRANT_BAD": "Gmail 的授权没存上（App 的问题）。请再点一次「连接 Gmail」；还不行请告诉 Claude。", "err_HR_CHG_BAD": "资料变化的格式不对，没有存上（App 的问题）。请截图告诉老板。", "tax_max50": "一封邮件最多放 50 件（现在勾了 {n} 件）。请少勾一些，分几封发。", "err_TAX_GMAIL_GOOGLE": "Google 登录没有完成（Google 那边出错或者链接不完整），没有连上。请再点一次「连接 Gmail」。", "err_TAX_GMAIL_TOKEN": "Google 没有给授权（可能点了两次，或者等得太久了），没有连上。请再点一次「连接 Gmail」。", "err_TAX_GMAIL_SAVE": "Google 那边同意了，但 App 没存上（数据库出错），没有连上。请再点一次「连接 Gmail」；还不行请告诉 Claude。", "err_TAX_GMAIL_SERVER": "连接时服务器出错了，没有连上。请过几分钟再点一次「连接 Gmail」；还不行请告诉 Claude。", "tax_k_addr_staff": "地址变了（员工自己改的）", "tax_k_addr_boss": "地址变了（你改的）", "err_TAX_GMAIL_UNSURE": "不确定这封发出去没有（Gmail 没有回答：网络断了、太慢或者 Google 那边出错）。先不要再发。", "err_TAX_MAIL_BUSY": "这几件正在发（另一台手机或者刚才那一下还没完），这次没有发。请等一两分钟再看。", "err_HR_CHG_RETURNED": "你有一份资料变化被老板退回了，还没改好。请先改那一份再交（在下面的清单里点「改一下再交」）。", "tax_unsure_yes": "✓ Gmail 里有：这 {n} 件标成已交", "tax_unsure_no_q": "你在 Gmail「已发送」里看过了，没有这封？确定没有才点「确定」（不然税务师会收到两封）。", "tax_gmail_re": "重新连接", "tax_gmail_back_hint": "从 Google 回来了？连好了没有，请点「刷新」看一下。", "tax_refresh": "刷新", "tax_rev_items_h": "这封里有 {n} 件", "tax_drop": "不放进这封", "tax_drop_q": "你改过标题或正文：去掉这一件以后，标题和正文会按剩下的几件重新写，你改的会没有。继续吗？", "tax_drop_last": "至少要留一件。不想发就点「取消」。", "tax_rev_att_note": "附件跟着上面这几件走：在正文里删掉一段，附件不会少，这件也会标成已交。不想交的那一件请点「不放进这封」。", "tax_unmark_mail_q": "{n} 这一件是 {d} 用邮件交的。确定撤销「已交」吗？（只有税务师其实没收到时才撤销，比如发错了；撤销以后会回到要交的清单里）", "tax_done_all_cut_q": "正文太长，邮件 App 里只放进了前 {a} 件（一共 {b} 件），后面 {c} 件要从 App 复制贴进去（「📋 复制正文」）。都贴好、发出去了吗？点「确定」= 这 {n} 件都标成已交。", "tax_sent_unmarked": "发信的时候这几件又变了，还开着：{n}。请看一下新的内容要不要再交。", "chg_older_h": "更早退回的（{n}）", "chg_ret_merge": "老板刚退回了你上一份资料变化。这一份会改成那一份重新交：请看上面退回的原因，再点「交给老板」。", "fo_chg": "资料变化（Änderungsmitteilung）", "err_TAX_GMAIL_API_OFF": "Google 不让这个账号用 App 发信，邮件没有发出。多半是设置的问题，重新连接没有用：① Google Cloud → APIs & Services → Library → Gmail API → 点「启用」；② 已经启用了：Google Workspace 管理后台 → 应用 → Gmail，这个账号的 Gmail 要开着、不能挡第三方 App。改好以后几分钟再发；这次可以用「用邮件 App 打开」自己发。", "err_TAX_MAIL_UNSURE": "这几件可能已经发给税务师了（上次发的时候 Gmail 没有回答，或者发到一半停了），这次没有发。请先在 Gmail「已发送」里看：有 → 在清单上点「✓ Gmail 里有」；没有 → 点「Gmail 里没有：这几件可以再发」。", "tax_m_unsure": "不确定", "tax_unsure_tag": "可能已发出", "tax_unsure_ok_tag": "Gmail 里没有：可以再发", "tax_unsure_l_h": "⚠️ {n} 件 {d} 发的时候 Gmail 没有回答，可能已经发给税务师了。请先在 Gmail 里看一下再决定。", "tax_unsure_l_no": "Gmail 里没有：这几件可以再发", "tax_unsure_l_yes_q": "你在 Gmail「已发送」里看到这封了？点「确定」= 这 {n} 件标成已交（不再发）。", "tax_unsure_l_no_ok": "好的，这 {n} 件可以再放进邮件里发了。", "tax_unsure_pick": "勾上的里面有 {n} 件上次可能已经发出了（上面的黄框）。请先在 Gmail 里看，点「Gmail 里有」或者「Gmail 里没有」，再写邮件；或者先不勾这几件。", "tax_resend_note": "这封里有上次可能已经发出的几件：你已经在 Gmail 里看过、确认没有，才会再发。", "tax_no_to": "没有拿到收件人（服务器没有给），邮件没有发出、也没有打开邮件 App。请回去重新点「✉ 写邮件」；还是不行请告诉开发的人。", "tax_pay_warn_b": "⚠️ {n} 的地址或名字在 {d} 在 App 里改过（{s}），工资单上的可能还是旧的。", "tax_pay_warn0_b": "⚠️ {n} 的地址或名字最近在 App 里改过（{s}），工资单上的可能还是旧的。", "tax_pay_q1_b": "{n} 的地址或名字最近在 App 里改过，工资单上的可能是旧的。还是用工资单上的？", "tax_pay_q_b": "{n} 的地址或名字最近在 App 里改过，工资单上的可能是旧的。地址和名字也用工资单上的吗？\n（「取消」= 地址和名字不动，别的照样用工资单的）", "tax_unsure_l_h2": "⚠️ {n} 件 {d} 发的时候一直没有结果（App 中途断了），可能已经发给税务师了。请先在 Gmail 里看一下再决定。", "tax_unsure_l_box": "请打开 Gmail，看「已发送」里有没有这封（收件人 {to}）：有 → 点「✓ Gmail 里有」；没有 → 点「Gmail 里没有」，这几件就可以再写进邮件。", "tax_unsure_subj": "标题：{s}", "tax_unsure_after": "清单上这几件会标「可能已经发出」或「正在发」：请过一两分钟刷新，先在 Gmail「已发送」里看，再点「✓ Gmail 里有」或者「Gmail 里没有」。", "tax_sending_l": "{n} 件正在发（另一台手机或者刚才那一下，最多 3 分钟），有结果以前不能再写进邮件。", "tax_sending_pick": "勾上的里面有 {n} 件正在发（另一台手机或者刚才那一下）。请等一两分钟、点「刷新」看结果；或者先不勾这几件。", "tax_sent_unrec_ok": "邮件已经发出去了。App 第一次没记上，已经自动把这 {n} 件标成「已交」，不用再发。", "tax_k_name_staff": "姓名变了（员工自己改的）", "tax_k_name_boss": "姓名变了（你改的）", "tax_k_both_staff": "姓名和地址变了（员工自己改的）", "tax_k_both_boss": "姓名和地址变了（你改的）", "tax_unsure_wait": "还在等 Gmail 的结果（最多 3 分钟），现在 Gmail「已发送」里可能还看不到。请过一两分钟点「刷新」，再去 Gmail 看、再决定。", "tax_checking": "正在检查这几件…", "tax_check_fail": "没能检查这几件还要不要交（{e}）。请点「← 不发，回到清单」再写一次，或者过一会儿再打开。", "tax_draft_stale": "这封邮件留着的时候，有几件在别处交了、变了或者正在发，已经从邮件里拿掉：{n}。标题和正文按剩下的几件重新写了。", "tax_draft_stale_edit": "你改过的标题 / 正文没有了，请再看一遍。", "tax_draft_stale_all": "这封邮件里的几件都已经在别处交了、变了或者正在发，邮件关掉了：{n}。请看清单上现在还要交的。", "tax_draft_stale_fail": "这封邮件里有几件已经不用交了或者变了（{n}），但是没能重新写邮件（{e}）。邮件关掉了，请在清单上重新写。", "tax_draft_kept": "✉ 有一封给税务师的邮件还没发（{n} 件）。先发完或者取消它，才能写新的。", "tax_draft_open": "打开这封邮件", "tax_cancel_q": "你改过标题或正文。不发、回到清单吗？改的会没有。", "tax_checked_tap": "检查过了，这几件都还要交。请再点一次。", "tax_redated": "邮件按今天重新写了（日期变了），请再看一遍再发。"});   // v276：交给税务师 + 员工报资料变化
+Object.assign(I18N.de, {"__v276": 1, "tax_h": "📤 An das Steuerbüro ({n})", "tax_hint": "Alles, was das Steuerbüro wissen muss (Adresse, Personalfragebogen, Studienbescheinigung, unterschriebene Vereinbarung, gemeldete Änderung, Austritt), steht hier. Anhaken →„✉ E-Mail schreiben“: Die App schreibt die E-Mail, du prüfst Empfänger, Text und Anhänge und tippst „Senden bestätigen“ – erst dann geht sie raus, nie automatisch. Schon selbst erledigt: „✓ Erledigt“.", "tax_load_err": "„An das Steuerbüro“ konnte nicht geladen werden: {e}", "tax_none": "Zurzeit nichts für das Steuerbüro offen.", "tax_pick": "In die E-Mail", "tax_pick_none": "Nichts angehakt. Bitte zuerst anhaken, was in die E-Mail soll.", "tax_k_addr": "Neue Adresse", "tax_k_fb": "Personalfragebogen", "tax_k_student": "Studienbescheinigung", "tax_k_sign": "Unterschriebene Vereinbarung", "tax_k_chg": "Änderungsmeldung", "tax_k_leave": "Austritt", "tax_addr_line": "Alt: {a} → neu: {b}", "tax_name_line": "Name: {a} → {b}", "tax_rv_due": "RV-Befreiung: spätestens am {d} an die Minijob-Zentrale (noch {n} Tage)", "tax_rv_late": "RV-Befreiung: Frist für die Minijob-Zentrale ({d}) ist vorbei – bitte sofort ans Steuerbüro", "tax_leave_line": "Letzter Arbeitstag: {d}", "tax_pre": "Aus der Zeit vor dieser Funktion: schon erledigt → ✓ tippen", "tax_mark": "✓ Erledigt", "tax_marked": "{n}: als ans Steuerbüro gegeben markiert", "tax_mail_btn": "✉ E-Mail schreiben ({n})", "tax_draft_busy": "E-Mail wird geschrieben …", "tax_gmail_on": "Verbunden: {e}", "tax_gmail_off": "Trennen", "tax_gmail_off_q": "Gmail trennen? Danach kann die App nicht mehr über {e} senden (schon gesendete bleiben). Zum Senden wieder verbinden.", "tax_gmail_off_ok": "Gmail getrennt", "tax_gmail_connect": "Gmail verbinden (nur senden)", "tax_gmail_busy": "Google wird geöffnet …", "tax_gmail_why": "Nach dem Verbinden darf die App nur über {e} senden, nicht deine E-Mails lesen; jederzeit trennbar.", "tax_gmail_ok": "Gmail verbunden: „E-Mail schreiben“ kann jetzt direkt aus der App senden (jede E-Mail erst nach Prüfen und „Senden bestätigen“).", "tax_gmail_err": "Gmail nicht verbunden: {e}", "tax_recent_h": "Zuletzt ans Steuerbüro gegeben ({n})", "tax_via_mail": "{d} · per E-Mail", "tax_via_manual": "{d} · von Hand", "tax_mails_h": "Letzte E-Mails ({n})", "tax_m_sent": "gesendet", "tax_m_failed": "nicht gesendet", "tax_m_line": "{d} · {n} Unterlagen", "tax_todo": "📤 {n} Unterlagen fürs Steuerbüro offen", "chg_todo": "📝 {n} Änderungsmeldungen von Mitarbeitern", "tax_back": "Nicht senden, zurück zur Liste", "tax_rev_h": "✉ E-Mail an das Steuerbüro ({n} Unterlagen)", "tax_rev_warn": "Vor dem Senden genau prüfen: Empfänger, Text, Anhänge.", "tax_rev_gone": "Diese haben sich gerade geändert und sind nicht in der E-Mail: {n}", "tax_rev_nogmail": "Gmail ist nicht (mehr) verbunden: „Im Mail-Programm öffnen“ und die Anhänge selbst anfügen; danach zurück und „✓ Schon gesendet“ tippen. Oder zuerst in der Liste „Gmail verbinden“.", "tax_to": "An", "tax_from": "Von", "tax_subj": "Betreff", "tax_body": "Text (änderbar)", "tax_att_h": "Anhänge ({n}, {s})", "tax_att_none": "Keine Anhänge", "tax_att_dl": "⬇ Herunterladen", "tax_send_go": "Senden bestätigen", "tax_sending": "Wird gesendet …", "tax_send_q": "Diese E-Mail an {to} senden?", "tax_sent_ok": "Gesendet – {n} Unterlagen als ans Steuerbüro gegeben markiert (die E-Mail liegt in deinem Gmail unter „Gesendet“)", "tax_changed_who": "Geändert: {n}", "tax_mailto": "Im Mail-Programm öffnen", "tax_copy": "📋 Text kopieren", "tax_copied": "Text kopiert", "tax_copy_fail": "Kopieren ging nicht (der Browser erlaubt es nicht). Bitte im Text oben lange drücken → Alles auswählen → Kopieren.", "tax_mailto_more": "(Text zu lang – den Rest bitte aus der App kopieren)", "tax_mailto_hint": "Im Mail-Programm: Anhänge selbst anfügen (oben bei jedem Anhang „⬇ Herunterladen“), prüfen, senden. Danach zurück und unten „✓ Schon gesendet“ tippen.", "tax_done_all": "✓ Schon gesendet: alle {n} als erledigt markieren", "tax_done_all_q": "Alle {n} als „ans Steuerbüro gegeben“ markieren? (Nur, wenn wirklich gesendet)", "tax_done_all_ok": "{n} als ans Steuerbüro gegeben markiert", "tax_done_all_part": "{n} markiert; einige nicht: {e}", "tax_pay_warn": "⚠️ {n} hat am {d} die Adresse selbst geändert ({s}) – auf der Abrechnung steht vielleicht noch die alte.", "tax_pay_warn0": "⚠️ {n} hat die Adresse kürzlich selbst geändert ({s}) – auf der Abrechnung steht vielleicht noch die alte.", "tax_pay_open": "noch nicht ans Steuerbüro", "tax_pay_sent": "am {d} ans Steuerbüro", "tax_pay_q1": "{n} hat die Adresse kürzlich selbst in der App geändert – auf der Abrechnung steht vielleicht noch die alte. Trotzdem die von der Abrechnung nehmen?", "tax_pay_q": "{n} hat die Adresse kürzlich selbst in der App geändert – auf der Abrechnung steht vielleicht noch die alte. Auch Adresse und Name von der Abrechnung nehmen?\n(„Abbrechen“ = Adresse und Name bleiben, der Rest kommt von der Abrechnung)", "chg_h": "📝 Änderungsmeldungen der Mitarbeiter ({n})", "chg_hint": "Von Mitarbeitern gemeldete Änderungen (Bank, Steuer-ID, Steuerklasse, Krankenkasse …). „Ansehen“ zum Prüfen (Nummern nur hier sichtbar, jedes Öffnen wird protokolliert); stimmt alles → „Bestätigen“: Die App erstellt ein PDF und legt es oben in „An das Steuerbüro“; sonst mit Begründung zurückgeben.", "chg_load_err": "Änderungsmeldungen konnten nicht geladen werden: {e}", "chg_st_submitted": "wartet auf dich", "chg_st_returned": "zurückgegeben", "chg_st_done": "bestätigt", "chg_st_void": "ungültig", "chg_view": "Ansehen", "chg_rev_loading": "Wird geöffnet …", "chg_rev_h": "Änderungsmeldung", "chg_rev_hint": "Links bisher (aus dem Personalfragebogen, – = nicht vorhanden), rechts neu gemeldet.", "chg_iban_show": "Ganz anzeigen", "chg_iban_hide": "Nur letzte 4 Stellen", "chg_rev_signed": "Unterschrift Mitarbeiter: {t}", "chg_rev_ok_hint": "Nach dem Bestätigen: Die App erstellt die „Änderungsmitteilung“ als PDF in der Personalakte (nur Chef) und legt sie in „An das Steuerbüro“; der Mitarbeiter bekommt eine Nachricht (bei der Bank nur die letzten 4 Stellen).", "chg_final_go": "Bestätigen (PDF erstellen, an das Steuerbüro)", "chg_final_busy": "PDF wird erstellt …", "chg_final_q": "Änderungsmeldung von {n} bestätigen und als PDF in „An das Steuerbüro“ legen?", "chg_final_ok": "Bestätigt: PDF in der Personalakte, eine Unterlage mehr in „An das Steuerbüro“", "chg_ret_h": "Stimmt nicht – zurückgeben", "chg_ret_ph": "Was stimmt nicht, was ändern? (sieht der Mitarbeiter)", "chg_ret_go": "An den Mitarbeiter zurückgeben", "chg_ret_q": "Zurückgeben? Der Mitarbeiter bekommt eine Nachricht mit deiner Begründung.", "chg_ret_ok": "Zurückgegeben – der Mitarbeiter bekommt eine Nachricht", "chg_ret_why": "Vom Chef zurückgegeben: {r}", "chg_from": "ab {d}", "chg_my_h": "📝 Änderung melden", "chg_my_hint": "Neues Bankkonto, Steuer-ID (Brief ist da), Steuerklasse, Krankenkasse, Familienstand, Kinder, Konfession, weitere Jobs oder Studentenstatus geändert? Hier melden; nach Bestätigung durch den Chef geht es ans Steuerbüro. Die Adresse oben unter „Meine Daten“ ändern.", "chg_new": "📝 Änderung melden", "chg_own": "In der Änderungsmeldung stehen Steuer-ID und Bankverbindung – sie lässt sich nur auf dem eigenen Handy ausfüllen: Bitte auf dem eigenen Handy anmelden und dabei „{o}“ ankreuzen.", "chg_already_sub": "Du hast schon eine Änderungsmeldung beim Chef. Bitte warten, bis er sie angesehen hat; wenn es eilt, direkt Bescheid sagen.", "chg_pick_h": "Was hat sich geändert? (mehrere möglich)", "chg_t_bank": "Bankverbindung", "chg_t_steuer_id": "Steuer-ID", "chg_t_stkl": "Steuerklasse", "chg_t_kk": "Krankenkasse", "chg_t_fam": "Familienstand", "chg_t_kinder": "Kinderfreibeträge", "chg_t_konf": "Konfession", "chg_t_jobs": "Weitere Beschäftigungen", "chg_t_student": "Studentenstatus", "chg_ai_h": "📷 Brief / Karte fotografieren – die KI füllt aus", "chg_ai_hint": "Steuer-ID-Brief, Krankenkassenkarte, Bankkarte fotografieren (höchstens 4). Fotos werden nicht gespeichert; die KI füllt nur leere Felder der angehakten Punkte, Nummern mit falscher Prüfziffer nicht. Danach selbst prüfen.", "chg_ai_pick": "📷 Foto aufnehmen / auswählen", "chg_l_fam_since": "Seit (Familienstand)", "chg_l_student": "Bist du jetzt Student/in?", "chg_l_student_until": "Studienbescheinigung gültig bis", "chg_l_valid_from": "Gültig ab", "chg_l_ok": "Alles richtig", "chg_l_types": "Geänderte Punkte", "chg_h_valid_from": "z. B. ab wann das neue Konto gilt, Tag der Heirat. Frühestens vor 90 Tagen, spätestens in 60 Tagen.", "chg_h_jobs": "Alle aktuellen weiteren Beschäftigungen eintragen (auch unveränderte); keine mehr → unten anhaken.", "chg_h_student": "Die Studienbescheinigung (Immatrikulationsbescheinigung) bitte wie bisher oben unter „Dokument abgeben“ hochladen.", "chg_stu_yes": "Ja, ich bin immatrikulierte/r Student/in", "chg_stu_no": "Nein, nicht mehr (Abschluss / Abbruch)", "chg_ok": "Alles richtig", "chg_e_ok": "Bitte „Alles richtig“ ankreuzen.", "chg_e_types": "Bitte mindestens einen geänderten Punkt ankreuzen.", "chg_e_valid_from": "„Gültig ab“ stimmt nicht: frühestens vor 90 Tagen, spätestens in 60 Tagen.", "chg_sig_hint": "Mit dem Finger unterschreiben (wie beim Personalfragebogen deine elektronische Unterschrift).", "chg_submit_go": "An den Chef senden", "chg_submit_busy": "Wird gesendet …", "chg_submit_q": "An den Chef senden? Danach nicht mehr änderbar, nur wenn der Chef zurückgibt.", "chg_submitted": "An den Chef gesendet. Nach seiner Bestätigung geht es ans Steuerbüro; du bekommst eine Nachricht.", "chg_cancel_q": "Nicht melden? Das Ausgefüllte wird nicht gespeichert.", "chg_mst_submitted": "gesendet", "chg_mst_returned": "zurückgegeben", "chg_mst_done": "bestätigt", "chg_mst_void": "ungültig", "chg_my_sub": "Beim Chef, wartet auf Prüfung", "chg_my_ret": "Vom Chef zurückgegeben: {r}", "chg_my_done": "Vom Chef bestätigt · {d}", "chg_my_void": "ungültig", "chg_my_fix": "Korrigieren und neu senden", "err_TAX_NOT_READY": "„An das Steuerbüro“ ist noch nicht freigeschaltet (Server noch nicht aktualisiert). Bitte nach dem Update erneut versuchen; bis dahin Dateien wie bisher herunterladen und selbst mailen.", "err_TAX_ITEM_BAD": "Das steht nicht mehr in der Liste „An das Steuerbüro“ (wurde wohl gerade erledigt). Bitte Seite neu laden.", "err_TAX_ALREADY": "Das ist schon als „ans Steuerbüro gegeben“ markiert (vielleicht doppelt getippt). Bitte Seite neu laden.", "err_TAX_NOT_SENT": "Das ist gerade nicht als erledigt markiert, nichts rückgängig zu machen. Bitte Seite neu laden.", "err_TAX_MAIL_LIMIT": "Heute wurden schon 20 E-Mails über die App ans Steuerbüro gesendet (Obergrenze gegen versehentliches Mehrfachsenden) – heute kann die App keine mehr schreiben oder senden. Bitte morgen senden; wenn es eilt, selbst in Gmail schreiben und danach in der Liste „✓ Erledigt“ tippen.", "err_TAX_ITEM_CHANGED": "Etwas in der E-Mail hat sich gerade geändert (erneut geändert, schon erledigt oder ungültig) – die E-Mail wurde nicht gesendet. Die Liste ist neu geladen; bitte „E-Mail schreiben“ erneut tippen und prüfen.", "err_TAX_GMAIL_NOT_CONNECTED": "Gmail ist nicht verbunden – die E-Mail wurde nicht gesendet. Bitte oben in der Liste „Gmail verbinden (nur senden)“ tippen oder „Im Mail-Programm öffnen“.", "err_TAX_GMAIL_NOT_SET": "Gmail nicht verbunden: Auf dem Server fehlen die Google-Schlüssel (GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET). Bitte in Supabase → Edge Functions → Secrets eintragen und dann „Gmail verbinden“; bis dahin „Im Mail-Programm öffnen“.", "err_TAX_GMAIL_EXPIRED": "Die Gmail-Freigabe ist abgelaufen (vielleicht im Google-Konto entfernt) – die E-Mail wurde nicht gesendet. Bitte zurück zur Liste, oben „Gmail verbinden“ (oder „Neu verbinden“) tippen und erneut senden, oder „Im Mail-Programm öffnen“.", "err_TAX_GMAIL_WRONG": "Falsches Google-Konto (nötig ist das Firmenkonto, das oben bei „An das Steuerbüro“ steht, kein privates Gmail) – nicht verbunden, nichts gespeichert. Bitte erneut „Gmail verbinden“ und auf der Google-Seite dieses Konto wählen.", "err_TAX_GMAIL_NO_REFRESH": "Google hat keine dauerhafte Freigabe gegeben (schon einmal verbunden). Bitte zuerst im Google-Konto → Sicherheit → Drittanbieter-Verbindungen „Kochi Team“ entfernen, dann erneut „Gmail verbinden“.", "err_TAX_GMAIL_STATE": "Der Link zum Verbinden ist abgelaufen (über 10 Minuten) oder ungültig – nicht verbunden. Bitte in der App erneut „Gmail verbinden“ tippen.", "err_TAX_GMAIL_DENIED": "Auf der Google-Seite nicht zugestimmt (oder abgebrochen) – nicht verbunden. Zum Verbinden erneut „Gmail verbinden“ tippen und zustimmen.", "err_TAX_MAIL_TOO_BIG": "Die Anhänge sind zusammen größer als 18 MB (Gmail erlaubt 25 MB pro E-Mail, Anhänge werden beim Senden größer) – nicht gesendet. Bitte oben bei einigen „Nicht in diese E-Mail“ tippen und auf zwei E-Mails aufteilen.", "err_TAX_GMAIL_FAILED": "Gmail hat die E-Mail nicht angenommen (Fehler bei Google) – nicht gesendet. Bitte in ein paar Minuten erneut versuchen, sonst „Im Mail-Programm öffnen“.", "err_TAX_FILE_MISSING": "Ein Anhang lässt sich nicht öffnen (Datei fehlt) – nicht gesendet. Bitte über den Namen die Personalakte öffnen, die Datei prüfen und Claude Bescheid geben.", "err_TAX_CONFIRM": "Vor dem Senden muss die E-Mail geprüft und „Senden bestätigen“ getippt werden. Bitte erneut „E-Mail schreiben“.", "err_TAX_SUBJECT_BAD": "Der Betreff muss 3–200 Zeichen haben. Bitte anpassen.", "err_TAX_BODY_BAD": "Der Text muss 10–20000 Zeichen haben. Bitte anpassen.", "err_NO_AUTH": "Anmeldung abgelaufen. Bitte abmelden und neu anmelden.", "err_NOT_ADMIN": "Das kann nur der Chef (nicht im Ansichtsmodus und nicht mit einer gemeinsamen Anmeldung im Laden). Bitte mit dem eigenen Chef-Konto anmelden und erneut versuchen.", "err_HR_CHG_NOT_READY": "„Änderung melden“ ist noch nicht freigeschaltet (Server noch nicht aktualisiert). Bitte später erneut versuchen oder dem Chef direkt Bescheid sagen.", "err_HR_CHG_OWN_PHONE": "In der Änderungsmeldung stehen Steuer-ID und Bankverbindung – sie lässt sich nur auf dem eigenen Handy ausfüllen: Bitte auf dem eigenen Handy anmelden und dabei „Das ist mein eigenes Handy – angemeldet bleiben“ ankreuzen.", "err_HR_CHG_OPEN": "Du hast schon eine Änderungsmeldung beim Chef, die noch nicht bestätigt ist. Bitte warten, bis er bestätigt oder zurückgibt; wenn es eilt, direkt Bescheid sagen.", "err_HR_CHG_STATE": "Diese Änderungsmeldung wurde gerade bearbeitet (bestätigt, zurückgegeben oder ungültig). Bitte Seite neu laden.", "err_HR_CHG_LIMIT": "Heute schon 3 Änderungsmeldungen gesendet – bitte morgen wieder; wenn es eilt, dem Chef direkt Bescheid sagen.", "err_HR_CHG_TYPES": "Bitte mindestens einen geänderten Punkt ankreuzen.", "err_HR_CHG_DATE": "„Gültig ab“ stimmt nicht: frühestens vor 90 Tagen, spätestens in 60 Tagen. Bitte das Datum ändern.", "err_HR_CHG_INVALID": "Einige Felder fehlen oder stimmen nicht (rot markiert). Bitte korrigieren und erneut senden.", "err_HR_CHG_REASON": "Zum Zurückgeben bitte eine Begründung schreiben (2–300 Zeichen), damit der Mitarbeiter weiß, was zu ändern ist.", "err_HR_CHG_KEY": "Der Server-Schlüssel hat sich geändert, diese Änderungsmeldung lässt sich nicht öffnen. Bitte zurückgeben, damit der Mitarbeiter sie neu ausfüllt.", "chg_key_lost": "Die letzte Meldung lässt sich nicht mehr öffnen (Server-Schlüssel geändert). Bitte neu ausfüllen.", "chg_w_bank_check": "Neues Bankkonto: bitte persönlich oder telefonisch mit der Person bestätigen (Schutz vor Betrug).", "chg_w_holder_other": "Im Kontoinhaber steht nicht der Nachname des Mitarbeiters – bitte klären, ob es sein eigenes Konto ist.", "chg_w_old_unknown": "Für einige Punkte gibt es keine bisherigen Angaben (kein Personalfragebogen), links steht –.", "chg_w_old_key": "Einige bisherige Angaben lassen sich nicht öffnen (Server-Schlüssel geändert), links fehlt vielleicht etwas.", "chg_w_pkv": "Private Krankenversicherung (PKV): in der Abrechnung gesondert – bitte dem Steuerbüro einen Satz dazu schreiben.", "chg_w_other_jobs": "Weitere Beschäftigungen: das Steuerbüro prüft Minijob-Grenze und Sozialversicherung – bitte auf Vollständigkeit achten.", "chg_w_errs": "Einige Punkte stimmen nicht ({f}), Bestätigen schlägt fehl: bitte zurückgeben, damit der Mitarbeiter korrigiert.", "tax_gmail_cb_fail": "Beim Verbinden ist ein Fehler aufgetreten (Google oder Server, Code {c}). Bitte in ein paar Minuten erneut „Gmail verbinden“; sonst Claude Bescheid geben.", "tax_sent_unrec": "Die E-Mail ist gesendet, aber die App hat es nicht gespeichert (Datenbankfehler). Bitte NICHT nochmal senden: in der Liste die Unterlagen aus dieser Mail mit „✓ Erledigt“ markieren (was sich beim Senden geändert hat, ist mit dem neuen Stand NICHT in dieser Mail – das nicht markieren).", "err_TAX_GMAIL_KEY": "Der Gmail-Schlüssel auf dem Server ist fehlerhaft – nicht gesendet. Bitte oben „Trennen“ und erneut „Gmail verbinden“; bis dahin „Im Mail-Programm öffnen“.", "err_TAX_GMAIL_SCOPE": "Auf der Google-Seite wurde „E-Mails senden“ nicht angehakt, die App darf nicht senden – nicht verbunden. Bitte erneut „Gmail verbinden“ und den Punkt anhaken.", "err_TAX_GMAIL_NO_EMAIL": "Google hat das Konto nicht genannt – nicht verbunden. Bitte erneut „Gmail verbinden“; sonst Claude Bescheid geben.", "err_TAX_MAIL_BAD": "Der E-Mail-Eintrag wurde nicht gespeichert (Fehler in der App). Bitte Screenshot an Claude.", "err_TAX_GRANT_BAD": "Die Gmail-Freigabe wurde nicht gespeichert (Fehler in der App). Bitte erneut „Gmail verbinden“; sonst Claude Bescheid geben.", "err_HR_CHG_BAD": "Das Format der Änderungsmeldung ist ungültig, nichts gespeichert (Fehler in der App). Bitte Screenshot an den Chef.", "tax_max50": "Höchstens 50 Unterlagen pro E-Mail (jetzt {n} angehakt). Bitte weniger anhaken und auf mehrere E-Mails aufteilen.", "err_TAX_GMAIL_GOOGLE": "Die Google-Anmeldung wurde nicht abgeschlossen (Fehler bei Google oder unvollständiger Link) – nicht verbunden. Bitte erneut „Gmail verbinden“ tippen.", "err_TAX_GMAIL_TOKEN": "Google hat keine Freigabe erteilt (evtl. doppelt getippt oder zu lange gewartet) – nicht verbunden. Bitte erneut „Gmail verbinden“ tippen.", "err_TAX_GMAIL_SAVE": "Google hat zugestimmt, aber die App konnte es nicht speichern (Datenbankfehler) – nicht verbunden. Bitte erneut „Gmail verbinden“; sonst Claude Bescheid geben.", "err_TAX_GMAIL_SERVER": "Beim Verbinden ist ein Serverfehler aufgetreten – nicht verbunden. Bitte in ein paar Minuten erneut „Gmail verbinden“; sonst Claude Bescheid geben.", "tax_k_addr_staff": "Neue Adresse (selbst geändert)", "tax_k_addr_boss": "Neue Adresse (von dir geändert)", "err_TAX_GMAIL_UNSURE": "Unklar, ob die E-Mail gesendet wurde (Gmail hat nicht geantwortet: Netz weg, zu langsam oder Fehler bei Google). Bitte noch nicht nochmal senden.", "err_TAX_MAIL_BUSY": "Diese Unterlagen werden gerade gesendet – bitte kurz warten (anderes Gerät oder der Tipp eben läuft noch). Diesmal nicht gesendet; in 1–2 Minuten nachsehen.", "err_HR_CHG_RETURNED": "Eine deiner Änderungsmeldungen wurde vom Chef zurückgegeben und ist noch nicht korrigiert. Bitte zuerst diese korrigieren und erneut abgeben (unten in der Liste „Korrigieren und neu senden“).", "tax_unsure_yes": "✓ Ist in Gmail: {n} als erledigt markieren", "tax_unsure_no_q": "Du hast in Gmail unter „Gesendet“ nachgesehen und die E-Mail ist nicht da? Nur dann „OK“ (sonst bekommt das Steuerbüro sie zweimal).", "tax_gmail_re": "Neu verbinden", "tax_gmail_back_hint": "Zurück von Google? Ob die Verbindung geklappt hat: bitte „Aktualisieren“ tippen.", "tax_refresh": "Aktualisieren", "tax_rev_items_h": "In dieser E-Mail: {n} Unterlagen", "tax_drop": "Nicht in diese E-Mail", "tax_drop_q": "Du hast Betreff oder Text geändert: Ohne diesen Punkt werden Betreff und Text für die übrigen neu geschrieben, deine Änderungen gehen verloren. Weiter?", "tax_drop_last": "Mindestens ein Punkt muss bleiben. Wenn du nichts senden willst: „Abbrechen“.", "tax_rev_att_note": "Die Anhänge gehören zu den Punkten oben: Wer im Text einen Absatz löscht, schickt den Anhang trotzdem mit und der Punkt gilt als erledigt. Was nicht mit soll: „Nicht in diese E-Mail“ tippen.", "tax_unmark_mail_q": "{n}: am {d} per E-Mail ans Steuerbüro gegeben. Wirklich „erledigt“ zurücknehmen? (Nur, wenn das Steuerbüro sie nicht bekommen hat, z. B. falsch gesendet; danach steht der Punkt wieder in der Liste)", "tax_done_all_cut_q": "Der Text war zu lang: Im Mail-Programm sind nur die ersten {a} von {b} Punkten, die übrigen {c} müssen aus der App eingefügt werden („📋 Text kopieren“). Alles eingefügt und gesendet? „OK“ = alle {n} als erledigt markieren.", "tax_sent_unmarked": "Während des Sendens hat sich etwas geändert, noch offen: {n}. Bitte prüfen, ob das Neue nochmal ans Steuerbüro muss.", "chg_older_h": "Früher zurückgegeben ({n})", "chg_ret_merge": "Der Chef hat deine letzte Änderungsmeldung gerade zurückgegeben. Diese Meldung wird als Korrektur dazu abgegeben: bitte oben den Grund lesen und dann „An den Chef senden“ tippen.", "fo_chg": "Änderungsmitteilung", "err_TAX_GMAIL_API_OFF": "Google lässt dieses Konto nicht über die App senden – die Mail wurde nicht gesendet. Meist eine Einstellung, neu verbinden hilft nicht: ① Google Cloud → APIs & Services → Library → Gmail API → „Aktivieren“; ② ist sie aktiv: in der Google-Workspace-Admin-Konsole → Apps → Gmail muss Gmail für dieses Konto an sein und Drittanbieter-Apps dürfen nicht gesperrt sein. Danach in ein paar Minuten erneut senden; diesmal „Mit Mail-App öffnen“ und selbst senden.", "err_TAX_MAIL_UNSURE": "Diese Unterlagen sind vielleicht schon beim Steuerbüro (beim letzten Senden hat Gmail nicht geantwortet oder das Senden brach ab); diesmal nicht gesendet. Bitte zuerst in Gmail unter „Gesendet“ nachsehen: da → in der Liste „✓ Ist in Gmail“; nicht da → „Nicht in Gmail: diese dürfen nochmal“.", "tax_m_unsure": "unklar", "tax_unsure_tag": "evtl. schon gesendet", "tax_unsure_ok_tag": "nicht in Gmail: darf nochmal", "tax_unsure_l_h": "⚠️ {n} Unterlagen: Beim Senden am {d} hat Gmail nicht geantwortet – sie sind vielleicht schon beim Steuerbüro. Bitte zuerst in Gmail nachsehen.", "tax_unsure_l_no": "Nicht in Gmail: diese dürfen nochmal", "tax_unsure_l_yes_q": "Die E-Mail ist in Gmail unter „Gesendet“? „OK“ = diese {n} als erledigt markieren (nicht nochmal senden).", "tax_unsure_l_no_ok": "Gut, diese {n} können wieder in eine E-Mail.", "tax_unsure_pick": "Unter den angehakten sind {n}, die vielleicht schon gesendet wurden (gelber Kasten oben). Bitte zuerst in Gmail nachsehen und „Ist in Gmail“ oder „Nicht in Gmail“ tippen – oder diese erst einmal abhaken.", "tax_resend_note": "In dieser E-Mail sind Unterlagen, die vielleicht schon gesendet wurden: sie gehen nur nochmal raus, weil du in Gmail nachgesehen hast und sie dort nicht sind.", "tax_no_to": "Kein Empfänger vom Server erhalten – nichts gesendet, kein Mail-Programm geöffnet. Bitte zurück und „✉ E-Mail schreiben“ erneut tippen; klappt es nicht, den Entwickler informieren.", "tax_pay_warn_b": "⚠️ Adresse oder Name von {n} wurde am {d} in der App geändert ({s}) – auf der Abrechnung steht vielleicht noch das Alte.", "tax_pay_warn0_b": "⚠️ Adresse oder Name von {n} wurde kürzlich in der App geändert ({s}) – auf der Abrechnung steht vielleicht noch das Alte.", "tax_pay_q1_b": "Adresse oder Name von {n} wurde kürzlich in der App geändert – auf der Abrechnung steht vielleicht noch das Alte. Trotzdem den Wert von der Abrechnung nehmen?", "tax_pay_q_b": "Adresse oder Name von {n} wurde kürzlich in der App geändert – auf der Abrechnung steht vielleicht noch das Alte. Auch Adresse und Name von der Abrechnung nehmen?\n(„Abbrechen“ = Adresse und Name bleiben, der Rest kommt von der Abrechnung)", "tax_unsure_l_h2": "⚠️ {n} Unterlagen: Das Senden am {d} hat kein Ergebnis gebracht (die App brach ab) – sie sind vielleicht schon beim Steuerbüro. Bitte zuerst in Gmail nachsehen.", "tax_unsure_l_box": "Bitte in Gmail unter „Gesendet“ nachsehen, ob diese E-Mail (an {to}) da ist: ja → „✓ Ist in Gmail“; nein → „Nicht in Gmail“, dann dürfen sie wieder in eine E-Mail.", "tax_unsure_subj": "Betreff: {s}", "tax_unsure_after": "In der Liste stehen diese Unterlagen als „evtl. schon gesendet“ oder „wird gesendet“: in 1–2 Minuten aktualisieren, zuerst in Gmail unter „Gesendet“ nachsehen und dann „✓ Ist in Gmail“ oder „Nicht in Gmail“ tippen.", "tax_sending_l": "{n} Unterlagen werden gerade gesendet (anderes Gerät oder der Tipp eben, höchstens 3 Minuten) – bis zum Ergebnis nicht in eine neue E-Mail.", "tax_sending_pick": "Unter den angehakten werden {n} gerade gesendet (anderes Gerät oder der Tipp eben). Bitte 1–2 Minuten warten und „Aktualisieren“ tippen – oder diese erst einmal abhaken.", "tax_sent_unrec_ok": "Die E-Mail ist gesendet. Die App konnte es zuerst nicht speichern und hat diese {n} jetzt selbst als erledigt markiert – nicht nochmal senden.", "tax_k_name_staff": "Neuer Name (selbst geändert)", "tax_k_name_boss": "Neuer Name (von dir geändert)", "tax_k_both_staff": "Neuer Name und neue Adresse (selbst geändert)", "tax_k_both_boss": "Neuer Name und neue Adresse (von dir geändert)", "tax_unsure_wait": "Das Ergebnis von Gmail steht noch aus (höchstens 3 Minuten) – unter „Gesendet“ ist die E-Mail vielleicht noch nicht zu sehen. Bitte in 1–2 Minuten „Aktualisieren“ tippen, dann in Gmail nachsehen und entscheiden.", "tax_checking": "Wird geprüft …", "tax_check_fail": "Konnte nicht prüfen, ob diese Punkte noch offen sind ({e}). Bitte „← Nicht senden, zurück zur Liste“ tippen und neu schreiben, oder später wieder öffnen.", "tax_draft_stale": "Während die E-Mail offen lag, wurden einige Punkte woanders erledigt, geändert oder gerade gesendet – sie sind nicht mehr in der E-Mail: {n}. Betreff und Text wurden für die übrigen neu geschrieben.", "tax_draft_stale_edit": "Deine Änderungen an Betreff / Text sind weg – bitte noch einmal durchlesen.", "tax_draft_stale_all": "Alle Punkte dieser E-Mail wurden woanders erledigt, geändert oder werden gerade gesendet – die E-Mail ist geschlossen: {n}. Bitte in der Liste nachsehen, was jetzt noch offen ist.", "tax_draft_stale_fail": "Einige Punkte dieser E-Mail sind erledigt oder geändert ({n}), die E-Mail konnte aber nicht neu geschrieben werden ({e}). Sie ist geschlossen – bitte in der Liste neu schreiben.", "tax_draft_kept": "✉ Eine E-Mail ans Steuerbüro ist noch nicht gesendet ({n} Punkte). Erst senden oder abbrechen, dann kannst du eine neue schreiben.", "tax_draft_open": "Diese E-Mail öffnen", "tax_cancel_q": "Du hast Betreff oder Text geändert. Nicht senden und zurück zur Liste? Die Änderungen gehen verloren.", "tax_checked_tap": "Geprüft – alle Punkte sind noch offen. Bitte noch einmal tippen.", "tax_redated": "Die E-Mail wurde mit dem heutigen Datum neu geschrieben – bitte noch einmal durchlesen und dann senden."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2874,7 +2876,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=106'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=107'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4127,6 +4129,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
 ['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
 ['admin_newbie_list'].forEach(f => RPC_RO.add(f));   // v275：新人期名单（数据库 v201，stable）
+['admin_hr_tax_list', 'admin_hr_chg_list', 'my_hr_chg'].forEach(f => RPC_RO.add(f));   // v276：交给税务师、员工报的资料变化（数据库 v202，只读）
 const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search admin_hr_list admin_hr_person'.split(' '));   // v255：档案（打开时记一笔谁看了）
 ['admin_pay_ctx', 'admin_pay_list', 'admin_pay_stats', 'admin_staff_no_suggest'].forEach(f => RPC_LOOK.add(f));   // v271：工资单、人工成本（数据库 v196；会记日志，所以不合并）
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
@@ -4738,11 +4741,13 @@ async function loadWeekTodo(){
   const m = state.me; if (!(m.is_admin || m.is_tip_manager)){ state.weekTodo = null; return null; }
   const who = state.token;   // v206：回来时换了人就不写
   const prev = addDays(curWeek(), -7), w = { lock: null, pay: null, payN: 0 };
-  const [ov, exp, open, onbL, sopP, nbL] = await Promise.all([soft(rpc('week_overview', { ...tok(), p_week_start: prev }), null),
+  const [ov, exp, open, onbL, sopP, nbL, taxN] = await Promise.all([soft(rpc('week_overview', { ...tok(), p_week_start: prev }), null),
     m.is_admin ? soft(rpc('admin_expense_overview', tok()), null) : null,   // v67
     soft(rpc('receipts_open', tok()), null), m.is_admin ? soft(rpc('admin_onb_list', tok()), null) : null,   // v107：新人带教有新回答
     m.is_admin ? soft(rpc('admin_sop_pending', tok()), null) : null,   // v111：SOP 等确认
-    m.is_admin ? soft(rpc('admin_newbie_list', tok()), null) : null]);   // v275：新人期快到了
+    m.is_admin ? soft(rpc('admin_newbie_list', tok()), null) : null,   // v275：新人期快到了
+    m.is_admin ? soft(taxTodoCounts(), null) : null]);   // v276：交给税务师、员工报的资料变化
+  if (taxN){ w.tax = +taxN.tax || 0; w.chg = +taxN.chg || 0; }
   if (ov && !ov.locked && ov.entries.length) w.lock = prev;
   if (exp) w.exp = exp.filter(x => x.balance_cents >= EXP_DUE_CENTS);
   if (onbL){ w.onb = onbL.filter(p => !p.ended_at && +p.unread > 0); w.onbReady = onbL.filter(p => !p.ended_at && p.ready && p.ready.on); }   // v127：可以考核了
@@ -4764,7 +4769,9 @@ function weekTodoHTML(){
     .concat((w.onb || []).map(p => wtRow(t('onb_todo', { n: p.name, k: p.unread }), `data-act="onba-open" data-id="${p.id}"`)))   // v107
     .concat((w.onbReady || []).map(p => wtRow(t('oe_todo', { n: p.name }), `data-act="onba-open" data-id="${p.id}"`)))   // v127
     .concat(w.sop ? [wtRow(t('sop_todo', { n: w.sop }), `data-act="sop-admin"`)] : [])   // v111
-    .concat((w.nbDue || []).map(p => wtRow(t('nb_todo', { n: p.name, d: dm(p.until) }), `data-act="nb-go"`)));   // v275
+    .concat((w.nbDue || []).map(p => wtRow(t('nb_todo', { n: p.name, d: dm(p.until) }), `data-act="nb-go"`)))   // v275
+    .concat(w.tax ? [wtRow(t('tax_todo', { n: w.tax }), `data-act="tax-go"`)] : [])   // v276：交给税务师
+    .concat(w.chg ? [wtRow(t('chg_todo', { n: w.chg }), `data-act="chg-go"`)] : []);   // v276：员工报的资料变化（审查第 5 轮：打开清单，不打开留着的邮件）
   return wtCardHTML(R);
 }
 function renderToday(){
@@ -9573,7 +9580,7 @@ function docCardHTML(x){
 function docKeep(){ DOC_TYPES.forEach(k => { const e = $('#docNote-' + k); if (e) docF(k).note = e.value; }); }
 function viewDocs(){
   if (state.fbPage) return viewFb();   // v265：Personalfragebogen 填写页
-  docKeep(); paMyKeep(); pfAddrKeep();
+  docKeep(); paMyKeep(); pfAddrKeep(); chgKeep();
   const D = state.myDocs || {}, back = `<button class="link" data-act="doc-close" style="margin:2px 0 10px">← ${esc(t('more_title'))}</button>`;
   if (!state.myDocs && state.myDocsErr){ $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2><div class="empty">${esc(t('doc_load_fail'))}<br><button class="btn ghost" data-act="more-docs" style="margin-top:12px">${esc(t('retry_btn'))}</button></div>`; return; }
   // v255：证件放进「我的档案」：还缺证件的先显示证件，否则先显示档案的文件
@@ -9584,7 +9591,8 @@ function viewDocs(){
   const H = D.hr || {}, anyFile = (H.files || []).some(f => (f.files || []).length) || (H.pay || []).length || (D.docs || []).some(x => ['pending', 'ok'].includes(x.status) && (x.files || []).length);
   const shared = anyFile && !docOwn() ? `<div class="small warnc" style="margin-bottom:10px">🔒 ${esc(state.viewAs ? t('pa_view_files') : t('pa_my_shared', { o: t('own_device') }))}</div>` : '';
   $('#main').innerHTML = back + `<h2 style="margin-top:4px">${esc(t('doc_title'))}</h2>` + (state.viewAs ? `<div class="infobox" style="margin-bottom:10px">${esc(t('view_only_look'))}</div>` : '')
-    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + shared + pfMyTopHTML() + paMyHTML('top') + (todo ? certs : '') + payMyHTML() + paMyHTML() + (todo ? '' : certs) + pfMyDataHTML();   // v271：工资单
+    + `<div class="small muted" style="margin-bottom:8px">${esc(t('pa_my_lead'))}</div>` + shared + pfMyTopHTML() + paMyHTML('top') + (todo ? certs : '') + payMyHTML() + paMyHTML() + (todo ? '' : certs) + pfMyDataHTML() + chgMyHTML();   // v271：工资单；v276：报告资料变化
+  chgAfterDraw();
 }
 // 老板：管理 → 证件
 const docCls = s => ({ ok: 'ok', exempt: 'ok', pending: 'pend', rejected: 'bad', expired: 'bad' }[s] || '');
@@ -9750,22 +9758,25 @@ function paInstrTxt(I, long){
 async function paAdminLoad(){
   if (state.paTab === 'certs') state.paTab = 'people';   // v258：「卫生证件」一栏没有了
   const tab = state.paTab || 'people';
+  if (state.taxDraft && !state.taxDraftHide && !state.paPid && tab === 'people'){ if (!state.taxDraft.opened) taxDraftRecheck(); return taxDraftHTML(); }   // v276：给税务师的邮件预览（整页；再显示出来先检查，审查第 5 轮；用邮件 App 打开过的不自动重新写，第 7 轮）
   if (state.paPid){ const pid = state.paPid, [p, D, pay] = await Promise.all([rpc('admin_hr_person', { ...tok(), p_staff: pid }), rpc('admin_docs', tok()).catch(() => state.docAdm || null),
       payRpc('admin_pay_list', { ...tok(), p_staff: pid }).then(L => ({ L }), e => ({ L: null, err: e && e.message === 'PAY_NOT_READY' ? null : payErrText(e) }))]);   // v271：这个人的工资单（数据库 v196 之前：不显示；别的错：显示 + 重试）
     state.paP = p; state.docAdm = D; state.paPay = pay.L; state.paPayErr = pay.err || null; state.paPayFor = pay.L || pay.err ? pid : null; return paPersonHTML(); }
+  const taxP = taxLoad(tab);   // v276：交给税务师、员工报的资料变化（数据库 v202 之前不显示）
   // v258：卫生证件不再单独一栏，员工列表和个人页都要用（点 §43 / HACCP 直接打开处理窗口）
   const [L, D, G] = await Promise.all([rpc('admin_hr_list', tok()), rpc('admin_docs', tok()).catch(() => state.docAdm || null),
     tab === 'people' && !state.paNoSugHide ? soft(payRpc('admin_staff_no_suggest', tok()), null) : Promise.resolve(state.paNoSug || null)]);   // v271：从协议里带出员工号
   state.paL = L; state.docAdm = D; state.paNoSug = G;
+  await taxP;
   return paTabsHTML() + (tab === 'batch' ? paBatchHTML() : tab === 'bulk' ? paBulkHTML() : tab === 'pay' ? payUpHTML() : paPeopleHTML());
 }
 function paTabsHTML(){
-  const tab = state.paTab || 'people', L = state.paL || {};
-  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk', 'pay'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && (L.to_file || L.new || []).length + (L.to_remove || []).length ? ` <span class="tag pend" style="margin:0 0 0 4px">${(L.to_file || L.new).length + (L.to_remove || []).length}</span>` : ''}</button>`).join('')}</div>`;
+  const tab = state.paTab || 'people', L = state.paL || {}, np = (L.to_file || L.new || []).length + (L.to_remove || []).length + taxOpen().length + chgSubN();   // v276：加上交给税务师、员工报的资料变化
+  return `<div class="seg sm" style="margin:-4px 0 14px">${['people', 'batch', 'bulk', 'pay'].map(k => `<button data-act="pa-tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${esc(t('pa_tab_' + k))}${k === 'people' && np ? ` <span class="tag pend" style="margin:0 0 0 4px">${np}</span>` : ''}</button>`).join('')}</div>`;
 }
 async function paRedraw(){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; paKeep(); await keepScroll(async () => { el.innerHTML = await paAdminLoad(); docLoadFiles(); }); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paRedrawLocal(noKeep){ const el = $('#asub'); if (!el || state.tab !== 'admin' || state.adminSub !== 'docs') return; if (!noKeep) paKeep(); const y = window.scrollY;   // noKeep：AI 刚填好（输入框里还是旧的，不能再读回来）
-  el.innerHTML = state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, pay: payUpHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
+  el.innerHTML = state.taxDraft && !state.taxDraftHide && !state.paPid && (state.paTab || 'people') === 'people' ? taxDraftHTML() : state.paPid ? paPersonHTML() : paTabsHTML() + ({ batch: paBatchHTML, bulk: paBulkHTML, pay: payUpHTML }[state.paTab] || paPeopleHTML)(); window.scrollTo(0, y); docLoadFiles(); if ($('#paSig')) sigInit('paSig'); if ($('#paFbSig')) sigInit('paFbSig'); }
 function paPeopleHTML(){
   const L = state.paL || {}, rows = L.rows || [], act = rows.filter(r => r.active && !r.left_on), old = rows.filter(r => !r.active || r.left_on);
   const certTxt = c => !c ? '' : ['ifsg', 'haccp'].map(k => `${t('doc_s_' + k)} ${['ok', 'exempt'].includes(c[k]) ? '✓' : c[k] === 'pending' ? '…' : '✗'}`).join(' · ');
@@ -9783,7 +9794,7 @@ function paPeopleHTML(){
   const nw = (L.new || []).map(n => `<div class="item"><button class="link" data-act="pa-person" data-id="${n.staff_id}" style="text-align:left"><strong>${esc(n.name)}</strong> · ${esc(t('pa_new_line', { c: paCat(n.category) }))}</button><div class="meta num">${esc(fmtDateTime(n.at))}</div></div>`).join('');
   const nAl = (L.alerts || []).filter(a => a.kind !== 'instr').length;
   const fbSub = rows.filter(r => r.fb && r.fb.st === 'submitted');   // v265：交上来的 Personalfragebogen
-  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>${paToFileHTML()}${paNoSugHTML()}
+  return `<div class="small muted" style="margin-bottom:10px">${esc(t('pa_lead'))}</div>${taxHTML()}${chgAdminHTML()}${paToFileHTML()}${paNoSugHTML()}
     ${fbSub.length ? `<h3 style="margin:10px 0 6px">${esc(t('pf_sub_h', { n: fbSub.length }))}</h3><div class="chips" style="gap:6px;margin-bottom:6px">${fbSub.map(r => `<button class="dchip pend" data-act="pa-person" data-id="${r.id}">${esc(r.name)}</button>`).join('')}</div>` : ''}
     ${docsAdminHTML({ inPa: true })}
     ${nw && !L.to_file ? `<h3 style="margin:10px 0 6px">${esc(t('pa_new_h', { n: (L.new || []).length }))}</h3><div class="list">${nw}</div>` : ''}
@@ -9794,7 +9805,7 @@ function paPeopleHTML(){
 }
 // v274：要放进文件夹（员工在档案里交的、确认过的卫生证件、签好的协议、签好的人事问卷；数据库 v200 admin_hr_list.to_file）
 // 文件名照 iCloud「01_员工档案」的格式：日期_员工号后两位_名字_类型.pdf；照片和几份文件下载时合成一个 PDF，只有一份 PDF 就原样下载
-const FO_TYPE = { student: '学生证明', permit: '居留许可', other: '文件', ifsg: '健康证IfSG43', haccp: 'HACCP', sign: '协议', fragebogen: '人事问卷' };
+const FO_TYPE = { student: '学生证明', permit: '居留许可', other: '文件', ifsg: '健康证IfSG43', haccp: 'HACCP', sign: '协议', fragebogen: '人事问卷', chg: '资料变化' };   // v276：chg = 员工报的资料变化（老板确认的 PDF）
 const foClean = x => String(x == null ? '' : x).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim();
 const foNo = it => it.staff_no == null || it.staff_no === '' || !isFinite(+it.staff_no) ? '' : String(Math.abs(+it.staff_no) % 100).padStart(2, '0');
 function foPerson(it){ const f = foClean(it.first_name), l = foClean(it.last_name); return (f && l ? f + ' ' + l : foClean(it.legal_name) || foClean(it.name)).slice(0, 60) || 'X'; }
@@ -9806,7 +9817,7 @@ function foName(it){ const T = (state.paL || {}).to_file || [];
   if (foNT !== T){ foNT = T; foNM = {}; const n = {}; T.forEach(x => { const b = foFile(x).replace(/\.pdf$/, ''); n[b] = (n[b] || 0) + 1; foNM[x.kind + ':' + x.ref] = b + (n[b] > 1 ? '_' + n[b] : '') + '.pdf'; }); }
   return foNM[it.kind + ':' + it.ref] || foFile(it); }
 const foFolder = it => '01_员工档案 › ' + (foNo(it) ? foNo(it) + '_' + foPerson(it) + '_…' : foPerson(it));
-const foLabel = it => it.kind === 'cert' ? t('doc_t_' + it.cat) : it.kind === 'sign' ? t('fo_sign') : it.kind === 'fb' ? t('fo_fb') : paCat(it.cat);
+const foLabel = it => it.kind === 'cert' ? t('doc_t_' + it.cat) : it.kind === 'sign' ? t('fo_sign') : it.kind === 'fb' ? t('fo_fb') : it.cat === 'chg' ? t('fo_chg') : paCat(it.cat);   // v276：资料变化
 const foFind = k => ((state.paL || {}).to_file || []).find(x => x.kind + ':' + x.ref === k);
 function paToFileHTML(){
   const L = state.paL || {}, T = L.to_file, F = L.filed || [], R = L.to_remove || [];
@@ -9814,7 +9825,7 @@ function paToFileHTML(){
   const busy = state.foBusy, view = !!state.viewAs, bs = 'height:42px;font-size:15px';
   const row = it => { const key = it.kind + ':' + it.ref, files = it.files || [], nP = files.filter(f => f && f.kind === 'photo').length, nD = files.length - nP;
     return `<div class="item"><div class="top"><div><button class="link" data-act="pa-person" data-id="${esc(it.staff_id)}" style="text-align:left">${payNoTag(it.staff_no)}<strong>${esc(it.name)}</strong></button> · ${esc(foLabel(it))}${it.kind === 'hr' && !it.seen ? ` <span class="tag pend">${esc(t('fo_new'))}</span>` : ''}</div><span class="small muted num">${esc(it.date ? paDate(it.date) : '')}</span></div>
-      ${(it.kind === 'sign' || it.kind === 'fb') && it.title ? `<div class="meta">${esc(it.title)}</div>` : ''}
+      ${(it.kind === 'sign' || it.kind === 'fb' || it.cat === 'chg') && it.title ? `<div class="meta">${esc(it.title)}</div>` : ''}
       <div class="meta">${esc([nP ? t('fo_n_photo', { n: nP }) : '', nD ? t('fo_n_pdf', { n: nD }) : ''].filter(Boolean).join(' + '))}${files.length > 1 || nP ? ' · ' + esc(t('fo_merge')) : ''}</div>
       <div class="meta small" style="word-break:break-all">📁 ${esc(t('fo_to', { f: foFolder(it) }))}${foNo(it) ? '' : ' ' + esc(t('fo_no_no'))}<br>📄 ${esc(foName(it))}</div>
       ${view ? '' : foShare && foShare.key === key ? `<div class="small" style="margin-top:8px">${esc(t('fo_share_hint'))}</div><button class="btn" style="${bs};margin-top:6px" data-act="pa-fo-share">${esc(t('fo_share'))}</button>` : ''}
@@ -10273,7 +10284,10 @@ function pfReviewHTML(R){
 // ---------- 员工：Fragebogen 填写页（更多 → 我的档案 → 填） ----------
 const PF_TXT = { last_name: 80, first_name: 80, birth_name: 80, birthplace: 80, birth_country: 60, nationality: 60, street: 100, zip: 10, city: 60, phone: 30, email: 100, kk_name: 80, holder: 80, bic: 11, other_note: 300 };
 const pfDigits = s => String(s || '').replace(/\D/g, '');
-function pfSteuerOk(v){ if (!/^[1-9]\d{10}$/.test(v)) return false; let p = 10; for (let i = 0; i < 10; i++){ let s = (+v[i] + p) % 10; if (s === 0) s = 10; p = (s * 2) % 11; } let c = 11 - p; if (c === 10) c = 0; return c === +v[10]; }
+function pfSteuerOk(v){ if (!/^[1-9]\d{10}$/.test(v)) return false;
+  const cn = {}; for (const ch of v.slice(0, 10)) cn[ch] = (cn[ch] || 0) + 1; const many = Object.values(cn).filter(x => x > 1);   // v276：BZSt 的规矩（只查校验码，大约十个错号里有一个能过）
+  if (many.length !== 1 || many[0] > 3 || /(\d)\1\1/.test(v.slice(0, 10))) return false;
+  let p = 10; for (let i = 0; i < 10; i++){ let s = (+v[i] + p) % 10; if (s === 0) s = 10; p = (s * 2) % 11; } let c = 11 - p; if (c === 10) c = 0; return c === +v[10]; }
 function pfIbanOk(v){ if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v) || (v.startsWith('DE') && v.length !== 22)) return false;
   const r = (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, ch => String(ch.charCodeAt(0) - 55)); let m = 0; for (const ch of r) m = (m * 10 + +ch) % 97; return m === 1; }
 function pfSvOk(v){ if (!/^\d{8}[A-Z]\d{3}$/.test(v)) return false; const ds = (v.slice(0, 8) + String(v.charCodeAt(8) - 64).padStart(2, '0') + v.slice(9, 11)).split('').map(Number), w = [2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2, 1];
@@ -10439,6 +10453,723 @@ async function pfSaveAiPerson(F, staffId){
   catch(e){ toast(t('pf_ai_person_fail', { e: errText(e) }), true); }
 }
 const pfAiPersonHTML = (key, F) => F.person && Object.keys(F.person).some(k => PF_KEYS.includes(k) && F.person[k]) ? `<label class="check small" style="margin-top:10px;align-items:flex-start"><input type="checkbox" data-pk="${key}:person_ok" ${F.person_ok ? 'checked' : ''}> <span>${esc(t('pf_ai_person', { f: PF_KEYS.filter(k => F.person[k]).map(k => t('pf_l_' + k)).join(', ') }))}</span></label>` : '';
+
+// ============ v276（数据库 v202 / 文件服务 tasks v62，老板 2026-12-12「三步一起做，所有邮件发之前都要我人工查看并认可过才能发」）============
+// ① 「管理 → 员工 → 档案」最上面「📤 交给税务师」：员工资料变了、要告诉税务师的（地址、人事问卷、学生证明、签好的协议、员工报的资料变化、离职）。
+//    勾上 →「✉ 写邮件」：文件服务按固定模板写好（不用 AI）→ 老板看全部（收件人、主题、正文、附件）→「确认发送」+ 再问一次才发。
+//    收件人固定（文件服务和数据库里写死，网页只显示数据库给的、没有参数能改；这个公开的网页里不写地址）；附件由文件服务自己找，网页给的文件路径不收。没连 Gmail：同一封「用邮件 App 打开」+ 下载附件，发完自己点「✓ 已经发了」。
+//    自己交了的点「✓ 已交」（5 秒内可以撤销，下面「最近交给税务师的」里也能撤销手动的）。
+// ② 员工「更多 → 我的档案」→「📝 报告资料变化」（银行、税号、税卡等级、医保……，只在自己的手机上，和 Fragebogen 一样加密）→ 老板看、确认（生成 PDF，放进 ①）或退回。
+// ③ 工资单上的地址 / 名字和 App 不一样、这个人最近自己改过地址：先提醒（工资单上的多半是旧的），「用工资单的」先问。
+// 审查第 2 轮 F4：收件人、发件人的地址不写在网页里（公开仓库）：只显示数据库 / 文件服务给的（admin_hr_tax_list 的 to / to_name / from，草稿的 to / from）
+const taxAddrOk = a => /^[^\s@<>?&,;:"'()]+@[^\s@<>?&,;:"'()]+\.[a-z]{2,}$/i.test(String(a || ''));
+const taxToTxt = (to, nm) => taxAddrOk(to) ? (nm ? nm + ' <' + to + '>' : to) : '';
+const CHG_TYPES = ['bank', 'steuer_id', 'stkl', 'kk', 'fam', 'kinder', 'konf', 'jobs', 'student'];
+const CHG_F = { bank: ['iban', 'bic', 'holder'], steuer_id: ['steuer_id'], stkl: ['stkl'], kk: ['kk_name', 'kk_type'], fam: ['fam', 'fam_since'], kinder: ['kinder'], konf: ['konf'], jobs: ['other_none', 'other_jobs'], student: ['student', 'student_until'] };
+const CHG_KINDER = Array.from({ length: 21 }, (_, i) => String(i / 2));
+const CHG_ST_CLS = { submitted: 'pend', returned: 'bad', done: 'm', void: 'off' };
+const CHG_OWN_L = ['fam_since', 'student', 'student_until', 'valid_from', 'ok', 'types'];
+const CHG_WARN = ['bank_check', 'holder_other', 'old_unknown', 'old_key', 'pkv', 'other_jobs'];   // 文件服务给老板的提示（hr_chg_view 的 warn）
+// Google 连完回来的代码（#tax_gmail=err_X，文件服务 tasks v62 的 taxGo 全部 13 个）→ 报错的键；别的（以后新加的）= 连接出错 + 代码
+const TAX_CB = { DENIED: 'TAX_GMAIL_DENIED', STATE: 'TAX_GMAIL_STATE', EXPIRED: 'TAX_GMAIL_STATE', NOT_SET: 'TAX_GMAIL_NOT_SET', WRONG_ACCOUNT: 'TAX_GMAIL_WRONG', NO_REFRESH: 'TAX_GMAIL_NO_REFRESH',
+  SCOPE: 'TAX_GMAIL_SCOPE', NO_EMAIL: 'TAX_GMAIL_NO_EMAIL', NOT_READY: 'TAX_NOT_READY', GOOGLE: 'TAX_GMAIL_GOOGLE', TOKEN: 'TAX_GMAIL_TOKEN', SAVE: 'TAX_GMAIL_SAVE', FAILED: 'TAX_GMAIL_SERVER' };
+const chgLbl = k => t(CHG_OWN_L.includes(k) ? 'chg_l_' + k : 'pf_l_' + k);
+const taxKey = it => typeof it === 'string' ? it : (it && it.kind) + ':' + (it && it.ref);
+// R3：地址变了（员工自己改的 / 你改的）；审查第 3.2 轮：按变了的那一组写（只改姓 = 姓名变了，两样都改 = 姓名和地址变了；数据库 detail.addr_changed / name_changed）
+const TAX_K_ADDR = { a: ['tax_k_addr_staff', 'tax_k_addr_boss'], n: ['tax_k_name_staff', 'tax_k_name_boss'], an: ['tax_k_both_staff', 'tax_k_both_boss'] };
+const taxKind = it => { if (!(it && it.kind === 'addr' && it.detail)) return t('tax_k_' + (it && it.kind));
+  const D = it.detail, g = D.name_changed === true ? (D.addr_changed === false ? 'n' : 'an') : 'a';
+  return t(TAX_K_ADDR[g][D.by === 'boss' ? 1 : 0]); };
+const taxGone = e => fnGone(e) || String((e && e.message) || '') === 'BAD_ACTION';   // 数据库 / 文件服务还没更新
+const taxErr = (e, nr) => taxGone(e) ? t(nr || 'err_TAX_NOT_READY') : errText(e);
+const taxOpen = () => { const L = state.taxL; return L && !L.err && Array.isArray(L.open) ? L.open : []; };
+const chgRows = C => !C || C.err ? [] : Array.isArray(C) ? C : (C.rows || C.list || []);
+const chgSubN = () => chgRows(state.chgL).filter(r => r.state === 'submitted').length;
+const chgTypesTxt = L => (L || []).map(k => t('chg_t_' + k)).join(taSep());
+const taxSize = b => { b = +b || 0; return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', state.lang === 'de' ? ',' : '.') + ' MB'; };
+const taxAddrTxt = a => a ? [a.street, [a.zip, a.city].filter(Boolean).join(' ')].filter(Boolean).join(', ') : '';
+const taxDays = d => /^\d{4}-\d{2}-\d{2}/.test(String(d || '')) ? Math.round((parseD(String(d).slice(0, 10)) - parseD(bizToday())) / 864e5) : null;
+// 「档案 → 员工」「工资单」打开时读（数据库 v202 之前：null = 整块不显示；别的错：显示出错 + 重试）
+async function taxLoad(tab){
+  if (!['people', 'pay'].includes(tab) || !state.me || !state.me.is_admin || state.viewAs) return;
+  const who = state.token, ld = fn => rpc(fn, tok()).catch(e => fnGone(e) ? null : { err: errText(e) });
+  const [L, C] = await Promise.all([ld('admin_hr_tax_list'), tab === 'people' ? ld('admin_hr_chg_list') : Promise.resolve(state.chgL || null)]);
+  if (state.token !== who) return;
+  state.taxL = L; state.chgL = C; taxResendMap();
+  if (L && !L.err && Array.isArray(L.open)){ state.taxLAt = Date.now(); state.taxLDay = bizToday(); }   // 审查第 7 轮 R8-W6-1：草稿算「检查过」的时间 = 清单读到的时间
+}
+function chgSumTxt(S){ S = S || {};
+  const one = k => k === 'bank' && S.iban_last4 ? t('chg_t_bank') + ' …' + S.iban_last4 : k === 'stkl' && S.stkl ? t('chg_t_stkl') + ' → ' + S.stkl : k === 'kk' && S.kk ? t('chg_t_kk') + ' → ' + S.kk : t('chg_t_' + k);
+  return (S.types || []).map(one).join(taSep()) + (S.valid_from ? ' · ' + t('chg_from', { d: paDate(S.valid_from) }) : '');
+}
+// 一件的一行说明（地址：旧 → 新；人事问卷：RV-Befreiung 的期限，14 天内红字；资料变化：哪几项；离职：最后一天）
+function taxDetail(it){
+  const D = it.detail || {}, ttl = (state.lang === 'de' ? it.title_de : it.title_zh) || it.title_zh || it.title_de || '';
+  const ln = (s, cls) => s ? `<div class="small ${cls || ''}" style="margin-top:2px;word-break:break-word">${esc(s)}</div>` : '';
+  if (it.kind === 'addr'){ const o = D.old || {}, n = D.new || {}, nm = x => [x.first_name, x.last_name].filter(Boolean).join(' ');
+    return (D.addr_changed === false ? '' : ln(t('tax_addr_line', { a: taxAddrTxt(o) || '–', b: taxAddrTxt(n) || '–' })))   // 审查第 3.2 轮：只改了姓名 → 不写地址那一行
+      + (nm(n) && nm(o) !== nm(n) ? ln(t('tax_name_line', { a: nm(o) || '–', b: nm(n) })) : ''); }
+  if (it.kind === 'chg') return ln(chgSumTxt(D));
+  if (it.kind === 'leave') return ln(t('tax_leave_line', { d: paDate(D.last_day) || paDate(it.day) }));
+  if (it.kind === 'sign' || it.kind === 'student') return ln(D.title || ttl);   // 文件自己的标题（标签上已经写了「签了的协议」/「学生证明」）
+  const n = it.kind === 'fb' && it.due ? taxDays(it.due) : null;
+  return ln(ttl) + (n == null ? '' : ln(t(n < 0 ? 'tax_rv_late' : 'tax_rv_due', { d: paDate(it.due), n }), n <= 14 ? 'negc' : 'muted'));
+}
+function taxHTML(){
+  const L = state.taxL; if (!L) return '';   // 数据库还没到 v202
+  if (L.err) return `<h3 style="margin:4px 0 6px">${esc(t('tax_h', { n: '?' }))}</h3><div class="small negc" style="margin-bottom:12px">${esc(t('tax_load_err', { e: L.err }))} <button class="link" data-act="tax-reload">${esc(t('retry_btn'))}</button></div>`;
+  const lim30 = addDays(bizToday(), -30), S = (L.sent || []).filter(x => String(x.at || '').slice(0, 10) >= lim30);   // 数据库给 60 天（工资单的地址提醒用），这里只列 30 天
+  const O = Array.isArray(L.open) ? L.open : [], M = L.mails || [], G = L.gmail || {}, view = !!state.viewAs, busy = state.taxBusy;
+  const off = state.taxOff || (state.taxOff = new Set()), nSel = O.filter(it => !off.has(taxKey(it))).length, from = G.email || L.from || '–';
+  const by = new Map(); O.forEach(it => { const k = it.staff_id || it.name; if (!by.has(k)) by.set(k, []); by.get(k).push(it); });
+  // 审查第 2 / 3 轮：可能已经发出的（数据库记着，每台手机都看得到）：按那一次分组（unsure.id = Gmail 没回答的那封 / 一直没有结果的那一次），
+  //   每一组自己的「Gmail 里有 / 没有」——「没有」只对那一次有效（文件服务带 id，数据库对得上才放过）
+  const rs = taxResendMap(), UG = taxUnsureGroups(O);
+  //   审查第 3.2 轮：这一组还有一件「正在发」（3 分钟还没过，Gmail 可能还在处理、晚一点才出现在「已发送」）→ 先不给「有 / 没有」，只说等一等、刷新
+  const UB = UG.map(g => { const h = t(g.mail ? 'tax_unsure_l_h' : 'tax_unsure_l_h2', { n: g.items.length, d: fmtDateTime(g.at) });
+    return view ? `<div class="warnbox small" style="text-align:left;margin:8px 0">${esc(h)}</div>` : `<div class="warnbox" style="text-align:left;margin:8px 0">
+      <div style="font-weight:700">${esc(h)}</div>
+      ${g.sending ? '' : `<div class="small" style="margin-top:6px">${esc(t('tax_unsure_l_box', { to: taxToTxt(L.to, L.to_name) || '–' }))}</div>`}
+      ${g.subject ? `<div class="small" style="margin-top:4px;word-break:break-word">${esc(t('tax_unsure_subj', { s: g.subject }))}</div>` : ''}
+      <div class="small muted" style="margin-top:4px">${esc(g.items.map(it => (it.name || '') + ' · ' + taxKind(it)).join(taSep()))}</div>
+      ${g.sending ? `<div class="small" style="margin-top:8px">${esc(t('tax_unsure_wait'))} <button class="link" data-act="tax-reload">${esc(t('tax_refresh'))}</button></div>`
+        : `<button class="btn" style="height:42px;font-size:15px;margin-top:8px" data-act="tax-unsure-l-yes" data-id="${esc(g.id)}" ${busy ? 'disabled' : ''}>${esc(t('tax_unsure_yes', { n: g.items.length }))}</button>
+      <button class="btn ghost" style="height:42px;font-size:15px;margin-top:8px" data-act="tax-unsure-l-no" data-id="${esc(g.id)}" ${busy ? 'disabled' : ''}>${esc(t('tax_unsure_l_no'))}</button>`}</div>`; }).join('');
+  // 审查第 3 轮：正在发的（3 分钟内占着、还没有结果）：先等结果，不能再写进邮件
+  const nSg = O.filter(it => it.sending).length;
+  const SB = nSg ? `<div class="small" style="margin:6px 0">${esc(t('tax_sending_l', { n: nSg }))} <button class="link" data-act="tax-reload">${esc(t('tax_refresh'))}</button></div>` : '';
+  const row = it => { const k = taxKey(it), ok = it.unsure && rs.get(k) === it.unsure.id;
+    return `<div style="display:flex;gap:10px;align-items:flex-start;margin-top:8px">
+      ${view ? '' : `<input type="checkbox" data-taxsel="${esc(k)}" ${off.has(k) ? '' : 'checked'} style="margin-top:4px;width:20px;height:20px;flex:0 0 auto" aria-label="${esc(t('tax_pick'))}">`}
+      <div style="flex:1;min-width:0"><div><span class="tag ${it.kind === 'leave' ? 'off' : 'pend'}" style="margin-left:0">${esc(taxKind(it))}</span> <span class="small muted num">${esc(paDate(it.day))}</span>${+it.attach ? ` <span class="small muted">📎 ${+it.attach}</span>` : ''}${it.sending ? ` <span class="tag pend">${esc(t('tax_sending'))}</span>` : ''}${it.unsure ? ` <span class="tag ${ok ? 'off' : 'bad'}">${esc(t(ok ? 'tax_unsure_ok_tag' : 'tax_unsure_tag'))}</span>` : ''}</div>
+        ${taxDetail(it)}${it.pre ? `<div class="small muted">${esc(t('tax_pre'))}</div>` : ''}</div>
+      ${view ? '' : `<button class="btn ghost" style="width:auto;height:40px;font-size:14px;padding:0 12px;flex:0 0 auto" data-act="tax-mark" data-k="${esc(k)}" ${busy ? 'disabled' : ''}>${esc(t('tax_mark'))}</button>`}</div>`; };
+  // W3：连着也能「重新连接」（Google 那边授权没了、服务器还不知道时用）；W1：从 Google 回来没带结果（iPhone 主屏幕 App）→ 提示刷新
+  const gl = (G.connected ? `<div class="small" style="margin:6px 0">✅ ${esc(t('tax_gmail_on', { e: from }))}${view ? '' : ` · <button class="link" data-act="tax-gmail-on" ${busy ? 'disabled' : ''}>${esc(t(busy === 'gmail' ? 'tax_gmail_busy' : 'tax_gmail_re'))}</button> · <button class="link danger" data-act="tax-gmail-off" ${busy ? 'disabled' : ''}>${esc(t('tax_gmail_off'))}</button>`}</div>`
+    : `<div class="small muted" style="margin:6px 0">${esc(t('tax_gmail_why', { e: from }))}</div>${view ? '' : `<button class="btn ghost" style="height:42px;font-size:15px;margin-bottom:6px" data-act="tax-gmail-on" ${busy ? 'disabled' : ''}>${esc(t(busy === 'gmail' ? 'tax_gmail_busy' : 'tax_gmail_connect'))}</button>`}`)
+    + (state.taxGmailWait && !G.connected && !view ? `<div class="small" style="margin:2px 0 8px">${esc(t('tax_gmail_back_hint'))} <button class="link" data-act="tax-reload">${esc(t('tax_refresh'))}</button></div>` : '');
+  const sentRow = x => `<div class="item"><div class="top"><div><strong>${esc(x.name || '')}</strong> · ${esc(t('tax_k_' + x.kind))}</div>${!view && ['manual', 'mail'].includes(x.via) ? `<button class="link" data-act="tax-unmark" data-k="${esc(taxKey(x))}">${esc(t('undo'))}</button>` : ''}</div>
+      <div class="meta small">${esc(t(x.via === 'mail' ? 'tax_via_mail' : 'tax_via_manual', { d: fmtDateTime(x.at) }))}</div></div>`;
+  const mU = m => m.status !== 'sent' && m.error === 'TAX_GMAIL_UNSURE';   // 审查第 2 轮 W2：Gmail 没回答 ≠「没发出」
+  const mailRow = m => `<div class="item"><div class="top"><div><strong>${esc(m.subject || '')}</strong></div><span class="tag ${m.status === 'sent' ? 'm' : mU(m) ? 'pend' : 'bad'}">${esc(t(m.status === 'sent' ? 'tax_m_sent' : mU(m) ? 'tax_m_unsure' : 'tax_m_failed'))}</span></div>
+      <div class="meta small">${esc(t('tax_m_line', { d: fmtDateTime(m.at), n: +m.n_items || 0 }))}</div>${m.status !== 'sent' && m.error ? `<div class="small negc">${esc(taxErr(new Error(String(m.error))))}</div>` : ''}</div>`;
+  const KD = state.taxDraft && state.taxDraftHide && !view ? `<div class="infobox" style="text-align:left;margin:8px 0"><div>${esc(t('tax_draft_kept', { n: state.taxDraft.items.length }))}</div><button class="btn" style="height:42px;font-size:15px;margin-top:8px" data-act="tax-open">${esc(t('tax_draft_open'))}</button></div>` : '';   // 审查第 5 轮 web-R5-2
+  return `<h3 style="margin:4px 0 6px">${esc(t('tax_h', { n: O.length }))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('tax_hint'))}</div>${gl}${KD}${UB}${SB}
+    ${O.length ? `<div class="list">${[...by.values()].map(P => `<div class="item"><button class="link" data-act="pa-person" data-id="${esc(P[0].staff_id || '')}" style="text-align:left">${payNoTag(P[0].staff_no)}<strong>${esc(P[0].name || '')}</strong></button>${P.map(row).join('')}</div>`).join('')}</div>` : `<div class="small muted" style="margin:6px 0">${esc(t('tax_none'))}</div>`}
+    ${O.length && !view && !KD ? `<button class="btn" id="taxMailBtn" style="margin-top:10px" data-act="tax-draft" ${busy || !nSel ? 'disabled' : ''}>${esc(busy === 'draft' ? t('tax_draft_busy') : t('tax_mail_btn', { n: nSel }))}</button>` : ''}
+    ${S.length ? `<details style="margin:8px 0 4px"><summary class="small" style="cursor:pointer">${esc(t('tax_recent_h', { n: S.length }))}</summary><div class="list" style="margin-top:6px">${S.map(sentRow).join('')}</div></details>` : ''}
+    ${M.length ? `<details style="margin:4px 0 12px"><summary class="small" style="cursor:pointer">${esc(t('tax_mails_h', { n: M.length }))}</summary><div class="list" style="margin-top:6px">${M.map(mailRow).join('')}</div></details>` : '<div style="height:8px"></div>'}`;
+}
+// 勾 / 不勾：只改下面按钮上的数字（不重画整页）
+function taxBtnSync(){ const b = $('#taxMailBtn'); if (!b) return; const off = state.taxOff || new Set(), n = taxOpen().filter(it => !off.has(taxKey(it))).length;
+  b.textContent = t('tax_mail_btn', { n }); b.disabled = !n || !!state.taxBusy; }
+async function taxAfter(){ const c = await adminCounts(true); if (c) state.adminCounts = c; }
+// 审查第 2 / 3 轮：老板看过 Gmail、说「没有」的几件（这台手机记着：件 → 那一次的 id；写邮件时带 [{kind, ref, id}]，数据库只认现在的那一次）。
+//   每次读清单都清一遍：不在清单上了、不再「可能已经发出」、或者现在是另一次了 → 去掉（那一次要重新看 Gmail）
+function taxResendMap(){
+  const m = state.taxResend instanceof Map ? state.taxResend : (state.taxResend = new Map()), L = state.taxL;
+  if (!L || L.err || !Array.isArray(L.open)) return m;   // 审查第 4 轮 web-R4-2：清单没读到（超时 / 出错）→ 不清（不然老板的「Gmail 里没有」都没了）
+  const cur = new Map(L.open.filter(it => it.unsure).map(it => [taxKey(it), String(it.unsure.id || '')]));
+  [...m.keys()].forEach(k => { if (cur.get(k) !== m.get(k)) m.delete(k); });
+  return m;
+}
+// 还没决定的「可能已经发出」，按那一次（unsure.id）分组；最早的一组在前
+function taxUnsureGroups(O){
+  const rs = taxResendMap(), G = new Map();
+  (O || taxOpen()).forEach(it => { const u = it.unsure; if (!u || !u.id || rs.get(taxKey(it)) === String(u.id)) return;
+    const id = String(u.id); if (!G.has(id)) G.set(id, { id, at: u.at, mail: !!u.mail_id, subject: u.subject || '', items: [], sending: false });
+    const g = G.get(id); g.items.push(it); if (it.sending) g.sending = true; });   // 审查第 3.2 轮：还在 3 分钟里（正在发）→ 先不能决定
+  return [...G.values()].sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+}
+async function taxUnsureListYes(id){
+  if (state.taxBusy) return; const g = taxUnsureGroups().find(x => x.id === String(id || '')); if (!g) return; const UN = g.items;
+  if (g.sending){ toast(t('tax_unsure_wait'), true); return; }   // 审查第 3.2 轮：还在等 Gmail 的结果
+  if (!confirm(t('tax_unsure_l_yes_q', { n: UN.length }))) return;
+  const who = state.token; state.taxBusy = 'mark'; paRedrawLocal();
+  const m = await taxMarkAll(UN); if (state.token !== who) return;
+  const ch = [...new Set((m.changed || []).map(it => (it.name || '') + ' · ' + taxKind(it)))].join(taSep());   // 审查第 5 轮 web-R5-4：这当中又变了的（新的一件还开着）
+  state.taxBusy = null; toast((m.err ? t('tax_done_all_part', { n: m.n, e: taxErr(m.err) }) : t('tax_done_all_ok', { n: m.n })) + (ch ? ' ' + t('tax_sent_unmarked', { n: ch }) : ''), !!(m.err || ch), ch ? 15000 : undefined);
+  await taxAfter(); await paRedraw();
+}
+function taxUnsureListNo(id){
+  if (state.taxBusy) return; const g = taxUnsureGroups().find(x => x.id === String(id || '')); if (!g) return; const UN = g.items;
+  if (g.sending){ toast(t('tax_unsure_wait'), true); return; }   // 审查第 3.2 轮：Gmail 可能晚一点才把它放进「已发送」→ 3 分钟过了再看、再说「没有」
+  if (!confirm(t('tax_unsure_no_q'))) return;
+  UN.forEach(it => { taxResendMap().set(taxKey(it), String(it.unsure.id)); if (state.taxOff) state.taxOff.delete(taxKey(it)); });
+  toast(t('tax_unsure_l_no_ok', { n: UN.length }), false, 7000); paRedrawLocal();
+}
+// ✓ 已交（手动）/ 撤销
+async function taxMark(k, done, el){
+  const i = String(k || '').indexOf(':'); if (i < 1 || state.taxBusy) return;
+  const it = done ? taxOpen().find(x => taxKey(x) === k) : null; if (done && !it) return;
+  const sm = done ? null : ((state.taxL || {}).sent || []).find(x => taxKey(x) === k && x.via === 'mail');   // W4：邮件交的也能撤销（先问）
+  if (sm && !confirm(t('tax_unmark_mail_q', { n: sm.name || '', d: fmtDateTime(sm.at) }))) return;
+  const tt = el && el.closest && el.closest('.toast'); if (tt) tt.remove(); if (el) el.disabled = true;
+  try { await rpc('admin_hr_tax_mark', { ...tok(), p_kind: k.slice(0, i), p_ref: k.slice(i + 1), p_done: done });
+    if (state.taxOff) state.taxOff.delete(k);
+    await taxAfter(); render();
+    if (done) toastAction(t('tax_marked', { n: it.name || '' }), t('undo'), { act: 'tax-unmark', staff: k }); else toast(t('undone')); }
+  catch(e){ if (el) el.disabled = false; toast(taxErr(e), true); }
+}
+// 连接 Gmail：文件服务给 Google 的授权网址（只要「发信」的权限，账号固定）→ 回来时网址带 #tax_gmail=ok / err_代码
+async function taxGmailOn(){
+  if (state.taxBusy) return; state.taxBusy = 'gmail'; state.taxGmailWait = false; paRedrawLocal();
+  try { const r = await callTasks({ action: 'gmail_auth_url' });
+    if (!r || !/^https:\/\/accounts\.google\.com\//.test(String(r.url || ''))) throw new Error('TASK_FAILED');
+    taxGmailAway(); location.assign(r.url); return; }
+  catch(e){ toast(taxErr(e), true); }
+  state.taxBusy = null; paRedrawLocal();
+}
+// W1：去 Google 以后这一页可能还活着（iPhone 主屏幕 App 在小窗里开 Google、浏览器「返回」、在 Google 点了取消）→ 回来时解开、重新读清单、提示「刷新」
+let taxAwayAt = 0, taxAwayT = null;
+function taxGmailAway(){
+  taxAwayAt = Date.now(); clearTimeout(taxAwayT); taxAwayT = setTimeout(() => taxGmailHere(true), 12000);
+  if (!taxGmailAway.on){ taxGmailAway.on = true;
+    window.addEventListener('pageshow', () => taxGmailHere(false));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') taxGmailHere(false); }); }
+}
+async function taxGmailHere(timeout){
+  if (state.taxBusy !== 'gmail' || !taxAwayAt) return;
+  if (!timeout && Date.now() - taxAwayAt < 1500) return;   // 刚离开这一页的那一下也会触发
+  taxAwayAt = 0; clearTimeout(taxAwayT); state.taxBusy = null; state.taxGmailWait = true;
+  await paRedraw();
+}
+async function taxGmailOff(){
+  if (state.taxBusy) return; const G = (state.taxL || {}).gmail || {};
+  if (!confirm(t('tax_gmail_off_q', { e: G.email || (state.taxL || {}).from || '–' }))) return;
+  state.taxBusy = 'gmail'; paRedrawLocal();
+  try { await callTasks({ action: 'gmail_revoke' }); toast(t('tax_gmail_off_ok')); } catch(e){ toast(taxErr(e), true); }
+  state.taxBusy = null; await paRedraw();
+}
+function taxHashGmail(){ const m = location.hash.match(/[#&]tax_gmail=(ok|err_[A-Z0-9_]{1,40})\b/); if (!m) return; state.taxGmailRet = m[1]; history.replaceState(null, '', location.pathname + location.search); }
+function taxGmailBack(){
+  const r = state.taxGmailRet; if (!r) return; state.taxGmailRet = null; state.taxGmailWait = false; taxAwayAt = 0; clearTimeout(taxAwayT); if (state.taxBusy === 'gmail') state.taxBusy = null;
+  const x = r.slice(4), k = TAX_CB[x];
+  if (r === 'ok') toast(t('tax_gmail_ok'), false, 7000); else toast(t('tax_gmail_err', { e: k ? t('err_' + k) : t('tax_gmail_cb_fail', { c: x }) }), true);
+  if (state.token && state.me && state.me.is_admin && !state.viewAs){ state.done = null; state.recon = null; state.tab = 'admin'; state.adminSub = 'docs'; state.paTab = 'people'; state.paPid = null; state.taxDraft = null; state.taxDraftHide = false; render(); }
+}
+// ✉ 写邮件：文件服务写好（不发）→ 整页预览
+async function taxDraft(){
+  if (state.taxBusy) return;
+  if (state.taxDraft){ state.taxDraftHide = false; await paRedraw(); window.scrollTo(0, 0); return; }   // 审查第 5 轮：留着的那一封先发完或取消
+  const off = state.taxOff || new Set(), items = taxOpen().filter(it => !off.has(taxKey(it)));
+  if (!items.length){ toast(t('tax_pick_none'), true); return; }
+  if (items.length > 50){ toast(t('tax_max50', { n: items.length }), true); return; }   // 文件服务 / 数据库：一封最多 50 件
+  const sg = items.filter(it => it.sending);
+  if (sg.length){ toast(t('tax_sending_pick', { n: sg.length }), true); return; }   // 审查第 3 轮：正在发的先等结果
+  const rs = taxResendMap(), un = items.filter(it => it.unsure && rs.get(taxKey(it)) !== String(it.unsure.id));
+  if (un.length){ toast(t('tax_unsure_pick', { n: un.length }), true); return; }   // 审查第 2 轮 W2：先看 Gmail（上面的黄框）
+  const who = state.token; state.taxBusy = 'draft'; paRedrawLocal();
+  try { const D = await taxDraftLoad(items);
+    if (state.token !== who) return;
+    D.resend = taxResendOf(D.items);
+    D.checkedAt = state.taxLAt || 0; D.checkedDay = state.taxLDay || '';   // 审查第 7 轮：清单是多久以前读的，草稿就是多久以前检查的
+    state.taxDraft = D; state.taxDraftHide = false; state.taxBusy = null; paRedrawLocal(); window.scrollTo(0, 0); return; }
+  catch(e){ if (state.token !== who) return; state.taxBusy = null; toast(taxErr(e), true);
+    if (String((e && e.message) || '') === 'TAX_ITEM_CHANGED'){ await paRedraw(); return; } }
+  paRedrawLocal();
+}
+// 这封里老板说过「Gmail 里没有」的几件：[{kind, ref, id}]（id = 那一次，文件服务原样传给数据库 tax_mail_claim）
+function taxResendOf(items){ const rs = taxResendMap();
+  return (items || []).filter(it => it.unsure && rs.get(taxKey(it)) === String(it.unsure.id)).map(it => ({ kind: it.kind, ref: String(it.ref), id: String(it.unsure.id) })); }
+// 文件服务写草稿（什么都不发）→ 预览要的样子。body0 = 写好时的正文（看老板改过没有）
+async function taxDraftLoad(items){
+  const r = await callTasks({ action: 'tax_mail_draft', items: items.map(it => ({ kind: it.kind, ref: it.ref })) }) || {};
+  const gone = new Set((r.not_open || []).map(taxKey)), keep = items.filter(it => !gone.has(taxKey(it)));
+  if (!keep.length) throw new Error('TAX_ITEM_CHANGED');
+  const G = r.gmail && typeof r.gmail === 'object' ? r.gmail : ((state.taxL || {}).gmail || {}), body = String(r.body || '');
+  return { items: keep, gone: items.filter(it => gone.has(taxKey(it))), to: taxToTxt(r.to, r.to_name), toAddr: taxAddrOk(r.to) ? String(r.to) : '', from: taxToTxt(r.from, r.from_name),
+    subject: String(r.subject || ''), subject0: String(r.subject || ''), body, body0: body, attach: Array.isArray(r.attach) ? r.attach : [], gmail: !!G.connected, big: !!r.too_big, day: bizToday(), checkedAt: 0, checkedDay: '' };   // 检查时间由调用的地方定（只有刚读过清单才算检查过）
+}
+// 审查第 6 轮 R7-W5-2：上次检查超过 10 分钟或者过了一天 → 用之前（邮件 App、复制、已经发了、确认发送）先再检查一次
+const taxDraftStale = D => !D || !D.checkedAt || Date.now() - D.checkedAt > 10 * 60e3 || D.checkedDay !== bizToday();
+// 邮件预览现在显示在屏幕上（不是藏着、不在别的页）
+const taxDraftShown = () => !!state.taxDraft && !state.taxDraftHide && state.tab === 'admin' && state.adminSub === 'docs' && !state.paPid && (state.paTab || 'people') === 'people';
+// 老板改过标题或正文没有
+const taxEdited = D => !!D && (String(D.body || '') !== String(D.body0 || '') || String(D.subject || '') !== String(D.subject0 != null ? D.subject0 : D.subject || ''));
+// 审查第 5 轮 web-R5-1：留着的邮件再显示出来（离开过这一页、从「今天」那一行回来）→ 先重新读清单：别的手机上交了、员工又改了、正在发、可能已经发出的几件
+//   拿掉，标题 / 正文按剩下的重新写（改过的没有了，提示）；都还在：改过 → 留着，没改过、不是今天写的 → 重新写（日期跟着变）。检查的时候按钮都不能点
+//   返回 kept（还是这一封）/ redrafted（按今天重新写了）/ changed（拿掉了几件）/ closed（关掉了）/ fail（没能检查，留着）/ busy。draw = 先画「正在检查」（不是进这一页时）
+async function taxDraftRecheck(draw){
+  const D = state.taxDraft; if (!D || D.busy) return 'busy';
+  const who = state.token; D.busy = 'check'; if (draw) paRedrawLocal(true);
+  await taxLoad('people'); if (state.token !== who || state.taxDraft !== D) return 'closed';
+  const L = state.taxL;
+  if (!L || L.err || !Array.isArray(L.open)){ D.busy = false; paRedrawLocal(true); toast(t('tax_check_fail', { e: (L && L.err) || '–' }), true, 9000); return 'fail'; }
+  const rs = taxResendMap(), open = new Map(L.open.map(it => [taxKey(it), it]));
+  const bad = D.items.filter(it => { const o = open.get(taxKey(it)); return !o || o.sending || (o.unsure && rs.get(taxKey(it)) !== String(o.unsure.id)); });
+  const names = A => [...new Set(A.map(it => (it.name || '') + ' · ' + taxKind(it)))].join(taSep()), ed = taxEdited(D);
+  if (!bad.length && (ed || D.day === bizToday())){   // 留着：件用清单上新的（审查第 6 轮 R7-W5-1：别处说了「Gmail 里没有」的，再发要带那一次的 id）
+    D.items = D.items.map(it => open.get(taxKey(it))); D.resend = taxResendOf(D.items); D.checkedAt = Date.now(); D.checkedDay = bizToday();
+    D.busy = false; if (!D.gmailOff) D.gmail = !!(L.gmail && L.gmail.connected); paRedrawLocal(true); return 'kept'; }
+  const rest = D.items.filter(it => !bad.includes(it)).map(it => open.get(taxKey(it)));
+  if (!rest.length){ state.taxDraft = null; toast(t('tax_draft_stale_all', { n: names(bad) }), true, 12000); paRedrawLocal(); window.scrollTo(0, 0); return 'closed'; }
+  try { const N = await taxDraftLoad(rest); if (state.token !== who || state.taxDraft !== D) return 'closed';
+    N.gone = (D.gone || []).concat(bad, N.gone || []); N.resend = taxResendOf(N.items); if (D.gmailOff){ N.gmail = false; N.gmailOff = true; }
+    N.checkedAt = Date.now(); N.checkedDay = bizToday(); state.taxDraft = N; paRedrawLocal(true);
+    if (bad.length){ toast(t('tax_draft_stale', { n: names(bad) }) + (ed ? ' ' + t('tax_draft_stale_edit') : ''), true, 12000); return 'changed'; }
+    toast(t('tax_redated'), true, 9000); return 'redrafted'; }
+  catch(e){ if (state.token !== who || state.taxDraft !== D) return 'closed';
+    if (!bad.length && String((e && e.message) || '') !== 'TAX_ITEM_CHANGED'){ D.busy = false; paRedrawLocal(true); toast(t('tax_check_fail', { e: taxErr(e) }), true, 9000); return 'fail'; }   // 只是想换日期：留着旧的
+    state.taxDraft = null; toast(t('tax_draft_stale_fail', { n: names(bad.length ? bad : D.items), e: taxErr(e) }), true, 12000); await paRedraw(); window.scrollTo(0, 0); return 'closed'; }
+}
+// 用之前的检查：kept、邮件还在屏幕上 → 接着做；别的 → 停下（taxDraftRecheck 自己提示了；检查的时候老板走开了 → 不弹「确定发吗」，审查第 7 轮 R8-W6-3）
+async function taxDraftGate(D){
+  if (!taxDraftStale(D)) return true;
+  const r = await taxDraftRecheck(true);
+  return r === 'kept' && state.taxDraft === D && taxDraftShown();
+}
+// 审查第 6 轮 R7-W5-2：邮件一直开着、手机锁屏到第二天 → 回来时（这一页还显示着邮件）先检查
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return; const D = state.taxDraft;
+  if (D && !D.busy && !D.opened && taxDraftShown() && taxDraftStale(D)) taxDraftRecheck(true);   // 审查第 7 轮 R8-W6-2：从邮件 App 回来（打开过）不重新写：「已经发了」要按发出去的那一封算
+});
+// W4：「不放进这封」：去掉这一件 → 重新写草稿（附件跟着变）；老板改过正文先问（重新写会把改的去掉）
+async function taxDrop(k){
+  const D = state.taxDraft; if (!D || D.busy) return; paKeep();
+  const rest = D.items.filter(it => taxKey(it) !== k); if (rest.length === D.items.length) return;
+  if (!rest.length){ toast(t('tax_drop_last'), true); return; }
+  if (taxEdited(D) && !confirm(t('tax_drop_q'))) return;
+  const who = state.token; D.busy = true; paRedrawLocal();
+  try { const N = await taxDraftLoad(rest); if (state.token !== who || state.taxDraft !== D) return;
+    N.gone = (D.gone || []).concat(N.gone || []); N.resend = (D.resend || []).filter(x => N.items.some(it => taxKey(it) === taxKey(x))); if (state.taxOff) state.taxOff.add(k); if (D.gmailOff){ N.gmail = false; N.gmailOff = true; } N.checkedAt = D.checkedAt; N.checkedDay = D.checkedDay; state.taxDraft = N;
+    paRedrawLocal(true); return; }   // 审查第 4 轮 web-R4-1：noKeep——输入框里还是旧的标题 / 正文（写着去掉的那一件），不能读回新草稿里
+  catch(e){ if (state.token !== who || state.taxDraft !== D) return; D.busy = false; toast(taxErr(e), true);
+    if (String((e && e.message) || '') === 'TAX_ITEM_CHANGED'){ state.taxDraft = null; await paRedraw(); window.scrollTo(0, 0); return; } }
+  paRedrawLocal();
+}
+function taxDraftHTML(){
+  const D = state.taxDraft, busy = !!D.busy, gm = D.gmail, A = D.attach || [], total = A.reduce((s, a) => s + (+a.bytes || 0), 0);
+  const sh = state.taxShare && state.taxShare.d === D ? state.taxShare : null;   // W6：iPhone 上做好的附件，等老板点「存到文件」
+  const att = A.map((a, i) => `<div class="small" style="margin:6px 0;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap">📎 ${a.path ? `<button class="link" data-act="pay-open" data-miss="DOC_FILE_MISSING" data-path="${esc(a.path)}" style="white-space:normal;text-align:left">${esc(a.name || '')}</button>` : esc(a.name || '')} <span class="muted num">${esc(taxSize(a.bytes))}</span>${!gm && a.path ? `<button class="link" data-act="tax-att-dl" data-i="${i}">${esc(t('tax_att_dl'))}</button>` : ''}</div>`
+    + (sh && sh.i === i ? `<div class="small" style="margin:2px 0 8px">${esc(t('fo_share_hint'))}</div><button class="btn" style="height:42px;font-size:15px;margin-bottom:6px" data-act="tax-att-share">${esc(t('fo_share'))}</button>` : '')).join('');
+  const one = it => `<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><div style="flex:1;min-width:0" class="small"><strong>${esc(it.name || '')}</strong> · ${esc(taxKind(it))}${+it.attach ? ` <span class="muted">📎 ${+it.attach}</span>` : ''}</div>${D.items.length > 1 ? `<button class="link" data-act="tax-drop" data-k="${esc(taxKey(it))}" ${busy ? 'disabled' : ''}>${esc(t('tax_drop'))}</button>` : ''}</div>`;
+  const gone = (D.gone || []).map(it => (it.name || '') + ' · ' + taxKind(it)).join(taSep());
+  // 审查第 3 轮 web1-R31-4：不知道发没发时预览直接关掉、回到清单（清单上标「可能已经发出」/「正在发」，数据库记着）；这里只有正在发的时候不能「返回」
+  return `<button class="link" data-act="tax-cancel" style="margin:2px 0 10px" ${busy ? 'disabled' : ''}>← ${esc(t('tax_back'))}</button>
+    <h2 style="margin:4px 0 8px">${esc(t('tax_rev_h', { n: D.items.length }))}</h2>
+    <div class="negc" style="font-weight:700;margin:6px 0 10px">${esc(t('tax_rev_warn'))}</div>
+    ${gone ? `<div class="small negc" style="margin:6px 0">${esc(t('tax_rev_gone', { n: gone }))}</div>` : ''}
+    ${gm ? '' : `<div class="infobox" style="text-align:left">${esc(t('tax_rev_nogmail'))}</div>`}
+    <div class="sheet">
+      ${paLbl(t('tax_rev_items_h', { n: D.items.length }))}${D.items.map(one).join('')}
+      <div class="small muted" style="margin:4px 0 8px">${esc(t('tax_rev_att_note'))}</div>
+      ${paLbl(t('tax_to'))}<div style="padding:4px 0"><strong>${esc(D.to || '–')}</strong></div>
+      ${paLbl(t('tax_from'))}<div class="small" style="padding:4px 0">${esc(D.from || '–')}</div>
+      ${(D.resend || []).length ? `<div class="small negc" style="margin:4px 0">${esc(t('tax_resend_note'))}</div>` : ''}
+      ${paLbl(t('tax_subj'))}<input class="input" maxlength="200" data-pk="taxDraft:subject" value="${esc(D.subject || '')}" ${busy ? 'disabled' : ''}>
+      ${paLbl(t('tax_body'))}<textarea class="input" rows="18" maxlength="20000" data-pk="taxDraft:body" style="font-size:15px;line-height:1.5;height:auto" ${busy ? 'disabled' : ''}>${esc(D.body || '')}</textarea>
+      ${paLbl(t('tax_att_h', { n: A.length, s: taxSize(total) }))}${att || `<div class="small muted">${esc(t('tax_att_none'))}</div>`}
+      ${D.big ? `<div class="small negc" style="margin-top:6px">${esc(t('err_TAX_MAIL_TOO_BIG'))}</div>` : ''}
+    </div>
+    <div class="negc" style="font-weight:700;margin:8px 0">${esc(t('tax_rev_warn'))}</div>
+    ${gm ? `<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="tax-cancel" ${busy ? 'disabled' : ''}>${esc(t('cancel'))}</button><button class="btn" data-act="tax-send" ${busy || D.big ? 'disabled' : ''}>${esc(t(D.busy === 'check' ? 'tax_checking' : busy ? 'tax_sending' : 'tax_send_go'))}</button></div>`
+      : `<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="tax-cancel" ${busy ? 'disabled' : ''}>${esc(t('cancel'))}</button><button class="btn" data-act="tax-mailto" ${busy ? 'disabled' : ''}>${esc(t(D.busy === 'check' ? 'tax_checking' : 'tax_mailto'))}</button></div>
+        <button class="btn ghost" data-act="tax-copy" style="margin-top:8px" ${busy ? 'disabled' : ''}>${esc(t('tax_copy'))}</button>
+        <div class="small muted" style="margin:10px 0 6px">${esc(t('tax_mailto_hint'))}</div>
+        <button class="btn ghost" data-act="tax-done-all" ${busy ? 'disabled' : ''}>${esc(t('tax_done_all', { n: D.items.length }))}</button>`}
+    <div style="height:24px"></div>`;
+}
+// 确认发送：先检查长度 → 再问一次（收件人写清楚）→ 文件服务发（附件它自己找；有一件变了整封不发）
+// 文件服务明说「没发出」的代码；别的（网断、超时、TAX_GMAIL_UNSURE、TAX_MAIL_BUSY、TAX_MAIL_UNSURE、不认识的）= 不知道发没发 / 还在发
+//   → 关掉预览、回到清单：数据库记着（「可能已经发出」「正在发」），每台手机都一样（审查第 3 轮 web1-R31-4）
+const TAX_NOT_SENT = ['TAX_CONFIRM', 'TAX_SUBJECT_BAD', 'TAX_BODY_BAD', 'TAX_ITEM_BAD', 'TAX_ITEM_CHANGED', 'TAX_GMAIL_NOT_SET', 'TAX_GMAIL_NOT_CONNECTED', 'TAX_GMAIL_EXPIRED',
+  'TAX_GMAIL_KEY', 'TAX_GMAIL_FAILED', 'TAX_GMAIL_API_OFF', 'TAX_FILE_MISSING', 'TAX_MAIL_TOO_BIG', 'TAX_MAIL_LIMIT', 'TAX_NOT_READY', 'NOT_ADMIN', 'AUTH_REQUIRED', 'VIEW_ONLY', 'BAD_ACTION'];
+async function taxSend(){
+  const D = state.taxDraft; if (!D || D.busy || !D.gmail || D.big) return;
+  paKeep(); if (!(await taxDraftGate(D))) return;   // 审查第 6 轮
+  paKeep(); const subj = String(D.subject || '').trim(), body = String(D.body || '');
+  if (subj.length < 3 || subj.length > 200){ toast(t('err_TAX_SUBJECT_BAD'), true); return; }
+  if (body.trim().length < 10 || body.length > 20000){ toast(t('err_TAX_BODY_BAD'), true); return; }
+  if (!D.to){ toast(t('tax_no_to'), true); return; }
+  if (!confirm(t('tax_send_q', { to: D.to }))) return;
+  const who = state.token; D.busy = true; paRedrawLocal();
+  try { const r = await callTasks({ action: 'tax_mail_send', items: D.items.map(it => ({ kind: it.kind, ref: it.ref })), subject: subj, body, confirm: true, ...((D.resend || []).length ? { resend: D.resend } : {}) }) || {};
+    if (state.token !== who) return;
+    state.taxDraft = null; state.taxOff = new Set(); D.items.forEach(it => taxResendMap().delete(taxKey(it)));
+    const um = (Array.isArray(r.unmarked) ? r.unmarked : []).map(x => x && x.name ? x.name : '').filter(Boolean);
+    if (r.recorded === false){   // 审查第 3 轮 web1-R31-1：信发出去了，数据库（试了两次）没记上 → 这台手机马上把这几件标「已交」；标不上：别再发，手动点（数据库 3 分钟后也会标「可能已经发出」）
+      const m = await taxMarkAll(D.items); if (state.token !== who) return;
+      const ch = [...new Set((m.changed || []).map(it => (it.name || '') + ' · ' + taxKind(it)))].join(taSep());   // 审查第 4 轮 tasks-r4-1：发信时又变了的（新的内容不在这封里）
+      if (m.err) toast(t('tax_sent_unrec') + (ch ? ' ' + t('tax_sent_unmarked', { n: ch }) : ''), true, 15000);
+      else toast(t('tax_sent_unrec_ok', { n: m.n }) + (ch ? ' ' + t('tax_sent_unmarked', { n: ch }) : ''), !!ch, ch ? 15000 : 9000); }
+    else if (Array.isArray(r.unmarked) && r.unmarked.length) toast(t('tax_sent_ok', { n: r.n != null ? r.n : D.items.length }) + ' ' + t('tax_sent_unmarked', { n: [...new Set(um)].join(taSep()) || r.unmarked.length }), true);   // F4：发信时又变了的几件还开着
+    else toast(t('tax_sent_ok', { n: r.n != null ? r.n : D.items.length }), false, 9000);
+    await taxAfter(); await paRedraw(); window.scrollTo(0, 0); }
+  catch(e){ if (state.token !== who || state.taxDraft !== D) return; D.busy = false; const c = String((e && e.message) || '');
+    if (c === 'TAX_ITEM_CHANGED'){ const ks = new Set((e.fields || []).map(String)), who2 = [...new Set(D.items.filter(it => ks.has(taxKey(it))).map(it => (it.name || '') + ' · ' + taxKind(it)))].join(taSep());
+      state.taxDraft = null; toast(t('err_TAX_ITEM_CHANGED') + (who2 ? ' ' + t('tax_changed_who', { n: who2 }) : ''), true); await paRedraw(); window.scrollTo(0, 0); return; }
+    if (e.net || !TAX_NOT_SENT.includes(c)){   // 不知道发没发 / 另一个还在发 / 上次的可能已经到了：关掉预览，清单上看（不再锁住这一页）
+      const k = ['TAX_MAIL_BUSY', 'TAX_MAIL_UNSURE'].includes(c) ? 'err_' + c : 'err_TAX_GMAIL_UNSURE';
+      state.taxDraft = null; toast(t(k) + ' ' + t('tax_unsure_after'), true, 12000); await taxAfter(); await paRedraw(); window.scrollTo(0, 0); return; }
+    if (/^TAX_GMAIL_/.test(c) && c !== 'TAX_GMAIL_FAILED'){ D.gmail = false; D.gmailOff = true; }   // 没连 / 授权失效 / 服务器没设好：换成「用邮件 App 打开」（Google 明说不收：可以再试）
+    if (['TAX_GMAIL_EXPIRED', 'TAX_GMAIL_NOT_CONNECTED'].includes(c) && state.taxL && state.taxL.gmail) state.taxL.gmail.connected = false;   // W3：清单上出现「连接 Gmail」（文件服务也记了「断开」）
+    if (c === 'TAX_MAIL_TOO_BIG') D.big = true;
+    paRedrawLocal(); toast(taxErr(e), true); }
+}
+// 一组件标「已交」（手动；已经记上的 TAX_ALREADY 也算）。返回 {n, err, changed}
+//   审查第 4 轮 tasks-r4-1：TAX_ITEM_BAD = 这一件已经不在清单上了（发信时员工又改了，换成了新的一件）→ 不算错，记在 changed 里（新的那件别点）
+async function taxMarkAll(items){
+  const who = state.token; let n = 0, err = null; const changed = [];
+  for (const it of items || []){
+    try { await rpc('admin_hr_tax_mark', { ...tok(), p_kind: it.kind, p_ref: it.ref, p_done: true }); n++; }
+    catch(e){ const c = String((e && e.message) || ''); if (c === 'TAX_ALREADY') n++; else if (c === 'TAX_ITEM_BAD') changed.push(it); else if (!err) err = e; }
+    if (state.token !== who) return { n, err: err || new Error('AUTH_REQUIRED'), changed };
+  }
+  return { n, err, changed };
+}
+// 没连 Gmail：用邮件 App 打开同一封（正文太长截到 1800 字左右）；附件自己下载、加上
+function taxMailto(){
+  const D = state.taxDraft; if (!D || D.busy) return; paKeep();
+  if (taxDraftStale(D)){ taxDraftGate(D).then(ok => { if (ok) toast(t('tax_checked_tap'), false, 7000); }); return; }   // 审查第 6 轮：先检查（邮件 App 要在点的这一下里打开 → 检查完再点一次）
+  let body = String(D.body || ''); D.cut = null;
+  if (body.length > 1800){   // W5：在一件的开头截断（「12. …」），记下放进了几件
+    const st = [...body.matchAll(/^\d+\. /gm)].map(m => m.index), fit = st.filter(i => i <= 1800), cutAt = fit.length > 1 ? fit[fit.length - 1] : 1800;
+    D.cut = { fit: st.filter(i => i < cutAt).length, total: st.length };
+    body = body.slice(0, cutAt).replace(/\s+$/, '') + '\n…\n' + t('tax_mailto_more'); }
+  if (!taxAddrOk(D.toAddr)){ toast(t('tax_no_to'), true); return; }   // 审查第 2 轮 F4：地址只从文件服务的草稿来
+  D.opened = true;   // 审查第 7 轮：用邮件 App 打开过 → 不再自动重新写（「已经发了」按这一封算、截断的提醒留着）
+  location.href = 'mailto:' + D.toAddr + '?subject=' + encodeURIComponent(String(D.subject || '').trim()) + '&body=' + encodeURIComponent(body);
+}
+async function taxCopy(){ const D = state.taxDraft; if (!D || D.busy) return; paKeep();
+  if (taxDraftStale(D)){ taxDraftGate(D).then(ok => { if (ok) toast(t('tax_checked_tap'), false, 7000); }); return; }   // 审查第 6 轮（复制也要在点的这一下里）
+  try { await navigator.clipboard.writeText(String(D.body || '')); D.opened = true; toast(t('tax_copied')); } catch(e){ toast(t('tax_copy_fail'), true); } }
+// 下载一个附件（名字用文件服务给的，和文件夹的命名一样）；iPhone / iPad：在新窗口打开（用「分享 → 存储到文件」）
+async function taxAttDl(i, el){
+  const D = state.taxDraft, a = D && (D.attach || [])[i]; if (!a || !a.path) return;
+  if (!state.personal && !confirm(t('fo_shared_q'))) return;   // 和「要放进文件夹」一样：下载的文件会留在这台设备上
+  const ios = isIOS(), who = state.token;
+  if (ios && !(window.File && navigator.canShare)){ payOpen(a.path, el, 'DOC_FILE_MISSING'); return; }   // 老的 iPhone：照旧在新窗口打开（要在点的这一下里开）
+  if (el) el.disabled = true;
+  try { const r = await callTasks({ action: 'doc_file_urls', paths: [a.path] }), u = ((r || {}).urls || {})[a.path]; if (!u) throw new Error('DOC_FILE_MISSING');
+    const res = await fetch(u); if (!res.ok) throw new Error('DOC_FILE_MISSING'); const b = await res.blob(); if (state.token !== who) return;
+    if (ios){   // W6：iPhone / iPad：做成带名字的文件，老板再点「存到文件」（同「要放进文件夹」）；不能分享 → 照旧在新窗口打开
+      const f = new File([b], a.name || 'Anhang.pdf', { type: a.file_kind === 'photo' ? 'image/jpeg' : 'application/pdf' });
+      if (navigator.canShare({ files: [f] })){ state.taxShare = { d: D, i, file: f }; paRedrawLocal(); return; }
+      payOpen(a.path, el, 'DOC_FILE_MISSING'); return; }
+    const url = URL.createObjectURL(b), x = document.createElement('a'); x.href = url; x.download = a.name || 'Anhang'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(t('fo_got', { f: a.name || '' }), false, 6000); }
+  catch(e){ if (state.token === who) toast(errText(e), true); }
+  finally { if (el) el.disabled = false; }
+}
+// W6：iPhone / iPad：「存到文件」（要在点的这一下里调分享，所以不先等别的）
+async function taxAttShare(){
+  const S = state.taxShare; if (!S) return;
+  try { await navigator.share({ files: [S.file], title: S.file.name }); state.taxShare = null; paRedrawLocal(); }
+  catch(e){ if (e && e.name !== 'AbortError') toast(t('pdf_fail', { e: e.message }), true); }
+}
+// 用邮件 App 发完：这几件一起标「已交」（手动，一件一件记）
+async function taxDoneAll(){
+  const D = state.taxDraft; if (!D || D.busy) return;   // 不先检查（审查第 7 轮 R8-W6-2）：老板说的是「这一封发了」；数据库一件一件对：又变了的写出名字、别处交了的算上
+  const C = D.cut && D.cut.total > D.cut.fit ? D.cut : null;
+  if (!confirm(C ? t('tax_done_all_cut_q', { a: C.fit, b: C.total, c: C.total - C.fit, n: D.items.length }) : t('tax_done_all_q', { n: D.items.length }))) return;
+  const who = state.token; D.busy = true; paRedrawLocal();
+  const m = await taxMarkAll(D.items); if (state.token !== who) return;   // 审查第 5 轮：已经记上的也算；这当中又变了的写出名字
+  const ch = [...new Set((m.changed || []).map(it => (it.name || '') + ' · ' + taxKind(it)))].join(taSep());
+  state.taxDraft = null; state.taxOff = new Set();
+  toast((m.err ? t('tax_done_all_part', { n: m.n, e: taxErr(m.err) }) : t('tax_done_all_ok', { n: m.n })) + (ch ? ' ' + t('tax_sent_unmarked', { n: ch }) : ''), !!(m.err || ch), ch ? 15000 : undefined);
+  await taxAfter(); await paRedraw(); window.scrollTo(0, 0);
+}
+// ---------- 老板：员工报的资料变化 ----------
+function chgAdminHTML(){
+  const C = state.chgL; if (!C) return '';
+  if (C.err) return `<div class="small negc" style="margin:6px 0 12px">${esc(t('chg_load_err', { e: C.err }))} <button class="link" data-act="tax-reload">${esc(t('retry_btn'))}</button></div>`;
+  const all = chgRows(C).filter(r => ['submitted', 'returned'].includes(r.state)); if (!all.length) return '';
+  const lim = addDays(bizToday(), -30), old = r => r.state === 'returned' && String(r.at || '').slice(0, 10) < lim;   // W7：30 天以前退回、员工还没改的：收进「更早的」
+  const act = all.filter(r => !old(r)), older = all.filter(old);
+  const R = state.chgRev, nSub = act.filter(r => r.state === 'submitted').length;
+  const row = r => { const S = r.summary || {};
+    return `<div class="item"><div class="top"><div><button class="link" data-act="pa-person" data-id="${esc(r.staff_id || '')}" style="text-align:left"><strong>${esc(r.name || S.name || '')}</strong></button><span class="tag ${CHG_ST_CLS[r.state] || 'off'}">${esc(t('chg_st_' + r.state))}</span></div><span class="small muted num">${esc(fmtDateTime(r.at))}</span></div>
+      <div class="meta">${esc(chgSumTxt({ ...S, types: r.types || S.types, valid_from: r.valid_from || S.valid_from }))}</div>
+      ${r.state === 'returned' && r.reason ? `<div class="small negc">${esc(t('chg_ret_why', { r: r.reason }))}</div>` : ''}
+      ${r.state !== 'submitted' ? '' : R && R.id === r.id ? chgRevHTML(R) : state.viewAs ? '' : `<button class="btn ghost" style="height:42px;font-size:15px;margin-top:8px" data-act="chg-view" data-id="${esc(r.id)}">${esc(t('chg_view'))}</button>`}</div>`; };
+  return `<h3 style="margin:10px 0 6px">${esc(t('chg_h', { n: nSub }))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('chg_hint'))}</div>${act.length ? `<div class="list" style="margin-bottom:${older.length ? 6 : 14}px">${act.map(row).join('')}</div>` : ''}
+    ${older.length ? `<details style="margin:4px 0 14px"><summary class="small" style="cursor:pointer">${esc(t('chg_older_h', { n: older.length }))}</summary><div class="list" style="margin-top:6px">${older.map(row).join('')}</div></details>` : ''}`;
+}
+// 一项变化的几行：[标签, 以前, 现在]；IBAN 只显示后 4 位（老板点「显示全部」才全显示）
+function chgFieldRows(k, O, N, full){
+  const ib = v => { const s = String(v || '').replace(/\s/g, ''); if (!s) return ''; return full ? s.replace(/(.{4})/g, '$1 ').trim() : s.slice(0, 2) + '•• •••• … ' + s.slice(-4); };
+  const opt = (p, v) => v === '' || v == null ? '' : t(p + v), yn = v => v == null || v === '' ? '' : t(v === true || v === 'true' ? 'pf_yes' : 'pf_no');
+  const jobs = D => (D.other_jobs || []).length ? D.other_jobs.map(j => [j.employer, j.kind ? t('pf_ojkind_' + j.kind) : '', j.since ? paDate(j.since) : '', j.pay ? j.pay + ' €' : '', j.hours ? t('pf_hours_n', { n: j.hours }) : ''].filter(Boolean).join(' · ')).join(' / ') : D.other_none ? t('pf_other_none_v') : '';
+  switch (k){
+    case 'bank': return [[t('pf_l_iban'), ib(O.iban), ib(N.iban)], [t('pf_l_bic'), O.bic, N.bic], [t('pf_l_holder'), O.holder, N.holder]];
+    case 'steuer_id': return [[t('pf_l_steuer_id'), O.steuer_id, N.steuer_id]];
+    case 'stkl': return [[t('pf_l_stkl'), O.stkl, N.stkl]];
+    case 'kk': return [[t('pf_l_kk_name'), O.kk_name, N.kk_name], [t('pf_l_kk_type'), opt('pf_kk_type_', O.kk_type), opt('pf_kk_type_', N.kk_type)]];
+    case 'fam': return [[t('pf_l_fam'), opt('pf_fam_', O.fam), opt('pf_fam_', N.fam)], [chgLbl('fam_since'), paDate(O.fam_since), paDate(N.fam_since)]];
+    case 'kinder': return [[t('pf_l_kinder'), String(O.kinder ?? '').replace('.', ','), String(N.kinder ?? '').replace('.', ',')]];
+    case 'konf': return [[t('pf_l_konf'), opt('pf_konf_', O.konf), opt('pf_konf_', N.konf)]];
+    case 'jobs': return [[t('pf_l_other_jobs'), jobs(O), jobs(N)]];
+    case 'student': return [[chgLbl('student'), yn(O.student), yn(N.student)], [chgLbl('student_until'), paDate(O.student_until), paDate(N.student_until)]];
+  }
+  return [];
+}
+function chgRevHTML(R){
+  if (R.loading) return `<div class="loading" style="margin:8px 0">${esc(t('chg_rev_loading'))}</div>`;
+  if (R.err) return `<div class="small negc" style="margin:8px 0">${esc(R.err)}</div><button class="btn ghost" style="height:42px;font-size:15px" data-act="chg-rev-close">${esc(t('close'))}</button>`;
+  const N = R.new || {}, O = R.old || {}, ty = CHG_TYPES.filter(k => (R.types || []).includes(k)), v = x => x === '' || x == null ? '–' : String(x);
+  const tr = (l, a, b) => `<tr><td class="small muted" style="padding:3px 8px 3px 0;vertical-align:top">${esc(l)}</td><td class="small" style="padding:3px 0;word-break:break-word">${esc(v(a))} → <strong>${esc(v(b))}</strong></td></tr>`;
+  const rows = ty.map(k => `<tr><td colspan="2" class="small" style="padding:8px 0 2px;font-weight:700">${esc(t('chg_t_' + k))}</td></tr>` + chgFieldRows(k, O, N, R.full).map(x => tr(x[0], x[1], x[2])).join('')).join('');
+  return `<div class="sheet" style="margin:10px 0"><div class="grp-t">${esc(t('chg_rev_h'))}</div><div class="small muted" style="margin:4px 0">${esc(t('chg_rev_hint'))}</div>
+    ${(R.warn || []).filter(w => CHG_WARN.includes(w)).map(w => `<div class="warnbox small" style="text-align:left;margin:6px 0">⚠️ ${esc(t('chg_w_' + w))}</div>`).join('')}
+    ${(R.errs || []).length ? `<div class="small negc" style="margin:6px 0">${esc(t('chg_w_errs', { f: [...new Set(R.errs.map(x => String(x).split(':')[0]))].map(k => k === 'decl_true' ? chgLbl('ok') : chgLbl(k)).join(taSep()) }))}</div>` : ''}
+    <table style="width:100%;border-collapse:collapse;margin-top:6px"><tr><td class="small muted" style="padding:3px 8px 3px 0">${esc(chgLbl('valid_from'))}</td><td class="small"><strong>${esc(paDate(R.valid_from) || '–')}</strong></td></tr>${rows}</table>
+    ${ty.includes('bank') ? `<button class="link" data-act="chg-rev-full" style="margin-top:4px">${esc(t(R.full ? 'chg_iban_hide' : 'chg_iban_show'))}</button>` : ''}
+    <div class="meta num" style="margin-top:8px">${esc(t('chg_rev_signed', { t: R.signed_at ? fmtDateTime(R.signed_at) : '–' }))}</div>
+    <div class="small" style="margin-top:8px">${esc(t('chg_rev_ok_hint'))}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="chg-rev-close" ${R.busy ? 'disabled' : ''}>${esc(t('close'))}</button><button class="btn" data-act="chg-final" ${R.busy ? 'disabled' : ''}>${esc(t(R.busy === 'final' ? 'chg_final_busy' : 'chg_final_go'))}</button></div>
+    <details style="margin-top:12px" ${R.retOpen || R.ret ? 'open' : ''}><summary class="small" style="cursor:pointer">${esc(t('chg_ret_h'))}</summary>
+      <textarea class="input" rows="2" maxlength="300" data-pk="chgRev:ret" placeholder="${esc(t('chg_ret_ph'))}" style="margin-top:6px">${esc(R.ret || '')}</textarea>
+      <button class="btn ghost" data-act="chg-return" style="margin-top:6px" ${R.busy ? 'disabled' : ''}>${esc(t('chg_ret_go'))}</button></details></div>`;
+}
+// 老板打开一份（文件服务解密；每次打开记一笔）
+async function chgView(id){
+  if (!id || (state.chgRev && state.chgRev.busy)) return; paKeep();
+  const who = state.token, R = state.chgRev = { id, loading: true }; paRedrawLocal();
+  try { const r = await callTasks({ action: 'hr_chg_view', chg: id }) || {};
+    if (state.chgRev !== R || state.token !== who) return;
+    const row = chgRows(state.chgL).find(x => x.id === id) || {};   // 文件服务没给的用清单上的（哪几项、从哪天起）
+    Object.assign(R, { loading: false, new: r.new || {}, old: r.old || {}, types: r.types || row.types || [], valid_from: r.valid_from || row.valid_from || '', staff: r.staff || {}, signed_at: r.signed_at || r.submitted_at || null,
+      warn: Array.isArray(r.warn) ? r.warn : [], errs: Array.isArray(r.errs) ? r.errs : [] }); }
+  catch(e){ if (state.chgRev !== R || state.token !== who) return; Object.assign(R, { loading: false, err: taxErr(e, 'err_HR_CHG_NOT_READY') }); }
+  paRedrawLocal();
+}
+async function chgFinal(){
+  const R = state.chgRev; if (!R || R.busy || R.loading || R.err) return;
+  const row = chgRows(state.chgL).find(r => r.id === R.id) || {};
+  if (!confirm(t('chg_final_q', { n: row.name || (R.staff || {}).name || '' }))) return;
+  paKeep(); R.busy = 'final'; paRedrawLocal();
+  try { await callTasks({ action: 'hr_chg_final', chg: R.id }); state.chgRev = null; toast(t('chg_final_ok'), false, 7000); callPush('doc_due'); await taxAfter(); await paRedraw(); }
+  catch(e){ if (state.chgRev !== R) return; R.busy = null; paRedrawLocal();
+    const bad = String((e && e.message) || '') === 'HR_CHG_INVALID' ? [...new Set((e.fields || []).map(x => String(x).split(':')[0]))].map(k => k === 'decl_true' ? chgLbl('ok') : chgLbl(k)).join(taSep()) : '';
+    toast(bad ? t('chg_w_errs', { f: bad }) : taxErr(e, 'err_HR_CHG_NOT_READY'), true); }   // 存的资料有错（文件服务确认时检查）：给老板的话是「请退回」，不是员工的「改好再交」
+}
+async function chgReturn(){
+  const R = state.chgRev; if (!R || R.busy || R.loading) return; paKeep();
+  const why = String(R.ret || '').trim(); if (why.length < 2 || why.length > 300){ R.retOpen = true; toast(t('err_HR_CHG_REASON'), true); return; }
+  if (!confirm(t('chg_ret_q'))) return;
+  R.busy = 'ret'; paRedrawLocal();
+  try { await rpc('admin_hr_chg_return', { ...tok(), p_chg: R.id, p_reason: why }); state.chgRev = null; toast(t('chg_ret_ok')); callPush('doc_due'); await taxAfter(); await paRedraw(); }
+  catch(e){ if (state.chgRev !== R) return; R.busy = null; R.retOpen = true; paRedrawLocal(); toast(taxErr(e, 'err_HR_CHG_NOT_READY'), true); }
+}
+// ---------- 工资单：最近自己改过地址的人（地址还没交给税务师 / 60 天内交了）----------
+const TAX_ADDR_F = ['street', 'zip', 'city', 'last_name', 'first_name'];
+function taxAddrInfo(sid, name){
+  const L = state.taxL; if (!L || L.err || !sid) return null;
+  const o = (L.open || []).find(it => it.kind === 'addr' && it.staff_id === sid);
+  if (o) return { day: o.day || null, sent: null, staff: ((o.detail || {}).by) === 'staff' };   // 审查第 2 轮 R3：你改的 / 员工自己改的 说法不同
+  const lim = addDays(bizToday(), -60), s = (L.sent || []).filter(x => x.kind === 'addr' && (x.staff_id ? x.staff_id === sid : !!name && x.name === name) && String(x.at || '').slice(0, 10) >= lim)
+    .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))[0];
+  return s ? { day: s.day || null, sent: String(s.at || '').slice(0, 10), staff: false } : null;   // 交了的不知道是谁改的：用不说「自己改」的那句
+}
+function taxPayWarn(sid, L, name){
+  if (!(L || []).some(d => !d.done && TAX_ADDR_F.includes(d.field))) return '';
+  const W = taxAddrInfo(sid, name); if (!W) return '';
+  const s = W.sent ? t('tax_pay_sent', { d: paDate(W.sent) }) : t('tax_pay_open');
+  const st = W.staff;   // 审查第 2 轮 R3：员工自己改的 / 你改的或不知道谁改的
+  return `<div class="warnbox small" style="text-align:left;margin:6px 0">${esc(W.day ? t(st ? 'tax_pay_warn' : 'tax_pay_warn_b', { n: name, d: paDate(W.day), s }) : t(st ? 'tax_pay_warn0' : 'tax_pay_warn0_b', { n: name, s }))}</div>`;
+}
+// 「用工资单的」：这个人最近自己改过地址 → 先问；「全部用工资单的」不同意 = 地址和名字不动、别的照样用
+function taxPayGuard(S, sid, D, field){
+  const name = ((((S || {}).ctx || {}).staff || []).find(y => y.id === sid) || {}).name || '';
+  const W = D.some(d => TAX_ADDR_F.includes(d.field)) ? taxAddrInfo(sid, name) : null; if (!W) return D;
+  const st = W.staff;
+  if (field) return confirm(t(st ? 'tax_pay_q1' : 'tax_pay_q1_b', { n: name })) ? D : null;
+  if (confirm(t(st ? 'tax_pay_q' : 'tax_pay_q_b', { n: name }))) return D;
+  return D.filter(d => !TAX_ADDR_F.includes(d.field));
+}
+// ---------- 「今天」待处理：交给税务师 + 员工报的资料变化（用管理的数字；数字读不到时读清单）----------
+async function taxTodoCounts(){
+  const c = await soft(adminCounts(), null);
+  if (c){ if (c.taxOpen == null) return null; state.adminCounts = c; return { tax: c.taxOpen, chg: c.chgSub || 0 }; }   // 有数字但没有 tax_open = 数据库还没到 v202
+  const [L, C] = await Promise.all([soft(rpc('admin_hr_tax_list', tok()), null), soft(rpc('admin_hr_chg_list', tok()), null)]);
+  if (!L && !C) return null;
+  return { tax: L && Array.isArray(L.open) ? L.open.length : 0, chg: chgRows(C).filter(r => r.state === 'submitted').length };
+}
+// ---------- 员工：更多 → 我的档案 →「📝 报告资料变化」----------
+async function chgMyLoad(force){
+  if (!state.me || state.me.is_admin || state.me.is_kitchen) return;
+  const who = state.token; if (!force && (state.myChgBusy || (state.myChgFor === who && Date.now() - (state.myChgAt || 0) < 60e3))) return;
+  state.myChgBusy = true;
+  try { const r = await rpc('my_hr_chg', tok()); if (state.token !== who) return; state.myChg = r || []; }
+  catch(e){ if (state.token !== who) return; state.myChg = fnGone(e) ? null : (state.myChg || []); }
+  finally { if (state.token === who){ state.myChgBusy = false; state.myChgFor = who; state.myChgAt = Date.now(); } }
+  if (state.token === who && state.tab === 'more' && state.docPage && !state.fbPage) chgRedraw();
+}
+function chgMyHTML(){
+  if (!state.me || state.me.is_admin || state.me.is_kitchen) return '';
+  const L = state.myChg; if (L == null) return '';   // 还没读到 / 数据库还没到 v202
+  const F = state.chgForm, view = !!state.viewAs, rows = Array.isArray(L) ? L : (L.rows || L.list || []);
+  const open = rows.find(r => ['submitted', 'returned'].includes(r.state));
+  const st = r => r.state === 'submitted' ? t('chg_my_sub') : r.state === 'returned' ? t('chg_my_ret', { r: r.reason || '' }) : r.state === 'done' ? t('chg_my_done', { d: paDate(String(r.at || '').slice(0, 10)) }) : t('chg_my_void');
+  const list = rows.length ? `<div class="list" style="margin-top:8px">${rows.map(r => `<div class="item"><div class="top"><div><strong>${esc(chgTypesTxt(r.types))}</strong><span class="tag ${CHG_ST_CLS[r.state] || 'off'}">${esc(t('chg_mst_' + r.state))}</span></div><span class="small muted num">${esc(paDate(String(r.at || '').slice(0, 10)))}</span></div>
+      ${r.valid_from ? `<div class="meta">${esc(t('chg_from', { d: paDate(r.valid_from) }))}</div>` : ''}<div class="small ${r.state === 'returned' ? 'negc' : 'muted'}">${esc(st(r))}</div>
+      ${r.state === 'returned' && !view && !F && docOwn() ? `<button class="btn ghost" style="height:42px;font-size:15px;margin-top:6px" data-act="chg-new">${esc(t('chg_my_fix'))}</button>` : ''}</div>`).join('')}</div>` : '';
+  const start = view ? '' : !docOwn() ? `<div class="small warnc" style="margin-top:8px">${esc(t('chg_own', { o: t('own_device') }))}</div>`
+    : F || open ? '' : `<button class="btn ghost" data-act="chg-new" style="margin-top:8px">${esc(t('chg_new'))}</button>`;
+  return `<h3 style="margin:18px 0 6px">${esc(t('chg_my_h'))}</h3><div class="small muted">${esc(t('chg_my_hint'))}</div>${start}${F && !view ? chgFormHTML(F) : ''}${list}`;
+}
+function chgFormHTML(F){
+  if (F.loading) return `<div class="loading" style="margin:8px 0">${esc(t('loading'))}</div>`;
+  if (F.err) return `<div class="small negc" style="margin:8px 0">${esc(F.err)}</div><button class="btn ghost" data-act="chg-cancel">${esc(t('close'))}</button>`;
+  const d = F.data || {}, E = F.errs || {}, has = k => F.types.includes(k), nErr = Object.keys(E).length;
+  const er = k => !E[k] ? '' : `<div class="small negc">${esc(k === 'ok' ? t('chg_e_ok') : k === 'types' ? t('chg_e_types') : k === 'valid_from' && E[k] !== 'empty' ? t('chg_e_valid_from') : t('pf_e_' + (['empty', 'latin'].includes(E[k]) ? E[k] : 'bad'), { f: chgLbl(k) }))}</div>`;
+  const bd = k => E[k] ? 'style="border-color:var(--bad, #c0392b)"' : '';
+  const inp = (k, o) => { o = o || {}; return `${paLbl(chgLbl(k) + (o.opt ? ' ' + t('pf_opt') : ''))}${o.hint ? `<div class="small muted">${esc(t(o.hint))}</div>` : ''}<input class="input" data-ck="${k}" ${o.type ? `type="${o.type}"` : ''} ${o.im ? `inputmode="${o.im}"` : ''} maxlength="${o.max || PF_TXT[k] || 40}" value="${esc(d[k] ?? '')}" autocomplete="off" ${bd(k)}>${er(k)}`; };
+  const sel = (k, vals, lab) => `${paLbl(chgLbl(k))}<select class="input" data-ck="${k}" ${bd(k)}>${['', ...vals].map(v => `<option value="${esc(v)}" ${String(d[k] ?? '') === String(v) ? 'selected' : ''}>${esc(v === '' ? t('pf_pick') : lab(v))}</option>`).join('')}</select>${er(k)}`;
+  const sec = (k, html) => has(k) ? `<div class="grp-t" style="margin-top:16px">${esc(t('chg_t_' + k))}</div>${html}` : '';
+  const jobs = `<div class="small muted">${esc(t('chg_h_jobs'))}</div><label class="check small" style="margin-top:8px"><input type="checkbox" data-ck="other_none" ${d.other_none ? 'checked' : ''}> ${esc(t('pf_l_other_none'))}</label>`
+    + (d.other_none ? '' : (d.other_jobs || []).map((j, i) => `<div class="item" style="margin-top:6px">
+      ${paLbl(t('pf_fj_employer'))}<input class="input" data-cj="${i}:employer" maxlength="80" value="${esc(j.employer || '')}">
+      ${paLbl(t('pf_fj_kind'))}<select class="input" data-cj="${i}:kind">${['', 'mini', 'regular', 'short'].map(v => `<option value="${v}" ${j.kind === v ? 'selected' : ''}>${esc(v ? t('pf_ojkind_' + v) : t('pf_pick'))}</option>`).join('')}</select>
+      ${paLbl(t('pf_fj_since'))}<input class="input" type="date" data-cj="${i}:since" value="${esc(j.since || '')}">
+      ${paLbl(t('pf_fj_pay'))}<input class="input" data-cj="${i}:pay" inputmode="decimal" maxlength="8" value="${esc(j.pay || '')}">
+      ${paLbl(t('pf_fj_hours'))}<input class="input" data-cj="${i}:hours" inputmode="decimal" maxlength="4" value="${esc(j.hours || '')}">
+      <button class="link danger" data-act="chg-job-rm" data-i="${i}" style="margin-top:6px">${esc(t('doc_rm'))}</button></div>`).join('')
+      + ((d.other_jobs || []).length < 4 ? `<button class="btn ghost" data-act="chg-job-add" style="margin-top:6px">${esc(t('pf_job_add'))}</button>` : '')) + er('other_jobs');
+  const stu = `${paLbl(chgLbl('student'))}<label class="check small" style="margin-top:6px"><input type="radio" name="chgstu" data-ck="student" value="true" ${d.student === true ? 'checked' : ''}> ${esc(t('chg_stu_yes'))}</label>
+    <label class="check small" style="margin-top:6px"><input type="radio" name="chgstu" data-ck="student" value="false" ${d.student === false ? 'checked' : ''}> ${esc(t('chg_stu_no'))}</label>${er('student')}
+    ${d.student === true ? inp('student_until', { type: 'date' }) + `<div class="small muted">${esc(t('chg_h_student'))}</div>` : ''}`;
+  return `<div class="sheet" id="chgSheet" style="margin:10px 0">
+    ${F.ret ? `<div class="infobox" style="text-align:left;margin-top:0;border-left:3px solid var(--bad, #c0392b)">${esc(t('chg_ret_why', { r: F.ret }))}</div>` : ''}
+    <div class="grp-t">${esc(t('chg_pick_h'))}</div>
+    <div>${CHG_TYPES.map(k => `<label class="check small" style="margin-top:6px"><input type="checkbox" data-chgtype="${k}" ${has(k) ? 'checked' : ''} ${F.busy ? 'disabled' : ''}> ${esc(t('chg_t_' + k))}</label>`).join('')}</div>${er('types')}
+    ${F.types.length ? `<div class="sheet" style="margin:12px 0;padding:10px 12px"><div class="small" style="font-weight:600">${esc(t('chg_ai_h'))}</div><div class="small muted" style="margin:4px 0">${esc(t('chg_ai_hint'))}</div>
+      ${F.aiBusy ? `<div class="loading">${esc(t('pf_ai_busy'))}</div>` : `<label class="btn ghost" style="display:flex;align-items:center;justify-content:center;height:42px;font-size:15px">${esc(t('chg_ai_pick'))}<input type="file" accept="image/*" multiple hidden data-chgpic="1"></label>`}
+      ${F.aiSay ? `<div class="small" style="margin-top:6px;white-space:pre-wrap">${esc(F.aiSay)}</div>` : ''}</div>` : ''}
+    ${sec('bank', inp('iban', { max: 40 }) + inp('bic', { opt: 1, max: 11 }) + inp('holder'))}
+    ${sec('steuer_id', inp('steuer_id', { im: 'numeric', max: 14, hint: 'pf_h_steuer_id' }))}
+    ${sec('stkl', sel('stkl', ['1', '2', '3', '4', '5', '6'], v => v))}
+    ${sec('kk', inp('kk_name', { hint: 'pf_h_kk' }) + sel('kk_type', ['gkv', 'gkv_frei', 'gkv_fam', 'pkv'], v => t('pf_kk_type_' + v)))}
+    ${sec('fam', sel('fam', ['ledig', 'verheiratet', 'partner', 'geschieden', 'verwitwet'], v => t('pf_fam_' + v)) + inp('fam_since', { type: 'date' }))}
+    ${sec('kinder', sel('kinder', CHG_KINDER, v => v.replace('.', ',')))}
+    ${sec('konf', sel('konf', ['none', 'ev', 'rk', 'ak', 'other'], v => t('pf_konf_' + v)))}
+    ${sec('jobs', jobs)}
+    ${sec('student', stu)}
+    ${F.types.length ? `<div class="grp-t" style="margin-top:16px">${esc(chgLbl('valid_from'))}</div><div class="small muted">${esc(t('chg_h_valid_from'))}</div><input class="input" type="date" data-ck="valid_from" value="${esc(F.valid_from || '')}" ${bd('valid_from')}>${er('valid_from')}
+      <label class="check small" style="margin-top:12px;align-items:flex-start"><input type="checkbox" data-ck="ok" ${F.ok ? 'checked' : ''}> <span>${esc(t('chg_ok'))}</span></label>${er('ok')}
+      <div class="grp-t" style="margin-top:16px">${esc(t('pf_sig_h'))}</div><div class="small muted">${esc(t('chg_sig_hint'))}</div>
+      ${F.sigData ? `<img src="${esc(F.sigData)}" alt="" style="width:100%;max-width:420px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff"><button class="link" data-act="chg-sig-redo" style="display:block;margin-top:4px">${esc(t('pf_sig_redo'))}</button>`
+        : `<canvas class="sig" id="chgSig" style="margin-top:8px"></canvas><button class="btn ghost" data-act="pa-sig-clear" data-c="chgSig" style="margin-top:6px">${esc(t('pa_sig_clear'))}</button>`}
+      ${nErr ? `<div class="small negc" style="margin-top:10px">${esc(t('pf_errs_n', { n: nErr }))}</div>` : ''}` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="chg-cancel" ${F.busy ? 'disabled' : ''}>${esc(t('cancel'))}</button>${F.types.length ? `<button class="btn" data-act="chg-submit" ${F.busy ? 'disabled' : ''}>${esc(t(F.busy ? 'chg_submit_busy' : 'chg_submit_go'))}</button>` : ''}</div></div>`;
+}
+// 输入先存进 state（重画前）；签名留住
+function chgKeep(){
+  const F = state.chgForm; if (!F || !F.data) return;
+  if (F.noKeep){ F.noKeep = false; return; }   // 数据刚改过（AI 填了 / 删了一份工作），输入框里还是旧的
+  document.querySelectorAll('[data-ck]').forEach(el => { const k = el.dataset.ck;
+    const v = el.type === 'checkbox' ? el.checked : el.type === 'radio' ? (el.checked ? el.value === 'true' : undefined) : el.value;
+    if (v === undefined) return;
+    if (k === 'valid_from') F.valid_from = v; else if (k === 'ok') F.ok = v; else F.data[k] = v; });
+  document.querySelectorAll('[data-cj]').forEach(el => { const [i, k] = el.dataset.cj.split(':'), j = (F.data.other_jobs || [])[+i]; if (j) j[k] = el.value; });
+  if (!F.sigData && $('#chgSig') && (state.sigInk || 0) > 4) F.sigData = sigExport('chgSig');
+}
+function chgRedraw(noKeep){ const F = state.chgForm; if (noKeep && F) F.noKeep = true; if (state.tab !== 'more' || !state.docPage || state.fbPage){ if (F) F.noKeep = false; return; } const y = window.scrollY; viewDocs(); window.scrollTo(0, y); }
+function chgAfterDraw(){ if ($('#chgSig')) sigInit('chgSig'); chgMyLoad(); }
+// 勾了 / 去掉一项、「没有别的工作」、是不是学生：重画（下面显示的格子跟着变）；拍照让 AI 填
+function chgChange(el){
+  const F = state.chgForm; if (!F || F.busy || F.loading) return;
+  if (el.dataset.chgpic !== undefined){ const fl = [...(el.files || [])]; el.value = ''; if (fl.length) chgPhotos(fl); return; }
+  chgKeep();
+  if (el.dataset.chgtype){ const k = el.dataset.chgtype; F.types = CHG_TYPES.filter(x => x === k ? el.checked : F.types.includes(x)); if (F.errs) delete F.errs.types; }
+  chgRedraw(true);
+}
+async function chgPhotos(files){
+  const F = state.chgForm; if (!F || F.aiBusy || !F.data) return;
+  chgKeep(); F.aiBusy = true; F.aiSay = ''; chgRedraw(true);
+  try { const photos = []; for (const f of [...files].slice(0, 4)) photos.push(await compressImage(f, 1800, 0.85));
+    const r = await callTasks({ action: 'hr_chg_ai', photos, types: F.types.slice() }) || {};
+    if (state.chgForm !== F) return;
+    chgKeep(); let n = 0; const A = r.fields || {}, ok = F.types.flatMap(k => CHG_F[k] || []).filter(k => !['other_jobs', 'other_none', 'student'].includes(k));
+    Object.keys(A).forEach(k => { if (ok.includes(k) && A[k] != null && String(A[k]).trim() && !String(F.data[k] ?? '').trim()){ F.data[k] = String(A[k]); n++; } });
+    F.aiSay = (n ? t('pf_ai_got', { n }) : t('pf_ai_nothing')) + ((r.bad || []).length ? '\n' + t('pf_ai_bad', { f: r.bad.map(chgLbl).join(', ') }) : ''); }
+  catch(e){ F.aiSay = taxErr(e, 'err_HR_CHG_NOT_READY'); }
+  F.aiBusy = false; if (state.chgForm === F) chgRedraw(true);
+}
+// 和文件服务一样的检查：返回 {字段: 原因}
+function chgCheck(F){
+  const d = F.data || {}, e = {}, bad = (k, r) => { if (!e[k]) e[k] = r; }, has = k => F.types.includes(k), s = k => String(d[k] ?? '').trim();
+  if (!F.types.length) bad('types', 'empty');
+  if (has('bank')){ const ib = s('iban').toUpperCase().replace(/[^0-9A-Z]/g, ''); if (!ib) bad('iban', 'empty'); else if (!pfIbanOk(ib)) bad('iban', 'bad');
+    const bic = s('bic').toUpperCase().replace(/[^0-9A-Z]/g, ''); if (bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic)) bad('bic', 'bad');
+    if (!s('holder')) bad('holder', 'empty'); else if (!pfLatinOk(s('holder'))) bad('holder', 'latin'); }
+  if (has('steuer_id')){ const st = pfDigits(d.steuer_id); if (!st) bad('steuer_id', 'empty'); else if (!pfSteuerOk(st)) bad('steuer_id', 'bad'); }
+  if (has('stkl') && !/^[1-6]$/.test(s('stkl'))) bad('stkl', 'empty');
+  if (has('kk')){ if (!s('kk_name')) bad('kk_name', 'empty'); else if (!pfLatinOk(s('kk_name'))) bad('kk_name', 'latin'); if (!s('kk_type')) bad('kk_type', 'empty'); }
+  if (has('fam')){ if (!s('fam')) bad('fam', 'empty'); const fs = s('fam_since');   // 「ledig」不用填从哪天起
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fs)){ if (s('fam') !== 'ledig') bad('fam_since', 'empty'); } else if (fs < '1930-01-01' || fs > addDays(bizToday(), 60)) bad('fam_since', 'bad'); }
+  if (has('kinder') && !CHG_KINDER.includes(s('kinder').replace(',', '.'))) bad('kinder', 'empty');
+  if (has('konf') && !s('konf')) bad('konf', 'empty');
+  if (has('jobs')){ const J = (d.other_jobs || []).filter(j => String(j.employer || '').trim());
+    if (!d.other_none && !J.length) bad('other_jobs', 'empty');
+    if (!d.other_none && J.some(j => !pfLatinOk(j.employer))) bad('other_jobs', 'latin'); }
+  if (has('student')){ const su = s('student_until');
+    if (d.student !== true && d.student !== false) bad('student', 'empty');
+    else if (d.student && !/^\d{4}-\d{2}-\d{2}$/.test(su)) bad('student_until', 'empty');
+    else if (d.student && (su < '2020-01-01' || su > addDays(bizToday(), 365 * 8))) bad('student_until', 'bad'); }
+  const vf = String(F.valid_from || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(vf)) bad('valid_from', 'empty'); else if (vf < addDays(bizToday(), -90) || vf > addDays(bizToday(), 60)) bad('valid_from', 'bad');
+  if (!F.ok) bad('ok', 'empty');
+  return e;
+}
+// 交上去的只有勾了的那几项
+function chgOut(F){
+  const d = F.data || {}, o = {};
+  F.types.forEach(k => (CHG_F[k] || []).forEach(f => { o[f] = d[f] ?? ''; }));
+  if ('iban' in o) o.iban = String(o.iban).toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if ('bic' in o) o.bic = String(o.bic).toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if ('steuer_id' in o) o.steuer_id = pfDigits(o.steuer_id);
+  if ('kinder' in o) o.kinder = String(o.kinder).replace(',', '.');
+  if (F.types.includes('jobs')){ o.other_none = d.other_none === true; o.other_jobs = o.other_none ? [] : (d.other_jobs || []).filter(j => String(j.employer || '').trim()).slice(0, 4); }
+  if (F.types.includes('student')){ o.student = d.student === true; if (!o.student) o.student_until = ''; }
+  o.decl_true = F.ok === true;   // 「以上都对」（文件服务要 decl_true）
+  return o;
+}
+// 打开表单：文件服务查一下（有退回的 = 接着改，上次填的先填好；已经交了在等老板 = 不能再报）
+async function chgNew(){
+  if (state.chgForm || !state.docPage) return;
+  if (!docOwn()){ toast(t('chg_own', { o: t('own_device') }), true); return; }
+  const who = state.token, F = state.chgForm = { loading: true, types: [], data: { other_jobs: [] }, errs: {} }; chgRedraw(true);
+  try { const r = await callTasks({ action: 'hr_chg_load' }) || {};
+    if (state.chgForm !== F || state.token !== who) return;
+    const c = r.chg || null;
+    if (c && c.state === 'submitted'){ state.chgForm = null; toast(t('chg_already_sub'), true); chgMyLoad(true); chgRedraw(); return; }
+    const ret = !!(c && c.state === 'returned'), d = Object.assign({ other_jobs: [] }, ret && r.data && typeof r.data === 'object' ? r.data : {});
+    if (!Array.isArray(d.other_jobs)) d.other_jobs = [];
+    const vf = ret ? c.valid_from || d.valid_from || '' : '';
+    Object.assign(F, { loading: false, chg: ret ? c.id : null, types: ret ? CHG_TYPES.filter(k => (c.types || d.types || []).includes(k)) : [], valid_from: vf ? String(vf).slice(0, 10) : '', ret: ret ? c.reason || '' : '', data: d,
+      aiSay: ret && r.key_lost ? t('chg_key_lost') : '' }); }
+  catch(e){ if (state.chgForm !== F || state.token !== who) return; Object.assign(F, { loading: false, err: taxErr(e, 'err_HR_CHG_NOT_READY') }); }
+  chgRedraw(true);
+}
+async function chgSubmit(){
+  const F = state.chgForm; if (!F || F.busy || F.loading || F.err) return;
+  chgKeep(); F.errs = chgCheck(F);
+  if (Object.keys(F.errs).length){ chgRedraw(true); toast(t('pf_errs_n', { n: Object.keys(F.errs).length }), true); const x = document.querySelector('#chgSheet .negc'); if (x) x.scrollIntoView({ block: 'center' }); return; }
+  if (!F.sigData){ toast(t('pa_sig_empty'), true); return; }
+  if (!confirm(t('chg_submit_q'))) return;
+  const who = state.token; F.busy = true; chgRedraw(true);
+  try { await callTasks({ action: 'hr_chg_submit', chg: F.chg || null, types: F.types.slice(), valid_from: F.valid_from, data: chgOut(F), sig: F.sigData, signed_at: new Date().toISOString(), ua: navigator.userAgent.slice(0, 300) });
+    if (state.token !== who) return;
+    state.chgForm = null; toast(t('chg_submitted'), false, 7000); callPush('doc_due'); await chgMyLoad(true); chgRedraw(); }
+  catch(e){ if (state.chgForm !== F || state.token !== who) return; F.busy = false;
+    if (e.fields && e.fields.length){ F.errs = {}; e.fields.forEach(x => { let [k, r] = String(x).split(':'); if (k === 'decl_true') k = 'ok'; if (!F.errs[k]) F.errs[k] = ['empty', 'latin'].includes(r) ? r : 'bad'; }); }
+    if (String((e && e.message) || '') === 'HR_CHG_RETURNED' && !F.chg){   // F5：老板刚退回了上一份 → 这一份改成那一份再交（填的留着）
+      try { const r = await callTasks({ action: 'hr_chg_load' }) || {}, c = r.chg || null;
+        if (state.chgForm === F && state.token === who && c && c.state === 'returned'){ F.chg = c.id; F.ret = c.reason || ''; chgRedraw(true); toast(t('chg_ret_merge'), true); return; } }
+      catch(_x){ /* 下面照常提示 */ }
+    }
+    chgRedraw(true); toast(String((e && e.message) || '') === 'DOC_TOO_MANY' ? t('err_HR_CHG_LIMIT') : taxErr(e, 'err_HR_CHG_NOT_READY'), true); }
+}
+// 改了标红的格子：红框和提示先去掉（交的时候还会再全部检查一遍）；给税务师的邮件预览：标题 / 正文一边打一边记住（审查第 3.2 轮）
+document.addEventListener('input', ev => {
+  const el = ev.target, F = state.chgForm, TD = state.taxDraft, pk = (el && el.dataset && el.dataset.pk) || '';
+  if (TD && !TD.busy && (pk === 'taxDraft:subject' || pk === 'taxDraft:body')) TD[pk.slice(9)] = el.value;   // 审查第 3.2 轮：邮件预览改的标题 / 正文马上记住（换页回来还在）
+  if (!F || !F.errs || !el || !el.dataset || !el.dataset.ck || !F.errs[el.dataset.ck]) return;
+  delete F.errs[el.dataset.ck]; el.style.borderColor = '';
+  const n = el.nextElementSibling; if (n && n.classList.contains('negc')) n.remove();
+});
+// ============ v276 完 ============
 
 // ============ v271：员工号 + 工资单进 App + 工资单上的基本资料 + 人工成本（数据库 v196 / 文件服务 tasks v61，老板 2026-12-09「全部一起做」）============
 // 老板选整个文件夹（或几个 PDF）：全部在这台设备上读（pdf.js），认出每个人每个月的工资单、去掉重复的；发布时只把每个人自己那几页（@cantoo/pdf-lib 拆出来）
@@ -11235,7 +11966,7 @@ function payResultHTML(S){
   const staff = (S.ctx || {}).staff || [], nm = id => (staff.find(s => s.id === id) || {}).name || '?';
   const fv = (f, v) => v == null || v === '' ? '–' : /^(birthday|entry_date)$/.test(f) ? paDate(v) : f === 'contract' ? t('pf_contract_' + v) : String(v);
   const by = new Map(); (R.diffs || []).forEach(d => { if (!by.has(d.staff_id)) by.set(d.staff_id, []); by.get(d.staff_id).push(d); });
-  const diffs = [...by.entries()].map(([sid, L]) => `<div class="item"><strong>${esc(nm(sid))}</strong>
+  const diffs = [...by.entries()].map(([sid, L]) => `<div class="item"><strong>${esc(nm(sid))}</strong>${taxPayWarn(sid, L, nm(sid))}
       ${L.map(d => `<div class="small" style="margin-top:4px">${esc(t('pay_diff_row', { f: t('pf_l_' + d.field), a: fv(d.field, d.app), b: fv(d.field, d.pay) }))} ${d.done ? `<span class="tag ok">${esc(t('pay_diff_done'))}</span>` : `<button class="link" data-act="pay-diff" data-sid="${sid}" data-f="${esc(d.field)}" ${R.diffBusy ? 'disabled' : ''}>${esc(t('pay_diff_use'))}</button>`}</div>`).join('')}
       ${L.filter(d => !d.done).length > 1 ? `<button class="btn ghost" data-act="pay-diff" data-sid="${sid}" style="margin-top:6px" ${R.diffBusy ? 'disabled' : ''}>${esc(t('pay_diff_use_all'))}</button>` : ''}</div>`).join('');
   return `<div class="infobox" style="text-align:left;margin:10px 0">
@@ -11358,13 +12089,15 @@ async function payPublish(){
 // 工资单上的基本资料和 App 不一样：老板点「用工资单的」→ 整份基本资料 set（带 base：中间有人改过就不存）
 async function payDiffApply(sid, field){
   const S = state.payUp, R = S && S.pub; if (!R || R.diffBusy) return;
-  const D = R.diffs.filter(d => d.staff_id === sid && !d.done && (!field || d.field === field)); if (!D.length) return;
+  let D = R.diffs.filter(d => d.staff_id === sid && !d.done && (!field || d.field === field)); if (!D.length) return;
+  D = taxPayGuard(S, sid, D, field); if (!D || !D.length) return;   // v276：最近自己改过地址的人先问
   R.diffBusy = true; payRedraw();
   try {
     const P = await rpc('admin_hr_person', { ...tok(), p_staff: sid }), X = (P && P.person) || {};
     const out = Object.fromEntries(PF_KEYS.map(k => [k, X[k] == null ? '' : String(X[k])]));
     D.forEach(d => { out[d.field] = String(d.pay == null ? '' : d.pay); });
-    await rpc('admin_hr_person_save', { ...tok(), p_staff: sid, p_person: out, p_mode: 'set', p_base: X.at ? String(X.at) : '' });
+    const save = m => rpc('admin_hr_person_save', { ...tok(), p_staff: sid, p_person: out, p_mode: m, p_base: X.at ? String(X.at) : '' });
+    try { await save('pay'); } catch(e){ if (String((e && e.message) || '') !== 'HR_PERSON_BAD') throw e; await save('set'); }   // v276：来源记「工资单」
     D.forEach(d => { d.done = true; }); toast(t('da_saved'));
   } catch(e){ toast(errText(e), true); }
   R.diffBusy = false; payRedraw();
@@ -19649,7 +20382,8 @@ async function adminCounts(force){
   refreshBadge(c.nav_total != null ? +c.nav_total || 0 : total);   // v274：下面「管理」按钮也算要放进文件夹的（数据库 v200）
   state.adminCountsAt = Date.now(); state.adminCountsW = w;
   return { requests: Math.max(0, total - fb), feedback: fb, onb: +c.onb_unread || 0, sop: +c.sop_pending || 0, docs: +c.docs_pending || 0, ai: +c.ai_open || 0,
-    tofile: (+c.to_file || 0) + (+c.to_remove || 0) };   // v274：数字里有、但不在审批 / 反馈里
+    tofile: (+c.to_file || 0) + (+c.to_remove || 0) + (+c.tax_open || 0) + (+c.chg_sub || 0),   // v274：数字里有、但不在审批 / 反馈里；v276：加交给税务师、员工报的资料变化
+    taxOpen: c.tax_open == null ? null : +c.tax_open || 0, chgSub: +c.chg_sub || 0 };
 }
 // v68：不常用的功能从右上角「⋯」搬到「管理」页最下面（「⋯」只留通知、反馈、改 PIN、退出）
 function admMoreHTML(){
@@ -22167,6 +22901,7 @@ const VIEW_BLOCK = new Set(['pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-sav
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send']);
 ['pa-fo-dl', 'pa-fo-done', 'pa-fo-save', 'pa-fo-skip', 'pa-fo-undo', 'pa-fo-gone', 'pa-fo-regone', 'pa-fo-share'].forEach(k => VIEW_BLOCK.add(k));   // v274
 ['nb-set-save', 'nb-extend', 'nb-end'].forEach(k => VIEW_BLOCK.add(k));   // v275：新人期
+['tax-mark', 'tax-unmark', 'tax-gmail-on', 'tax-gmail-off', 'tax-draft', 'tax-send', 'tax-mailto', 'tax-done-all', 'tax-att-dl', 'chg-view', 'chg-final', 'chg-return', 'chg-new', 'chg-submit', 'chg-job-add', 'chg-job-rm', 'chg-sig-redo', 'tax-drop', 'tax-att-share', 'tax-unsure-l-yes', 'tax-unsure-l-no'].forEach(k => VIEW_BLOCK.add(k));   // v276
 // v206（网页 2/4）：核对、排班、物品的写入动作（plan-5 / inv-3）；页面上查看模式已经不显示这些按钮，这里兜底
 ['rep-save', 'rep-void', 'rep-new', 'rep-fix', 'rpp-start', 'recon-note', 'recon-complete', 'hrep-email-rep', 'hrep-start',
   'avail', 'avail-submit', 'plan-publish', 'kplan-publish', 'se-open', 'se-save', 'ke-open', 'ke-save', 'pe-open', 'pe-rm', 'sd-save', 'sd-del', 'shift-add', 'shift-edit', 'stt-edit', 'stt-save', 'stt-del',
@@ -22982,6 +23717,7 @@ document.addEventListener('click', async ev => {
   if (act !== 'tk-sheet' && el.closest('#tkDlg')){ const d = $('#tkDlg'); if (d && d.open) d.close(); }   // v205：底部菜单里的按钮 = 原来的动作，先关菜单
   UL.a(act === 'ex-step' ? 'ex-step' + ({ '-100': '-1', '100': '+1', '500': '+5' }[el.dataset.d] || '') : act, el);   // v163：操作记录（只记按钮的名字，不记输入的内容）；AI 建议 extra-step-input：多给的 −1 / +1 / +5 分开记，下次体检看得出 +5 和直接写有没有人用
   if (state.fbPage && state.fbPage.data && document.querySelector('[data-fk]')) pfKeep();   // v265：Fragebogen 填到一半点了别的（换页）：先存下输入
+  if (state.chgForm && document.querySelector('[data-ck]')) chgKeep();   // v276：资料变化填到一半点了别的：先存下输入
   if (state.viewAs && VIEW_BLOCK.has(act)){ toast(t('err_VIEW_ONLY'), true); return; }   // v206：查看模式：会写数据的按钮直接说只读，不发请求（以前等数据库报 VIEW_ONLY）
   if ((/^more-/.test(act) && act !== 'more-ann' && act !== 'more-exp') || ['ta-rec', 'cd-mine', 'cd-rec', 'tp-go', 'lib-back-more', 'sop-back-more', 'doc-close'].includes(act)){ state.annPage = false; state.expPage = false; }   // v206（网页 3/4）：去「更多」的别的子页 / 回「更多」：公告页、垫付页关掉
   switch (act){
@@ -24154,6 +24890,35 @@ document.addEventListener('click', async ev => {
       catch(e){ F.busy = false; paRedrawLocal(); toast(errText(e), true); }
       break;
     }
+    case 'tax-reload': paRedraw(); break;   // v276：交给税务师
+    case 'tax-go': case 'chg-go': state.done = null; state.recon = null; state.tab = 'admin'; state.adminSub = 'docs'; state.paTab = 'people'; state.paPid = null; state.paForm = null; state.taxDraftHide = act === 'chg-go' && !!state.taxDraft; render(); window.scrollTo(0, 0); break;   // 审查第 4 轮 web-R4-3：写了一半的邮件留着（再显示出来先检查，「← 不发，回到清单」才关）；第 5 轮：资料变化那一行打开清单
+    case 'tax-open': state.taxDraftHide = false; await paRedraw(); window.scrollTo(0, 0); break;
+    case 'tax-mark': taxMark(el.dataset.k, true, el); break;
+    case 'tax-unmark': taxMark(el.dataset.k || el.dataset.staff || '', false, el); break;
+    case 'tax-gmail-on': taxGmailOn(); break;
+    case 'tax-gmail-off': taxGmailOff(); break;
+    case 'tax-draft': taxDraft(); break;
+    case 'tax-cancel': { const D = state.taxDraft; if (D && D.busy) break; if (D){ paKeep(); if (taxEdited(D) && !confirm(t('tax_cancel_q'))) break; } state.taxDraft = null; state.taxDraftHide = false; await paRedraw(); window.scrollTo(0, 0); break; }   // 审查第 5 轮：改过先问
+    case 'tax-send': taxSend(); break;
+    case 'tax-mailto': taxMailto(); break;
+    case 'tax-copy': taxCopy(); break;
+    case 'tax-att-dl': taxAttDl(+el.dataset.i, el); break;
+    case 'tax-done-all': taxDoneAll(); break;
+    case 'tax-drop': taxDrop(el.dataset.k); break;   // 审查后：「不放进这封」、iPhone 存附件、不确定发没发
+    case 'tax-att-share': taxAttShare(); break;
+    case 'tax-unsure-l-yes': taxUnsureListYes(el.dataset.id); break;   // 审查第 2 / 3 轮：清单上的「可能已经发出」（按那一次分组）
+    case 'tax-unsure-l-no': taxUnsureListNo(el.dataset.id); break;
+    case 'chg-view': chgView(el.dataset.id); break;   // v276：员工报的资料变化（老板）
+    case 'chg-rev-close': if (state.chgRev && state.chgRev.busy) break; state.chgRev = null; paRedrawLocal(); break;
+    case 'chg-rev-full': if (state.chgRev){ paKeep(); state.chgRev.full = !state.chgRev.full; paRedrawLocal(true); } break;
+    case 'chg-final': chgFinal(); break;
+    case 'chg-return': chgReturn(); break;
+    case 'chg-new': chgNew(); break;   // v276：报告资料变化（员工）
+    case 'chg-cancel': { const F = state.chgForm; if (F && F.busy) break; if (F && (F.types || []).length && !confirm(t('chg_cancel_q'))) break; state.chgForm = null; chgRedraw(); break; }
+    case 'chg-job-add': { const F = state.chgForm; if (!F || !F.data || F.busy) break; chgKeep(); (F.data.other_jobs = F.data.other_jobs || []).push({ employer: '', kind: '', since: '', pay: '', hours: '' }); chgRedraw(true); break; }
+    case 'chg-job-rm': { const F = state.chgForm; if (!F || !F.data || F.busy) break; chgKeep(); (F.data.other_jobs || []).splice(+el.dataset.i, 1); chgRedraw(true); break; }
+    case 'chg-sig-redo': { const F = state.chgForm; if (!F || F.busy) break; chgKeep(); F.sigData = null; chgRedraw(true); break; }
+    case 'chg-submit': chgSubmit(); break;
     case 'pa-fo-dl': { const it = foFind(el.dataset.k); if (!it) break;   // v274：要放进文件夹
       if (!state.personal && !confirm(t('fo_shared_q'))) break;   // 审查：下载的文件会留在这台设备上
       foDownload(it); break; }
@@ -26882,6 +27647,8 @@ document.addEventListener('input', ev => {   // v227：店外小费表单：改�
 });
 document.addEventListener('change', async ev => {
   if (state.fbPage && ev.target.dataset && ev.target.dataset.fbpic !== undefined){ const fl = [...(ev.target.files || [])]; ev.target.value = ''; if (fl.length) pfPhotos(fl); return; }   // v265：拍证件让 AI 填
+  if (state.chgForm && ev.target.dataset && (ev.target.dataset.chgtype || ev.target.dataset.chgpic !== undefined || ['other_none', 'student'].includes(ev.target.dataset.ck))){ chgChange(ev.target); return; }   // v276
+  if (ev.target.dataset && ev.target.dataset.taxsel){ const k = ev.target.dataset.taxsel, off = state.taxOff || (state.taxOff = new Set()); if (ev.target.checked) off.delete(k); else off.add(k); taxBtnSync(); return; }   // v276：放不放进邮件
   if (state.fbPage && ev.target.dataset && ['other_none', 'pensioner', 'pension_full', 'birthday'].includes(ev.target.dataset.fk)){ pfRedraw(); return; }   // 这几项决定下面显示什么
   if (ev.target.classList && ev.target.classList.contains('xr')) UL.push(['a', 'ex-slide']);   // AI 建议 extra-step-input：拉动多给的滑块（松手时记一次，不记金额）
   if (state.osForm && ev.target.dataset && ev.target.dataset.osfile !== undefined){ const fl = [...(ev.target.files || [])]; ev.target.value = ''; osAiFiles(fl); return; }   // v238：店外账单读发票
@@ -27268,6 +28035,7 @@ setTimeout(() => verCheck(true), 4000);
 // v93：手机相机扫了物品标签（https://app.kochide.com/#q=…）：记下来，登录后打开那个储位 / 物品
 function invHashQr(live){ const m = location.hash.match(/[#&]q=([A-Za-z0-9]{8})\b/); if (!m) return; state.pendingQr = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search); if (live) invPending(); }
 invHashQr(false); window.addEventListener('hashchange', () => invHashQr(true));   // 启动时只记下，等页面画好（render）再打开
+taxHashGmail(); window.addEventListener('hashchange', () => { taxHashGmail(); taxGmailBack(); });   // v276：连接 Gmail 回来（#tax_gmail=ok / err_代码）：记下，页面画好以后提示
 (async () => {
   if (state.en){ try { await loadEn(); } catch(e){} }   // v159：选了英文的手机先读英文表，读不到就显示德语
   if (state.token){
@@ -27280,6 +28048,7 @@ invHashQr(false); window.addEventListener('hashchange', () => invHashQr(true)); 
     if (state.token){ state.planWeek = planWeekDefault(); state.fromTab = true; }   // v102：接着显示刚才那份，不闪
   }
   render();
+  taxGmailBack();   // v276
 })();
 </script>
 </body>
