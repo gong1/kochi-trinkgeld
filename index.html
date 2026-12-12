@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v274';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v275';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2850,6 +2850,8 @@ Object.assign(I18N.zh, {"__v273": 1, "pa_my_shared": "这次登录没有勾选�
 Object.assign(I18N.de, {"__v273": 1, "pa_my_shared": "Bei dieser Anmeldung wurde „{o}“ nicht angekreuzt (auf gemeinsamen Geräten im Restaurant nicht ankreuzen). Zum Schutz deiner Daten siehst du hier deshalb nur die Namen der Dokumente und kannst sie nicht öffnen (Vertrag, Nachweise, Lohnabrechnungen). Zum Öffnen: auf dem eigenen Handy anmelden und dabei „{o}“ ankreuzen.", "pa_view_files": "Ansichtsmodus: Die Dokumente lassen sich hier nicht öffnen. Bitte unter „Verwaltung → Mitarbeiter → Personalakte“ bei dieser Person öffnen.", "doc_photo_n": "Fotos ({n})", "pa_ack_own": "Dieses Dokument hat einen Anhang, der sich nur auf dem eigenen Handy öffnen lässt: Bitte auf dem eigenen Handy anmelden, den Anhang lesen und dann „Gelesen und verstanden“ tippen.", "pf_my_own": "Im Personalfragebogen stehen Steuer-ID, Sozialversicherungsnummer und Bankverbindung – er lässt sich nur auf dem eigenen Handy ausfüllen: Bitte auf dem eigenen Handy anmelden und dabei „{o}“ ankreuzen.", "own_mark_fail": "Die Anmeldung konnte nicht als „eigenes Handy“ gespeichert werden (schlechtes Netz?). Um Dokumente zu öffnen oder Benachrichtigungen einzuschalten: abmelden, nochmal anmelden und dabei „{o}“ ankreuzen.", "err_DOC_OWN_PHONE": "Dokumente aus der Personalakte lassen sich nur auf deinem eigenen Handy öffnen (zum Schutz deiner Daten). Bitte auf dem eigenen Handy anmelden und dabei „Das ist mein eigenes Handy – angemeldet bleiben“ ankreuzen.", "err_HR_ACK_OWN_PHONE": "Dieses Dokument hat einen Anhang und lässt sich nur auf dem eigenen Handy bestätigen: Bitte auf dem eigenen Handy anmelden („Das ist mein eigenes Handy – angemeldet bleiben“ ankreuzen), den Anhang lesen und dann „Gelesen und verstanden“ tippen.", "err_HR_FB_OWN_PHONE": "Den Personalfragebogen kannst du nur auf deinem eigenen Handy ausfüllen (Steuer-ID, Sozialversicherungsnummer, Bankverbindung). Bitte auf dem eigenen Handy anmelden und dabei „Das ist mein eigenes Handy – angemeldet bleiben“ ankreuzen.", "err_DOC_FILE_MISSING": "Dieses Dokument lässt sich nicht öffnen. Bitte die Seite neu laden und nochmal versuchen; sonst einen Screenshot an Claude schicken.", "doc_open_again": "Der Browser hat das neue Fenster blockiert: bitte nochmal auf das Dokument tippen."});
 Object.assign(I18N.zh, {"__v274": 1, "fo_h": "📁 要放进文件夹（{n}）", "fo_hint": "下载以后放进 iCloud「01_员工档案」里这个人的文件夹，再点「✓ 已放进文件夹」。点错了可以撤销。", "fo_new": "新交的", "fo_n_photo": "{n} 张照片", "fo_n_pdf": "{n} 个 PDF", "fo_merge": "下载时合成一个 PDF", "fo_to": "放进：{f}", "fo_no_no": "（App 里还没有员工号，按名字找文件夹）", "fo_dl": "⬇ 下载", "fo_busy": "正在准备…", "fo_done": "✓ 已放进文件夹", "fo_got": "已下载「{f}」（在「下载」文件夹里）。放进这个人的文件夹以后，点「✓ 已放进文件夹」，再把「下载」里的删掉。", "fo_done_toast": "{n}：已放进文件夹", "fo_recent_h": "最近放进文件夹的（{n}）· 点错了在这里撤销", "fo_filed_line": "{by} 标的 · {d}", "fo_sign": "签好的协议", "fo_fb": "签好的人事问卷", "fo_save": "存，标已放进文件夹", "fo_skip": "不写日期，标已放进文件夹", "fo_skip_permit": "没有期限，标已放进文件夹", "err_FO_PDF_LOCKED": "有一份 PDF 打不开（带密码，或者文件坏了），合不进一个文件。请点名字打开这个人的档案，单独打开那份 PDF，存进文件夹。", "err_FO_FILE_TYPE": "有一份文件打不开（不是 PDF 也不是照片，或者文件坏了），合不进去。请点名字打开这个人的档案，单独打开它，存进文件夹。", "err_FO_NO_FILE": "这一份没有文件可以下载。请点名字打开这个人的档案看看。", "err_HR_FILED_BAD": "这一份已经不在清单上了（可能刚被作废或者退回）。请刷新页面再看。", "fo_rm_h": "⚠ 要从文件夹里删掉（{n}）", "fo_rm_hint": "这些已经放进文件夹了，后来又作废或者被退回：请从这个人的文件夹里删掉这一份（电脑「下载」里留下的也删），再点「✓ 已从文件夹删掉」。", "fo_why_voided": "已作废", "fo_why_rejected": "证件被退回", "fo_filed_on": "{d} 放进的", "fo_gone": "✓ 已从文件夹删掉", "fo_gone_toast": "{n}：已从文件夹删掉", "fo_shared_q": "这台设备没有记成你自己的手机：下载的文件会留在这台设备上，别人也能打开。还是要下载吗？\n放进文件夹以后，记得把「下载」里的删掉。", "fo_share": "📤 存到「文件」", "fo_share_hint": "PDF 做好了。点「📤 存到「文件」」→「存储到文件」→ iCloud 云盘 › 01_员工档案 › 这个人的文件夹。"});   // v274：档案第 3 步，要放进文件夹
 Object.assign(I18N.de, {"__v274": 1, "fo_h": "📁 In den Ordner legen ({n})", "fo_hint": "Herunterladen, in iCloud unter „01_员工档案“ in den Ordner der Person legen, dann „✓ Im Ordner“ tippen. Ein Fehltipp lässt sich rückgängig machen.", "fo_new": "neu", "fo_n_photo": "{n} Foto(s)", "fo_n_pdf": "{n} PDF", "fo_merge": "wird beim Herunterladen zu einem PDF", "fo_to": "Ablegen in: {f}", "fo_no_no": "(in der App noch keine Personalnummer – Ordner nach Namen suchen)", "fo_dl": "⬇ Herunterladen", "fo_busy": "Wird vorbereitet …", "fo_done": "✓ Im Ordner", "fo_got": "Heruntergeladen: „{f}“ (im Ordner „Downloads“). Nach dem Ablegen im Ordner der Person „✓ Im Ordner“ tippen und die Datei aus „Downloads“ löschen.", "fo_done_toast": "{n}: im Ordner abgelegt", "fo_recent_h": "Zuletzt abgelegt ({n}) · Fehltipp hier rückgängig machen", "fo_filed_line": "markiert von {by} · {d}", "fo_sign": "Unterschriebene Vereinbarung", "fo_fb": "Unterschriebener Personalfragebogen", "fo_save": "Speichern und als abgelegt markieren", "fo_skip": "Ohne Datum, als abgelegt markieren", "fo_skip_permit": "Unbefristet, als abgelegt markieren", "err_FO_PDF_LOCKED": "Ein PDF lässt sich nicht öffnen (Passwort oder beschädigt) und daher nicht zusammenfügen. Bitte auf den Namen tippen, die Akte öffnen und dieses PDF einzeln im Ordner speichern.", "err_FO_FILE_TYPE": "Eine Datei lässt sich nicht öffnen (weder PDF noch Foto, oder beschädigt) und daher nicht zusammenfügen. Bitte auf den Namen tippen, die Akte öffnen und die Datei einzeln im Ordner speichern.", "err_FO_NO_FILE": "Hier gibt es keine Datei zum Herunterladen. Bitte auf den Namen tippen und die Akte ansehen.", "err_HR_FILED_BAD": "Dieser Eintrag steht nicht mehr auf der Liste (vielleicht gerade storniert oder zurückgewiesen). Bitte die Seite neu laden.", "fo_rm_h": "⚠ Aus dem Ordner löschen ({n})", "fo_rm_hint": "Schon im Ordner, aber danach storniert oder zurückgewiesen: bitte diese Datei aus dem Ordner der Person löschen (auch aus „Downloads“), dann „✓ Aus dem Ordner gelöscht“ tippen.", "fo_why_voided": "storniert", "fo_why_rejected": "Nachweis zurückgewiesen", "fo_filed_on": "abgelegt am {d}", "fo_gone": "✓ Aus dem Ordner gelöscht", "fo_gone_toast": "{n}: aus dem Ordner gelöscht", "fo_shared_q": "Dieses Gerät ist nicht als dein eigenes Handy angemeldet: die Datei bleibt hier gespeichert und andere können sie öffnen. Trotzdem herunterladen?\nNach dem Ablegen bitte aus „Downloads“ löschen.", "fo_share": "📤 In „Dateien“ sichern", "fo_share_hint": "PDF ist fertig. „📤 In „Dateien“ sichern“ → „In Dateien sichern“ → iCloud Drive › 01_员工档案 › Ordner der Person."});
+Object.assign(I18N.zh, {"__v275": 1, "nb_acct": "🌱 新来的员工（新人期）", "nb_acct_hint": "勾上 = 这个人有 4 周新人期（从第一个班起算，可以延长 2 周，带教考核通过就提前结束）：没做完的任务不算，只提醒点名 / 交给这个人的、每人一份的，和没有老员工一起负责的任务；老板发现没做照样算。不在排班里的账号不设。在「管理 → 新人」里可以延长、结束或者以后再设。", "nb_h": "🌱 新人期（{n}）", "nb_hint": "新人期从第一个班起 4 周（可以延长 2 周，带教考核通过就提前结束）。这段时间：没做完的任务不算（老板发现没做、点名 / 交给这个人的照样算）；任务推送只推点名 / 交给这个人的、每人一份的，和没有老员工一起负责的；证件 / 档案的推送一天最多一条（9–21 点，几条合成一条）。从第 3 周起没做的，会算进带教考核的任务记录。", "nb_none": "现在没有新人。新建账号时勾「新来的员工」，或者在这里设。", "nb_row_on": "第 {n} 个班 · 从 {a} 起 · 到 {b}", "nb_row_noshift": "从 {a} 起 · 还没排班（排了班才开始算 4 周）", "nb_row_ext": "（延长过）", "nb_row_off": "{d} 起不是新人了（{w}）", "nb_why_exam": "带教考核通过", "nb_why_until": "新人期满了", "nb_why_boss": "老板结束的", "nb_due_tag": "快到了", "nb_learn": "学习中没做（不算）：{n} 次", "nb_solo": "只有这个人负责", "nb_counted": "照样算的：{n} 次（老板发现没做 / 点名交给这个人的）", "nb_plan": "带教：{m}", "nb_noplan": "还没开始带教", "nb_extend": "延长 2 周", "nb_extend_q": "{n} 的新人期延长到 {d}？", "nb_end": "结束新人期", "nb_end_q": "{n} 从明天起不再是新人：没做完的任务照常算，所有任务提醒照常收。结束吗？", "nb_set_open": "＋ 设为新人", "nb_set_who": "谁", "nb_set_day": "从哪天起", "nb_set_hint": "最早 14 天前。往回设时，那以后还没判过的漏做都改成「学习中」（不算）。", "nb_set_save": "设为新人", "nb_set_none": "没有可以设的人（停用的、老板账号、厨房共用账号不能设）。", "nb_set_ok": "{n} 现在是新人了", "nb_set_ok_k": "{n} 现在是新人了（{k} 次漏做改成不算）", "nb_ext_ok": "{n} 的新人期延长到 {d}", "nb_end_ok": "{n} 从明天起不是新人了", "nb_todo": "🌱 {n} 的新人期到 {d}：延长还是结束？", "nb_staff_line": "🌱 新人期 · 第 {n} 个班 · 到 {d}：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_line0": "🌱 新人期：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_line_first": "🌱 新人期 · 第一个班 {f} · 到 {d}：没做完的任务先不算你的；只提醒交给你的、你自己那一份的，和没有老同事一起负责的任务。不会就问带你的同事。", "nb_staff_last": "🌱 今天是你新人期的最后一天。明天起没做完的任务照常算，所有任务提醒也照常收。", "nb_row_first": "第一个班 {f} · 从 {a} 起 · 到 {b}", "nb_find_who0": "{n}（还没上过班）", "err_NB_ENDING": "这个人的新人期已经结束了（明天起不是新人），不能再延长。要继续当新人：明天起在这里重新设为新人。", "nb_done_txt": "🎉 你的新人期结束了（{w}）。从今天起，没做完的任务照常算，所有任务提醒也照常收。", "nb_find_q": "{n}还在新人期。新人期里漏做不算，但老板发现没做照样算（会推送、记进统计）。还是要记吗？", "nb_find_who": "{n}（第 {k} 个班）", "mr_auto_newbie": "系统自动不算：那天还在新人期（学习中）", "oe_tr_nb": "其中 {n} 次是 {d} 起（新人期第 3 周起）没做的：员工那边不算，考核这里照样算。", "hint_env_no_label_nb": "📣 信封上什么都不用写。把你今天的 Bon（打印的报告）和钱包里的全部现金一起放进信封，直接投进保险柜。现金点清楚，在 App 里输入。", "hint_opn_staff_nb": "到店后的任务要在开门前做完，时间写在任务旁边（橙色 = 快开门了，红色 = 已经开门）。开门后才做会记一次「开门后才做」，不算漏做。", "hint_opn_sched_nb": "班次时间里可以填开门时间。至少一个人要比开门早 1 小时到；没人早到的班标红。", "hint_ref_form_nb": "对照图放在「怎么算完成」下面。每张选一个意思（这里 / 做好的样子 / 到这样就要处理），写一句说明，AI 就按它看员工的照片。", "hint_so_staff_nb": "「今天售罄」——水吧和后厨开门前对着库存核对好，你在这里看今天哪些没有、哪些又有了。有变动 App 会通知你。", "err_NB_STAFF_BAD": "这个人不能设为新人（已经停用、是老板账号或者厨房共用账号）。请选别人。", "err_NB_DAY_BAD": "开始日不对：最早 14 天前，不能早于建账号那天、上一次新人期结束那天，也不能是以后的日子；已经延长或结束过的新人期不能再往前挪。请重新选日子。", "err_NB_NOT_ON": "这个人现在不是新人（可能刚结束了）。请刷新页面再看。", "err_NB_NO_SHIFT": "还没排班：新人期从第一个班起才算 4 周，现在不用延长。排了班以后再延长。", "err_NB_STALE": "新人期刚被改过（可能点了两次；延长只能一次）。请刷新页面再看。"});   // v275：新人模式第 1 次（新人期）
+Object.assign(I18N.de, {"__v275": 1, "nb_acct": "🌱 Neu im Team (Startphase)", "nb_acct_hint": "Angehakt = 4 Wochen Startphase ab der ersten Schicht (um 2 Wochen verlängerbar, endet früher mit bestandener Prüfung): nicht erledigte Aufgaben zählen nicht, Erinnerungen nur für zugeteilte Aufgaben, die eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen; vom Chef festgestellte zählen trotzdem. Konten, die nicht im Dienstplan sind, bekommen keine. Unter „Verwaltung → Neue“ verlängern, beenden oder später setzen.", "nb_h": "🌱 Startphase ({n})", "nb_hint": "Die Startphase dauert 4 Wochen ab der ersten Schicht (um 2 Wochen verlängerbar, endet früher mit bestandener Prüfung). In dieser Zeit zählen nicht erledigte Aufgaben nicht (vom Chef festgestellte und zugeteilte schon); Aufgaben-Nachrichten nur für zugeteilte Aufgaben, die eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen; höchstens eine Nachricht pro Tag zu Nachweisen / Akte (9–21 Uhr, mehrere zusammengefasst). Ab Woche 3 zählt Nicht-Erledigtes in der Aufgabenbilanz der Einarbeitungsprüfung.", "nb_none": "Zurzeit niemand in der Startphase. Beim Anlegen „Neu im Team“ anhaken oder hier setzen.", "nb_row_on": "{n}. Schicht · ab {a} · bis {b}", "nb_row_noshift": "ab {a} · noch keine Schicht (die 4 Wochen beginnen mit der ersten Schicht)", "nb_row_ext": "(verlängert)", "nb_row_off": "ab {d} nicht mehr in der Startphase ({w})", "nb_why_exam": "Prüfung bestanden", "nb_why_until": "Zeit abgelaufen", "nb_why_boss": "vom Chef beendet", "nb_due_tag": "endet bald", "nb_learn": "In der Startphase nicht erledigt (zählt nicht): {n}×", "nb_solo": "nur diese Person zuständig", "nb_counted": "Zählt trotzdem: {n}× (vom Chef festgestellt / zugeteilt)", "nb_plan": "Eingearbeitet von: {m}", "nb_noplan": "Noch keine Einarbeitung gestartet", "nb_extend": "Um 2 Wochen verlängern", "nb_extend_q": "Startphase von {n} bis {d} verlängern?", "nb_end": "Startphase beenden", "nb_end_q": "{n} ist ab morgen nicht mehr in der Startphase: nicht erledigte Aufgaben zählen normal, alle Aufgaben-Nachrichten kommen wieder. Beenden?", "nb_set_open": "＋ In Startphase setzen", "nb_set_who": "Wer", "nb_set_day": "Ab welchem Tag", "nb_set_hint": "Frühestens vor 14 Tagen. Rückwirkend werden alle noch nicht entschiedenen „nicht erledigt“ ab diesem Tag zu „in der Startphase“ (zählt nicht).", "nb_set_save": "In Startphase setzen", "nb_set_none": "Niemand verfügbar (inaktive, Chef- und gemeinsame Küchenkonten gehen nicht).", "nb_set_ok": "{n} ist jetzt in der Startphase", "nb_set_ok_k": "{n} ist jetzt in der Startphase ({k}× nicht erledigt zählt jetzt nicht)", "nb_ext_ok": "Startphase von {n} bis {d} verlängert", "nb_end_ok": "{n} ist ab morgen nicht mehr in der Startphase", "nb_todo": "🌱 Startphase von {n} bis {d}: verlängern oder beenden?", "nb_staff_line": "🌱 Startphase · {n}. Schicht · bis {d}: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_line0": "🌱 Startphase: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_line_first": "🌱 Startphase · erste Schicht {f} · bis {d}: Nicht erledigte Aufgaben zählen noch nicht gegen dich; Erinnerungen kommen nur für Aufgaben, die dir zugeteilt sind, deine eigenen „jeder für sich“-Aufgaben und solche ohne erfahrene Kollegen. Wenn du etwas nicht weißt, frag die Kollegen, die dich einarbeiten.", "nb_staff_last": "🌱 Heute ist der letzte Tag deiner Startphase. Ab morgen zählen nicht erledigte Aufgaben normal und alle Aufgaben-Erinnerungen kommen wieder.", "nb_row_first": "Erste Schicht {f} · ab {a} · bis {b}", "nb_find_who0": "{n} (noch keine Schicht)", "err_NB_ENDING": "Die Startphase dieser Person ist schon beendet (ab morgen nicht mehr neu) und kann nicht verlängert werden. Soll sie weiter neu sein: ab morgen hier wieder als neu setzen.", "nb_done_txt": "🎉 Deine Startphase ist vorbei ({w}). Ab heute zählen nicht erledigte Aufgaben normal, und alle Aufgaben-Nachrichten kommen wieder.", "nb_find_q": "{n} ist noch in der Startphase. Nicht Erledigtes zählt da nicht, vom Chef Festgestelltes aber schon (Nachricht + Statistik). Trotzdem eintragen?", "nb_find_who": "{n} ({k}. Schicht)", "mr_auto_newbie": "Automatisch nicht gezählt: an dem Tag noch in der Startphase", "oe_tr_nb": "Davon {n}× ab {d} (ab Woche 3 der Startphase) nicht erledigt: zählt für die Person nicht, für die Prüfung schon.", "hint_env_no_label_nb": "📣 Auf den Umschlag musst du nichts schreiben. Deinen heutigen Bon (den ausgedruckten Bericht) und das ganze Bargeld aus dem Portemonnaie zusammen in den Umschlag und direkt in den Tresor. Das Bargeld zählen und in der App eingeben.", "hint_opn_staff_nb": "Aufgaben bei Dienstbeginn bis zur Öffnung erledigen – die Zeit steht daneben (orange = gleich Öffnung, rot = schon geöffnet). Danach wird „erst nach der Öffnung erledigt“ vermerkt, zählt nicht als nicht erledigt.", "hint_opn_sched_nb": "Bei den Schichtzeiten gibt es Öffnungszeiten. Mindestens eine Person 1 Std. vor Öffnung einplanen; Schichten ohne frühe Person sind rot markiert.", "hint_ref_form_nb": "Vergleichsfotos stehen unter „Wann ist es erledigt“. Pro Foto eine Bedeutung wählen (Hier / So soll es aussehen / Ab hier handeln) und kurz beschreiben – danach prüft die KI die Fotos.", "hint_so_staff_nb": "„Heute ausverkauft“ – Bar und Küche gleichen vor der Öffnung mit dem Bestand ab; hier siehst du, was heute fehlt oder wieder da ist. Bei Änderungen kommt eine Nachricht.", "err_NB_STAFF_BAD": "Diese Person kann nicht in der Startphase gesetzt werden (inaktiv, Chef-Konto oder gemeinsames Küchenkonto). Bitte jemand anderen wählen.", "err_NB_DAY_BAD": "Starttag ungültig: frühestens vor 14 Tagen, nicht vor dem Anlegen des Kontos oder dem Ende der letzten Startphase, nicht in der Zukunft; eine schon verlängerte oder beendete Startphase lässt sich nicht nach vorn verschieben. Bitte anderen Tag wählen.", "err_NB_NOT_ON": "Diese Person ist gerade nicht in der Startphase (vielleicht gerade beendet). Bitte Seite neu laden.", "err_NB_NO_SHIFT": "Noch keine Schicht: die 4 Wochen beginnen erst mit der ersten Schicht, Verlängern ist noch nicht nötig. Nach dem Einplanen verlängern.", "err_NB_STALE": "Die Startphase wurde gerade geändert (vielleicht doppelt getippt; verlängern geht nur einmal). Bitte Seite neu laden."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2872,7 +2874,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=105'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=106'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4124,6 +4126,7 @@ const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_
 ['sd_uber', 'outside_sales_list'].forEach(f => RPC_RO.add(f));   // v238：Uber Eats、店外账单（数据库 v165，stable）
 ['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
+['admin_newbie_list'].forEach(f => RPC_RO.add(f));   // v275：新人期名单（数据库 v201，stable）
 const RPC_LOOK = new Set('me my_docs admin_docs admin_misses admin_task_find_ctx inv_search admin_hr_list admin_hr_person'.split(' '));   // v255：档案（打开时记一笔谁看了）
 ['admin_pay_ctx', 'admin_pay_list', 'admin_pay_stats', 'admin_staff_no_suggest'].forEach(f => RPC_LOOK.add(f));   // v271：工资单、人工成本（数据库 v196；会记日志，所以不合并）
 const rpcQ = { n: 0, wait: [], live: new Map(), w: 0 };
@@ -4735,14 +4738,16 @@ async function loadWeekTodo(){
   const m = state.me; if (!(m.is_admin || m.is_tip_manager)){ state.weekTodo = null; return null; }
   const who = state.token;   // v206：回来时换了人就不写
   const prev = addDays(curWeek(), -7), w = { lock: null, pay: null, payN: 0 };
-  const [ov, exp, open, onbL, sopP] = await Promise.all([soft(rpc('week_overview', { ...tok(), p_week_start: prev }), null),
+  const [ov, exp, open, onbL, sopP, nbL] = await Promise.all([soft(rpc('week_overview', { ...tok(), p_week_start: prev }), null),
     m.is_admin ? soft(rpc('admin_expense_overview', tok()), null) : null,   // v67
     soft(rpc('receipts_open', tok()), null), m.is_admin ? soft(rpc('admin_onb_list', tok()), null) : null,   // v107：新人带教有新回答
-    m.is_admin ? soft(rpc('admin_sop_pending', tok()), null) : null]);   // v111：SOP 等确认
+    m.is_admin ? soft(rpc('admin_sop_pending', tok()), null) : null,   // v111：SOP 等确认
+    m.is_admin ? soft(rpc('admin_newbie_list', tok()), null) : null]);   // v275：新人期快到了
   if (ov && !ov.locked && ov.entries.length) w.lock = prev;
   if (exp) w.exp = exp.filter(x => x.balance_cents >= EXP_DUE_CENTS);
   if (onbL){ w.onb = onbL.filter(p => !p.ended_at && +p.unread > 0); w.onbReady = onbL.filter(p => !p.ended_at && p.ready && p.ready.on); }   // v127：可以考核了
   if (sopP) w.sop = sopP.length;
+  if (nbL){ w.nbDue = (nbL.people || []).filter(p => p.on && p.due_soon); if (state.token === who) state.nbList = nbL; }   // v275
   const o = (open || []).filter(l => !l.done && l.payout_euros !== 0);
   if (o.length){ w.pay = o.map(l => l.week_start).sort()[0]; w.payN = o.filter(l => l.week_start === w.pay).length; }
   if (state.token !== who) return w;
@@ -4758,7 +4763,8 @@ function weekTodoHTML(){
     .concat((w.exp || []).map(x => wtRow(t('ex_todo', { n: x.name, x: eur(x.balance_cents) }), `data-act="ex-todo" data-id="${x.staff_id}"`, true)))
     .concat((w.onb || []).map(p => wtRow(t('onb_todo', { n: p.name, k: p.unread }), `data-act="onba-open" data-id="${p.id}"`)))   // v107
     .concat((w.onbReady || []).map(p => wtRow(t('oe_todo', { n: p.name }), `data-act="onba-open" data-id="${p.id}"`)))   // v127
-    .concat(w.sop ? [wtRow(t('sop_todo', { n: w.sop }), `data-act="sop-admin"`)] : []);   // v111
+    .concat(w.sop ? [wtRow(t('sop_todo', { n: w.sop }), `data-act="sop-admin"`)] : [])   // v111
+    .concat((w.nbDue || []).map(p => wtRow(t('nb_todo', { n: p.name, d: dm(p.until) }), `data-act="nb-go"`)));   // v275
   return wtCardHTML(R);
 }
 function renderToday(){
@@ -4778,13 +4784,17 @@ function renderToday(){
     ? `<div class="sheet today-shift"><div class="muted small">${esc(t('td_shift'))} · ${esc(dayLabel(T.day))}</div>${T.shifts.map(x => `<div class="ts-row">${shiftLine(x)}</div>`).join('')}</div>`
     : `<div class="sheet today-shift"><div class="muted small">${esc(dayLabel(T.day))}</div><div><strong>${esc(t('td_noshift'))}</strong></div>
         <div class="small muted" style="margin-top:4px">${T.next_shift ? `${esc(t('td_next', { x: dayLabel(T.next_shift.date) }))} ${shiftLine(T.next_shift)}` : esc(t('td_nonext'))}</div></div>`;
+  // v275：新人期一行（班次那块里，没有任务也看得到）
+  const NB = state.me.newbie, nbLine = NB && NB.on && !state.me.is_admin ? `<div class="small muted" style="margin-top:6px">${esc(NB.off_from && NB.off_from <= addDays(bizToday(), 1) ? t('nb_staff_last')
+    : NB.until ? (+NB.shift_n ? t('nb_staff_line', { n: NB.shift_n, d: dm(NB.until) }) : (NB.first_shift ? t('nb_staff_line_first', { f: dm(NB.first_shift), d: dm(NB.until) }) : t('nb_staff_line0'))) : t('nb_staff_line0'))}</div>` : '';
+  const shiftsN = nbLine ? shifts.replace(/<\/div>$/, nbLine + '</div>') : shifts;
   // v103：收店任务 / 某一天的任务放进「今天的任务」清单（tdlHTML），其他待办（交 Bon、签收、资料、排班……）照旧是卡片，放在下面
   const isCl = x => x.kind === 'closing', cl = all.filter(isCl), upCl = up.filter(isCl);
   const tm = tmTodoCards(), msgs = open.filter(x => x.kind === 'message'), rest = open.filter(x => x.kind !== 'message' && !isCl(x));
   const nOther = rest.filter(x => x.status !== 'later').length, hasList = !!(cl.length || upCl.length);   // v206：小费管理员的提醒在上面的「待处理」卡里
   const doneO = done.filter(x => !isCl(x));
   // v205：漏做 / 老板发现没做 / 不属实 / 申诉结果合成一张「要处理（N）」卡；负责人 / 主管的任务合成一块「我区域今天」（myAreaHTML，里面有「＋ 新任务」）
-  $('#main').innerHTML = rcHTML('task') + sdHomeHTML() + cdCardsHTML() + gsAsksHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shifts + soTodayHTML()   // v231：今天售罄
+  $('#main').innerHTML = rcHTML('task') + sdHomeHTML() + cdCardsHTML() + gsAsksHTML() + nbDoneHTML() + fixCardHTML() + audCardsHTML() + invFindHTML() + (state.me.is_admin ? weekTodoHTML() : wtCardHTML(tm)) + myAreaHTML() + (!state.me.is_admin && (taskRight(state.me) || isSup()) ? mrHomeHTML() : '') + (isSup() || invIsKeeper() ? invTodoCardHTML(state.invTodo) : '') + expTodayHTML() + shiftsN + soTodayHTML()   // v231：今天售罄
     + msgs.map(taskCardHTML).join('') + (state.closing === null ? tdFailHTML() : tdlHTML(cl, upCl)) + ocMineHTML()
     + (rest.length ? `<h3>${esc(nOther ? t(hasList ? 'td_other' : 'td_mine', { n: nOther }) : t(hasList ? 'td_other0' : 'td_mine_ok'))}</h3>` + rest.map(taskCardHTML).join('')
       : hasList || msgs.length || tm.length ? '' : `<h3>${esc(t('td_mine_ok'))}</h3><div class="list"><div class="empty">${esc(t('td_alldone'))}</div></div>`)
@@ -4793,6 +4803,13 @@ function renderToday(){
         + (store.some(x => x.status === 'done') ? `<div class="list">${store.filter(x => x.status === 'done').map(taskDoneLine).join('')}</div>` : '') : '');
 }
 // v83：区域主管的「今天」：自己管的区域、门店各一张卡片（Bon 交了几张 / 谁没交、厨房谁上班、收店任务、下周排班、待通知）；没有现金数字
+// v275：新人期结束后一周内，一次性的卡（点「知道了」以后不再出现；每次新人期一个代码）
+function nbDoneHTML(){
+  const N = state.me && state.me.newbie; if (!N || N.on || !N.off_from || !N.since || state.me.is_admin) return '';
+  const bd = bizToday(); if (N.off_from > bd || addDays(N.off_from, 7) < bd) return '';
+  if (N.end_reason === 'boss' && addDays(N.since, 1) >= N.off_from) return '';   // 设错了马上结束的：不说
+  return hintCardHTML('nb_done_' + String(N.since).replace(/-/g, ''), t('nb_done_txt', { w: t('nb_why_' + (N.end_reason || 'until')) }));
+}
 function areaTodayHTML(A){
   if (!A || !isSup() || !(A.cards || []).length) return '';
   const past = A.day < bizToday();   // v157（Li 2026-11-09 反馈）：可以翻看以前的日子：谁做的、几点、照片
@@ -5261,6 +5278,7 @@ function exTrHTML(r){ if (!r) return '';
   const tag = `<span class="tag ${r.status === 'ok' ? 'ok' : r.status === 'bad' ? 'bad' : 'off'}">${esc(t(r.status === 'ok' ? 'oe_tr_ok' : r.status === 'bad' ? 'oe_tr_bad' : 'oe_tr_few'))}</span>`;
   const miss = +r.missed_solo + +r.missed_shared;
   const lines = +r.turns ? [[t('oe_tr_line', { t: r.turns, d: r.done, p: r.rate ?? 0 }), r.status === 'bad' && +r.rate < 90 ? 'negc' : ''], [miss ? t('oe_tr_miss', { m: miss, s: r.missed_solo, h: r.missed_shared }) : ''],
+    [+r.nb_n ? t('oe_tr_nb', { n: r.nb_n, d: dm(r.nb_from) }) : '', 'muted'],   // v275：新人期第 3 周起学习中没做的也算进考核
     [+r.made_up ? t('oe_tr_made', { n: r.made_up }) : ''], [+r.ai_flag ? t('oe_tr_ai', { f: r.ai_flag }) : ''], [+r.false_n ? t('oe_tr_false', { x: r.false_n }) : '', 'negc']].filter(l => l[0]) : [[t('oe_tr_none')]];
   return `<div class="sheet" style="margin:8px 0"><div><strong>${esc(t('oe_tr_title', { a: dm(r.from), b: dm(r.to) }))}</strong> ${tag}</div>
     ${lines.map(l => `<div class="meta small ${l[1] || ''}">${esc(l[0])}</div>`).join('')}<div class="small muted" style="margin-top:4px">${esc(t('oe_tr_hint'))}</div></div>`; }
@@ -5311,8 +5329,8 @@ function renderOnbForm(){
 // ---- 老板：管理 → 新人 ----
 async function onbAdminLoad(){
   if (state.onbPlan) return onbDetailLoad();
-  const [list, staff] = await Promise.all([rpc('admin_onb_list', tok()), state.onbNew ? rpc('admin_list_staff', tok()) : null]);
-  state.onbList = list || []; if (staff) state.onbStaff = staff;
+  const [list, staff, nb] = await Promise.all([rpc('admin_onb_list', tok()), state.onbNew ? rpc('admin_list_staff', tok()) : null, soft(rpc('admin_newbie_list', tok()), null)]);   // v275：新人期（数据库还没 v201 时不显示）
+  state.onbList = list || []; if (staff) state.onbStaff = staff; state.nbList = nb;
   return onbListHTML();
 }
 function onbRedraw(){ const el = $('#asub'); if (el && state.tab === 'admin' && state.adminSub === 'onb') el.innerHTML = state.onbPlan ? (state.onbDet ? onbDetailHTML() : '') : onbListHTML(); }
@@ -5339,9 +5357,54 @@ function onbListHTML(){
       ${p.check && +p.check.total ? `<div class="meta">${esc(t('oc_title') + '：' + t('oc_sum', { a: p.check.can, b: p.check.practice, c: p.check.todo, n: p.check.total }))}</div>` : ''}
       ${trend ? `<div class="meta num">${esc(trend)}</div>` : ''}${p.end_note ? `<div class="meta">${esc(p.end_note)}</div>` : ''}</div>`;
   };
-  return h3i(esc(t('onb_title')), t('onb_hint')) + (state.onbNew ? onbNewForm() : `<button class="btn ghost" data-act="onba-new" style="margin-bottom:14px">${esc(t('onb_new'))}</button>`)
+  return h3i(esc(t('onb_title')), t('onb_hint')) + nbGroupHTML() + (state.onbNew ? onbNewForm() : `<button class="btn ghost" data-act="onba-new" style="margin-bottom:14px">${esc(t('onb_new'))}</button>`)
     + `<div class="list">${open.map(row).join('') || `<div class="empty">${esc(t('onb_open_none'))}</div>`}</div>`
     + (done.length ? `<details class="fold" style="margin-top:14px"><summary>${esc(t('onb_ended_grp', { n: done.length }))}</summary><div class="inner"><div class="list">${done.map(row).join('')}</div></div></details>` : '');
+}
+// v275：新人期（数据库 v201）：现在的新人 + 7 天内结束的，延长 / 结束 / 设为新人
+const nbWhy = p => t('nb_why_' + (p.end_reason || 'until'));
+function nbGroupHTML(){
+  const L = state.nbList; if (!L) return '';
+  const P = L.people || [], on = P.filter(p => p.on), F = state.nbSet;
+  const row = p => {
+    const ending = p.on && p.end_reason && p.end_reason !== 'until';   // 今天点过结束 / 考核今天通过：明天起不是新人
+    const st = p.on && !ending ? (p.until ? (+p.shift_n ? t('nb_row_on', { n: p.shift_n, a: dm(p.since), b: dm(p.until) }) : (p.first_shift ? t('nb_row_first', { f: dm(p.first_shift), a: dm(p.since), b: dm(p.until) }) : t('nb_row_on', { n: 0, a: dm(p.since), b: dm(p.until) })))
+        + (p.extended ? ' ' + t('nb_row_ext') : '') : t('nb_row_noshift', { a: dm(p.since) }))
+      : t('nb_row_off', { d: dm(p.off_from), w: nbWhy(p) });
+    const pl = p.plan ? t('nb_plan', { m: (p.plan.mentors || []).join(taSep()) || '–' }) : t('nb_noplan');
+    const ln = (p.learn || []).map(x => `<div class="meta small">${esc(dm(x.day) + ' · ' + (state.lang === 'de' ? x.name_de || x.name_zh : x.name_zh || x.name_de))}${x.store ? ' ' + storeTag(x.store) : ''}${x.solo ? ` <span class="muted">· ${esc(t('nb_solo'))}</span>` : ''}</div>`).join('');
+    return `<div class="item"><div class="top"><div><strong>${esc(p.name)}</strong>${onbRoleTag(p.main_role)}${p.on && p.due_soon ? `<span class="tag pend">${esc(t('nb_due_tag'))}</span>` : ''}</div></div>
+      <div class="meta">${esc(st)}</div><div class="meta small muted">${esc(pl)}</div>
+      ${+p.learn_n ? `<details class="fold" style="margin-top:4px"><summary class="small">${esc(t('nb_learn', { n: p.learn_n }))}</summary><div class="inner">${ln}</div></details>` : ''}
+      ${+p.counted_n ? `<div class="meta small negc">${esc(t('nb_counted', { n: p.counted_n }))}</div>` : ''}
+      ${p.on && !ending ? `<div class="row" style="margin-top:8px;gap:8px">${p.until && !p.extended ? `<button class="btn ghost sm" style="width:auto" data-act="nb-extend" data-id="${p.staff_id}" data-until="${p.until}" data-name="${esc(p.name)}">${esc(t('nb_extend'))}</button>` : ''}
+        <button class="btn ghost sm danger" style="width:auto" data-act="nb-end" data-id="${p.staff_id}" data-name="${esc(p.name)}">${esc(t('nb_end'))}</button></div>` : ''}</div>`;
+  };
+  const C = L.cands || [], bd = L.bd || bizToday();
+  const form = !F ? `<button class="btn ghost" data-act="nb-set-open" style="margin-top:8px">${esc(t('nb_set_open'))}</button>`
+    : !C.length ? `<div class="small muted" style="margin-top:8px">${esc(t('nb_set_none'))}</div><button class="btn ghost" data-act="nb-set-cancel" style="margin-top:6px">${esc(t('cancel'))}</button>`
+    : (() => { const c = C.find(x => x.id === F.staff) || C[0], mn = c.min_day || addDays(bd, -14);
+        return `<div class="sheet" style="margin-top:8px"><div class="field"><label for="nb-s-staff">${esc(t('nb_set_who'))}</label><select class="input" id="nb-s-staff">${C.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)} · ${esc(t('grp_' + (x.main_role || 'service')))}</option>`).join('')}</select></div>
+          <div class="field"><label for="nb-s-day">${esc(t('nb_set_day'))}</label><input class="input" type="date" id="nb-s-day" min="${mn}" max="${bd}" value="${F.day && F.day >= mn && F.day <= bd ? F.day : bd}"><div class="small muted">${esc(t('nb_set_hint'))}</div></div>
+          <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="nb-set-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="nb-set-save">${esc(t('nb_set_save'))}</button></div></div>`; })();
+  return `<div class="sheet" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(t('nb_h', { n: on.length }))}</strong></div>
+    <div class="small muted" style="margin:4px 0 8px">${esc(t('nb_hint'))}</div>
+    ${P.length ? `<div class="list">${P.map(row).join('')}</div>` : `<div class="small muted">${esc(t('nb_none'))}</div>`}${form}</div>`;
+}
+// 换了人：开始日的最早一天跟着换（重画这一块）；改过的日子记下来（这一页别处重画时不丢，带教的开始日也一样）
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'nb-s-day' && state.nbSet){ state.nbSet.day = ev.target.value; return; }
+  if (ev.target.id === 'onb-n-start' && state.onbNewSel){ state.onbNewSel.start = ev.target.value; return; }
+  if (ev.target.id !== 'nb-s-staff' || !state.nbSet) return;
+  const d = $('#nb-s-day'); state.nbSet.staff = ev.target.value; if (d) state.nbSet.day = d.value; onbRedraw();
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'onb-n-notify' && state.onbNewSel) state.onbNewSel.notify = ev.target.checked; });
+async function nbReload(){ state.nbList = await soft(rpc('admin_newbie_list', tok()), state.nbList); }
+// 老板记「发现没做」/ 巡店记没做时：选的人里有新人 → 先问一句
+async function nbFindQ(ids){
+  if (state.nbList === undefined) state.nbList = await soft(rpc('admin_newbie_list', tok()), null);
+  const P = ((state.nbList || {}).people || []).filter(p => p.on && (ids || []).includes(p.staff_id));
+  return P.length ? t('nb_find_q', { n: P.map(p => +p.shift_n ? t('nb_find_who', { n: p.name, k: p.shift_n }) : t('nb_find_who0', { n: p.name })).join(taSep()) }) : '';
 }
 function onbNewForm(){
   const S = (state.onbStaff || []).filter(onbCanStaff), busy = new Set((state.onbList || []).filter(p => !p.ended_at).map(p => p.staff_id)), bd = bizToday();
@@ -5350,7 +5413,7 @@ function onbNewForm(){
     <div class="field"><label>${esc(t('onb_f_mentors'))}</label>${onbChips(S.filter(s => s.id !== N.staff), N.mentors, 'onba-new-m')}
       <div class="small muted" style="margin-top:4px">${esc(t('onb_f_mentors_hint'))}</div></div>
     <div class="field"><label for="onb-n-start">${esc(t('onb_f_start'))}</label><input class="input" type="date" id="onb-n-start" min="${addDays(bd, -14)}" max="${bd}" value="${N.start || bd}"></div>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" id="onb-n-notify" checked style="margin-top:4px"> <span>${esc(t('onb_f_notify'))}</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" id="onb-n-notify" ${N.notify === false ? '' : 'checked'} style="margin-top:4px"> <span>${esc(t('onb_f_notify'))}</span></label>
     <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="onba-new-cancel">${esc(t('cancel'))}</button><button class="btn" data-act="onba-start">${esc(t('onb_start'))}</button></div></div>`;
 }
 async function onbDetailLoad(){
@@ -17756,11 +17819,19 @@ function ekBonHTML(){ const E = ekLeft(), C = clLeft(); if (!E.length && !C.leng
     ${C.length ? `<strong style="display:block;margin-top:${E.length ? 10 : 0}px">${esc(t('cl_bon_title'))}</strong>${C.map(row).join('')}` : ''}</div>`; }
 // v167（数据库 v122，老板 2026-11-11）：一次性提示：信封上不用写字了（当天的 Bon 和现金一起放进去）。交 Bon 页最上面提示一次，点「知道了」以后这个人不再看到
 //   （记在人名下：员工多用店里共用的 iPad，记在设备上会被别人点掉）
-function hintCardHTML(code){
+// v275：这些提示是「改了什么」的说明，只给改以前就有账号的人看；新账号看不带「新：」的版本（有 hint_<code>_nb 的），没有就不看
+const HINT_SINCE = { env_no_label: '2026-11-11', opn_staff: '2026-11-29', opn_sched: '2026-11-29', ref_form: '2026-11-29', so_staff: '2026-11-29', inv_moved: '2026-12-01', inv_orders: '2026-12-01' };
+function hintKey(code){
+  const since = HINT_SINCE[code], cb = state.me && state.me.created_bd;
+  if (!since || !cb || cb < since) return 'hint_' + code;
+  return I18N.zh['hint_' + code + '_nb'] ? 'hint_' + code + '_nb' : '';
+}
+function hintCardHTML(code, txt){
+  const key = txt ? '' : hintKey(code); if (!txt && !key) return '';
   if (state.hintAcks === undefined){ state.hintAcks = null;
     soft(rpc('my_hint_acks', tok()), []).then(a => { state.hintAcks = a || []; if (!state.hintAcks.includes(code) && !state.tfEdit && !state.taskOpen && ['entry', 'today', 'inv', 'plan', 'admin'].includes(state.tab)) render(); }); }   // v231：新的提示也在今天 / 物品 / 排班 / 管理
   const A = state.hintAcks; if (!A || A.includes(code)) return '';
-  return `<div class="warnbox" style="text-align:left;margin-top:0"><div>${esc(t('hint_' + code))}</div>
+  return `<div class="warnbox" style="text-align:left;margin-top:0"><div>${esc(txt || t(key))}</div>
     <button class="btn sm" style="width:auto;margin-top:8px" type="button" data-act="hint-ack" data-code="${code}">${esc(t('hint_ok'))}</button></div>`;
 }
 function viewBonNew(){
@@ -19856,6 +19927,7 @@ function staffForm(s){
     ${cb('s-exp', t('can_expense'), s.can_expense)}
     ${s.is_kitchen || s.is_admin ? '' : cbi('s-sales', t('can_view_sales'), s.can_view_sales, t('can_view_sales_hint'))}
     ${sec('sec_acct')}
+    ${isNew ? cbi('s-new', t('nb_acct'), true, t('nb_acct_hint')) : ''}
     ${cbi('s-kitchen', t('kitchen_acct'), s.is_kitchen, t('kitchen_acct_hint'))}
     ${isNew ? '' : `<div class="field"><label>Lightspeed</label>
       ${STORES.map(st => { const b = (s.ls_ids || []).find(x => x.store === st);
@@ -22094,6 +22166,7 @@ function openPinDialog(){
 const VIEW_BLOCK = new Set(['pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-save', 'ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send']);
 ['pa-fo-dl', 'pa-fo-done', 'pa-fo-save', 'pa-fo-skip', 'pa-fo-undo', 'pa-fo-gone', 'pa-fo-regone', 'pa-fo-share'].forEach(k => VIEW_BLOCK.add(k));   // v274
+['nb-set-save', 'nb-extend', 'nb-end'].forEach(k => VIEW_BLOCK.add(k));   // v275：新人期
 // v206（网页 2/4）：核对、排班、物品的写入动作（plan-5 / inv-3）；页面上查看模式已经不显示这些按钮，这里兜底
 ['rep-save', 'rep-void', 'rep-new', 'rep-fix', 'rpp-start', 'recon-note', 'recon-complete', 'hrep-email-rep', 'hrep-start',
   'avail', 'avail-submit', 'plan-publish', 'kplan-publish', 'se-open', 'se-save', 'ke-open', 'ke-save', 'pe-open', 'pe-rm', 'sd-save', 'sd-del', 'shift-add', 'shift-edit', 'stt-edit', 'stt-save', 'stt-del',
@@ -22636,7 +22709,7 @@ function findEarlyQ(x, day){
   return x.each_leave || (x.timing || 'closing') === 'closing' ? t('pt_find_redo_q', { t: t(x.each_leave ? 'ek_tag' : 'tk_once_closing') }) : '';
 }
 async function ptSave(){
-  const P = state.patrol; if (!P || P.busy || P.up) return; ptKeep();
+  const P = state.patrol; if (!P || P.busy || P.up || P.nbWait) return; ptKeep();
   const C = P.ctx || {}, x = ptTask(P.def), A = P.ai || {}, F = P.fix, N = P.find;
   if (!P.photo) return toast(t('err_PATROL_PHOTO_REQUIRED'), true);
   if (P.text.trim().length < 2) return toast(t('err_PATROL_TEXT_REQUIRED'), true);
@@ -22648,13 +22721,15 @@ async function ptSave(){
   if (audOn && P.aud === 'false' && !confirm(t('ta_aud_false_q', { p: [...new Set((x.doers || []).map(d => d.name).filter(Boolean))].join(taSep()) || x.completed_by || '' }))) return;
   const early = findOn ? findEarlyQ(x, C.day) : '';
   if (early && !confirm(early)) return;
+  const sel0 = N.sel.slice();   // v275：问过的就是记的这些人
+  if (findOn){ P.nbWait = true; const nq = await nbFindQ(sel0); P.nbWait = false; if (state.patrol !== P || (nq && !confirm(nq))) return; }   // v275：新人照样算，先问一句（等名单时占住；关掉照旧会问）
   const daily = !x && P.daily;
   P.busy = true; ptRedraw();
   let deFail = false;
   try {
     if ((F.on || daily) && !P.att) P.att = await ptAttCopy(P);
     const p = { store: P.store, day: C.day || bizToday(), source: 'patrol', photo: P.photo, text: P.text.trim(), ai: { match: P.ai || null, compare: P.cmp || null }, def_id: x ? x.def_id : null, kind: x ? x.kind : 'none' };
-    if (findOn) p.find = { staff: N.sel.slice(), times, note: null };   // 写一句 = 老板的那句话（数据库填）
+    if (findOn) p.find = { staff: sel0, times, note: null };   // 写一句 = 老板的那句话（数据库填）
     if (audOn) p.audit = { result: P.aud, note: null };
     if (F.on){
       const area = (x && (x.area || toArea(x))) || (A.area === 'kitchen' ? 'kitchen' : 'front'), nm = await ptFixNames(F.text, A), cp = await ptCapNames(F.cap, A);
@@ -23537,21 +23612,23 @@ document.addEventListener('click', async ev => {
       const dd = el.dataset.day, day = dd && dd <= bizToday() && dd >= addDays(bizToday(), -2) ? dd : addDays(bizToday(), -1);
       $('#photoDlg').innerHTML = ''; state.bf = { def: el.dataset.def, name: el.dataset.name || '', day, times: 5, who: el.dataset.who || '' };   // v231：who（指定的人的任务记之前不问）
       $('#photoDlg').addEventListener('close', () => { if (state.bf && !state.bf.busy) state.bf = null; }, { once: true });   // Esc 关掉以后，读完排班 / 传完照片不再弹出来
+      if (state.nbList === undefined && state.me && state.me.is_admin) nbReload();   // v275：先读新人名单，记的时候不用等
       bfLoad(); break;
     }
-    case 'bf-day': { const B = state.bf; if (!B || (B.day === el.dataset.day && B.ctx)) break; bfKeep(); B.day = el.dataset.day; bfLoad(); break; }   // 读失败时点同一天 = 再试一次
-    case 'bf-who': { const B = state.bf; if (!B) break; const id = el.dataset.id; B.sel = (B.sel || []).includes(id) ? B.sel.filter(x => x !== id) : (B.sel || []).concat(id); bfRender(); break; }   // v231：可以选几个
+    case 'bf-day': { const B = state.bf; if (!B || B.nbWait || (B.day === el.dataset.day && B.ctx)) break; bfKeep(); B.day = el.dataset.day; bfLoad(); break; }   // 读失败时点同一天 = 再试一次
+    case 'bf-who': { const B = state.bf; if (!B || B.nbWait) break; const id = el.dataset.id; B.sel = (B.sel || []).includes(id) ? B.sel.filter(x => x !== id) : (B.sel || []).concat(id); bfRender(); break; }   // v231：可以选几个
     case 'bf-close': state.bf = null; $('#photoDlg').close(); break;
     case 'bf-save': {
-      const B = state.bf; if (!B || B.busy || B.up) break; bfKeep();
-      const sel = B.sel || []; if (!sel.length) return toast(t('bf_need_who'), true);
+      const B = state.bf; if (!B || B.busy || B.up || B.nbWait) break; bfKeep();
+      const sel = (B.sel || []).slice(), day = B.day; if (!sel.length) return toast(t('bf_need_who'), true);   // v275：先记下哪天、哪些人（等新人名单时不变）
       const n = parseInt(String(B.times || '').trim(), 10);
       if (!(n >= 1 && n <= 30)) return toast(errText(new Error('TASK_FIND_TIMES')), true);
-      const C = B.ctx || {}, early = findEarlyQ(B.who === 'person' ? { ...C, named: true } : C, B.day);   // v231：指定的人的任务不问（B.who 从那一行带来）
+      const C = B.ctx || {}, early = findEarlyQ(B.who === 'person' ? { ...C, named: true } : C, day);   // v231：指定的人的任务不问（B.who 从那一行带来）
       if (early && !confirm(early)) break;   // v231：还没到时间 / 今天还能补做的，后来补做了就不算
+      { B.nbWait = true; const nq = await nbFindQ(sel); B.nbWait = false; if (state.bf !== B || (nq && !confirm(nq))) break; }   // v275：新人照样算，先问一句（等名单时占住，点两次不会记两次）
       B.busy = true; bfRender();
       try {
-        const args = { ...tok(), p_def: B.def, p_day: B.day, p_times: n, p_note: (B.note || '').trim() || null, p_photo: B.photo || null };
+        const args = { ...tok(), p_def: B.def, p_day: day, p_times: n, p_note: (B.note || '').trim() || null, p_photo: B.photo || null };
         try { await rpc('admin_task_find_many', { ...args, p_staff: sel }); }   // v231：几个人一次存（一个不行就都不存）
         catch(e1){ if (!fnMissing(e1) || sel.length !== 1) throw fnMissing(e1) ? new Error('PATROL_NOT_READY') : e1; await rpc('admin_task_find', { ...args, p_staff: sel[0] }); }   // 数据库还没 v159：一个人照旧
         const names = [...(C.people || []), ...(C.others || [])].filter(p => sel.includes(p.id)).map(p => p.name).join('、');
@@ -24524,6 +24601,33 @@ document.addEventListener('click', async ev => {
       break;
     }
     // v107：新人带教——老板（管理 → 新人）；v109：几个带教人
+    case 'nb-go': state.onbPlan = null; state.onbExam = null; state.onbNew = false; state.done = null; state.recon = null; state.tab = 'admin'; state.adminSub = 'onb'; render(); window.scrollTo(0, 0); break;   // v275
+    case 'nb-set-open': state.nbSet = { staff: '', day: '' }; onbRedraw(); break;
+    case 'nb-set-cancel': state.nbSet = null; onbRedraw(); break;
+    case 'nb-set-save': {
+      const F = state.nbSet, w = $('#nb-s-staff'), d = $('#nb-s-day'); if (!F || !w || !w.value) break;
+      el.disabled = true;
+      try {
+        const r = await rpc('admin_newbie_set', { ...tok(), p_staff: w.value, p_on: true, p_day: (d && d.value) || null, p_source: 'boss' });
+        state.nbSet = null; toast(+(r && r.learning_added) ? t('nb_set_ok_k', { n: r.name, k: r.learning_added }) : t('nb_set_ok', { n: (r && r.name) || '' }));
+        await nbReload(); keepScroll(onbRedraw);
+      } catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
+    case 'nb-extend': {
+      const d2 = addDays(el.dataset.until, 14); if (!confirm(t('nb_extend_q', { n: el.dataset.name, d: dm(d2) }))) break;
+      el.disabled = true;
+      try { await rpc('admin_newbie_extend', { ...tok(), p_staff: el.dataset.id, p_until: el.dataset.until }); toast(t('nb_ext_ok', { n: el.dataset.name, d: dm(d2) })); await nbReload(); keepScroll(onbRedraw); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
+    case 'nb-end': {
+      if (!confirm(t('nb_end_q', { n: el.dataset.name }))) break;
+      el.disabled = true;
+      try { await rpc('admin_newbie_set', { ...tok(), p_staff: el.dataset.id, p_on: false, p_day: null, p_source: 'boss' }); toast(t('nb_end_ok', { n: el.dataset.name })); await nbReload(); keepScroll(onbRedraw); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
     case 'onba-new': state.onbNew = true; state.onbNewSel = { staff: '', mentors: [] }; keepScroll(render); break;
     case 'onba-new-cancel': state.onbNew = false; onbRedraw(); break;
     case 'onba-new-m': {   // 开始带教时选带教人（可以选几个）
@@ -25212,12 +25316,14 @@ document.addEventListener('click', async ev => {
       const ask = $('#s-mgr').checked && anyArea && (adds || !s.is_tip_manager);
       if (ask && !confirm(t('area_tip_q'))) return;
       const until = () => new Date(Date.now() + 3600e3).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+      if ($('#s-new')) s._wantNb = $('#s-new').checked && (!$('#s-insched') || $('#s-insched').checked);   // v275：每次保存前从表上读（表重画了就用上次记下的）
       s._busy = true; el.disabled = true; el.textContent = t('staff_saving');
       let step = null, fresh = false;
       try {
         const newId = await rpc('admin_upsert_staff', { ...tok(), p_id: s.id || null, p_name: nm,
           p_is_active: $('#s-active').checked, p_is_kitchen: $('#s-kitchen').checked, p_is_tip_manager: $('#s-mgr').checked, p_is_admin: $('#s-admin').checked });
-        if (!s.id && newId){ s.id = newId; s._created = true; s.name = nm; s.is_kitchen = $('#s-kitchen').checked; s.is_tip_manager = $('#s-mgr').checked;   // 建好了：再点保存就是改这个人
+        if (!s.id && newId){ s.id = newId; s._created = true; s.name = nm; s.is_kitchen = $('#s-kitchen').checked; s.is_tip_manager = $('#s-mgr').checked;
+          s.is_active = $('#s-active').checked; s.is_admin = $('#s-admin').checked;   // v275：表重画了不会显示成「已停用」、再点保存也不会把人停掉   // 建好了：再点保存就是改这个人
           state.loginStaff = null; fresh = true; pinInfo(t('new_staff_pin', { n: nm, t: until() })); }
         const id = s.id || newId;
         step = t('sec_role');
@@ -25239,6 +25345,10 @@ document.addEventListener('click', async ev => {
         if ($('#s-insched')){ const main = rb ? rb.dataset.r : null;
           await rpc('admin_set_sched_profile', { ...tok(), p_staff_id: id, p_in_schedule: $('#s-insched').checked,
             p_skills: [...document.querySelectorAll('#s-role [data-st=can]')].map(x => x.dataset.r).filter(r => r !== main) }); }
+        step = t('nb_acct');   // v275：新建的、勾了「新来的员工」：从今天起新人期（厨房共用账号、老板账号、不在排班里的不设）
+        if (s._created && !s._nb && s._wantNb && $('#s-active').checked && !$('#s-kitchen').checked && !$('#s-admin').checked){
+          try { await rpc('admin_newbie_set', { ...tok(), p_staff: id, p_on: true, p_day: null, p_source: 'account' }); } catch(e1){ if (!fnMissing(e1)) throw e1; }
+          s._nb = true; state.nbList = undefined; }
         state.staffEdit = null; if (!fresh) toast(t('saved')); state.loginStaff = null; await loadCommon();
         if (s.id === state.me.id){ try { state.me = await rpc('me', tok()); authStore().set('me', state.me); } catch(e){} }
         render();
@@ -26293,19 +26403,20 @@ document.addEventListener('click', async ev => {
       const st = storeOk(el.dataset.store) || storeOk(LS.get('kochi_pt_store')) || curStore(), P0 = state.patrol;
       if (P0 && P0.photo && !P0.busy && !confirm(t('pt_close_q'))) break;   // 上一次拍了还没保存
       state.patrol = ptNew(st, el.dataset.def || null); state.tab = 'today'; state.recon = null; state.taskOpen = null; state.tfEdit = null;
+      if (state.nbList === undefined && state.me && state.me.is_admin) nbReload();   // v275：先读新人名单
       render(); window.scrollTo(0, 0); break;
     }
     case 'pt-close': { const P = state.patrol; if (P && P.photo && !P.busy && !confirm(t('pt_close_q'))) break; state.patrol = null; render(); window.scrollTo(0, 0); break; }
-    case 'pt-store': { const P = state.patrol, st = storeOk(el.dataset.store); if (!P || !st || P.store === st) break; ptKeep();
+    case 'pt-store': { const P = state.patrol, st = storeOk(el.dataset.store); if (!P || P.nbWait || !st || P.store === st) break; ptKeep();
       Object.assign(P, { store: st, ctx: null, ctxErr: null, ai: null, aiErr: null, cmp: null, cmpFor: null, def: undefined, want: null, all: false, aud: null, chk: null }); P.find = { on: false, sel: [], times: P.find.times || 5, for: null, pre: false };
       LS.set('kochi_pt_store', st); ptLoadCtx(); ptRedraw(); break; }
     case 'pt-reload': if (state.patrol){ state.patrol.ctx = null; ptLoadCtx(); ptRedraw(); } break;
     case 'pt-go': { const P = state.patrol; if (!P) break; ptMatch(P.want && P.def === P.want ? P.want : null); break; }
     case 'pt-all': { const P = state.patrol; if (!P) break; ptKeep(); P.all = true; if (!P.ctx && !P.ctxBusy) ptLoadCtx(); ptRedraw(); break; }
-    case 'pt-pick': ptPick(el.dataset.def || ''); break;
+    case 'pt-pick': if (state.patrol && state.patrol.nbWait) break; ptPick(el.dataset.def || ''); break;   // v275：等新人名单时不换
     case 'pt-fix-who': { const P = state.patrol; if (!P) break; ptKeep(); P.fix.who = el.dataset.v === 'person' ? 'person' : 'shift'; ptRedraw(); break; }
     case 'pt-fix-staff': { const P = state.patrol; if (!P) break; ptKeep(); P.fix.staff = P.fix.staff === el.dataset.id ? null : el.dataset.id; ptRedraw(); break; }
-    case 'pt-find-who': { const P = state.patrol; if (!P) break; ptKeep(); const id = el.dataset.id, N = P.find; N.sel = N.sel.includes(id) ? N.sel.filter(x => x !== id) : N.sel.concat(id); ptRedraw(); break; }
+    case 'pt-find-who': { const P = state.patrol; if (!P || P.nbWait) break; ptKeep(); const id = el.dataset.id, N = P.find; N.sel = N.sel.includes(id) ? N.sel.filter(x => x !== id) : N.sel.concat(id); ptRedraw(); break; }
     case 'pt-aud': { const P = state.patrol; if (!P) break; ptKeep(); P.aud = P.aud === el.dataset.r ? null : el.dataset.r; ptRedraw(); break; }
     case 'pt-save': ptSave(); break;
     case 'pt-chk': { const P = state.patrol; if (!P) break; ptKeep(); P.chk = { def: el.dataset.def, day: el.dataset.day || bizToday(), audit_id: el.dataset.audit || null, note: '', r: null, photo: null, preview: null, up: false, busy: false }; ptRedraw(); window.scrollTo(0, 0); break; }
@@ -26855,7 +26966,7 @@ document.addEventListener('change', async ev => {
   if (ev.target.dataset && ev.target.dataset.missphoto){ missApPhoto(ev.target); return; }   // v196：漏做申诉的照片
   if (ev.target.dataset && ev.target.dataset.bfphoto){ bfPhoto(ev.target); return; }   // v171：老板发现没做的照片
   if (ev.target.dataset && ev.target.dataset.ptphoto){ ptPhoto(ev.target); return; }   // v231：巡店的照片（顺便查 = chk）
-  if (ev.target.dataset && ev.target.dataset.pttog){ const P = state.patrol; if (!P) return; ptKeep(); const k = ev.target.dataset.pttog;   // v231：巡店的几个选项
+  if (ev.target.dataset && ev.target.dataset.pttog){ const P = state.patrol; if (!P) return; if (P.nbWait){ ev.target.checked = !ev.target.checked; return; } ptKeep(); const k = ev.target.dataset.pttog;   // v231：巡店的几个选项
     if (k === 'daily') P.daily = ev.target.checked; else P[k].on = ev.target.checked; ptRedraw(); return; }
   if (ev.target.id === 'so-ls'){ const O = invS().so; if (O) O.ls = ev.target.checked; const b = $('#so-confirm'); if (b) b.style.opacity = ev.target.checked ? '' : '.55'; return; }   // v231：Lightspeed 里也改好了
   if (ev.target.id === 'ptl-def'){ const L = state.ptl; if (L){ L.def = ev.target.value || null; ptlLoad(); } return; }   // v231：巡店记录按任务看
