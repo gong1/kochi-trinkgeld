@@ -921,7 +921,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v278';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v279';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -5911,7 +5911,8 @@ function envMissingHTML(groups, days){
   const clock = x => { const [h, m] = String(x).split(':').map(Number), v = h * 60 + m; return v < 300 ? v + 1440 : v; };   // 凌晨 5 点前算前一天的晚上
   const now = clock(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()));
   const ended = (g, x) => g.date < bizToday() || clock(x.end) <= now, rows = [];
-  groups.filter(g => days.has(g.date) && g.published && !g.money_ok).sort((a, b) => a.date.localeCompare(b.date) || a.store.localeCompare(b.store)).forEach(g => {
+  const so = envStoreOrder();   // v279（老板 2026-12-12）：最近的一天排最前，我所在的店排前面
+  groups.filter(g => days.has(g.date) && g.published && !g.money_ok).sort((a, b) => b.date.localeCompare(a.date) || so.indexOf(a.store) - so.indexOf(b.store)).forEach(g => {
     const per = {};
     (g.shifts || []).filter(x => !x.covered && ended(g, x)).forEach(x => (per[x.staff_id] = per[x.staff_id] || { id: x.staff_id, name: x.name, slots: [] }).slots.push(x.slot));
     Object.values(per).forEach(p => { const data = `data-staff="${esc(p.id)}" data-name="${esc(p.name)}" data-date="${esc(g.date)}" data-store="${esc(g.store)}"`;
@@ -5920,6 +5921,8 @@ function envMissingHTML(groups, days){
   });
   return rows.length ? h3i(esc(t('em_title', { n: rows.length })), t('em_hint'), 'negc') + `<div class="list">${rows.join('')}</div>` : '';
 }
+// v279（老板反馈 2026-12-12「我在哪个门店就从哪个门店优先处理」）：定位到的店（没有 = 上次选的店）排第一
+function envStoreOrder(){ const c = curStore(); return [c, ...STORES.filter(x => x !== c)]; }
 async function viewEnvAll(){
   const back = `<button class="link" data-act="env-all-close">${esc(t('rk_back'))}</button>`;
   $('#main').innerHTML = back + `<div class="loading">${esc(t('loading'))}</div>`;
@@ -5935,8 +5938,8 @@ async function viewEnvAll(){
   const env = { groups: envs.flatMap(v => (v && v.groups) || []) }, bons = entries.filter(e => e.is_bon);
   await Promise.all([loadXfer(bons.map(e => e.entry_id)), loadCntMethods(bons.filter(e => e.counted_cents != null).map(e => e.entry_id)), gmLoad(bons.map(e => 'bon:e:' + e.entry_id))]);
   if (state.tab !== 'today' || !state.envAll) return;
-  const html = STORES.map(st => { const n = pend.filter(x => x.store === st).reduce((a, x) => a + (+x.n || 0), 0);
-    return n ? `<h3>${storeTag(st)} ${esc(t('hrep_env_store', { n }))}</h3>` + envelopeBlockHTML(entries.filter(e => e.store === st), env, true) : ''; }).join('');
+  const html = envStoreOrder().map(st => { const n = pend.filter(x => x.store === st).reduce((a, x) => a + (+x.n || 0), 0);   // v279：我所在的店排前面、最近的一天排最前
+    return n ? `<h3>${storeTag(st)} ${esc(t('hrep_env_store', { n }))}</h3>` + envelopeBlockHTML(entries.filter(e => e.store === st), env, true, true) : ''; }).join('');
   $('#main').innerHTML = back + `<h2 style="margin:6px 0 4px">${esc(t('hrep_env_title'))}</h2>` + envMissingHTML(env.groups, new Set(pend.map(x => x.day))) + (html || `<div class="list"><div class="empty">${esc(t('hrep_env_none'))}</div></div>`);
   gsEnvFill();   // v230：信封里应有的 100 € 券
 }
@@ -18688,11 +18691,20 @@ function bonGuide(o){
 function bonPhHTML(k){
   const b = state.bon, o = b.ori[k] || {}, warn = bonOriWarn(b, k);
   return `<label>${esc(t(k === 'top' ? 'photo_top' : 'photo_bottom'))}${k === 'top' ? ` <button type="button" class="link small" style="font-weight:400" data-act="bon-guide">${esc(t('bg_how'))}</button>` : ''}${b[k] && !o.busy ? ` <button type="button" class="link small" style="font-weight:400" data-act="bon-rot" data-k="${k}">${esc(t('bo_rot'))}</button>` : ''}</label>
-    <label class="photo ${b[k] ? 'has' : ''}">${b[k] ? `<img src="${b[k]}" alt="">` : `<span style="text-align:center">${esc(t('take_photo'))}<small style="display:block;font-weight:400;color:var(--muted);margin-top:4px">${esc(t('bo_hint'))}</small></span>`}
-    <input type="file" accept="image/*" capture="environment" data-photo="${k}" hidden></label>
+    <label class="photo ${b[k] ? 'has' : ''}" for="bon-in-${k}">${b[k] ? `<img src="${b[k]}" alt="">` : `<span style="text-align:center">${esc(t('take_photo'))}<small style="display:block;font-weight:400;color:var(--muted);margin-top:4px">${esc(t('bo_hint'))}</small></span>`}
+    </label>
     ${o.busy ? `<div class="small muted" style="margin-top:4px">${esc(t('bo_busy'))}</div>` : o.rot ? `<div class="small muted" style="margin-top:4px">${esc(t('bo_rotated'))}</div>` : ''}
     ${warn ? `<div class="warnbox" style="margin:6px 0 0">${esc(warn)} <button type="button" class="link" data-act="bon-retake-one" data-k="${k}">${esc(t('bo_retake'))}</button></div>` : ''}
-    <label class="link small" style="display:inline-block;margin-top:4px;cursor:pointer">${esc(t('bo_gallery'))}<input type="file" accept="image/*" data-photo="${k}" hidden></label>`;
+    <label class="link small" style="display:inline-block;margin-top:4px;cursor:pointer" for="bon-in-${k}-g">${esc(t('bo_gallery'))}</label>`;
+}
+// v279（老板反馈 2026-12-12「第二张照片永远要输入两次」）：拍完第一张，AI 在后台看这张（几秒）；这时已经点了第二张、相机开着，
+//   AI 看完重画照片那一块 → 相机属于的那个 <input> 被换掉了，拍回来的照片没有地方接（完全没反应），再拍一次才行。
+//   现在 4 个选照片的 <input> 放在页面内容外面（只建一次），重画页面、重画照片那一块都不会换掉它们；格子和「从相册选」用 for= 指向它们。
+function bonInputsEnsure(){
+  if (document.getElementById('bon-inputs')) return;
+  const d = document.createElement('div'); d.id = 'bon-inputs'; d.hidden = true;
+  d.innerHTML = ['top', 'bottom'].map(k => `<input type="file" accept="image/*" capture="environment" id="bon-in-${k}" data-photo="${k}" hidden><input type="file" accept="image/*" id="bon-in-${k}-g" data-photo="${k}" hidden>`).join('');
+  document.body.appendChild(d);
 }
 function bonPhotosRefresh(){ ['top', 'bottom'].forEach(k => { const el = $('#bon-ph-' + k); if (el) el.innerHTML = bonPhHTML(k); }); }
 // v139（识别服务 bon v19）：每拍一张，AI 先看一眼小图：要转几度才正、是不是报告、拍到的是哪一部分、清不清楚。看不出来（出错、超时）就照原样，
@@ -18716,7 +18728,8 @@ async function bonOrient(b, k){
 function bonOriWarn(b, k){
   const o = b.ori[k]; if (!o || o.busy || !o.res) return '';
   const r = o.res, other = b.ori[k === 'top' ? 'bottom' : 'top'];
-  if (r.is_report === false) return t('bo_not_report');
+  // v279（老板 2026-12-12 反馈截图）：第二张（下半张）没有标题，AI 看小图常说「不是报告」→ 只在整张识别也失败时才提醒；识别读出来了两张都不提醒
+  if (r.is_report === false && !b.read && (k === 'top' || b.readErr)) return t('bo_not_report');
   if (r.sharp === false) return t('bo_blurry');
   if (k === 'top' && r.part === 'bottom' && other && !other.busy) return t('bo_no_top');   // 只拍了第一张时先不说（拍完第二张可能对调）。v157（老板 2026-11-08 反馈）：不再说「只拍到中间」：小图上 AI 常看错，开头明明拍到了；真没拍到，完整识别读不出编号时照样叫重拍
   if (k === 'bottom' && r.part === 'top') return t('bo_no_bottom');   // v157：同上
@@ -18757,6 +18770,7 @@ function viewBonNew(){
     $('#main').innerHTML = entryHeadHTML() + `<div class="infobox" style="margin-top:0">${esc(t('view_only_bon'))}</div><h2>${esc(t('my_entries'))}</h2><div id="mine"><div class="loading">${esc(t('loading'))}</div></div>`;
     loadMine(); return;
   }
+  bonInputsEnsure();   // v279
   const ph = k => `<div class="field" id="bon-ph-${k}">${bonPhHTML(k)}</div>`;   // v139
   let html = entryHeadHTML() + modeSeg() + (bonPxActive() ? '' : hintCardHTML('env_no_label') + ekBonHTML()) + (!b.top && !b.bottom ? `<div class="infobox" style="margin-top:0">${esc(t('bon_steps'))}${state.me.is_admin && !state.viewAs ? '<br>' + esc(t('px_intro')) : ''}</div>` : '') + ph('top') + ph('bottom');   // v92
   if (b.top && b.bottom){
@@ -19234,7 +19248,7 @@ function entriesByGroupHTML(entries, opts){
 }
 // ---------- 待点收的信封：按日期 × 门店分组，显示按排班谁还没交 ----------
 // env = week_envelopes 的结果（数据库还没升级到 v16 时为 null，只按录入分组，不显示排班）
-function envelopeBlockHTML(entries, env, noHead){   // v114：noHead = 不要「待点收」标题
+function envelopeBlockHTML(entries, env, noHead, newest){   // v114：noHead = 不要「待点收」标题；v279：newest = 最近的一天排最前（两家店一起点）
   const info = {}, groups = {};
   const key = (d, st) => d + '|' + st;
   const grp = (d, st) => groups[key(d, st)] = groups[key(d, st)] || { date: d, store: st, entries: [], sched: null };
@@ -19254,7 +19268,7 @@ function envelopeBlockHTML(entries, env, noHead){   // v114：noHead = 不要「
   const cardOrder = (a, b) => { const ia = info[a.entry_id], ib = info[b.entry_id];
     const pa = ia ? (staffPos[ia.server_id] ?? 999) : 999, pb = ib ? (staffPos[ib.server_id] ?? 999) : 999;
     return pa - pb || firstSlot(ia) - firstSlot(ib) || String(ia && ia.created_at).localeCompare(String(ib && ib.created_at)); };
-  const html = Object.values(groups).sort(byDateStore).map(g => {
+  const html = Object.values(groups).sort(newest ? (a, b) => byDateStore(b, a) : byDateStore).map(g => {
     const todo = g.entries.filter(isTodo).sort(cardOrder), bons = g.entries.filter(e => e.is_bon), sc = g.sched;
     if (!todo.length) return '';   // 没有信封要点的组不列（还没交的人在页面顶部的提醒里）
     let line = '', miss = '', other = '';
@@ -26385,7 +26399,7 @@ document.addEventListener('click', async ev => {
     case 'bon-guide': bonGuide(null); break;   // v126
     case 'bon-retake-one': { const b = state.bon, dlg = $('#photoDlg'); if (dlg && dlg.open) dlg.close();
       b[el.dataset.k] = null; delete b.ori[el.dataset.k]; b.read = null; b.readErr = null; b.busy = false; b.coverOk = false; b.seq++; render();
-      const inp = document.querySelector(`input[data-photo="${el.dataset.k}"]`); if (inp) inp.click(); break; }
+      bonInputsEnsure(); const inp = document.getElementById('bon-in-' + el.dataset.k); if (inp) inp.click(); break; }   // v279：相机那一个
     case 'bon-boss-go': { const dlg = $('#photoDlg'); if (dlg && dlg.open) dlg.close(); bonBossSave(true); break; }   // v153：我看过了，继续提交
     case 'bon-cover-ok': { const b = state.bon; if (!b.read) break; el.disabled = true;
       try { await rpc('bon_cover_confirm', { ...tok(), p_read: b.read.read_id }); b.coverOk = true; const dlg = $('#photoDlg'); if (dlg && dlg.open) dlg.close(); toast(t('bg_confirmed')); }
@@ -28015,8 +28029,11 @@ document.addEventListener('change', async ev => {
   }
   const el = ev.target;
   if (el.dataset && el.dataset.photo && el.files && el.files[0]){
-    const b = state.bon, firstPair = !(b.top && b.bottom), k = el.dataset.photo;
-    try { b[k] = await compressImage(el.files[0]); }
+    const b = state.bon, k = el.dataset.photo, f0 = el.files[0];
+    if (!b || state.tab !== 'entry'){ el.value = ''; return; }   // v279：input 在页面外面，离开交 Bon 页以后选的照片不算
+    const firstPair = !(b.top && b.bottom);
+    el.value = '';   // v279：input 一直在（不再随重画换新），清掉才能再选同一张
+    try { b[k] = await compressImage(f0); }
     catch(e){ toast(t('err_GENERIC'), true); return; }
     b.read = null; b.readErr = null; b.seq++; b.busy = false; b.autoRot = false;
     const p = bonOrient(b, k); b.ori[k].p = p;   // v139：AI 先看一眼（后台）
