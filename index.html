@@ -661,6 +661,7 @@ td.r,th.r{text-align:right}
 .inv-ph.sm{width:44px;height:44px}
 .inv-ph.lg{width:96px;height:96px}
 .inv-ph.big{width:100%;height:auto;max-height:55vh;object-fit:contain;cursor:zoom-in;margin-bottom:4px}
+.inv-ph.xs{width:26px;height:26px;border-radius:6px;display:inline-block;vertical-align:middle;margin:-4px 6px -3px -4px}   /* v283：缺什么的小格子、清单行上连着的物品卡照片 */
 .inv-noph{display:flex;align-items:center;justify-content:center;font-size:22px;color:#9AA8A3}
 div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)}
 .inv-loc{font-size:14px;margin-top:4px;cursor:pointer}
@@ -921,7 +922,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v282';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v283';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -2862,6 +2863,8 @@ Object.assign(I18N.zh, {"__v280": 1, "so_leave_q_n": "后厨今天还没核对�
 Object.assign(I18N.de, {"__v280": 1, "so_leave_q_n": "Die Küche hat heute noch nicht geprüft (Aufgabe nicht abgehakt). Noch {n} Gerichte sind als aus markiert.\n\n„OK“ = ja, nur diese sind aus – prüfen und gehen.\n„Abbrechen“ = auf dieser Seite bleiben: Was wieder da ist, „Wieder da“ tippen; was noch fehlt, markieren.", "so_leave_q": "„Heute sind alle Gerichte da ✓“ wurde noch nicht getippt – die Prüfung von heute zählt noch nicht (Aufgabe nicht abgehakt).\n\n„OK“ = alle Gerichte sind da, prüfen und gehen.\n„Abbrechen“ = auf dieser Seite bleiben: Fehlt etwas, „Etwas ist aus“ tippen und markieren (zählt auch als geprüft).", "so_auto_ok": "Als ausverkauft markiert – zählt auch als heutige Prüfung (Aufgabe wird automatisch abgehakt). Der Service bekommt eine Push-Nachricht.", "so_k_today_hint": "Ist alles da, einfach hier tippen – ohne die Seite zu öffnen. Fehlt etwas: „Etwas ist aus“ und markieren, das zählt auch als geprüft.", "ord_t_all": "Alle Vorschläge übernehmen ({n})", "ord_t_all_q": "Zielbestand für {n} Artikel auf den Vorschlag setzen?\n{l}\n\nNeu: {f}, höher: {u}, niedriger: {d}. Die alten Ziele bleiben in der Historie.", "ord_t_all_more": "… und {n} weitere", "ord_t_all_ok": "{n} Zielbestände geändert.", "ord_t_all_none": "Alles steht schon auf dem Vorschlag.", "ord_tgt_changed": "Der Zielbestand wurde gerade geändert – diese Bestellung ist noch mit den alten Zielen gerechnet. Unten neu rechnen (bei von Hand geänderten Mengen wirst du gefragt).", "ord_tgt_recalc": "Mit neuen Zielen neu rechnen", "ord_tgt_later": "Nicht jetzt"});
 Object.assign(I18N.zh, {"__v282": 1, "pa_ai_keep": "不用改", "pa_ai_kept": "好，保持现在的样子（以后不再提示）。", "tax_tpl_reset_reopen": "草稿没能重新写，请重新点「写邮件」。", "tax_learn_personal": "开头或结尾里写了这次的人，这次没记（免得以后每封都带上）。", "pa_ai_box": "🤖 AI 看了文件：这是「{c}」{u}。现在写的是「{s}」{su}。", "pa_ai_until": "，有效到 {d}", "pa_ai_nountil": "，没写有效到", "pa_ai_apply": "按 AI 改", "pa_ai_apply_q": "按 AI 的结果改这份文件？\n{l}\n（改动会记下来，以后可以再改。）", "pa_ai_l_cat": "种类：{a} → {b}", "pa_ai_l_title": "标题：{b}", "pa_ai_l_until": "有效到：{a} → {b}", "pa_ai_applied": "已按 AI 改好。", "pa_ai_read": "🤖 让 AI 看一下", "pa_ai_reading": "AI 正在看…", "pa_ai_same": "AI 看过：和员工选的一样。", "pa_ai_fail": "AI 这次没读出来（文件可能太大或太模糊）。请自己打开文件核对，需要时点「编辑」改。", "err_HR_AI_DONE": "这份文件 AI 已经看过了。", "err_HR_AI_TOO_MANY": "这份文件 AI 已经看了 5 次，不能再看。请自己核对后点「编辑」。", "err_HR_FILE_VOIDED": "这份文件已经作废，AI 不再看。", "tax_tpl_custom": "开头和结尾用的是你上次发出时改过的版本（中间每个人的那几段每次按资料重新写）。", "tax_tpl_reset": "恢复原来的开头结尾", "tax_tpl_reset_q": "把开头和结尾恢复成原来的样子？这封草稿会重新写（你在这里改的会没有）。", "tax_tpl_reset_done": "已恢复原来的开头和结尾。", "tax_tpl_hint": "开头或结尾你改了的话，发出后 App 会记住，下次草稿直接用你的版本。", "tax_learn_saved": "已记住你改的开头和结尾，下次草稿直接用。", "tax_learn_mid": "中间那几段你也改了，这次没记开头结尾（中间每次按资料重新写）。"});
 Object.assign(I18N.de, {"__v282": 1, "pa_ai_keep": "So lassen", "pa_ai_kept": "Gut, bleibt so (kein Hinweis mehr).", "tax_tpl_reset_reopen": "Der Entwurf konnte nicht neu geschrieben werden – bitte den Entwurf neu öffnen.", "tax_learn_personal": "Anfang oder Schluss nennen eine Person aus dieser Mail – diesmal nicht gespeichert (sonst stünde das in jeder Mail).", "pa_ai_box": "🤖 KI hat die Datei gelesen: „{c}“{u}. Eingetragen ist: „{s}“{su}.", "pa_ai_until": ", gültig bis {d}", "pa_ai_nountil": ", ohne Gültigkeitsdatum", "pa_ai_apply": "Wie KI ändern", "pa_ai_apply_q": "Datei nach dem KI-Ergebnis ändern?\n{l}\n(Die Änderung wird gespeichert und kann später wieder geändert werden.)", "pa_ai_l_cat": "Art: {a} → {b}", "pa_ai_l_title": "Titel: {b}", "pa_ai_l_until": "Gültig bis: {a} → {b}", "pa_ai_applied": "Nach KI geändert.", "pa_ai_read": "🤖 Von KI lesen lassen", "pa_ai_reading": "KI liest …", "pa_ai_same": "KI hat gelesen: passt zur Auswahl der Person.", "pa_ai_fail": "Die KI konnte die Datei diesmal nicht lesen (evtl. zu groß oder unscharf). Bitte Datei selbst öffnen und prüfen, bei Bedarf „Bearbeiten“ tippen.", "err_HR_AI_DONE": "Diese Datei hat die KI schon gelesen.", "err_HR_AI_TOO_MANY": "Die KI hat diese Datei schon 5-mal gelesen. Bitte selbst prüfen und „Bearbeiten“ tippen.", "err_HR_FILE_VOIDED": "Diese Datei ist ungültig gemacht, die KI liest sie nicht mehr.", "tax_tpl_custom": "Anfang und Schluss sind Ihre zuletzt gesendete Fassung (die Punkte in der Mitte werden jedes Mal neu aus den Daten geschrieben).", "tax_tpl_reset": "Ursprünglichen Anfang/Schluss wiederherstellen", "tax_tpl_reset_q": "Anfang und Schluss wieder wie ursprünglich? Der Entwurf wird neu geschrieben (Ihre Änderungen hier gehen verloren).", "tax_tpl_reset_done": "Ursprünglicher Anfang und Schluss wiederhergestellt.", "tax_tpl_hint": "Wenn Sie Anfang oder Schluss ändern, merkt sich die App das nach dem Senden und nimmt beim nächsten Entwurf Ihre Fassung.", "tax_learn_saved": "Ihr Anfang und Schluss sind gespeichert und kommen beim nächsten Entwurf.", "tax_learn_mid": "Sie haben auch die Punkte in der Mitte geändert – Anfang und Schluss wurden diesmal nicht gespeichert (die Mitte wird jedes Mal neu geschrieben)."});
+Object.assign(I18N.zh, {"__v283": 1, "icf_btn": "🔧 坏了 / 找不到", "icf_buy_btn": "🧴 缺了 → 报", "icf_broken": "🔧 坏了", "icf_missing": "❓ 找不到", "icf_d": "发出后老板和 {s} 的前厅、后厨库管会收到推送；修好了或找到了会告诉你。", "icf_buy_d": "写清还剩多少，急的打勾。老板和 {s} 的库管会收到推送；买了会告诉你。", "icf_pick": "先选一下：是坏了，还是找不到？", "icf_note_ph": "例如：开关不亮、上次在吧台用过", "icf_urgent": "急：影响今天干活", "icf_photo": "📷 拍一张（选填）", "icf_photo_re": "📷 重拍", "icf_photo_x": "去掉照片", "icf_photo_busy": "照片还在传，等几秒再发。", "icf_already": "{n} 在 {t} 已经报了「{k}」，还没处理。发出 = 记上你也发现了，处理好了也会告诉你。", "icf_already_mine": "你在 {t} 已经报过了，还没处理。有新情况（急了、拍了照片）就写上再发。", "icf_send_also": "我也发现了（加一个）", "icf_send_update": "更新（急 / 照片 / 一句话）", "icf_sent": "报好了：老板和 {s} 的库管会收到推送。", "icf_sent_buy": "报好了：老板和 {s} 的库管会收到推送，买了会告诉你。", "icf_sent_also": "已经有人报了，记上你也发现了。", "icf_also": "我也发现了", "icf_go_sup": "去「🧴 缺什么 / 要买的」处理 ›", "icf_sup_on": "🧴 在缺什么清单上", "icf_sup_nomin": "{s} 没设最少要有", "icf_sup_last": "上次数 {q}（{d}）", "icf_sup_never": "还没数过", "icf_sup_open": "已在要买的（{n} · {t}）", "icf_sup_none": "还没报", "hint_ic_tool": "东西坏了、找不到：点「🔧 坏了 / 找不到」告诉老板和库管，可以拍张照片。", "sup_fx_h": "🔧 要修 / 找不到（{n}）", "sup_fx_broken_tag": "坏了", "sup_fx_missing_tag": "找不到", "sup_fx_fixed": "✓ 修好了 / 换新了", "sup_fx_found": "✓ 找到了", "sup_fx_no": "不用管", "sup_fx_no_q": "「{n}」不用管？", "sup_fx_no_hint": "写一句为什么（例如：已经叫人来修了、不用了），报的人会收到。", "sup_fx_no_ph": "为什么不用管", "sup_fx_also": "我也发现了", "sup_fx_withdraw_q": "撤回「{n}」？（报错了才撤回；修好了 / 找到了请老板或库管点）", "sup_st_fixed": "✓ {n} 修好了 / 换新了 · {t}", "sup_st_found": "✓ {n} 找到了 · {t}", "sup_st_fx_not_needed": "{n} 说不用管：{w} · {t}", "sup_marked_fixed": "记好了：修好了 / 换新了。报的人会收到推送。", "sup_marked_found": "记好了：找到了。报的人会收到推送。", "sup_marked_fx_no": "记好了：不用管。报的人会收到推送。", "sup_lk_btn": "🔗 连到物品卡", "sup_lk_card": "🔗 卡：{n}", "sup_lk_card_noname": "🔗 已连物品卡", "sup_lk_off": "解除", "sup_lk_off_q": "解除「{a}」和物品卡的连接？清单上的这一样和物品卡都留着，以前的记录不变。", "sup_lk_off_done": "解除了。", "sup_lk_t": "🔗 连到物品卡：{n}", "sup_lk_hint": "选这一样在「物品」里的卡（有照片、放在哪）。连上以后：物品卡上能直接报「缺了」，这里的清单上显示照片。饮料和食品不能连。", "sup_lk_q": "搜物品卡的名字", "sup_lk_none": "没找到。先在「物品」里拍照建卡，再回来连。", "sup_lk_pick": "连上", "sup_lk_done": "连好了。", "supc_more": "其他也数（{n} 样）", "supc_less": "只看有「最少要有」的", "act_supply_report_item": "物品卡：报坏了 / 找不到 / 缺了", "act_supply_item_link": "缺什么：连物品卡", "rc_staff": "东西卖完了 → 「🚫 今天售罄」。\n打碎、过期、自己喝了 → 「🗑 报损」。自己喝的不在 Lightspeed 里打。\n从另一家店拿了饮料 → 「🔁 调拨」。\n收到「收货」任务 → 「📷 收货」拍送货单 → 一样一样数 → 放好。\n不知道东西放哪 → 搜索框搜名字，或扫货架上的码。工具、机器坏了或找不到 → 打开它的卡点「🔧」。", "rc_kitchen": "卖完了 → 「🚫 今天售罄」。饮料坏了、扔了 → 「🗑 报损」；工具、机器坏了或找不到 → 物品卡上点「🔧 坏了 / 找不到」。\n从另一家店拿东西 → 「🔁 调拨」。\n做菜的（热菜、冷菜、出串）开门前一起做售罄核对，清洁不用。\nFlingern 出串的：晚上「数剩余」，第二天按「今天要串」做。\n清洁剂、手套、垃圾袋、纸快没了 → 「🧴 缺什么」报一下（用自己的账号，后厨共用账号用不了物品）。", "icf_sent_to": "报好了：{n} 会收到推送。修好了或找到了会告诉你。", "icf_sent_buy_to": "报好了：{n} 会收到推送，买了会告诉你。", "icf_store": "报到哪家店：", "sup_fx_reopen_broken": "又坏了", "sup_fx_reopen_missing": "又找不到了", "sup_marked_fx_reopen": "又放回「🔧 要修 / 找不到」了。", "sup_fx_mine_also": "我也发现了"});
+Object.assign(I18N.de, {"__v283": 1, "icf_btn": "🔧 Kaputt / nicht auffindbar", "icf_buy_btn": "🧴 Fehlt → melden", "icf_broken": "🔧 Kaputt", "icf_missing": "❓ Nicht auffindbar", "icf_d": "Chef und die Lagerverantwortlichen (Service und Küche) von {s} bekommen eine Push-Nachricht. Wenn es repariert oder gefunden ist, bekommst du Bescheid.", "icf_buy_d": "Schreib, wie viel noch da ist; Dringendes ankreuzen. Chef und Lagerverantwortliche von {s} bekommen eine Push-Nachricht; wenn es gekauft ist, bekommst du Bescheid.", "icf_pick": "Bitte zuerst wählen: kaputt oder nicht auffindbar?", "icf_note_ph": "z. B. Schalter geht nicht, zuletzt an der Theke benutzt", "icf_urgent": "Dringend: stört die Arbeit heute", "icf_photo": "📷 Foto (optional)", "icf_photo_re": "📷 Neu aufnehmen", "icf_photo_x": "Foto entfernen", "icf_photo_busy": "Das Foto wird noch hochgeladen – bitte ein paar Sekunden warten.", "icf_already": "{n} hat am {t} schon „{k}“ gemeldet, noch nicht erledigt. Senden = du wirst mit eingetragen und bekommst auch Bescheid, wenn es erledigt ist.", "icf_already_mine": "Du hast es am {t} schon gemeldet, noch nicht erledigt. Gibt es Neues (dringend, Foto)? Eintragen und senden.", "icf_send_also": "Ich auch (+1)", "icf_send_update": "Aktualisieren (dringend / Foto / Satz)", "icf_sent": "Gemeldet – Chef und Lagerverantwortliche von {s} bekommen Bescheid.", "icf_sent_buy": "Gemeldet – Chef und Lagerverantwortliche von {s} bekommen Bescheid; wenn es gekauft ist, du auch.", "icf_sent_also": "Wurde schon gemeldet – du bist mit eingetragen.", "icf_also": "Ich auch", "icf_go_sup": "In „🧴 Was fehlt / Einkaufen“ erledigen ›", "icf_sup_on": "🧴 Auf der Liste „Was fehlt“", "icf_sup_nomin": "Kein Mindestbestand für {s}", "icf_sup_last": "Zuletzt gezählt: {q} ({d})", "icf_sup_never": "Noch nie gezählt", "icf_sup_open": "Steht auf der Einkaufsliste ({n} · {t})", "icf_sup_none": "Nicht gemeldet", "hint_ic_tool": "Etwas kaputt oder nicht auffindbar? „🔧 Kaputt / nicht auffindbar“ tippen – Chef und Lagerverantwortliche bekommen Bescheid, ein Foto geht auch.", "sup_fx_h": "🔧 Reparieren / nicht auffindbar ({n})", "sup_fx_broken_tag": "kaputt", "sup_fx_missing_tag": "nicht auffindbar", "sup_fx_fixed": "✓ Repariert / ersetzt", "sup_fx_found": "✓ Gefunden", "sup_fx_no": "Nichts tun", "sup_fx_no_q": "„{n}“: nichts tun?", "sup_fx_no_hint": "Kurz begründen (z. B. Techniker ist bestellt, wird nicht mehr gebraucht) – die meldende Person sieht es.", "sup_fx_no_ph": "Warum nichts tun?", "sup_fx_also": "Ich auch", "sup_fx_withdraw_q": "„{n}“ zurückziehen? (Nur bei falscher Meldung; wenn es repariert / gefunden ist, tippt Chef oder Lagerverantwortliche.)", "sup_st_fixed": "✓ {n}: repariert / ersetzt · {t}", "sup_st_found": "✓ {n}: gefunden · {t}", "sup_st_fx_not_needed": "{n}: nichts tun – {w} · {t}", "sup_marked_fixed": "Eingetragen: repariert / ersetzt. Die meldende Person bekommt Bescheid.", "sup_marked_found": "Eingetragen: gefunden. Die meldende Person bekommt Bescheid.", "sup_marked_fx_no": "Eingetragen: nichts tun. Die meldende Person bekommt Bescheid.", "sup_lk_btn": "🔗 Mit Artikelkarte verbinden", "sup_lk_card": "🔗 Karte: {n}", "sup_lk_card_noname": "🔗 Mit Artikelkarte verbunden", "sup_lk_off": "Lösen", "sup_lk_off_q": "Verbindung von „{a}“ mit der Artikelkarte lösen? Die Sache auf der Liste und die Karte bleiben, alte Meldungen ändern sich nicht.", "sup_lk_off_done": "Gelöst.", "sup_lk_t": "🔗 Mit Artikelkarte verbinden: {n}", "sup_lk_hint": "Die Karte dieser Sache unter „Artikel“ wählen (mit Foto und Platz). Danach kann man auf der Karte direkt „Fehlt“ melden, und hier auf der Liste erscheint das Foto. Getränke und Lebensmittel gehen nicht.", "sup_lk_q": "Name der Artikelkarte suchen", "sup_lk_none": "Nichts gefunden. Erst unter „Artikel“ mit Foto eine Karte anlegen, dann hier verbinden.", "sup_lk_pick": "Verbinden", "sup_lk_done": "Verbunden.", "supc_more": "Auch die anderen zählen ({n})", "supc_less": "Nur Sachen mit Mindestbestand", "act_supply_report_item": "Artikelkarte: kaputt / nicht auffindbar / fehlt gemeldet", "act_supply_item_link": "Was fehlt: mit Artikelkarte verbunden", "rc_staff": "Etwas ist ausverkauft → „🚫 Heute ausverkauft“.\nZerbrochen, abgelaufen oder selbst getrunken → „🗑 Schwund“. Selbst Getrunkenes nicht in Lightspeed buchen.\nGetränke aus dem anderen Laden geholt → „🔁 Umlagerung“.\nAufgabe „Ware annehmen“ bekommen → „📷 Lieferung“: Lieferschein fotografieren → alles zählen → einräumen.\nWo liegt etwas? → Namen im Suchfeld suchen oder den Code am Regal scannen. Werkzeug oder Gerät kaputt / nicht auffindbar → seine Karte öffnen, „🔧“ tippen.", "rc_kitchen": "Ausverkauft → „🚫 Heute ausverkauft“. Getränk verdorben, weggeworfen → „🗑 Schwund“; Werkzeug oder Gerät kaputt / nicht auffindbar → auf der Artikelkarte „🔧 Kaputt / nicht auffindbar“.\nEtwas aus dem anderen Laden geholt → „🔁 Umlagerung“.\nWer kocht (warm, kalt, Spieße), macht vor dem Öffnen gemeinsam den Ausverkauft-Check – Reinigung nicht.\nSpieße in Flingern: abends „Rest zählen“, am nächsten Tag nach „Heute aufspießen“ arbeiten.\nReiniger, Handschuhe, Müllbeutel, Papier fast leer → „🧴 Was fehlt“ melden (mit dem eigenen Konto, das gemeinsame Küchen-Konto geht hier nicht).", "icf_sent_to": "Gemeldet – {n} bekommen eine Push-Nachricht. Wenn es repariert oder gefunden ist, bekommst du Bescheid.", "icf_sent_buy_to": "Gemeldet – {n} bekommen eine Push-Nachricht; wenn es gekauft ist, du auch.", "icf_store": "Für welche Filiale:", "sup_fx_reopen_broken": "Wieder kaputt", "sup_fx_reopen_missing": "Wieder weg", "sup_marked_fx_reopen": "Wieder bei „🔧 Reparieren / nicht auffindbar“.", "sup_fx_mine_also": "ich auch"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -2884,7 +2887,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=111'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=112'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3578,6 +3581,12 @@ const ERR_ZH = {
   OS_DUP: "这家店已经记过这个发票号。请在列表里看那一张（要改就点「改」）。",   // v238
   OS_DEPOSIT_SAVED: "这张发票写的定金发票（Anzahlung）已经记成了一张店外账单，定金不是销售。请先在列表里作废那一张（原因：定金），再保存这张结算发票。",   // v238
   OS_RANGE: "时间段太长（最多 10 年）。请选短一点。",   // v238
+  SUPPLY_ITEM_DRINK: "这是饮料，不在这里报：饮料坏了、打碎了用「🗑 报损」，要补货走「🛒 订货」（或告诉库管）。",   // v283
+  SUPPLY_ITEM_FOOD: "这是食品，不在这里报。缺了或坏了请直接告诉厨房主管或老板。",   // v283
+  SUPPLY_PHOTO_BAD: "照片没传好，没发出。请点「去掉照片」重拍一张，或者不带照片再发。",   // v283
+  SUPPLY_MARK_KIND: "这一条不能这样处理：要买的点「买了」，坏了的点「修好了 / 换新了」，找不到的点「找到了」。请刷新页面再点。",   // v283
+  SUPPLY_LINK_TAKEN: "这张物品卡已经连在清单的另一样上了。请先在那一样上点「解除」，或者选别的卡。",   // v283
+  SUPPLY_LINK_MERGE: "合并不了：两张物品卡都连着「缺什么」清单上的东西。请先在「🧴 缺什么 → ✏️ 改常用清单」里解除其中一个，再合并。",   // v283
 };
 const ERR_DE = {
   GS_NOT_READY: "Gutscheine sind noch nicht freigeschaltet (Server noch nicht aktualisiert). Bitte den Gutschein vorerst zur Bon legen und dem Chef Bescheid sagen.",   // v230
@@ -4097,6 +4106,12 @@ const ERR_DE = {
   OS_DUP: "Diese Rechnungsnummer ist für diese Filiale schon erfasst. Bitte in der Liste ansehen (zum Ändern „Ändern“).",   // v238
   OS_DEPOSIT_SAVED: "Die Anzahlungsrechnung auf dieser Rechnung wurde schon als externe Rechnung erfasst – eine Anzahlung ist kein Umsatz. Bitte zuerst jene in der Liste stornieren (Grund: Anzahlung), dann diese Schlussrechnung speichern.",   // v238
   OS_RANGE: "Zeitraum zu lang (höchstens 10 Jahre). Bitte kürzer wählen.",   // v238
+  SUPPLY_ITEM_DRINK: "Das ist ein Getränk – nicht hier melden: kaputt oder zerbrochen → „🗑 Schwund“, Nachschub → „🛒 Bestellen“ (oder Lagerverantwortliche fragen).",   // v283
+  SUPPLY_ITEM_FOOD: "Das ist ein Lebensmittel – nicht hier melden. Wenn es fehlt oder verdorben ist, bitte direkt Küchenleitung oder Chef Bescheid sagen.",   // v283
+  SUPPLY_PHOTO_BAD: "Das Foto wurde nicht richtig hochgeladen – nichts gesendet. Bitte „Foto entfernen“ tippen und neu aufnehmen oder ohne Foto senden.",   // v283
+  SUPPLY_MARK_KIND: "So lässt sich diese Meldung nicht abschließen: Einkauf → „Gekauft“, kaputt → „Repariert / ersetzt“, nicht auffindbar → „Gefunden“. Bitte Seite neu laden und erneut tippen.",   // v283
+  SUPPLY_LINK_TAKEN: "Diese Artikelkarte ist schon mit einer anderen Sache auf der Liste verbunden. Bitte dort zuerst „Lösen“ tippen oder eine andere Karte wählen.",   // v283
+  SUPPLY_LINK_MERGE: "Zusammenführen nicht möglich: Beide Artikelkarten sind mit der Liste „Was fehlt“ verbunden. Bitte zuerst unter „🧴 Was fehlt → ✏️ Liste bearbeiten“ eine Verbindung lösen, dann zusammenführen.",   // v283
 };
 Object.keys(ERR_ZH).forEach(k => { I18N.zh['err_' + k] = ERR_ZH[k]; I18N.de['err_' + k] = ERR_DE[k]; });
 
@@ -13628,17 +13643,23 @@ function kcTaskActs(c, it, photo, cam){
 // 同一家店同一样还没买的 → 算「我也要」（不再多一条）。页面只用 supply_home 一个读，写完返回新的整页数据。
 const SUP_GRPS = ['clean', 'disposable', 'other'];
 const supINm = x => x ? (state.lang === 'de' ? enT(x.name_de) : x.name_zh) : '?';
-const supRNm = r => r.item_id ? (state.lang === 'de' ? enT(r.name_de) : r.name_zh) : r.name;
+const supRNm = r => r.item_id ? (state.lang === 'de' ? enT(r.name_de) : r.name_zh) : r.inv_item_id && r.card && (r.card.name_zh || r.card.name_de) ? invName(r.card) : r.name;   // v283：物品卡上报的（没连清单）用卡的名字
 const supHandler = () => { const m = state.me || {}; return !!(m.is_admin || invIsKeeper()); };
 function supS(){ const S = invS(); return S.sup || (S.sup = { D: {}, pick: null, edit: null, busy: false, showDone: false, n: {}, nAt: 0 }); }
 function supGo(){ const P = supS(); P.pick = null; P.edit = null; invGo('supply'); }
+// v283（数据库 v206）：supply_home 的 open / done / open_n 只有要买的（还没刷新的旧网页 v282 看不到 🔧 / ❓）；🔧 坏了 / ❓ 找不到在 fix_open / fix_done / fix_n。
+//   格子上的数 = 两个加起来。旧的数据库（v205）没有 fix_*：照旧
+function supN(D){ const n = {}; [D && D.open_n, D && D.fix_n].forEach(o => Object.entries(o || {}).forEach(([k, v]) => { n[k] = (n[k] || 0) + (+v || 0); })); return n; }
+const supFxRows = D => [...((D && D.fix_open) || []), ...((D && D.open) || []).filter(r => ['broken', 'missing'].includes(r && r.kind))];   // 还开着的 🔧 / ❓
+const supDoneRows = D => [...((D && D.done) || []), ...((D && D.fix_done) || [])].sort((a, b) => String((b.last || {}).at || '').localeCompare(String((a.last || {}).at || '')));   // 最近 7 天处理过的（两种一起，最近的在前）
+const supAllRows = D => [...((D && D.open) || []), ...((D && D.fix_open) || []), ...supDoneRows(D)];
 // 物品首页的格子；老板 / 库管看到这家店还没买的几样（最多 2 分钟读一次）
 // v278：格子放进物品首页的主格子（ihGridHTML），这里只在后台读数：老板 / 库管看到还没买的几样，能数的人这周还没数 = 「!」（最多 2 分钟读一次）
 function supLoadN(){
   const m = state.me || {}, P = supS(), st = curStore();
   if (!(supHandler() || (m.areas || []).some(a => a.area === 'front')) || Date.now() - (P.nAt || 0) <= 120e3) return;
   P.nAt = Date.now();
-  soft(rpc('supply_home', { ...tok(), p_store: st }), null).then(D => { if (!D) return; P.n = D.open_n || {}; P.D[D.store] = D; supBadgePaint(); });
+  soft(rpc('supply_home', { ...tok(), p_store: st }), null).then(D => { if (!D) return; P.n = supN(D); P.D[D.store] = D; supBadgePaint(); });
 }
 const supDueFor = st => { const D = supS().D[st]; return !!(D && D.count && D.count.can && D.count.due && !state.viewAs && (D.items || []).some(i => i.active && i.min != null)); };
 function supBadge(st){ const n = +((supS().n || {})[st]) || 0; return supDueFor(st) ? '!' : supHandler() && n ? String(n) : ''; }
@@ -13649,7 +13670,7 @@ const supParse = x => { const v = String(x == null ? '' : x).trim().replace(',',
 async function viewSup(){
   const P = supS(), st = curStore();
   if (P.D[st]) renderSup(); else $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;
-  try { const D = await rpc('supply_home', { ...tok(), p_store: st }); P.D[st] = D; P.n = D.open_n || {}; P.nAt = Date.now(); }
+  try { const D = await rpc('supply_home', { ...tok(), p_store: st }); P.D[st] = D; P.n = supN(D); P.nAt = Date.now(); }
   catch(e){ if (state.tab !== 'inv' || invS().view !== 'supply') return;
     $('#main').innerHTML = `<button class="link" data-act="inv-home" style="margin:2px 0 6px">${esc(t('inv_back'))}</button><div class="list"><div class="empty">${esc(errText(e))}<div style="margin-top:12px"><button class="btn ghost" data-act="sup-reload">${esc(t('inv_reload'))}</button></div></div></div>`; return; }
   if (state.tab === 'inv' && invS().view === 'supply' && curStore() === st) keepScroll(renderSup);
@@ -13667,13 +13688,62 @@ function supRowHTML(D, r, open){
   }
   if (!view && !open && D.can_handle && r.state !== 'withdrawn') acts += `<button class="btn ghost sm" data-act="sup-mark" data-k="reopen" data-id="${r.id}">${esc(t('sup_reopen'))}</button>`;
   const L = r.last || {}, done = !open ? `<div class="meta ${r.state === 'bought' ? 'pos' : ''}">${esc(t('sup_st_' + r.state, { n: L.by || '', t: supAgo(L.at), w: L.note || '' }))}</div>` : '';
-  return `<div class="item"><div><strong>${esc(supRNm(r))}</strong>${r.count_id ? ` <span class="tag">${esc(t('supc_tag'))}</span>` : ''}${r.urgent && open ? ` <span class="tag bad">${esc(t('sup_urgent_tag'))}</span>` : ''}${mine && open ? ` <span class="tag">${esc(t(r.by_id === D.me ? 'sup_mine' : 'sup_mine_also'))}</span>` : ''}</div>
-    <div class="meta">${esc(meta)}</div>${done}${acts ? `<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${acts}</div>` : ''}</div>`;
+  const ph = r.card && r.card.photo_t ? invImg(r.card.photo_t, 'sm') : '';   // v283：连着物品卡的：卡上的照片
+  return `<div class="item">${ph ? `<div class="inv-row">${ph}<div class="inv-txt">` : ''}<div><strong>${esc(supRNm(r))}</strong>${r.count_id ? ` <span class="tag">${esc(t('supc_tag'))}</span>` : ''}${r.urgent && open ? ` <span class="tag bad">${esc(t('sup_urgent_tag'))}</span>` : ''}${mine && open ? ` <span class="tag">${esc(t(r.by_id === D.me ? 'sup_mine' : 'sup_mine_also'))}</span>` : ''}</div>
+    <div class="meta">${esc(meta)}</div>${done}${ph ? '</div></div>' : ''}${acts ? `<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${acts}</div>` : ''}</div>`;
+}
+// ============ v283（数据库 v206，老板 2026-12-13「三步一起做」）：工具、机器「🔧 坏了 / 找不到」+ 缺什么清单连物品卡 ============
+// 同一张单子（supply_requests）多了 kind：buy 要买的（以前的）/ broken 坏了 / missing 找不到。坏了、找不到只从物品卡上报（supply_report_item），
+//   推送给老板 + 这家店的前厅、后厨库管（和缺什么同一批人）；老板、库管点「修好了 / 换新了」「找到了」「不用管」→ 报的人、点了「我也发现了」的人收到推送。
+// 旧的数据库没有 kind：一律算 buy（页面照旧）
+const SUP_FX = ['broken', 'missing'];
+const supIsFx = r => !!r && SUP_FX.includes(r.kind);
+const supThumb = p => p ? String(p).replace(/\.jpg$/, '_t.jpg') : '';   // 上传时一对：大图 + 小图 _t（文件服务 inv_upload_urls）
+const supPh = r => { if (r.photo) return { t: r.photo_t || supThumb(r.photo), f: r.photo }; const a = (r.also || []).filter(x => x.photo).pop(); return a ? { t: a.photo_t || supThumb(a.photo), f: a.photo } : null; };   // 报的人拍的；没拍就用「我也发现了」的人最后拍的
+const supFxNm = r => { const c = r.card; return c && (c.name_zh || c.name_de) ? invName(c) : r.name; };
+// 清单上一样连着的物品卡：{ id, photo_t, place, name_zh, name_de }（几种写法都认；没连 = null）
+function supICard(i){ if (!i) return null; const c = i.card || null, id = (c && c.id) || i.inv_item_id; if (!id) return null;
+  return { id, photo_t: (c && c.photo_t) || i.photo_t || i.card_photo_t || null, place: (c && c.place) || i.place || i.card_place || null,
+    name_zh: (c && c.name_zh) || i.card_name_zh || null, name_de: (c && c.name_de) || i.card_name_de || null }; }
+function supFxRowHTML(D, r, open){
+  const mine = r.by_id === D.me || (r.also || []).some(a => a.by_id === D.me), view = !!state.viewAs, c = r.card || {}, cid = c.id || r.inv_item_id;
+  const who = [...new Set([r.by, ...(r.also || []).map(a => a.by)].filter(Boolean))];
+  const meta = [t('sup_by', { n: who.join('、'), t: supAgo(r.at) }), r.note, ...(r.also || []).map(a => a.note).filter(Boolean)].filter(Boolean).join(' · ');
+  let acts = '';
+  if (!view && open){
+    if (D.can_handle) acts += `<button class="btn sm" data-act="sup-mark" data-k="${r.kind === 'missing' ? 'found' : 'fixed'}" data-id="${r.id}">${esc(t(r.kind === 'missing' ? 'sup_fx_found' : 'sup_fx_fixed'))}</button><button class="btn ghost sm" data-act="sup-mark" data-k="not_needed" data-id="${r.id}">${esc(t('sup_fx_no'))}</button>`;
+    if (r.by_id === D.me && !(r.also || []).some(a => a.by_id !== r.by_id)) acts += `<button class="btn ghost sm" data-act="sup-mark" data-k="withdrawn" data-id="${r.id}">${esc(t('sup_withdraw'))}</button>`;   // 别人也发现了就不能撤回
+    else if (!mine && cid && c.active !== false) acts += `<button class="btn ghost sm" data-act="sup-fx-also" data-id="${r.id}">${esc(t('sup_fx_also'))}</button>`;   // 卡停用了：数据库不让再报，不出这个按钮
+  }
+  if (!view && !open && D.can_handle && r.state !== 'withdrawn') acts += `<button class="btn ghost sm" data-act="sup-mark" data-k="reopen" data-id="${r.id}">${esc(t(r.kind === 'missing' ? 'sup_fx_reopen_missing' : 'sup_fx_reopen_broken'))}</button>`;   // 不是「又要了」
+  const L = r.last || {}, done = !open ? `<div class="meta ${['fixed', 'found'].includes(r.state) ? 'pos' : ''}">${esc(t(r.state === 'not_needed' ? 'sup_st_fx_not_needed' : 'sup_st_' + r.state, { n: L.by || '', t: supAgo(L.at), w: L.note || '' }))}</div>` : '';
+  const p = supPh(r), ph = p ? invImg(p.t, 'sm', p.f) : c.photo_t ? invImg(c.photo_t, 'sm') : '';   // 报的人拍的（点开看大图）；没拍就用物品卡的照片
+  return `<div class="item"><div class="inv-row">${ph}<div class="inv-txt"><div><strong${cid ? ` data-act="sup-fx-card" data-id="${esc(cid)}" style="cursor:pointer"` : ''}>${esc(supFxNm(r))}</strong> <span class="tag ${r.kind === 'broken' ? 'bad' : 'pend'}">${esc(t('sup_fx_' + r.kind + '_tag'))}</span>${r.urgent && open ? ` <span class="tag bad">${esc(t('sup_urgent_tag'))}</span>` : ''}${mine && open ? ` <span class="tag">${esc(t(r.by_id === D.me ? 'sup_mine' : 'sup_fx_mine_also'))}</span>` : ''}</div>
+    ${c.place ? `<div class="meta">📍 ${esc(c.place)}</div>` : ''}<div class="meta">${esc(meta)}</div>${done}</div></div>${acts ? `<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${acts}</div>` : ''}</div>`;
+}
+// 写完以后：数据库回的是整页（supply_home）就直接用，不是（一条 / 清单的一样）就重读这家店的；底部格子的数跟着变
+async function supAfterWrite(st, X){
+  const P = supS(); P.nAt = 0;
+  if (X && Array.isArray(X.open) && X.store){ P.D[X.store] = X; P.n = supN(X); P.nAt = Date.now(); }
+  else { const D = await soft(rpc('supply_home', { ...tok(), p_store: st }), null); if (D){ P.D[st] = D; P.n = supN(D); P.nAt = Date.now(); } }
+  supBadgePaint();
+}
+// 缺什么页上「我也发现了」：和物品卡上的一样（同一家店同一样同一种还开着 → 记上我也发现了）
+async function supFxAlso(id){
+  const P = supS(), st0 = curStore(), D = P.D[st0], r = D && supFxRows(D).find(x => x.id === id); if (!r || P.busy) return;
+  const st = r.store || st0;
+  P.busy = true;
+  try { const X = await rpc('supply_report_item', { ...tok(), p_store: st, p_item: (r.card && r.card.id) || r.inv_item_id, p_kind: r.kind, p_note: null, p_urgent: false, p_photo: null, p_qty: null });
+    await supAfterWrite(st, X); icFxToast(X, false, st); if (!(X && X.dup)) callPush('inv_due'); }
+  catch(e){ toast(errText(e), true); }
+  finally { P.busy = false; if (invHere('supply')) keepScroll(renderSup); }
 }
 function renderSup(){
   supKeep();   // 重画以前先记下表单里打的字（后台刷新、点别的按钮都不会丢）
   const P = supS(), st = curStore(), D = P.D[st]; if (!D) return;
-  const view = !!state.viewAs, items = (D.items || []).filter(i => i.active), openBy = new Map((D.open || []).filter(r => r.item_id).map(r => [r.item_id, r]));
+  const view = !!state.viewAs, items = (D.items || []).filter(i => i.active), openBy = new Map();   // v283：只算要买的（坏了 / 找不到的另算）
+  const byCard = new Map(items.map(i => [(supICard(i) || {}).id, i.id]).filter(x => x[0]));   // v283：在连着的物品卡上报的（item_id 空）也算这一样已经报了
+  (D.open || []).filter(r => !supIsFx(r)).forEach(r => { const k = r.item_id || (r.card && byCard.get(r.card.id)); if (k && !openBy.has(k)) openBy.set(k, r); });
   let top = '';
   if (P.edit) return renderSupItems(D);
   if (P.count){ if (P.count === D.store && D.count && D.count.open && !view) return renderSupCount(D); P.count = false; }   // v278：每周数一次（换了门店 = 回到那家店的缺什么；打的字留着，接着数时还在）
@@ -13689,18 +13759,21 @@ function renderSup(){
       <div class="row" style="gap:8px"><button class="btn" data-act="sup-send">${esc(t(exMine ? 'sup_send_update' : ex ? 'sup_send_also' : 'sup_send'))}</button><button class="btn ghost" data-act="sup-cancel">${esc(t('cancel'))}</button></div></div>`;
   } else if (!view){
     top = SUP_GRPS.map(g => { const L = items.filter(i => (i.grp || 'other') === g); return L.length ? `<div class="tiles-h" style="margin-top:4px">${esc(t('sup_g_' + g))}</div>
-        <div class="chips" style="margin-bottom:6px">${L.map(i => `<button class="chip${openBy.has(i.id) ? ' on' : ''}" data-act="sup-pick" data-id="${i.id}">${esc(supINm(i))}${openBy.has(i.id) ? ' ●' : ''}</button>`).join('')}</div>` : ''; }).join('')
+        <div class="chips" style="margin-bottom:6px">${L.map(i => { const c = supICard(i);   // v283：连着物品卡的带一张小照片
+          return `<button class="chip${openBy.has(i.id) ? ' on' : ''}" data-act="sup-pick" data-id="${i.id}">${c && c.photo_t ? invImg(c.photo_t, 'xs') : ''}${esc(supINm(i))}${openBy.has(i.id) ? ' ●' : ''}</button>`; }).join('')}</div>` : ''; }).join('')
       + `<div class="chips" style="margin-bottom:12px"><button class="chip" data-act="sup-pick" data-id="">${esc(t('sup_other'))}</button></div>`;
   }
-  const open = D.open || [], done = D.done || [];
+  const open = (D.open || []).filter(r => !supIsFx(r)), fx = supFxRows(D), done = supDoneRows(D);   // v283：坏了 / 找不到单独一组，放在要买的上面
   $('#main').innerHTML = `<button class="link" data-act="inv-home" style="margin:2px 0 6px">${esc(t('inv_back'))}</button>
     <div class="stabs-row"><h2>${esc(t('sup_title'))}</h2>${storeTabsHTML()}</div>
     ${view ? `<div class="small muted" style="margin:0 0 8px">${esc(t('tks_view'))}</div>` : `<div class="small muted" style="margin-bottom:10px">${esc(t(P.pick ? 'sup_pick_hint' : 'sup_hint'))}</div>`}
     ${supResHTML(D)}${P.pick ? '' : supCountCardHTML(D)}${top}
+    ${fx.length ? `<div class="tdl-h" style="margin:10px 0 6px"><b>${esc(t('sup_fx_h', { n: fx.length }))}</b></div><div class="list">${fx.map(r => supFxRowHTML(D, r, true)).join('')}</div>` : ''}
     <div class="tdl-h" style="margin:10px 0 6px"><b>${esc(t('sup_open_h', { n: open.length }))}</b></div>
     ${supOpenHTML(D, open)}
-    ${done.length ? `<button class="link" data-act="sup-done-tg" style="margin:10px 0 6px">${esc(t(P.showDone ? 'sup_done_hide' : 'sup_done_show', { n: done.length }))}</button>${P.showDone ? `<div class="list">${done.map(r => supRowHTML(D, r, false)).join('')}</div>` : ''}` : ''}
+    ${done.length ? `<button class="link" data-act="sup-done-tg" style="margin:10px 0 6px">${esc(t(P.showDone ? 'sup_done_hide' : 'sup_done_show', { n: done.length }))}</button>${P.showDone ? `<div class="list">${done.map(r => supIsFx(r) ? supFxRowHTML(D, r, false) : supRowHTML(D, r, false)).join('')}</div>` : ''}` : ''}
     ${D.can_edit_list && !view ? `<button class="link" data-act="sup-list" style="margin-top:12px;display:block">${esc(t('sup_list_edit'))}</button>` : ''}`;
+  invLoadPhotos();   // v283：照片（连着的物品卡、报坏了时拍的）
 }
 // 改常用清单（老板、库管）：同后厨的串的清单
 // v278：单位、在哪里买、这家店的最少要有
@@ -13723,12 +13796,72 @@ function renderSupItems(D){
       <div class="field" style="flex:0 0 110px"><label for="sup-i-sort">${esc(t('kc_i_sort'))}</label><input class="input num" id="sup-i-sort" type="text" inputmode="numeric" maxlength="4" value="${x.sort ?? ''}"></div></div>
       ${supMoreFields(D, x)}
       <div class="row" style="gap:8px"><button class="btn" data-act="sup-i-save">${esc(t('save'))}</button><button class="btn ghost" data-act="sup-i-cancel">${esc(t('cancel'))}</button></div></div>`;
-  const rows = (D.items || []).map(i => E && E.id === i.id ? form(i) : `<div class="item kc-row"><div class="kc-l"><strong${i.active ? '' : ' class="muted"'}>${esc(i.name_zh)} / ${esc(i.name_de)}</strong><div class="meta">${esc([t('sup_g_' + (i.grp || 'other')), i.unit, i.supplier, i.min != null ? t('supc_meta_min', { n: supNum(i.min), s: D.store }) : ''].filter(Boolean).join(' · '))} · ${esc(t('kc_i_sort'))} ${i.sort}${i.active ? '' : ' · ' + esc(t('kc_i_off'))}</div></div>
+  const rows = (D.items || []).map(i => E && E.id === i.id ? form(i) : `<div class="item kc-row"><div class="kc-l"><strong${i.active ? '' : ' class="muted"'}>${esc(i.name_zh)} / ${esc(i.name_de)}</strong><div class="meta">${esc([t('sup_g_' + (i.grp || 'other')), i.unit, i.supplier, i.min != null ? t('supc_meta_min', { n: supNum(i.min), s: D.store }) : ''].filter(Boolean).join(' · '))} · ${esc(t('kc_i_sort'))} ${i.sort}${i.active ? '' : ' · ' + esc(t('kc_i_off'))}</div>${supLkLine(i, view, !!E)}</div>
       ${view ? '' : `<div class="kc-in"><button class="btn ghost sm" data-act="sup-i-edit" data-id="${i.id}">${esc(t('kc_i_edit'))}</button><button class="btn ghost sm" data-act="sup-i-toggle" data-id="${i.id}">${esc(t(i.active ? 'kc_i_hide' : 'kc_i_show'))}</button></div>`}</div>`).join('');
   $('#main').innerHTML = `<button class="link" data-act="sup-list-close" style="margin:2px 0 6px">← ${esc(t('sup_title'))}</button><h2 style="margin-top:4px">${esc(t('sup_list_h'))}</h2>
     <div class="small muted" style="margin-bottom:8px">${esc(t('sup_list_hint'))}</div>
     ${view ? '' : E && !E.id ? form(E) : `<button class="btn ghost" data-act="sup-i-new" style="margin-bottom:8px">${esc(t('sup_i_new'))}</button>`}
     <div class="list">${rows}</div>`;
+  invLoadPhotos();   // v283
+}
+// v283：改常用清单：每一样「🔗 连到物品卡」（连上的显示卡的名字 + 照片，点开看卡；「解除」）。连哪一张由老板、库管自己选，数据库不自动合并
+//   form = 上面正在改一样 / 加新的：只显示连着哪张卡（不出按钮：连、解除、打开卡都会重画这页，没存的字就没了）
+function supLkLine(i, view, form){
+  const c = supICard(i), nm = c ? (invName(c) ? t('sup_lk_card', { n: invName(c) }) : t('sup_lk_card_noname')) : '';
+  if (c) return `<div class="meta" style="margin-top:4px">${c.photo_t ? invImg(c.photo_t, 'xs') : ''}${form ? esc(nm) : `<button class="link" data-act="sup-fx-card" data-id="${esc(c.id)}">${esc(nm)}</button>`}${c.place ? ' · 📍 ' + esc(c.place) : ''}${view || form ? '' : ` · <button class="link danger" data-act="sup-lk-off" data-id="${i.id}">${esc(t('sup_lk_off'))}</button>`}</div>`;
+  return view || form || !i.active ? '' : `<div style="margin-top:4px"><button class="link" data-act="sup-lk-open" data-id="${i.id}">${esc(t('sup_lk_btn'))}</button></div>`;
+}
+// 选物品卡（底部弹出）：按名字 / 别名搜（inv_search，和物品首页的搜索一样），只列不是食品的（饮料的分类也是食品）；选了 → supply_item_link
+function supLkOpen(id){
+  const P = supS(), D = P.D[curStore()], i = D && (D.items || []).find(x => x.id === id), dlg = $('#rsDlg'); if (!i || !dlg) return;
+  P.lk = { id, q: i.name_zh || i.name_de || '', res: null, seq: 0 };
+  dlg.innerHTML = `<div class="tks-t">${esc(t('sup_lk_t', { n: supINm(i) }))}</div><div class="tks-d">${esc(t('sup_lk_hint'))}</div>
+    <div class="field" id="sup-lk-f" style="margin-bottom:8px"><input class="input" id="sup-lk-q" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" value="${esc(P.lk.q)}" placeholder="${esc(t('sup_lk_q'))}" aria-label="${esc(t('sup_lk_q'))}"></div>
+    <div id="sup-lk-res"></div>
+    <button type="button" class="btn ghost" data-act="rs-close" style="margin-top:8px">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+  supLkSearch();
+}
+function supLkRes(){
+  const P = supS(), L = P.lk, el = document.getElementById('sup-lk-res'); if (!L || !el) return;
+  const st = curStore(), R = L.res;
+  const at = x => { const ls = x.locs || [], m = ls.find(l => l.store === st && l.main) || ls.find(l => l.store === st) || ls.find(l => l.main) || ls[0]; return m ? m.code : ''; };
+  el.innerHTML = R == null ? `<div class="small muted">${esc(t('loading'))}</div>`
+    : R.length ? `<div class="list" style="margin-bottom:0">${R.map(x => `<div class="item"><div class="inv-row" style="align-items:center">${invImg(x.photo_t, 'sm')}<div class="inv-txt"><strong>${esc(invName(x))}</strong><div class="meta">${esc([state.lang === 'de' ? x.cat_de : x.cat_zh, at(x) ? '📍 ' + at(x) : ''].filter(Boolean).join(' · '))}</div></div>
+        <button type="button" class="btn sm" style="width:auto;flex:none;height:40px;padding:0 14px" data-act="sup-lk-pick" data-id="${esc(x.id)}">${esc(t('sup_lk_pick'))}</button></div></div>`).join('')}</div>`
+    : `<div class="warnbox" style="text-align:left;margin-bottom:0">${esc(t('sup_lk_none'))}</div>`;
+  invLoadPhotos();
+}
+async function supLkSearch(){
+  const P = supS(), L = P.lk; if (!L) return;
+  const q = String(L.q || '').trim(), seq = ++L.seq;
+  if (!q){ L.res = []; supLkRes(); return; }
+  L.res = null; supLkRes();
+  const r = await soft(rpc('inv_search', { ...tok(), p_q: q, p_log: false }), null);
+  if (P.lk !== L || seq !== L.seq) return;   // 又打了字 / 关掉了：这次的不要
+  L.res = ((r && r.items) || []).filter(x => x.active !== false && x.nature !== 'food');
+  supLkRes();
+}
+document.addEventListener('input', ev => {   // v283：选物品卡时边打字边搜（停 0.3 秒再搜）
+  const i = ev.target; if (!i || i.id !== 'sup-lk-q') return;
+  const L = supS().lk; if (!L) return; L.q = i.value; clearTimeout(L.tm); L.tm = setTimeout(supLkSearch, 300);
+});
+async function supLkPick(el){
+  const P = supS(), L = P.lk, st = curStore(); if (!L || el.disabled) return;
+  el.disabled = true; fieldErrClear($('#rsDlg'));
+  let X; try { X = await rpc('supply_item_link', { ...tok(), p_supply: L.id, p_item: el.dataset.id }); }
+  catch(e){ el.disabled = false; fieldErr($('#sup-lk-f'), errText(e)); return; }
+  P.lk = null; const d = $('#rsDlg'); if (d && d.open) d.close();
+  await supAfterWrite(st, X); toast(t('sup_lk_done'));   // 物品卡每次打开都重读，不用清
+  if (invHere('supply')) keepScroll(renderSup);
+}
+async function supLkOff(id){
+  const P = supS(), st = curStore(), D = P.D[st], i = D && (D.items || []).find(x => x.id === id); if (!i) return;
+  if (!confirm(t('sup_lk_off_q', { a: supINm(i) }))) return;
+  let X; try { X = await rpc('supply_item_link', { ...tok(), p_supply: id, p_item: null }); }
+  catch(e){ toast(errText(e), true); return; }
+  await supAfterWrite(st, X); toast(t('sup_lk_off_done'));
+  if (invHere('supply')) keepScroll(renderSup);
 }
 // ============ v278（数据库 v203；Li 反馈 2026-12-11、老板 2026-12-12「第 1、2 步一起」）：「缺什么 / 要买的」+ 每周数一次 ============
 // 清单上每一样可以设单位、在哪里买（Metro、Amazon … 或自己写）、每家店「最少要有」（老板和这家店的库管）。前厅库管周一开门前点「📋 每周数一次」，
@@ -13761,9 +13894,18 @@ function supResHTML(D){
 // 数的页面跟着「这一次」走（P.count = 这次的门店；打的字按这次的 id 存在 P.cvs[id]），换门店、重画都不会存错店、不会丢
 const supCFind = cid => { const P = supS(); for (const st of Object.keys(P.D)){ const o = (((P.D[st] || {}).count) || {}).open; if (o && o.id === cid) return { st, o }; } return null; };
 const supCV = cid => { const P = supS(); P.cvs = P.cvs || {}; return P.cvs[cid] || (P.cvs[cid] = {}); };
+// v283（老板 2026-12-13）：先只列这家店设了「最少要有」的；「其他也数（N 样）」才列出其余的。已经填了数的一直显示（收起来也不会藏掉打过的字）
+function supCShown(D, o){
+  const P = supS(), V = supCV(o.id), items = (D.items || []).filter(i => i.active), lines = o.lines || {};
+  const typed = i => String(i.id in V ? V[i.id] : supNum(lines[i.id])).trim() !== '';
+  if (P.cAll || !items.some(i => i.min != null)) return { items, shown: items, rest: 0 };   // 一样都没设：照旧全列
+  const shown = items.filter(i => i.min != null || typed(i));
+  return { items, shown, rest: items.length - shown.length };
+}
 function renderSupCount(D){
-  const P = supS(), o = D.count.open, V = supCV(o.id), items = (D.items || []).filter(i => i.active);
+  const P = supS(), o = D.count.open, V = supCV(o.id);
   o.lines = o.lines || {};
+  const { items: all, shown: items, rest } = supCShown(D, o), anyMin = all.some(i => i.min != null);   // v283
   const val = i => i.id in V ? V[i.id] : supNum(o.lines[i.id]);
   const n = items.filter(i => String(val(i) ?? '').trim() !== '').length;
   const row = i => { const v = val(i), q = supParse(v), low = q != null && !Number.isNaN(q) && i.min != null && q < +i.min;
@@ -13775,12 +13917,13 @@ function renderSupCount(D){
     <div class="small muted" style="margin-bottom:8px">${esc(t('supc_hint'))}</div>
     ${(D.items || []).some(i => i.active && i.min != null) ? '' : `<div class="sd-al">${esc(t('supc_no_min'))}</div>`}
     ${groups}
+    ${rest ? `<button class="btn ghost" data-act="sup-c-all" style="margin-top:10px">${esc(t('supc_more', { n: rest }))}</button>` : P.cAll && anyMin ? `<button class="link" data-act="sup-c-all" style="margin-top:10px">${esc(t('supc_less'))}</button>` : ''}
     <div class="small muted" id="supc-prog" style="margin:12px 0 8px">${esc(t('supc_prog', { n, m: items.length }))}</div>
     <button class="btn" data-act="sup-c-done">${esc(t('supc_done'))}</button>
     <button class="link" data-act="sup-c-cancel" style="margin-top:12px;display:block">${esc(t('supc_cancel'))}</button>`;
 }
 function supCProg(cid){ const f = supCFind(cid), e = document.getElementById('supc-prog'); if (!f || !e) return;
-  const D = supS().D[f.st], items = (D.items || []).filter(i => i.active), V = supCV(cid);
+  const D = supS().D[f.st], items = supCShown(D, f.o).shown, V = supCV(cid);   // v283：只算列出来的
   const n = items.filter(i => String(i.id in V ? V[i.id] : supNum((f.o.lines || {})[i.id])).trim() !== '').length;
   e.textContent = t('supc_prog', { n, m: items.length }); }
 // 存一样：同一样一次只发一个（排队，发的永远是最新打的），回来以后写进最新读到的那一份
@@ -13807,7 +13950,7 @@ async function supCFlush(cid){ const r = await Promise.all(Object.keys(supCV(cid
 async function supCStart(btn){
   const P = supS(), st = curStore(); if (P.busy) return;
   P.busy = true; if (btn) btn.disabled = true;
-  try { const X = await rpc('supply_count_start', { ...tok(), p_store: st }); P.D[st] = X; P.n = X.open_n || {}; P.res = null; P.count = st;
+  try { const X = await rpc('supply_count_start', { ...tok(), p_store: st }); P.D[st] = X; P.n = supN(X); P.res = null; P.count = st; P.cAll = false;
     if (state.tab === 'inv' && invS().view === 'supply'){ renderSup(); window.scrollTo(0, 0); } }
   catch(e){ toast(errText(e), true); if (btn) btn.disabled = false; }
   finally { P.busy = false; }
@@ -13817,11 +13960,11 @@ async function supCDone(btn){
   P.busy = true; btn.disabled = true;
   try {
     if (!(await supCFlush(o.id))) return;
-    const items = (D.items || []).filter(i => i.active), n = items.filter(i => o.lines[i.id] != null).length;
+    const items = supCShown(D, o).shown, n = items.filter(i => o.lines[i.id] != null).length;   // v283：「还有几样没数」只算列出来的（没设最少要有、没点「其他也数」的不算）
     if (!n){ toast(t('err_SUPPLY_COUNT_EMPTY'), true); return; }
     if (!confirm(n < items.length ? t('supc_done_q_part', { k: items.length - n }) : t('supc_done_q'))) return;
     const X = await rpc('supply_count_done', { ...tok(), p_count: o.id });
-    P.D[st] = X; P.n = X.open_n || {}; delete P.cvs[o.id]; P.count = false; P.res = { store: st, low: X.low || [] };
+    P.D[st] = X; P.n = supN(X); delete P.cvs[o.id]; P.count = false; P.res = { store: st, low: X.low || [] };
     toast(t('supc_done_ok')); callPush('inv_due');
     if (state.tab === 'inv' && invS().view === 'supply'){ renderSup(); window.scrollTo(0, 0); }
   } catch(e){ toast(errText(e), true); }
@@ -13853,29 +13996,33 @@ async function supSend(btn){
   if (!p.id && !String(p.name || '').trim()){ toast(t('err_SUPPLY_NAME_MISSING'), true); const e = $('#sup-name'); if (e) e.focus(); return; }
   P.busy = true; btn.disabled = true;
   try { const D = await rpc('supply_report', { ...tok(), p_store: st, p_item: p.id || null, p_name: p.id ? null : p.name, p_qty: p.qty || null, p_note: p.note || null, p_urgent: !!p.urgent });
-    P.D[st] = D; P.n = D.open_n || {}; P.pick = null; toast(t(D.mine ? 'sup_sent_update' : D.dup ? 'sup_sent_also' : 'sup_sent')); callPush('inv_due'); }
+    P.D[st] = D; P.n = supN(D); P.pick = null; toast(t(D.mine ? 'sup_sent_update' : D.dup ? 'sup_sent_also' : 'sup_sent')); callPush('inv_due'); }
   catch(e){ toast(errText(e), true); btn.disabled = false; }
   finally { P.busy = false; if (state.tab === 'inv' && invS().view === 'supply') keepScroll(renderSup); }
 }
 async function supAlso(id){
   const P = supS(), st = curStore(), D = P.D[st], r = D && (D.open || []).find(x => x.id === id); if (!r || P.busy) return;
   P.busy = true;
-  try { const X = await rpc('supply_report', { ...tok(), p_store: st, p_item: r.item_id || null, p_name: r.item_id ? null : r.name, p_qty: null, p_note: null, p_urgent: false });
-    P.D[st] = X; P.n = X.open_n || {}; toast(t('sup_sent_also')); }
+  try { if (!r.item_id && r.inv_item_id && !(r.card && r.card.active === false)){   // v283：从物品卡上报的（没连清单）：按那张卡记「我也要」（卡停用了 → 下面按名字，和以前一样）
+      const X = await rpc('supply_report_item', { ...tok(), p_store: st, p_item: (r.card && r.card.id) || r.inv_item_id, p_kind: 'buy', p_note: null, p_urgent: false, p_photo: null, p_qty: null });
+      await supAfterWrite(st, X); icFxToast(X, true, st); if (!(X && X.dup)) callPush('inv_due'); }
+    else { const X = await rpc('supply_report', { ...tok(), p_store: st, p_item: r.item_id || null, p_name: r.item_id ? null : r.name, p_qty: null, p_note: null, p_urgent: false });
+      P.D[st] = X; P.n = supN(X); toast(t('sup_sent_also')); } }
   catch(e){ toast(errText(e), true); }
   finally { P.busy = false; if (state.tab === 'inv' && invS().view === 'supply') keepScroll(renderSup); }
 }
-async function supMarkGo(id, kind, note){
+async function supMarkGo(id, kind, note, fx){
   const P = supS(), st = curStore();
   const D = await rpc('supply_mark', { ...tok(), p_req: id, p_kind: kind, p_note: note || null });
-  P.D[st] = D; P.n = D.open_n || {}; if (kind === 'bought' || kind === 'not_needed') callPush('inv_due');
-  toast(t('sup_marked_' + kind)); if (state.tab === 'inv' && invS().view === 'supply') keepScroll(renderSup);
+  P.D[st] = D; P.n = supN(D); if (['bought', 'not_needed', 'fixed', 'found'].includes(kind)) callPush('inv_due');   // v283：修好了 / 找到了也推给报的人
+  toast(t(fx && kind === 'not_needed' ? 'sup_marked_fx_no' : fx && kind === 'reopen' ? 'sup_marked_fx_reopen' : 'sup_marked_' + kind)); if (state.tab === 'inv' && invS().view === 'supply') keepScroll(renderSup);
 }
 function supMark(id, kind){
-  const P = supS(), D = P.D[curStore()], r = D && [...(D.open || []), ...(D.done || [])].find(x => x.id === id); if (!r) return;
-  if (kind === 'not_needed') return rsOpen({ title: t('sup_no_q', { n: supRNm(r) }), hint: t('sup_no_hint'), ph: t('sup_no_ph'), btn: t('sup_no'), need: true, send: async v => { await supMarkGo(id, kind, v); } });
-  if (kind === 'withdrawn' && !confirm(t('sup_withdraw_q', { n: supRNm(r) }))) return;
-  supMarkGo(id, kind).catch(e => toast(errText(e), true));
+  const P = supS(), D = P.D[curStore()], r = D && supAllRows(D).find(x => x.id === id); if (!r) return;
+  const fx = supIsFx(r), nm = fx ? supFxNm(r) : supRNm(r);   // v283：坏了 / 找不到的说「不用管」
+  if (kind === 'not_needed') return rsOpen({ title: t(fx ? 'sup_fx_no_q' : 'sup_no_q', { n: nm }), hint: t(fx ? 'sup_fx_no_hint' : 'sup_no_hint'), ph: t(fx ? 'sup_fx_no_ph' : 'sup_no_ph'), btn: t(fx ? 'sup_fx_no' : 'sup_no'), need: true, send: async v => { await supMarkGo(id, kind, v, fx); } });
+  if (kind === 'withdrawn' && !confirm(t(fx ? 'sup_fx_withdraw_q' : 'sup_withdraw_q', { n: nm }))) return;
+  supMarkGo(id, kind, null, fx).catch(e => toast(errText(e), true));
 }
 async function supItemSave(btn){
   const P = supS(), E = P.edit && P.edit.form; if (!E) return;
@@ -14227,6 +14374,7 @@ async function viewInvCard(){
   if (!invHere('card') || S.id !== id) return;
   S.card = x; S.item = x; renderInvCard();   // S.item：编辑、再放一处、标签、合并这些旧的功能还读它
   icSupCatLoad(x);   // v245
+  icCatLoad(x);   // v283：「🧴 缺了」要知道分类代码（纸品、一次性、清洁剂、瓦斯）
 }
 function icBoss(){ return !!(state.me && state.me.is_admin) && !state.viewAs; }
 function icH(title, btn, id){ return `<div class="ic-h"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3>${btn || ''}</div>`; }
@@ -14385,12 +14533,126 @@ function icMissing(X){
   if (X.track_stock && X.can_edit && !(X.locs || []).length) out.push(t('ic_miss_place'));
   return out;
 }
+// ---------- v283（数据库 v206，老板 2026-12-13「三步一起做」）：工具、机器、用品的物品卡上「🔧 坏了 / 找不到」「🧴 缺了 → 报」 ----------
+// 只在不是饮料（要盘点订货的）、不是食品、在用的卡上。门店 = 现在选的门店标签。查看模式只看（不出按钮）。后厨共用账号没有物品页。
+// 卡上还显示：连着缺什么清单的那一样（最少要有、上次数、在不在要买的）、这家店还开着的「坏了 / 找不到」（别人报的可以点「我也发现了」）
+const IC_CONSUMABLE = ['paper', 'disposable', 'chemical', 'gas'];   // 这些分类的卡上也有「🧴 缺了 → 报」（连着清单的卡都有）
+// 数据库 v206 的卡上有 cat_code、can.fix、can.sup_buy；没有（还没升级的数据库）就按分类、nature 自己判断
+function icCatCode(X){ if (X.cat_code !== undefined) return X.cat_code; const k = ((invS().home || {}).categories || []).find(c => c.id === X.category); return k ? k.code : null; }
+function icFixable(X){ return !!X && X.active !== false && !X.merged_into && !X.track_stock && X.nature !== 'food' && icCatCode(X) !== 'drinks'; }
+const icCanFix = X => icFixable(X) && invW() && (!X.can || X.can.fix !== false);
+const icCanBuy = X => icCanFix(X) && (X.can && 'sup_buy' in X.can ? !!X.can.sup_buy : !!X.supply || IC_CONSUMABLE.includes(icCatCode(X)) || ['chemical', 'gas'].includes(X.nature));
+// 这家店（现在选的门店标签）的：连着的清单那一样（最少要有、上次数、还开着的要买的）、还开着的坏了 / 找不到、还开着的要买的
+//   st = 哪家店（底部弹出的「报」里选的；不给 = 现在选的门店标签）
+const icSupSt = (X, st) => { const SP = X && X.supply; if (!SP) return null; const S2 = SP.stores && SP.stores[st || curStore()]; return S2 || (SP.stores ? {} : SP); };
+const icOpenFix = (X, st) => ((X && X.open_fix) || []).filter(r => r && supIsFx(r) && (!r.store || r.store === (st || curStore())));
+const icOpenBuy = (X, st) => { const s = icSupSt(X, st), oq = s && s.open_req; return oq && oq.id ? oq : ((X && X.open_buy) || []).find(r => r && (!r.store || r.store === (st || curStore()))) || null; };
+// 报的时候默认哪家店：坏了 / 找不到 → 这张卡只放在一家店就是那家（扫了贴纸直接打开卡，门店标签可能还是上次选的）；别的 = 现在选的门店标签。弹出里可以换
+function icFxStore(X, k){
+  const placed = [...new Set([...((X && X.stores) || []).filter(x => +x.placed > 0).map(x => x.store), ...((X && X.locs) || []).map(l => l.store)].filter(storeOk))];
+  return k !== 'buy' && placed.length === 1 ? placed[0] : curStore();
+}
+const icNames = L => (L || []).join(state.lang === 'de' ? ', ' : '、');
+// 分类代码：还没升级的数据库卡上没有 → 在物品首页的数据里（inv_home）；直接扫码打开的卡还没读过：后台读一次再画（正在改别的就等下次）
+async function icCatLoad(X){
+  const S = invS(); if (X.cat_code !== undefined || S.home || !icFixable(X) || X.supply || ['chemical', 'gas'].includes(X.nature)) return;
+  const H = await soft(rpc('inv_home', tok()), null); if (!H || S.home) return; S.home = H;
+  if (IC_CONSUMABLE.includes(icCatCode(X)) && invHere('card') && S.card && S.card.id === X.id && !S.icEdit) keepScroll(renderInvCard);
+}
+function icFixHTML(X){
+  if (!icFixable(X)) return '';
+  const W = icCanFix(X), st = curStore(), SS = icSupSt(X), me = (state.me || {}).id, fx = icOpenFix(X), ob = icOpenBuy(X);
+  if (!W && !SS && !fx.length && !ob) return '';   // 查看模式、什么都没有：不占地方
+  let sup = '';
+  if (SS){ const SP = X.supply, mn = SS.min, lc = SS.last_count, u = SP.unit || '';
+    const parts = [mn != null ? t('supc_min', { n: supNum(mn), u }).trim() : t('icf_sup_nomin', { s: st }),
+      lc && lc.qty != null ? t('icf_sup_last', { q: supNum(lc.qty) + (u ? ' ' + u : ''), d: lc.day ? dayLabel(lc.day) : '' }) : t('icf_sup_never'),
+      ob ? t('icf_sup_open', { n: ob.by || '', t: supAgo(ob.at) }) : t('icf_sup_none')];
+    sup = `<div class="infobox" style="margin:0 0 8px"><b>${esc(t('icf_sup_on'))}</b> · ${esc(parts.join(' · '))}</div>`; }
+  else if (ob) sup = `<div class="infobox" style="margin:0 0 8px">🧴 ${esc(t('icf_sup_open', { n: ob.by || '', t: supAgo(ob.at) }))}</div>`;   // 没连清单、从卡上报的要买的
+  const row = r => { const mine = r.by_id === me || (r.also || []).some(a => a.by_id === me), p = supPh(r);
+    const who = [...new Set([r.by, ...(r.also || []).map(a => a.by)].filter(Boolean))].join('、');
+    const line = [t(r.kind === 'missing' ? 'icf_missing' : 'icf_broken'), who, supAgo(r.at), r.note, ...(r.also || []).map(a => a.note).filter(Boolean)].filter(Boolean).join(' · ');
+    return `<div class="item"><div class="inv-row" style="align-items:center">${p ? invImg(p.t, 'sm', p.f) : ''}<div class="inv-txt"><div>${esc(line)}${r.urgent ? ` <span class="tag bad">${esc(t('sup_urgent_tag'))}</span>` : ''}${mine ? ` <span class="tag">${esc(t(r.by_id === me ? 'sup_mine' : 'sup_fx_mine_also'))}</span>` : ''}</div></div>
+      ${W && !mine ? `<button class="btn ghost sm" style="width:auto;flex:none;height:40px;padding:0 12px" data-act="icf-also" data-id="${esc(r.id)}" data-k="${esc(r.kind)}">${esc(t('icf_also'))}</button>` : ''}</div></div>`; };
+  const btns = W ? `<div class="btn2" style="margin:8px 0 0"><button class="btn ghost" data-act="icf-open" data-k="">${esc(t('icf_btn'))}</button>${icCanBuy(X) ? `<button class="btn ghost" data-act="icf-open" data-k="buy">${esc(t('icf_buy_btn'))}</button>` : ''}</div>` : '';
+  const go = (fx.length || ob) && supHandler() ? `<button class="link" data-act="sup-go" style="margin-top:6px">${esc(t('icf_go_sup'))}</button>` : '';
+  return `<div class="ic-blk" id="ic-fix">${W ? hintCardHTML('ic_tool') : ''}${sup}${fx.length ? `${icH(t('sup_fx_h', { n: fx.length }))}<div class="list" style="margin-bottom:0">${fx.map(row).join('')}</div>` : ''}${btns}${go}</div>`;   // 只有按钮时不另写标题（按钮上就写着）
+}
+// 底部弹出的「报」：坏了 / 找不到（两个大按钮、一句话、急、可以拍一张）；「🧴 缺了」= 还剩多少、急（和缺什么页一样，不带照片）
+function icFxOpen(k){
+  const S = invS(), X = S.card; if (!X || !icCanFix(X) || (k === 'buy' && !icCanBuy(X))) return;
+  S.fx = { id: X.id, name: invName(X), kind: k === 'buy' ? 'buy' : null, note: '', urgent: false, photo: null, store: icFxStore(X, k) };   // 门店定在这里：后台定位换了店也不跟着变
+  icFxDraw(true);
+}
+const icFxLive = () => { const d = $('#rsDlg'); return !!(d && d.open && d.querySelector('#icf-f')); };
+function icFxKeep(){ const F = invS().fx; if (!F || !icFxLive()) return; const n = $('#icf-note'), u = $('#icf-urg'); if (n) F.note = n.value; if (u) F.urgent = u.checked; }
+function icFxDraw(first){
+  const S = invS(), F = S.fx, dlg = $('#rsDlg'); if (!F || !dlg) return;
+  const X = S.card && S.card.id === F.id ? S.card : null;
+  const st = storeOk(F.store) || (F.store = curStore()), me = (state.me || {}).id, buy = F.kind === 'buy';
+  const ex = !X ? null : buy ? icOpenBuy(X, st) : F.kind ? icOpenFix(X, st).find(r => r.kind === F.kind) || null : null;   // 已经有人报了（这家店、同一张卡、同一种还开着）
+  const exMine = !!ex && (ex.by_id === me || (ex.also || []).some(a => a.by_id === me));
+  const ph = F.photo, prev = ph && ph.preview;
+  dlg.innerHTML = `<div class="tks-t">${esc((buy ? '🧴 ' : '🔧 ') + F.name)}</div>
+    <div class="row" style="gap:8px;align-items:center;margin:2px 0 6px"><span class="small muted">${esc(t('icf_store'))}</span><div class="seg">${STORES.map(x => `<button type="button" data-act="icf-store" data-store="${x}" class="${x === st ? 'on' : ''}" aria-pressed="${x === st ? 'true' : 'false'}">${esc(x)}</button>`).join('')}</div></div>
+    <div class="tks-d">${esc(t(buy ? 'icf_buy_d' : 'icf_d', { s: st }))}</div>
+    ${buy ? '' : `<div class="btn2">${SUP_FX.map(k => `<button type="button" class="btn${F.kind === k ? '' : ' ghost'}" data-act="icf-kind" data-k="${k}" aria-pressed="${F.kind === k ? 'true' : 'false'}">${esc(t('icf_' + k))}</button>`).join('')}</div>`}
+    ${ex ? `<div class="infobox" style="margin:0 0 10px">${esc(exMine ? t(buy ? 'sup_already_mine' : 'icf_already_mine', { t: supAgo(ex.at) }) : t(buy ? 'sup_already' : 'icf_already', { n: ex.by || '', t: supAgo(ex.at), k: t('icf_' + F.kind) }))}</div>` : ''}
+    <div class="field" id="icf-f"><label for="icf-note">${esc(t(buy ? 'sup_qty' : 'sup_note'))}</label><input class="input" id="icf-note" maxlength="${buy ? 60 : 200}" value="${esc(F.note)}" placeholder="${esc(t(buy ? 'sup_qty_ph' : 'icf_note_ph'))}"></div>
+    <label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><input type="checkbox" id="icf-urg"${F.urgent ? ' checked' : ''}> ${esc(t(buy ? 'sup_urgent' : 'icf_urgent'))}</label>
+    ${buy ? '' : `<div class="inv-row" style="align-items:center;margin-bottom:12px">${prev ? `<img class="inv-ph lg" src="${esc(prev)}" alt="">` : ''}<div style="flex:1;min-width:0">
+      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center">${esc(t(prev ? 'icf_photo_re' : 'icf_photo'))}<input type="file" accept="image/*" capture="environment" data-invphoto="fix" hidden></label>
+      ${ph && ph.busy ? `<div class="small muted" style="margin-top:4px">${esc(t('inv_uploading'))}</div>` : prev ? `<button type="button" class="link" data-act="icf-photo-x" style="margin-top:4px">${esc(t('icf_photo_x'))}</button>` : ''}</div></div>`}
+    <button type="button" class="btn" data-act="icf-send" style="margin-bottom:8px">${esc(t(exMine ? (buy ? 'sup_send_update' : 'icf_send_update') : ex ? (buy ? 'sup_send_also' : 'icf_send_also') : 'sup_send'))}</button>
+    <button type="button" class="btn ghost" data-act="rs-close">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+  if (first && buy) setTimeout(() => { const x = $('#icf-note'); if (x) x.focus(); }, 50);
+}
+// 拍照：和待归位一样传进 inventory 的 u/（大图 + 小图 _t），数据库只记大图的路径
+async function icFxPhoto(file){
+  const S = invS(), F = S.fx; if (!F) return; icFxKeep();
+  let prep; try { prep = await invPrep(file); } catch(e){ toast(t('err_GENERIC'), true); return; }
+  const ph = F.photo = { preview: prep.preview, busy: true }; if (icFxLive()) icFxDraw();
+  try { const up = await invUpload('u', prep); ph.path = up.photo; }
+  catch(e){ if (F.photo === ph) F.photo = null; toast(errText(e), true); }
+  ph.busy = false; if (S.fx === F && icFxLive()){ icFxKeep(); icFxDraw(); }
+}
+// 数据库回 { req, dup, mine, also, linked, to: [收到推送的人] }：提示里写清谁会收到
+function icFxToast(R, buy, st){
+  const to = icNames(R && R.to);
+  toast(t(R && R.mine ? 'sup_sent_update' : R && (R.also || R.dup) ? (buy ? 'sup_sent_also' : 'icf_sent_also')
+    : to ? (buy ? 'icf_sent_buy_to' : 'icf_sent_to') : buy ? 'icf_sent_buy' : 'icf_sent', { s: st, n: to }), false, to ? 5000 : undefined);
+}
+async function icFxSend(btn){
+  const S = invS(), F = S.fx; if (!F || btn.disabled) return; icFxKeep(); fieldErrClear($('#rsDlg'));
+  if (!F.kind) return fieldErr($('#icf-f'), t('icf_pick'));
+  if (F.photo && F.photo.busy) return fieldErr($('#icf-f'), t('icf_photo_busy'));
+  const st = storeOk(F.store) || curStore(), buy = F.kind === 'buy', tx = String(F.note || '').trim() || null; btn.disabled = true;   // 弹出里选的那家店
+  let R; try { R = await rpc('supply_report_item', { ...tok(), p_store: st, p_item: F.id, p_kind: F.kind, p_note: buy ? null : tx, p_urgent: !!F.urgent, p_photo: !buy && F.photo && F.photo.path || null, p_qty: buy ? tx : null }); }
+  catch(e){ btn.disabled = false; fieldErr($('#icf-f'), errText(e)); return; }
+  S.fx = null; const d = $('#rsDlg'); if (d && d.open) d.close();
+  icFxToast(R, buy, st);
+  callPush('inv_due');   // 推送由数据库算（老板 + 这家店的前厅、后厨库管）；网页只叫一下，没成功也有每 15 分钟的兜底
+  supAfterWrite(st, R);
+  if (invHere('card') && S.card && S.card.id === F.id) keepScroll(viewInvCard);
+}
+// 卡上别人报的那一条：「我也发现了」
+async function icFxAlso(el){
+  const S = invS(), X = S.card; if (!X) return;
+  const r0 = (X.open_fix || []).find(x => x.id === el.dataset.id);   // 卡上那一条是哪家店的（卡上只列现在门店标签的那家）
+  await invLock(el, async () => { const st = (r0 && storeOk(r0.store)) || curStore(); let R;
+    try { R = await rpc('supply_report_item', { ...tok(), p_store: st, p_item: X.id, p_kind: el.dataset.k, p_note: null, p_urgent: false, p_photo: null, p_qty: null }); }
+    catch(e){ toast(errText(e), true); return; }
+    toast(t(R && R.mine ? 'sup_sent_update' : 'icf_sent_also')); supAfterWrite(st, R);
+    if (invHere('card') && S.card && S.card.id === X.id) await keepScroll(viewInvCard); });
+}
 function renderInvCard(){
   const S = invS(), X = S.card; if (!X) return;
   const miss = icMissing(X), mline = miss.length ? `<div class="warnbox" style="text-align:left;margin:8px 0">${esc(t('ic_missing', { x: miss.join(state.lang === 'de' ? ', ' : '、') }))}</div>` : '';
   $('#main').innerHTML = `${icHeadHTML(X)}
     ${S.cardNew && X.id === S.cardNewId ? mline + (invW() && X.active ? `<button class="btn ghost" data-act="inv-new" style="margin-bottom:10px">${esc(t('ic_new_more'))}</button>` : '') : ''}
-    ${icBasicHTML(X)}${icPlacesHTML(X)}${icBuyHTML(X)}${icSellHTML(X)}${icStockHTML(X)}${icStateHTML(X)}
+    ${icFixHTML(X)}${icBasicHTML(X)}${icPlacesHTML(X)}${icBuyHTML(X)}${icSellHTML(X)}${icStockHTML(X)}${icStateHTML(X)}
     ${S.cardNew && X.id === S.cardNewId ? '' : mline}
     <div class="small muted" style="margin-top:14px">${esc(t('inv_by', { n: X.created_by || '?', t: fmtDateTime(X.created_at) }))}${X.updated_at ? '<br>' + esc(t('inv_upd', { n: X.updated_by || '?', t: fmtDateTime(X.updated_at) })) : ''}</div>`;
   invLoadPhotos();
@@ -23136,6 +23398,7 @@ const VIEW_BLOCK = new Set(['pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-sav
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send', 'so-k-ok', 'ord-t-all']);   // v280
 ['pa-fo-dl', 'pa-fo-done', 'pa-fo-save', 'pa-fo-skip', 'pa-fo-undo', 'pa-fo-gone', 'pa-fo-regone', 'pa-fo-share'].forEach(k => VIEW_BLOCK.add(k));   // v274
 ['nb-set-save', 'nb-extend', 'nb-end'].forEach(k => VIEW_BLOCK.add(k));   // v275：新人期
+['icf-open', 'icf-kind', 'icf-store', 'icf-photo-x', 'icf-send', 'icf-also', 'sup-fx-also', 'sup-lk-open', 'sup-lk-pick', 'sup-lk-off'].forEach(k => VIEW_BLOCK.add(k));   // v283：报坏了 / 找不到、连物品卡
 ['pa-ai-read', 'pa-ai-apply', 'pa-ai-keep', 'tax-tpl-reset'].forEach(k => VIEW_BLOCK.add(k));   // v282
 ['tax-mark', 'tax-unmark', 'tax-gmail-on', 'tax-gmail-off', 'tax-draft', 'tax-send', 'tax-mailto', 'tax-done-all', 'tax-att-dl', 'chg-view', 'chg-final', 'chg-return', 'chg-new', 'chg-submit', 'chg-job-add', 'chg-job-rm', 'chg-sig-redo', 'tax-drop', 'tax-att-share', 'tax-unsure-l-yes', 'tax-unsure-l-no'].forEach(k => VIEW_BLOCK.add(k));   // v276
 // v206（网页 2/4）：核对、排班、物品的写入动作（plan-5 / inv-3）；页面上查看模式已经不显示这些按钮，这里兜底
@@ -23952,7 +24215,8 @@ document.addEventListener('click', async ev => {
   if (ev.target.id === 'rsDlg'){   // v206：写一句话的弹窗，只有真的点到框外面才取消（点到框里的空白处不关，写的字和选的照片不丢）
     const r = ev.target.getBoundingClientRect(), x = $('#rs-text');
     const out = ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
-    if (out && !(x && x.value.trim())){ ev.target.close(); RS.cur = null; }
+    const fn = $('#icf-note'), fF = fn && state.inv && state.inv.fx, fxHas = !!fn && (!!fn.value.trim() || !!(fF && (fF.photo || fF.urgent)));   // v283：物品卡「🔧 坏了 / 找不到」写了字、拍了照、勾了急：也不关
+    if (out && !(x && x.value.trim()) && !fxHas){ ev.target.close(); RS.cur = null; }
     return;
   }
   const el = ev.target.closest('[data-act]'); if (!el) { if (state.menu && !ev.target.closest('.menu')) setMenu(false); return; }   // v74：不重画整页
@@ -27459,6 +27723,18 @@ document.addEventListener('click', async ev => {
     case 'sup-c-done': supCDone(el); break;
     case 'sup-c-cancel': supCCancel(); break;
     case 'sup-c-res-x': supS().res = null; keepScroll(renderSup); break;
+    case 'sup-c-all': supS().cAll = !supS().cAll; keepScroll(renderSup); break;   // v283：每周数「其他也数」
+    case 'sup-fx-also': supFxAlso(el.dataset.id); break;   // v283：坏了 / 找不到「我也发现了」
+    case 'sup-fx-card': { const S = invS(); S.nav = []; invGo('card', el.dataset.id); break; }   // v283：打开连着的物品卡
+    case 'sup-lk-open': supLkOpen(el.dataset.id); break;   // v283：清单连物品卡
+    case 'sup-lk-pick': supLkPick(el); break;
+    case 'sup-lk-off': supLkOff(el.dataset.id); break;
+    case 'icf-open': icFxOpen(el.dataset.k); break;   // v283：物品卡「🔧 坏了 / 找不到」「🧴 缺了 → 报」
+    case 'icf-kind': { const F = invS().fx; if (F){ icFxKeep(); F.kind = el.dataset.k; fieldErrClear($('#rsDlg')); icFxDraw(); } break; }
+    case 'icf-store': { const F = invS().fx; if (F && storeOk(el.dataset.store)){ icFxKeep(); F.store = el.dataset.store; fieldErrClear($('#rsDlg')); icFxDraw(); } break; }   // v283：报到哪家店
+    case 'icf-photo-x': { const F = invS().fx; if (F){ icFxKeep(); F.photo = null; icFxDraw(); } break; }
+    case 'icf-send': icFxSend(el); break;
+    case 'icf-also': icFxAlso(el); break;
     case 'inv-home': invS().nav = []; invGo('home'); break;
     case 'kc-go': kcGo(el.dataset.store, el.dataset.tab); break;   // v209：后厨的串
     // v231（数据库 v159 / 文件服务 tasks v44）：巡店（只有老板，不在查看模式）
@@ -28028,6 +28304,7 @@ document.addEventListener('change', async ev => {
   if (ev.target.dataset && ev.target.dataset.sopphoto && ev.target.files && ev.target.files[0]){ const f = ev.target.files[0]; ev.target.value = ''; sopPhotoChosen(f); return; }   // v111：SOP 照片
   if (ev.target.dataset && ev.target.dataset.invphoto && ev.target.files && ev.target.files[0]){   // v91：物品 / 储位照片
     const f = ev.target.files[0], k = ev.target.dataset.invphoto; ev.target.value = '';
+    if (k === 'fix'){ icFxPhoto(f); return; }   // v283：物品卡「🔧 坏了 / 找不到」的照片
     if (k === 'item') invPhotoChosen(f); else if (k === 'inbox') invIbPhoto(f); else if (k === 'receipt') stkRcPhoto(f); else if (k === 'receipt-new') stkRcShoot(f); else if (k === 'shelf') shelfPhoto(f); else invPlacePhoto(f);   // v143：拍一层认饮料   // v94：待归位照片；v142：送货单
     return;
   }
