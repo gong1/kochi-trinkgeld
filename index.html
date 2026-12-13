@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script><!-- v102：固定版本（以前 @2 会自动换成最新版） -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script><!-- v102：固定版本（以前 @2 会自动换成最新版）；v284：写明文件 + 指纹（SRI），CDN 上的文件被改过浏览器就不运行 -->
 <style>
 :root{
   --paper:#F5F7F5; --card:#FFFFFF; --ink:#1F2A27; --muted:#66736F; --line:#DCE3DF;
@@ -922,7 +922,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v283';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v284';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -15511,7 +15511,7 @@ async function invLabMake(btn){
   const box = $('#inv-lab-msg'), say = h => { if (box) box.innerHTML = h; };
   btn.disabled = true; B.file = null;
   try {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js', () => window.qrcode);
+    await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', () => window.qrcode);   // v284：换成 npm 官方文件（能对指纹）
     await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', () => window.jspdf);
     if (B.mode === 'item' && S.item && !S.item.qr) throw new Error('INV_QR_UNKNOWN');
     const pages = invLabPages(items, Math.max(1, Math.min(10, +B.start || 1)), !!B.border, invLabOff());
@@ -21299,10 +21299,19 @@ function fbPage(){
 }
 // v74：现在开着的弹出窗口（反馈窗口自己除外）
 function fbDialog(){ return [...document.querySelectorAll('dialog[open]')].filter(d => d.id !== 'fbDlg').pop() || null; }
+// v284（安全检查 2026-12-13）：外部程序库都带指纹（SRI）：CDN 上的文件被改过，浏览器拒绝运行（指纹和 npm 官方包逐字节对过）
+const LIB_SRI = {
+  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js': 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx',
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js': 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k',
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js': 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk',
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js': 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'
+};
 function loadScript(src, ready){
   ready = ready || (() => window.html2canvas);
   return new Promise((ok, bad) => { if (ready()) return ok();
-    const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = bad; document.head.appendChild(el); });
+    const el = document.createElement('script'); el.src = src;
+    if (LIB_SRI[src]){ el.integrity = LIB_SRI[src]; el.crossOrigin = 'anonymous'; }
+    el.onload = ok; el.onerror = e => { el.remove(); bad(e); }; document.head.appendChild(el); });   // v284：失败了去掉，下次能再试
 }
 async function fbCapture(){
   // 截当前屏幕可见区域，压缩成宽度不超过 900px 的 JPEG
