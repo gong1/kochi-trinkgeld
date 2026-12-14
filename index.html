@@ -962,7 +962,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v285';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v286';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -3079,15 +3079,20 @@ function rotateImage(url, deg, max, quality){
 }
 // v40：门店清单任务的照片服务（Edge Function「tasks」）
 async function callTasks(body){
+  // v286：「问 AI」的请求也记进操作记录（名字 tasks:assist_ask 等），体检能数到「次数用完了」（ASSIST_LIMIT_ME / ASSIST_LIMIT_DAY）和慢不慢
+  const lg = String(body && body.action || '').startsWith('assist_') ? 'tasks:' + body.action : null, t0 = performance.now();
+  const ul = code => { if (lg) UL.r(lg, Math.round(performance.now() - t0), code); };
   const { data, error } = await sb.functions.invoke('tasks', { body: { ...body, token: state.token } });
   if (error){
     let code = 'TASK_FAILED';
     let fields = null; try { const j = await error.context.json(); if (j && j.error) code = j.error; if (j && Array.isArray(j.fields)) fields = j.fields; } catch(e){}   // v265：Fragebogen 哪几项不对
     const x = new Error(code); x.fields = fields;
     x.net = error.name === 'FunctionsFetchError';   // v262：连不上服务器（不是 AI 的问题）
+    ul(x.net ? 'NETWORK' : code);
     throw x;
   }
-  if (data && data.error) throw new Error(data.error);
+  if (data && data.error){ ul(data.error); throw new Error(data.error); }
+  ul(null);
   return data;
 }
 async function callFn(body){
