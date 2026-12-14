@@ -902,6 +902,46 @@ label.item.il-row{display:block;cursor:pointer}.il-row.on{background:var(--celad
 #tcpO .tfo-f .btn{height:50px}
 #tcpO .tcp-lh{font-size:15px;margin-bottom:2px}
 #tcpO .tcp-lc{border-top:1px solid var(--line);padding:6px 0 2px;margin-top:6px;font-size:15px}
+/* v285：问 AI（全屏，和「跟着做」一样盖在页面上；对话只在内存里） */
+.as-hbtn{display:inline-flex;align-items:center;gap:5px;border-color:rgba(255,255,255,.55)}
+.ai-ico{flex:none;vertical-align:-3px}
+#assistO{position:fixed;inset:0;z-index:60;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+#assistO .as-top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:var(--ink);color:#fff;flex:none}
+#assistO .as-top b{flex:1;font-size:17px}
+#assistO .as-x{background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:0 6px;cursor:pointer}
+#assistO .as-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px 6px}
+#assistO .as-wrap{max-width:560px;margin:0 auto}
+#assistO .as-intro{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;margin-bottom:12px;font-size:15px}
+#assistO .as-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#assistO .as-ex .pchip{font-size:14px}
+#assistO .as-q{margin:12px 0 6px auto;width:fit-content;max-width:85%;background:var(--celadon-soft);border-radius:14px 14px 4px 14px;padding:9px 12px;white-space:pre-wrap;word-break:break-word}
+#assistO .as-a{margin:0 0 10px;max-width:94%;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}
+#assistO .as-wait{color:var(--muted);width:fit-content}
+#assistO .as-txt{white-space:pre-wrap;word-break:break-word;line-height:1.5}
+#assistO .as-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#assistO .as-chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+#assistO .as-go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#assistO .as-go .btn{width:auto;height:auto;min-height:40px;padding:6px 12px;font-size:15px}
+#assistO .as-note{margin-top:8px;color:var(--celadon-deep)}
+#assistO .as-acts{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:6px}
+#assistO .as-acts .link{font-size:15px;padding:6px 0}
+#assistO .as-downbox{margin-top:8px}
+#assistO .as-downbox .btn{height:42px;font-size:15px}
+#assistO .as-in{display:flex;gap:8px;align-items:flex-end;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 8px);border-top:1px solid var(--line);background:var(--card);flex:none}
+#assistO .as-in textarea{flex:1;min-width:0;height:44px;min-height:44px;max-height:120px;padding:10px 12px;line-height:1.4;resize:none;font:inherit;font-size:16px}
+#assistO .as-in .btn{width:auto;flex:none;height:44px;padding:0 16px;font-size:16px}
+#assistO .as-mine{margin-bottom:12px}
+#assistO .as-mine-r{padding:6px 0;border-bottom:1px solid var(--line)}
+#assistO .as-mine-r:last-child{border-bottom:0}
+.as-dots{display:inline-flex;gap:3px;vertical-align:middle}
+.as-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:asdot 1s infinite}
+.as-dots i:nth-child(2){animation-delay:.15s}.as-dots i:nth-child(3){animation-delay:.3s}
+@keyframes asdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.as-hint{max-width:560px;margin:10px auto 0;padding:0 16px}
+.item.as-need{border-left:3px solid var(--copper)}
+.as-adm-q{margin-top:6px}
+.as-ta{height:auto;min-height:72px;padding:10px 12px;font:inherit;line-height:1.45;resize:vertical;display:block}
+@media (max-width:374px){header{gap:6px;padding-left:12px;padding-right:12px}.hbtn{padding:5px 9px}}
 </style>
 </head>
 <body>
@@ -922,7 +962,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v284';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v285';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1473,6 +1513,26 @@ zh: {
   tk_adm_override:'员工说 AI 看错了', tk_adm_ai_bad:'AI 看出问题', rk_tasks:'任务', no_role_task:'没排{r}（有收店任务）',
   act_task_item:'收店任务', act_task_override:'任务：提交给老板确认', act_task_ai_review:'任务照片：老板确认',
   // v68：界面简化
+  // v285：问 AI
+  as_btn:'问 AI', as_ai_title:'AI 助理', as_ph:'想问什么？', as_send:'问', as_intro:'可以问 App 怎么用、SOP、规定和资料。AI 只按 App 里的说明回答；没有答案的问题会交给老板。', as_priv:'老板能看到你问的问题和你的名字。AI 看不到任何人的小费、工资和档案，也不会回答这些。退出登录时对话会清掉。',
+  as_priv_view:'查看模式：AI 只用 {n} 能看到的资料回答。这里问的不算进「要处理」。', as_ex_s1:'怎么交 Bon？', as_ex_s2:'我的任务在哪里看？', as_ex_s3:'下周能不能上班在哪里填？', as_ex_k1:'售罄怎么报？', as_ex_k2:'缺东西怎么报？', as_ex_k3:'收店要做什么？', as_ex_b1:'怎么发公告？', as_ex_b2:'怎么改排班？',
+  as_ex_b3:'AI 建议在哪里看？', as_thinking:'AI 正在找答案…', as_retry:'再问一次', as_passed:'📨 已经交给老板。他回答以后，你会在「今天」收到留言。', as_passed_boss:'记下来了：在「管理 → 反馈 → AI 问答」里可以补上答案、教给 AI。', as_passed_view:'（查看模式：不交给老板）', as_up:'有用', as_down:'没用',
+  as_rated_up:'谢谢！', as_rated_down:'谢谢，老板会看到。', as_down_ph:'哪里不对？（可以不写）', as_down_skip:'不写了', as_down_send:'发送', as_fb:'作为反馈发给老板', as_fb_hint:'听起来像是 App 的问题或建议：可以直接作为反馈发给老板（带截图）。', as_fb_sent:'✓ 反馈已发',
+  as_fb_from:'来自「问 AI」的对话', as_left:'今天还能问 {n} 次', as_mine:'我交给老板的问题（{n}）', as_mine_a:'老板：{a}', as_mine_wait:'等老板回答', as_mine_seen:'老板看过了，会补进说明书或 SOP', as_mine_closed:'老板看过了', as_ans_teach_need:'勾了「也教给 AI」：请写标题和 AI 记住的内容（或先点「AI 帮我写成中德文」），或者取消勾选。', as_go_today:'去「今天」', as_go_plan:'去「排班」', as_go_ledger:'去「账本」', as_go_week:'去「周结」', as_go_inv:'去「物品」',
+  as_go_more:'去「更多」', as_go_admin:'去「管理」', as_go_sop:'看 SOP', as_go_lib:'看资料', as_go_ann:'看公告', as_go_docs:'去「我的档案」', as_go_feedback:'发反馈', hint_as_new:'右上角「问 AI」——App 怎么用、SOP、规定，随时可以问。AI 不知道的会交给老板。',
+  rc_ask_ai:'还有问题？问 AI', err_ASSIST_LIMIT_ME:'你今天的提问次数用完了，明天再问吧。急事请直接问主管或老板。', err_ASSIST_LIMIT_DAY:'今天 AI 助理的总额度用完了，明天再试。急事请直接问主管或老板。', err_ASSIST_NOT_READY:'AI 助理还没准备好（系统正在升级），请过一会儿再试。',
+  err_ASSIST_AI_FAILED:'AI 暂时没有回答（服务忙），请过一会儿再问一次。', err_ASSIST_Q_BAD:'问题是空的或太长（最多 500 字）。', err_ASSIST_POLISH_EMPTY:'先在上面写一句你的回答，AI 再帮你整理。', err_ASSIST_RATED:'这条已经评过了。',
+  err_ASSIST_DOC_BAD:'「教给 AI」的标题或内容不对：标题最多 160 字，内容不能空。', err_ASSIST_NOTE_TOO_LONG:'备注太长（最多 500 字）。', fb_sub_fb:'反馈', fb_sub_as:'AI 问答', as_adm_counts:'今天 {today} 问 · 7 天 {week} 问（答上 {ok}，👎 {down}）',
+  as_adm_cost:'今天 AI 助理花了 ${u}（上限 ${cap}；每人每天最多 {p} 问，老板不限）', as_adm_week:'上周小结（{d} 起那一周）', as_adm_week_sug:'其中 {n} 条建议放进了「AI 建议」。', as_adm_todo:'要处理', as_adm_all:'全部', as_adm_none:'没有要处理的问题 👍', as_adm_viewer:'{n} 查看时问的',
+  as_adm_n:'{n} 问', as_adm_fb:'反馈', as_adm_gap:'缺：{g}', as_adm_ai:'AI 的回答', as_adm_your:'你的回答：{a}', as_adm_read:'已读', as_adm_unread:'未读', as_adm_taught:'已教给 AI', as_adm_note:'备注：{n}', as_adm_ans:'回答', as_adm_ans2:'再回答一次',
+  as_adm_sop:'写成 SOP', as_adm_claude:'交给 Claude', as_adm_ignore:'不用管', as_adm_reopen:'又要处理', as_adm_claude_q:'给 Claude 的备注（可以不写）：', as_adm_set_to_claude:'已交给 Claude（下次「看反馈」时处理）。', as_adm_set_ignored:'已标「不用管」。',
+  as_adm_set_open:'又放回「要处理」。', as_adm_docs:'AI 学到的（你回答过的）', as_adm_help:'说明书 {n} 段 · 最近更新 {d}', as_adm_docs_none:'还没有。回答问题时勾「也教给 AI」，就会出现在这里。', as_adm_retire:'撤下', as_adm_retire_q:'撤下这一条？AI 以后不再用它回答（记录留着）。',
+  as_adm_retired:'已撤下。', as_st_unknown:'没答上', as_st_partial:'只答了一部分', as_st_redline:'敏感问题', as_st_declined:'不回答', as_st_error:'出错', as_st_answered:'答上了', as_bs_open:'等你', as_bs_answered:'你回答了', as_bs_to_sop:'写成 SOP 了',
+  as_bs_to_claude:'交给 Claude 了', as_bs_ignored:'不用管', as_role_all:'所有人', as_role_front:'前场', as_role_kitchen:'厨房', as_role_tip:'小费管理员', as_role_lead:'主管 / 负责人', as_role_sched:'排班的人', as_role_keeper:'库管',
+  as_role_kacc:'厨房账户', as_role_sales:'看销售的人', as_role_boss:'老板', as_ans_title:'回答这个问题', as_ans_raw:'你的回答（随便说，中文德文都行）', as_ans_raw_ph:'例如：日期错了，在「账本」里点那张 Bon，选「申请修改」', as_ans_ai:'AI 帮我写成中德文', as_ans_ai_busy:'AI 正在写…',
+  as_ans_zh:'发给员工的回答（中文）', as_ans_de:'发给员工的回答（德文）', as_ans_de_hint:'只写一种语言也行：另一种就用同一段话。', as_ans_teach:'也教给 AI（下次有人问同样的问题，AI 自己回答）', as_ans_t:'标题（这个问题）', as_ans_bzh:'AI 记住的内容（中文）', as_ans_bde:'AI 记住的内容（德文）',
+  as_ans_b_ph:'空着 = 用上面的问题和回答', as_ans_roles:'对谁有用', as_ans_send:'发送（{n} 问）', as_ans_sent:'已发给 {n} 人（推送）。', as_ans_taught:'AI 也学会了。', as_sop_title:'写成 SOP', as_sop_hint:'放进「SOP 里可能缺的」，SOP 编写人会看到并补上。只写一句要补什么，不写名字。',
+  as_sop_area:'哪个团队的 SOP', as_sop_zh:'要补什么（中文）', as_sop_de:'要补什么（德文）', as_sop_send:'放进去', as_sop_sent:'已放进「SOP 里可能缺的」。', as_not_ready:'AI 问答要等数据库升级以后才有。',
   hdr_fb:'反馈', bn_head:'交 Bon：{d} {s} {sl}', co_with:'同班：{x}', avail_sum_all:'已截止 · 全部能上', avail_sum_no:'已截止 · 你标了 {n} 个不能上',
   net_pos_w:'第 {w} 周目前分到（周结后发放）', net_neg_w:'第 {w} 周目前需交回', net_zero_w:'第 {w} 周还没有分到小费',
   nt_multi_h:'你的排班有更新：', nt_ok_all:'全部确认收到', nt_past_grp:'班已经过去，不用员工再确认（{n}）',
@@ -2285,6 +2345,42 @@ de: {
   tk_adm_override:'Mitarbeiter: KI irrt sich', tk_adm_ai_bad:'KI sieht Problem', rk_tasks:'Aufgaben', no_role_task:'Kein(e) {r} (Feierabend-Aufgabe)',
   act_task_item:'Feierabend-Aufgabe', act_task_override:'Aufgabe: an den Chef zur Prüfung', act_task_ai_review:'Aufgabenfoto: vom Chef geprüft',
   // v68：Oberfläche vereinfacht
+  // v285：问 AI
+  as_btn:'KI fragen', as_ai_title:'KI-Assistent', as_ph:'Ihre Frage …', as_send:'Fragen',
+  as_intro:'Fragen Sie zur App, zu SOPs, Regeln und Unterlagen. Die KI antwortet nur aus den Anleitungen in der App; was sie nicht weiß, geht an den Chef.',
+  as_priv:'Der Chef sieht Ihre Fragen mit Ihrem Namen. Die KI sieht keine Trinkgelder, Löhne oder Personalakten – von niemandem – und beantwortet dazu nichts. Beim Abmelden wird der Chat gelöscht.',
+  as_priv_view:'Ansichtsmodus: Die KI antwortet nur mit dem, was {n} sehen kann. Diese Fragen zählen nicht als „Zu erledigen“.', as_ex_s1:'Wie reiche ich einen Bon ein?', as_ex_s2:'Wo sehe ich meine Aufgaben?',
+  as_ex_s3:'Wo trage ich ein, wann ich nächste Woche kann?', as_ex_k1:'Wie melde ich „ausverkauft“?', as_ex_k2:'Wie melde ich, dass etwas fehlt?', as_ex_k3:'Was muss ich beim Schließen machen?',
+  as_ex_b1:'Wie veröffentliche ich eine Mitteilung?', as_ex_b2:'Wie ändere ich den Dienstplan?', as_ex_b3:'Wo finde ich die KI-Vorschläge?', as_thinking:'Die KI sucht die Antwort …', as_retry:'Nochmal fragen',
+  as_passed:'📨 An den Chef weitergegeben. Seine Antwort kommt als Nachricht unter „Heute“.', as_passed_boss:'Notiert: unter „Verwaltung → Feedback → KI-Fragen“ können Sie die Antwort ergänzen und der KI beibringen.',
+  as_passed_view:'(Ansichtsmodus: geht nicht an den Chef)', as_up:'Hilfreich', as_down:'Nicht hilfreich', as_rated_up:'Danke!', as_rated_down:'Danke – der Chef sieht es.', as_down_ph:'Was war falsch? (optional)',
+  as_down_skip:'Ohne Text', as_down_send:'Senden', as_fb:'Als Feedback an den Chef', as_fb_hint:'Klingt nach einem App-Problem oder Vorschlag: Sie können es direkt als Feedback (mit Screenshot) senden.',
+  as_fb_sent:'✓ Feedback gesendet', as_fb_from:'aus dem Chat „KI fragen“', as_left:'Heute noch {n} Fragen', as_mine:'Meine Fragen an den Chef ({n})', as_mine_a:'Chef: {a}', as_mine_wait:'Wartet auf den Chef', as_mine_seen:'Der Chef hat es gesehen – wird in Anleitung oder SOP ergänzt', as_mine_closed:'Der Chef hat es gesehen', as_ans_teach_need:'„Auch der KI beibringen“ ist an: bitte Titel und Inhalt für die KI ausfüllen (oder zuerst „KI formuliert auf Chinesisch + Deutsch“) – oder das Häkchen entfernen.',
+  as_go_today:'Zu „Heute“', as_go_plan:'Zum „Dienstplan“', as_go_ledger:'Zum „Konto“', as_go_week:'Zum „Abschluss“', as_go_inv:'Zu „Artikel“', as_go_more:'Zu „Mehr“', as_go_admin:'Zur „Verwaltung“',
+  as_go_sop:'SOPs ansehen', as_go_lib:'Unterlagen ansehen', as_go_ann:'Mitteilungen ansehen', as_go_docs:'Zu „Meine Personalakte“', as_go_feedback:'Feedback senden',
+  hint_as_new:'Oben rechts „KI fragen“ – Fragen zur App, zu SOPs und Regeln jederzeit. Was die KI nicht weiß, geht an den Chef.', rc_ask_ai:'Noch Fragen? KI fragen',
+  err_ASSIST_LIMIT_ME:'Ihre Fragen für heute sind aufgebraucht – morgen wieder. Bei Dringendem bitte direkt Schichtleitung oder Chef fragen.',
+  err_ASSIST_LIMIT_DAY:'Das Tageslimit des KI-Assistenten ist erreicht – morgen wieder. Bei Dringendem bitte direkt Schichtleitung oder Chef fragen.',
+  err_ASSIST_NOT_READY:'Der KI-Assistent ist noch nicht bereit (Update läuft) – bitte später nochmal.', err_ASSIST_AI_FAILED:'Die KI hat gerade nicht geantwortet (überlastet) – bitte gleich nochmal fragen.',
+  err_ASSIST_Q_BAD:'Die Frage ist leer oder zu lang (höchstens 500 Zeichen).', err_ASSIST_POLISH_EMPTY:'Schreiben Sie oben zuerst kurz Ihre Antwort – dann formuliert die KI sie aus.', err_ASSIST_RATED:'Schon bewertet.',
+  err_ASSIST_DOC_BAD:'„Der KI beibringen“: Titel höchstens 160 Zeichen, Text darf nicht leer sein.', err_ASSIST_NOTE_TOO_LONG:'Notiz zu lang (höchstens 500 Zeichen).', fb_sub_fb:'Feedback', fb_sub_as:'KI-Fragen',
+  as_adm_counts:'Heute {today} Fragen · 7 Tage {week} (beantwortet {ok}, 👎 {down})', as_adm_cost:'Kosten heute ${u} (Limit ${cap}; je Person höchstens {p} Fragen pro Tag, Chef ohne Limit)',
+  as_adm_week:'Wochenrückblick (Woche ab {d})', as_adm_week_sug:'{n} Vorschläge stehen unter „KI-Vorschläge“.', as_adm_todo:'Zu erledigen', as_adm_all:'Alle', as_adm_none:'Nichts zu erledigen 👍',
+  as_adm_viewer:'gefragt von {n} in der Ansicht', as_adm_n:'{n} × gefragt', as_adm_fb:'Feedback', as_adm_gap:'Fehlt: {g}', as_adm_ai:'Antwort der KI', as_adm_your:'Ihre Antwort: {a}', as_adm_read:'gelesen',
+  as_adm_unread:'ungelesen', as_adm_taught:'der KI beigebracht', as_adm_note:'Notiz: {n}', as_adm_ans:'Antworten', as_adm_ans2:'Nochmal antworten', as_adm_sop:'In SOP aufnehmen', as_adm_claude:'An Claude',
+  as_adm_ignore:'Ignorieren', as_adm_reopen:'Wieder öffnen', as_adm_claude_q:'Notiz für Claude (optional):', as_adm_set_to_claude:'An Claude übergeben (beim nächsten „Feedback ansehen“).',
+  as_adm_set_ignored:'Als „Ignorieren“ markiert.', as_adm_set_open:'Wieder unter „Zu erledigen“.', as_adm_docs:'Was die KI gelernt hat (Ihre Antworten)', as_adm_help:'Anleitung: {n} Abschnitte · zuletzt aktualisiert {d}',
+  as_adm_docs_none:'Noch nichts. Beim Antworten „Auch der KI beibringen“ ankreuzen – dann steht es hier.', as_adm_retire:'Zurückziehen',
+  as_adm_retire_q:'Zurückziehen? Die KI nutzt es dann nicht mehr (der Eintrag bleibt gespeichert).', as_adm_retired:'Zurückgezogen.', as_st_unknown:'Nicht beantwortet', as_st_partial:'Teilweise',
+  as_st_redline:'Heikles Thema', as_st_declined:'Abgelehnt', as_st_error:'Fehler', as_st_answered:'Beantwortet', as_bs_open:'Wartet', as_bs_answered:'Beantwortet', as_bs_to_sop:'In SOP', as_bs_to_claude:'An Claude',
+  as_bs_ignored:'Ignoriert', as_role_all:'Alle', as_role_front:'Service', as_role_kitchen:'Küche', as_role_tip:'Trinkgeld-Verwaltung', as_role_lead:'Leitung', as_role_sched:'Dienstplanung', as_role_keeper:'Lager',
+  as_role_kacc:'Küchenkonto', as_role_sales:'Umsatz', as_role_boss:'Chef', as_ans_title:'Frage beantworten', as_ans_raw:'Ihre Antwort (kurz, Sprache egal)',
+  as_ans_raw_ph:'z. B.: Datum falsch → unter „Konto“ den Bon antippen, „Änderung beantragen“', as_ans_ai:'KI formuliert auf Chinesisch + Deutsch', as_ans_ai_busy:'KI schreibt …',
+  as_ans_zh:'Antwort an Mitarbeiter (Chinesisch)', as_ans_de:'Antwort an Mitarbeiter (Deutsch)', as_ans_de_hint:'Eine Sprache reicht – dann gilt derselbe Text für beide.',
+  as_ans_teach:'Auch der KI beibringen (nächstes Mal antwortet sie selbst)', as_ans_t:'Titel (die Frage)', as_ans_bzh:'Was die KI sich merkt (Chinesisch)', as_ans_bde:'Was die KI sich merkt (Deutsch)',
+  as_ans_b_ph:'Leer = Frage + Antwort von oben', as_ans_roles:'Für wen', as_ans_send:'Senden ({n} Fragen)', as_ans_sent:'An {n} gesendet (Push).', as_ans_taught:'Die KI hat es gelernt.', as_sop_title:'In SOP aufnehmen',
+  as_sop_hint:'Kommt auf die SOP-Seite unter „Möglicherweise fehlt“ – die SOP-Schreibenden ergänzen es. Ein Satz, ohne Namen.', as_sop_area:'SOP von welchem Team', as_sop_zh:'Was fehlt (Chinesisch)',
+  as_sop_de:'Was fehlt (Deutsch)', as_sop_send:'Hinzufügen', as_sop_sent:'Auf der SOP-Seite unter „Möglicherweise fehlt“ eingetragen.', as_not_ready:'KI-Fragen gibt es erst nach dem Datenbank-Update.',
   hdr_fb:'Feedback', bn_head:'Bon einreichen: {d} {s} {sl}', co_with:'Mit dir: {x}', avail_sum_all:'Frist vorbei · alle Schichten möglich', avail_sum_no:'Frist vorbei · {n} × „kann nicht“ markiert',
   net_pos_w:'KW {w} bisher (Auszahlung nach Abschluss)', net_neg_w:'KW {w} bisher abzugeben', net_zero_w:'KW {w} bisher kein Trinkgeld',
   nt_multi_h:'Dein Dienstplan wurde aktualisiert:', nt_ok_all:'Alles erhalten', nt_past_grp:'Schicht schon vorbei – keine Bestätigung mehr nötig ({n})',
@@ -2887,7 +2983,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=112'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=113'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4135,7 +4231,7 @@ function errText(e){
 //    做事（不在名单里的请求）开始和结束时 rpcQ.w 各加 1：做完一件事以后再要的数据，不会并到做事以前就发出去的那一个上（拿到旧数据）。
 //    路上那一个过了 RPC_HOLD_MS 还没回来（比如手机换网络、请求卡死）：不再让新的来等它，等着的也改成重新要一次。
 const RPC_MAX = 5, RPC_HOLD_MS = 15000;
-const RPC_RO = new Set(('admin_outside_people admin_badge_counts admin_announce_detail admin_announce_list admin_asks admin_audit admin_bon_attempts admin_bon_date_helpers admin_deleted_list admin_expense_overview admin_expense_person admin_expense_staff '
+const RPC_RO = new Set(('admin_assist_list admin_assist_docs assist_my admin_outside_people admin_badge_counts admin_announce_detail admin_announce_list admin_asks admin_audit admin_bon_attempts admin_bon_date_helpers admin_deleted_list admin_expense_overview admin_expense_person admin_expense_staff '
   + 'admin_feedback_ai admin_feedback_list admin_feedback_screenshot admin_keepers admin_library_detail admin_library_list admin_list_staff admin_lock_checkpoints admin_messages_about admin_onb_detail admin_onb_list '
   + 'admin_miss_alerts admin_pin_requests admin_report admin_review_list admin_sched_profiles admin_sop_authors admin_sop_pending admin_suggestions admin_task_ai_list admin_task_flows admin_task_leads admin_task_stats admin_tasks_day admin_week_report '
   + 'admin_tasks_once admin_conduct_counts conduct_list conduct_my conduct_people conduct_rules_list announce_image announce_images area_status area_today area_week_tips bon_extras count_methods day_helpers entry_extras_list envelopes_pending_list expense_mine expense_photo helper_stats inv_area inv_count '
@@ -4330,7 +4426,8 @@ const STATE_KEEP = new Set(['en', 'lang', 'personal', 'token', 'me', 'viewAs', '
 function resetPersonState(){
   if (state.sopF) sopFollowClose();
   try { closePrintView(true); } catch(e){}   // v266：打印页（小费分配表、员工档案）一起关掉，不执行上一个人留下的「关掉以后」（也清掉 printOnClose，还在读的打印页作废）
-  { const o = document.getElementById('tcpO'); if (o){ o.remove(); document.body.style.overflow = ''; } }   // v262：「说一句」的窗口也关掉（共用手机：下一个人看不到上一个人说的话、照片、卡片和老板的清单）
+  { const o = document.getElementById('tcpO'); if (o){ o.remove(); document.body.style.overflow = ''; } }
+  asClose();   // v285：「问 AI」的窗口也关掉（对话在 state.as 里，下面一起清掉：下一个人看不到）   // v262：「说一句」的窗口也关掉（共用手机：下一个人看不到上一个人说的话、照片、卡片和老板的清单）
   ['#pinDlg', '#shiftDlg', '#photoDlg', '#fbDlg', '#tkDlg', '#rsDlg'].forEach(q => { const dlg = $(q); if (dlg && dlg.open) dlg.close(); });
   { const pd = document.getElementById('photoDlg'); if (pd) pd.innerHTML = ''; }   // v273：档案的照片不留在页面里
   Object.keys(state).forEach(k => { if (!STATE_KEEP.has(k)) delete state[k]; });
@@ -14133,7 +14230,8 @@ function rcHTML(mod){
                 : `<div class="rc-line rc-plain">${inner}</div>`; }).join('');
   const see = mine === 'boss' || (mod === 'plan' && state.me.is_admin) ? C.roles : mod === 'bon' && mine === 'tip' ? ['tip', 'staff'] : [];   // 小费管理员自己也交 Bon
   const others = see.length ? `<div class="small muted" style="margin-top:8px">${esc(t('ih_role_other'))} ${see.filter(x => x !== r).map(x => `<button class="link" type="button" data-act="rcard-see" data-m="${mod}" data-r="${x}" style="margin-right:10px">${esc(t(C.title(x)))}</button>`).join('')}</div>` : '';
-  return btn + `<div class="infobox rc-card" style="text-align:left;margin:0 0 12px"><strong>${esc(t(C.title(r)))}</strong><div style="margin-top:6px">${rows}</div>${others}
+  const ask = `<button type="button" class="rc-line" data-act="as-open"><span style="flex:1;min-width:0">${AI_ICO} ${esc(t('rc_ask_ai'))}</span><span class="muted" style="flex:none">›</span></button>`;   // v285
+  return btn + `<div class="infobox rc-card" style="text-align:left;margin:0 0 12px"><strong>${esc(t(C.title(r)))}</strong><div style="margin-top:6px">${rows}${ask}</div>${others}
     <button class="link" type="button" data-act="rcard-open" data-m="${mod}" style="margin-top:6px">${esc(t('ih_role_close'))}</button></div>`;
 }
 // v236：「要处理」卡片：最多 3 行，「全部 n 件」展开；老板另有「需要你决定」一组（不算进底部的数字，E21）
@@ -18317,12 +18415,13 @@ function shellHTML(){
   return (state.viewAs ? `<div class="viewbar" role="status"><span>${esc(t('viewing_as', { n: state.viewAs.name }))}</span><button data-act="view-exit">${esc(t('exit_view'))}</button></div>` : '') + `
     <header>
       <div class="brand">${esc(t('app'))}<small>${esc(m.name)}${state.personal ? ' · ' + esc(t('own_short')) : ''}</small></div>
-      ${navTabs().includes('more') ? `<button class="hbtn" data-act="fb-open">${esc(t('hdr_fb'))}</button>`   // v68：有「更多」页的人，页头只留「反馈」（截当前这一页）
+      ${asHdrBtn()}
+      ${navTabs().includes('more') ? `<button class="hbtn" data-act="fb-open">${esc(t('hdr_fb'))}</button>`   // v68：有「更多」页的人，页头只留「反馈」（截当前这一页）；v285：前面多「问 AI」（所有人）
       : `${langBtn()}
       <button class="hbtn" data-act="menu" aria-label="Menu" aria-expanded="${state.menu}">⋯</button>`}
       ${menuHTML()}
     </header>
-    ${todoCardHTML()}
+    ${todoCardHTML()}${asHintHTML()}
     <main id="main"><div class="loading">${esc(t('loading'))}</div></main>
     ${navTabs().length < 2 ? '' : `<nav>${navTabs().map(k => `<button data-act="tab" data-tab="${k}" class="${state.tab===k?'on':''}">${esc(t('tab_'+k))}${k==='admin' && m.pending_requests ? ` <span class="tag pend">${m.pending_requests}</span>` : ''}${k==='today' ? todayBadgeHTML() : ''}${k==='inv' ? invBadge() : ''}</button>`).join('')}</nav>`}`;   // v68：只有一页（厨房小费账户）时不要底部导航
 }
@@ -20875,10 +20974,10 @@ async function adminCounts(force){
   const who = state.token, w = rpcQ.w;
   const c = await soft(rpc('admin_badge_counts', tok()), null);
   if (!c || state.token !== who) return state.adminCounts || null;
-  const total = +c.pending_total || 0, fb = +c.feedback_open || 0;
+  const total = +c.pending_total || 0, fb = +c.feedback_open || 0, as = +c.assist_open || 0;   // v285：AI 问答要处理的（数据库 v207）
   refreshBadge(c.nav_total != null ? +c.nav_total || 0 : total);   // v274：下面「管理」按钮也算要放进文件夹的（数据库 v200）
   state.adminCountsAt = Date.now(); state.adminCountsW = w;
-  return { requests: Math.max(0, total - fb), feedback: fb, onb: +c.onb_unread || 0, sop: +c.sop_pending || 0, docs: +c.docs_pending || 0, ai: +c.ai_open || 0,
+  return { requests: Math.max(0, total - fb), feedback: fb + as, fbOnly: fb, assistOpen: as, onb: +c.onb_unread || 0, sop: +c.sop_pending || 0, docs: +c.docs_pending || 0, ai: +c.ai_open || 0,
     tofile: (+c.to_file || 0) + (+c.to_remove || 0) + (+c.tax_open || 0) + (+c.chg_sub || 0),   // v274：数字里有、但不在审批 / 反馈里；v276：加交给税务师、员工报的资料变化
     taxOpen: c.tax_open == null ? null : +c.tax_open || 0, chgSub: +c.chg_sub || 0 };
 }
@@ -21021,10 +21120,20 @@ async function viewAdmin(){
           ${r.editable === true && !state.viewAs ? `<button class="link" type="button" data-act="rate-edit" data-id="${r.id}">${esc(t('rate_edit_btn'))}</button>` : ''}</div>
           <div class="meta num">${esc(t('kitchen'))} ${r.kitchen_pct}% · ${esc(t('runner'))} ${r.runner_pct}% · ${esc(t('bar'))} ${r.bar_pct}%${r.changed_at ? ` · ${esc(t('rate_changed_at', { t: fmtDateTime(r.changed_at) }))}` : ''}</div></div>`).join('')}</div>`;
     } else if (state.adminSub === 'feedback'){
+      // v285：上面切换「反馈 | AI 问答」；反馈没有要处理的、AI 问答有 → 先打开 AI 问答
+      const ac = state.adminCounts || {};
+      if (!state.fbSub) state.fbSub = !(+ac.fbOnly) && +ac.assistOpen ? 'as' : 'fb';
+      const fseg = `<div class="seg sm" style="margin:-4px 0 14px"><button data-act="fb-sub" data-k="fb" class="${state.fbSub === 'fb' ? 'on' : ''}">${esc(t('fb_sub_fb'))}${+ac.fbOnly ? ` <span class="tag pend" style="margin:0 0 0 4px">${+ac.fbOnly}</span>` : ''}</button><button data-act="fb-sub" data-k="as" class="${state.fbSub === 'as' ? 'on' : ''}">${esc(t('fb_sub_as'))}${+ac.assistOpen ? ` <span class="tag pend" style="margin:0 0 0 4px">${+ac.assistOpen}</span>` : ''}</button></div>`;
+      if (state.fbSub === 'as'){
+        el().innerHTML = fseg + `<div id="as-adm"><div class="loading">${esc(t('loading'))}</div></div>`;
+        try { await viewAssistAdmin($('#as-adm')); }
+        catch(e){ const b = $('#as-adm'); if (b) b.innerHTML = `<div class="empty">${esc(/admin_assist_list|PGRST202|Could not find the function/i.test(String(e && e.message)) ? t('as_not_ready') : errText(e))}</div>`; }
+        return;
+      }
       const [fl, ai] = await Promise.all([rpc('admin_feedback_list', tok()), soft(rpc('admin_feedback_ai', tok()), {})]);   // v88：AI 的分类
       const list = fl || []; state.fbAi = ai || {};
       const open = list.filter(x => x.status === 'open').sort((a, b) => fbAiRank(a) - fbAiRank(b)), done = list.filter(x => x.status !== 'open');
-      el().innerHTML = fbAiSumHTML(open) + `<div class="list">${open.map(fbItem).join('') || `<div class="empty">${esc(t('fb_none'))}</div>`}</div>`
+      el().innerHTML = fseg + fbAiSumHTML(open) + `<div class="list">${open.map(fbItem).join('') || `<div class="empty">${esc(t('fb_none'))}</div>`}</div>`
         + (done.length ? `<details class="fold"><summary>${esc(t('fb_done_grp', { n: done.length }))}</summary><div class="inner"><div class="list">${done.map(fbItem).join('')}</div></div></details>` : '');
     } else if (state.adminSub === 'lost'){   // v215：失物招领
       await viewLost();
@@ -21320,7 +21429,7 @@ async function fbCapture(){
   const dlg = fbDialog(), rc = dlg && dlg.getBoundingClientRect(), st = dlg ? dlg.scrollTop : 0;
   const c = await window.html2canvas(document.body, { x: window.scrollX, y: window.scrollY, width: window.innerWidth,
     height: window.innerHeight, windowWidth: document.documentElement.clientWidth, scale: Math.min(2, Math.max(1, window.devicePixelRatio || 1)), useCORS: true, logging: false,
-    ignoreElements: n => n.classList && (n.classList.contains('toast') || n.classList.contains('idlebar')),
+    ignoreElements: n => n.id === 'assistO' || n.classList && (n.classList.contains('toast') || n.classList.contains('idlebar')),   // v285：「问 AI」窗口不截进去（截的是后面那一页）
     backgroundColor: getComputedStyle(document.body).backgroundColor || '#fff',
     onclone: doc => {
       doc.documentElement.style.height = 'auto'; doc.body.style.height = 'auto';   // v233：页面高度 100%（v138 防回弹）时截图工具把底部菜单画到屏幕中间；只改截图用的副本
@@ -21377,7 +21486,10 @@ async function fbSend(btn){
     const fid = await rpc('submit_feedback', { p_token: tk, p_page: f.page,
       p_description: (v ? t('fb_view_note', { n: v.name }) + ' ' + f.desc : f.desc) + (fbLastErr() ? '\n' + t('fb_err_note', { t: new Date(fbLastErr().at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }), m: fbLastErr().msg }) : ''),
       p_screenshot: f.shot, p_user_agent: navigator.userAgent });
+    const asId = f.asId, asT = f.asTurn;   // v285：从「问 AI」发的反馈：连到那一问
     $('#fbDlg').close(); state.fb = null; state.lastErr = null; toast(t('fb_sent'));
+    if (fid && asId) soft(rpc('assist_fb_link', { ...tok(), p_id: asId, p_feedback: fid }), null);
+    if (asT){ asT.fbSent = true; asRender(); }
     if (fid) fbAiRun(fid, tk);   // v88：交给 AI 先看（只给老板看），不等结果，出错也不影响
   } catch(e){ toast(errText(e), true); btn.disabled = false; }
 }
@@ -21386,6 +21498,240 @@ function fbAiRun(id, token, again){
   return sb.functions.invoke('tasks', { body: { action: 'fb_triage', feedback_id: id, again: !!again, token: token || state.token } })
     .then(r => r.error ? null : r.data, () => null);
 }
+// ---------- v285：全局 AI 助理「问 AI」（数据库 v207、文件服务 tasks v64；老板 2026-12-14「用 A、6.A、四步一起做、P1 A P2 A P3 A」） ----------
+// 谁都能问（员工、主管、厨房共用账户、老板、老板查看员工时）。AI 只按 App 里这个人本来就能看的资料回答 + 带路，不做操作；
+// 对话只在这台手机的内存里（关掉 / 退出 / 换人就没了），每一问老板在「管理 → 反馈 → AI 问答」看得到（带名字）
+const AI_ICO = '<svg class="ai-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path fill="currentColor" d="M18.5 13l.95 2.55 2.55.95-2.55.95-.95 2.55-.95-2.55-2.55-.95 2.55-.95z"/></svg>';
+const AS_TABS = ['today', 'plan', 'ledger', 'week', 'inv', 'more', 'admin'];
+const AS_MORE = { sop: 'more-sop', lib: 'more-lib', ann: 'more-ann', docs: 'more-docs' };
+const AS_BOSS = { sop: 'sop', lib: 'library', ann: 'notice' };
+function asHdrBtn(){ return `<button class="hbtn as-hbtn" data-act="as-open">${AI_ICO}<span>${esc(t('as_btn'))}</span></button>`; }
+// 「去那一页」：这个人能去的（文件服务只用这里给的）
+function asGotoOk(){
+  const m = state.me || {}, nt = navTabs(), ok = AS_TABS.filter(k => nt.includes(k));
+  if (nt.includes('more')) ok.push(...Object.keys(AS_MORE)); else if (m.is_admin) ok.push(...Object.keys(AS_BOSS));
+  ok.push('feedback'); return ok;
+}
+function asOpen(){
+  setMenu(false);
+  if (!state.as) state.as = { turns: [], busy: false, left: null, mine: null };
+  const S = state.as; S.page = fbPage(); S.err = fbLastErr() ? fbLastErr().msg : '';
+  let el = $('#assistO');
+  if (!el){
+    el = document.createElement('div'); el.id = 'assistO'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('as_ai_title'));
+    el.innerHTML = `<div class="as-top">${AI_ICO}<b>${esc(t('as_ai_title'))}</b><button class="as-x" type="button" data-act="as-close" aria-label="${esc(t('close'))}">×</button></div>
+      <div class="as-body" id="as-body"></div>
+      <div class="as-in"><textarea class="input" id="as-text" rows="1" maxlength="500" placeholder="${esc(t('as_ph'))}"></textarea>
+        <button class="btn" type="button" data-act="as-send" id="as-send">${esc(t('as_send'))}</button></div>`;
+    document.body.appendChild(el);
+    const ta = el.querySelector('#as-text');
+    ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.matchMedia('(pointer:fine)').matches){ e.preventDefault(); asSend(); } });   // 电脑上 Enter 发送；手机上 Enter 换行
+    const V = window.visualViewport;   // 手机键盘弹出来：窗口跟着变矮，输入框不被键盘挡住
+    if (V){ const fit = () => { if (!el.isConnected) return; el.style.top = V.offsetTop + 'px'; el.style.height = V.height + 'px'; el.style.bottom = 'auto'; };
+      V.addEventListener('resize', fit); V.addEventListener('scroll', fit); el._unfit = () => { V.removeEventListener('resize', fit); V.removeEventListener('scroll', fit); }; fit(); }
+  }
+  document.body.style.overflow = 'hidden'; asRender(true);
+  if (!S.turns.length) setTimeout(() => { const ta = $('#as-text'); if (ta && window.matchMedia('(pointer:fine)').matches) ta.focus(); }, 50);
+  const who = state.token;
+  soft(rpc('assist_my', tok()), null).then(r => { if (r && state.as === S && state.token === who){ S.mine = r.mine || []; asRender(); } });
+}
+function asClose(){ const el = $('#assistO'); if (el){ if (el._unfit) el._unfit(); el.remove(); document.body.style.overflow = ''; } }
+function asErrText(e){
+  const m = String(e && e.message || '');
+  if (m === 'TASK_FAILED' || m === 'FORBIDDEN') return t('err_ASSIST_AI_FAILED');
+  return errText(e);
+}
+// 不重写输入框（写到一半的字不丢）；bottom = 滚到最下面
+function asRender(bottom){
+  const S = state.as, b = $('#as-body'); if (!S || !b) return;
+  const m = state.me || {}, boss = !!m.is_admin && !state.viewAs, kit = !!m.is_kitchen || (!m.is_admin && !navTabs().includes('ledger') && !m.is_tip_manager);
+  const ex = (boss ? ['as_ex_b1', 'as_ex_b2', 'as_ex_b3'] : kit ? ['as_ex_k1', 'as_ex_k2', 'as_ex_k3'] : ['as_ex_s1', 'as_ex_s2', 'as_ex_s3']);
+  const mine = S.mine || [];
+  const mineHTML = mine.length ? `<details class="fold as-mine"${mine.some(x => x.state === 'answered' && Date.now() - new Date(x.a_at || 0) < 7 * 864e5) ? ' open' : ''}><summary>${esc(t('as_mine', { n: mine.length }))}</summary><div class="inner">
+      ${mine.map(x => `<div class="as-mine-r"><div><b>${esc(x.q)}</b></div><div class="small ${x.state === 'answered' ? '' : 'muted'}" style="white-space:pre-wrap">${x.state === 'answered' ? esc(t('as_mine_a', { a: (state.lang === 'de' ? x.a_de : x.a_zh) || x.a_zh || x.a_de || '' })) : esc(t(x.state === 'seen' ? 'as_mine_seen' : x.state === 'closed' ? 'as_mine_closed' : 'as_mine_wait'))}</div></div>`).join('')}</div></details>` : '';
+  const intro = `<div class="as-intro"><div>${esc(t('as_intro'))}</div><div class="small muted" style="margin-top:6px">${esc(state.viewAs ? t('as_priv_view', { n: state.viewAs.name }) : t('as_priv'))}</div>
+      ${S.turns.length ? '' : `<div class="as-ex">${ex.map(k => `<button type="button" class="pchip" data-act="as-ex" data-k="${k}">${esc(t(k))}</button>`).join('')}</div>`}</div>`;
+  const turn = (x, i) => {
+    const q = `<div class="as-q">${esc(x.q)}</div>`;
+    if (x.busy) return q + `<div class="as-a as-wait"><span class="as-dots"><i></i><i></i><i></i></span> ${esc(t('as_thinking'))}</div>`;
+    if (x.err) return q + `<div class="as-a"><div class="negc">${esc(x.err)}</div><div class="as-acts"><button class="link" type="button" data-act="as-retry" data-i="${i}">${esc(t('as_retry'))}</button></div></div>`;
+    const passed = ['unknown', 'partial', 'redline'].includes(x.status);
+    const note = passed ? `<div class="as-note small">${esc(t(state.viewAs ? 'as_passed_view' : boss ? 'as_passed_boss' : 'as_passed'))}</div>` : '';
+    const src = (x.sources || []).length ? `<div class="as-src">${x.sources.map(s => `<span class="as-chip">📄 ${esc(enT(s.t))}</span>`).join('')}</div>` : '';
+    const go = (x.goto || []).length ? `<div class="as-go">${x.goto.map(k => `<button class="btn ghost" type="button" data-act="as-go" data-k="${k}">→ ${esc(t('as_go_' + k))}</button>`).join('')}</div>` : '';
+    const rated = x.rated ? `<span class="small muted">${esc(t(x.rated === 'down' ? 'as_rated_down' : 'as_rated_up'))}</span>`
+      : x.id && !state.viewAs ? `<button class="link" type="button" data-act="as-up" data-i="${i}" aria-label="${esc(t('as_up'))}">👍</button><button class="link" type="button" data-act="as-down" data-i="${i}" aria-label="${esc(t('as_down'))}">👎</button>` : '';
+    const fb = x.fbSent ? `<span class="small muted">${esc(t('as_fb_sent'))}</span>` : `<button class="link" type="button" data-act="as-fb" data-i="${i}">📨 ${esc(t('as_fb'))}</button>`;
+    const down = x.downOpen ? `<div class="as-downbox"><input class="input" id="as-down-${i}" maxlength="300" placeholder="${esc(t('as_down_ph'))}">
+        <div class="row" style="margin-top:6px;gap:8px"><button class="btn ghost" type="button" data-act="as-down-send" data-i="${i}" data-skip="1">${esc(t('as_down_skip'))}</button><button class="btn" type="button" data-act="as-down-send" data-i="${i}">${esc(t('as_down_send'))}</button></div></div>` : '';
+    return q + `<div class="as-a"><div class="as-txt">${esc(x.answer)}</div>${src}${go}${note}
+      ${x.is_feedback && !x.fbSent ? `<div class="as-note small">${esc(t('as_fb_hint'))}</div>` : ''}
+      <div class="as-acts">${rated}${fb}</div>${down}</div>`;
+  };
+  const left = typeof S.left === 'number' && S.left <= 5 ? `<div class="small muted" style="text-align:center;margin:4px 0 8px">${esc(t('as_left', { n: S.left }))}</div>` : '';
+  b.innerHTML = `<div class="as-wrap">${mineHTML + intro + S.turns.map(turn).join('') + left}</div>`;
+  const sb2 = $('#as-send'); if (sb2) sb2.disabled = !!S.busy;
+  if (bottom) b.scrollTop = b.scrollHeight;
+}
+async function asSend(retryI){
+  const S = state.as, ta = $('#as-text'); if (!S || S.busy) return;
+  let x;
+  if (retryI != null){ x = S.turns[retryI]; if (!x || !x.err) return; x.err = null; }
+  else {
+    const q = (ta && ta.value || '').trim(); if (!q) return;
+    if (q.length > 500) return toast(t('err_ASSIST_Q_BAD'), true);
+    x = { q }; S.turns.push(x); ta.value = ''; ta.style.height = 'auto';
+  }
+  x.busy = true; S.busy = true; asRender(true);
+  const who = state.token;
+  try {
+    const r = await callTasks({ action: 'assist_ask', question: x.q, lang: state.en ? 'en' : state.lang === 'de' ? 'de' : 'zh', page: S.page || '', err: S.err || '',
+      goto_ok: asGotoOk(), history: S.turns.filter(y => y !== x && y.answer).slice(-6).map(y => ({ q: y.q, a: y.answer })) });
+    if (state.as !== S || state.token !== who) return;
+    Object.assign(x, { id: r.id || null, answer: r.answer || '', status: r.status, sources: r.sources || [], goto: r.goto || [], is_feedback: !!r.is_feedback, fb_text: r.fb_text || '' });
+    if (typeof r.left === 'number') S.left = r.left;
+    S.err = '';   // 报错只跟第一问
+  } catch(e){ if (state.as !== S) return; x.err = asErrText(e); }
+  x.busy = false; S.busy = false; asRender(true);
+}
+async function asRate(i, up, note){
+  const S = state.as, x = S && S.turns[i]; if (!x || !x.id || x.rated) return;
+  x.rated = up ? 'up' : 'down'; x.downOpen = false; asRender();
+  try { await rpc('assist_rate', { ...tok(), p_id: x.id, p_up: up, p_note: note || null }); }
+  catch(e){ if (String(e && e.message) !== 'ASSIST_RATED'){ x.rated = null; asRender(); toast(errText(e), true); } }
+}
+// 「作为反馈发给老板」：用原来的反馈窗口（截图 = 问 AI 之前在看的那一页），发出以后连到这一问
+async function asFb(i){
+  const S = state.as, x = S && S.turns[i]; if (!x) return;
+  state.fb = { page: S.page || fbPage(), shot: null, desc: x.q + '\n— ' + t('as_fb_from'), busy: false, asId: x.id || null, asTurn: x };
+  toast(t('fb_capturing'));
+  try { state.fb.shot = await fbCapture(); } catch(e){ state.fb.shot = null; }
+  document.querySelectorAll('.toast').forEach(n => n.remove());
+  if (!state.fb) return;
+  fbRender(); $('#fbDlg').showModal();
+}
+function asGo(k){
+  asClose();
+  if (k === 'feedback') return fbOpen();
+  const m = state.me || {};
+  if (m.is_admin && AS_BOSS[k]){ state.adminSub = AS_BOSS[k]; if (state.tab === 'admin'){ render(); window.scrollTo(0, 0); } else rcTab('admin'); return; }
+  if (AS_MORE[k] && navTabs().includes('more')){ rcTab('more'); setTimeout(() => rcFire(AS_MORE[k]), 0); return; }
+  if (AS_TABS.includes(k) && navTabs().includes(k)) rcTab(k);
+}
+// 第一次：在「今天」上面黄框提示一次（不发公告，老板 2026-11-30 的规矩）
+function asHintHTML(){
+  if (state.viewAs || state.tab !== 'today' || state.recon || state.taskOpen || !state.me) return '';
+  const h = hintCardHTML('as_new'); return h ? `<div class="as-hint">${h}</div>` : '';
+}
+
+// ---------- 老板：管理 → 反馈 → AI 问答 ----------
+const AS_ST = ['unknown', 'partial', 'redline', 'declined', 'error', 'answered'];
+function asStatusTag(x){
+  const cls = x.status === 'answered' ? 'ok' : ['unknown', 'partial', 'redline', 'error'].includes(x.status) ? 'bad' : '';
+  return `<span class="tag ${cls}">${esc(t('as_st_' + (AS_ST.includes(x.status) ? x.status : 'error')))}</span>`;
+}
+function asBossStateTag(x){
+  if (x.boss_state === 'open') return x.needs ? `<span class="tag pend">${esc(t('as_bs_open'))}</span>` : '';
+  return `<span class="tag">${esc(t('as_bs_' + x.boss_state))}</span>`;
+}
+async function viewAssistAdmin(el){
+  const A = state.asAdm = state.asAdm || { filter: 'todo' };
+  const [d, docs] = await Promise.all([rpc('admin_assist_list', { ...tok(), p_filter: A.filter, p_limit: 200 }), A.docsOpen ? soft(rpc('admin_assist_docs', tok()), null) : null]);
+  A.data = d; if (docs) A.docs = docs;
+  const rows = d.rows || [], c = d.counts || {}, L = d.limits || {};
+  const groups = []; const byRoot = {};
+  rows.slice().reverse().forEach(x => { const k = x.same_as && rows.some(y => y.id === x.same_as) ? x.same_as : x.id; if (!byRoot[k]){ byRoot[k] = []; groups.push(k); } byRoot[k].push(x); });
+  groups.reverse();
+  const de = state.lang === 'de';
+  const wk = d.week_note;
+  const sum = `<div class="sheet"><div class="small">${esc(t('as_adm_counts', { today: +c.today || 0, week: +c.week || 0, ok: +c.week_answered || 0, down: +c.week_down || 0 }))}</div>
+      <div class="small muted" style="margin-top:4px">${esc(t('as_adm_cost', { u: (+c.usd_today || 0).toFixed(2), cap: (+L.day_usd || 0).toFixed(2), p: +L.per_person || 0 }))}</div></div>`;
+  const week = wk && (wk.zh || wk.de) ? `<details class="fold"><summary>${esc(t('as_adm_week', { d: dayLabel(wk.week_start) }))}</summary><div class="inner"><div style="white-space:pre-wrap">${esc((de ? wk.de : wk.zh) || wk.zh || wk.de)}</div>
+      ${(wk.suggestion_ids || []).length ? `<div class="small muted" style="margin-top:6px">${esc(t('as_adm_week_sug', { n: wk.suggestion_ids.length }))}</div>` : ''}</div></details>` : '';
+  const seg = `<div class="seg sm" style="margin:0 0 12px"><button data-act="as-adm-f" data-k="todo" class="${A.filter === 'todo' ? 'on' : ''}">${esc(t('as_adm_todo'))}${+c.todo ? ` <span class="tag pend" style="margin:0 0 0 4px">${+c.todo}</span>` : ''}</button><button data-act="as-adm-f" data-k="all" class="${A.filter === 'all' ? 'on' : ''}">${esc(t('as_adm_all'))}</button></div>`;
+  const row1 = x => `<div class="as-adm-q"><div class="small muted">${esc(x.name)}${x.viewer ? ' · ' + esc(t('as_adm_viewer', { n: x.viewer })) : ''}${(x.stores || []).length === 1 ? ' ' + storeTag(x.stores[0]) : ''} · <span class="num">${esc(fmtDateTime(x.at))}</span>${x.page ? ' · ' + esc(fbPageLabel(x.page)) : ''}</div>
+      <div><b>${esc(x.q)}</b></div></div>`;
+  const grp = k => {
+    const G = byRoot[k], r = G.find(x => x.id === k) || G[0], ids = G.map(x => x.id);
+    const needs = G.some(x => x.needs), open = G.some(x => x.boss_state === 'open'), answered = G.find(x => x.boss_answer_zh || x.boss_answer_de);
+    const downs = G.filter(x => x.helpful === 'down');
+    const fbs = G.filter(x => x.is_feedback || x.feedback_id);
+    const acts = state.viewAs ? '' : `<div class="acts" style="flex-wrap:wrap;gap:4px 14px">
+        <button class="link" data-act="as-adm-ans" data-ids="${ids.join(',')}">✍ ${esc(t(answered ? 'as_adm_ans2' : 'as_adm_ans'))}</button>
+        <button class="link" data-act="as-adm-sop" data-ids="${ids.join(',')}">📋 ${esc(t('as_adm_sop'))}</button>
+        ${open ? `<button class="link" data-act="as-adm-set" data-ids="${ids.join(',')}" data-k="to_claude">🛠 ${esc(t('as_adm_claude'))}</button>
+          <button class="link" data-act="as-adm-set" data-ids="${ids.join(',')}" data-k="ignored">${esc(t('as_adm_ignore'))}</button>`
+        : !answered ? `<button class="link" data-act="as-adm-set" data-ids="${ids.join(',')}" data-k="open">${esc(t('as_adm_reopen'))}</button>` : ''}</div>`;
+    return `<div class="item${needs ? ' as-need' : ''}"><div class="top"><div>${asStatusTag(r)}${asBossStateTag(r)}${G.length > 1 ? `<span class="tag">${esc(t('as_adm_n', { n: G.length }))}</span>` : ''}${fbs.length ? `<span class="tag">${esc(t('as_adm_fb'))}</span>` : ''}</div></div>
+      ${G.map(row1).join('')}
+      ${r.gap ? `<div class="small" style="margin-top:4px">${esc(t('as_adm_gap', { g: r.gap }))}</div>` : ''}
+      ${downs.map(x => `<div class="small negc" style="margin-top:4px">👎 ${esc(x.name)}${x.helpful_note ? '：' + esc(x.helpful_note) : ''}</div>`).join('')}
+      ${r.a ? `<details class="fold" style="margin-top:6px"><summary class="small">${esc(t('as_adm_ai'))}</summary><div class="inner small" style="white-space:pre-wrap">${esc(r.a)}${(r.sources || []).length ? `<div class="muted" style="margin-top:4px">📄 ${esc(r.sources.map(s => s.t).join(' · '))}</div>` : ''}</div></details>` : ''}
+      ${answered ? `<div class="infobox small" style="white-space:pre-wrap;margin:8px 0 0">${esc(t('as_adm_your', { a: (de ? answered.boss_answer_de : answered.boss_answer_zh) || answered.boss_answer_zh || answered.boss_answer_de }))}
+        <div class="muted" style="margin-top:4px">${esc(G.filter(x => x.boss_answer_zh || x.boss_answer_de).map(x => x.name + ' ' + t(x.read_at ? 'as_adm_read' : 'as_adm_unread')).join(' · '))}${answered.doc_key ? ' · ' + esc(t('as_adm_taught')) : ''}</div></div>` : ''}
+      ${r.boss_note ? `<div class="small muted" style="margin-top:4px">${esc(t('as_adm_note', { n: r.boss_note }))}</div>` : ''}
+      ${acts}</div>`;
+  };
+  const docsBlk = `<details class="fold"${A.docsOpen ? ' open' : ''}><summary data-act="as-adm-docs">${esc(t('as_adm_docs'))}</summary><div class="inner">${!A.docs ? `<div class="muted small">${esc(t('loading'))}</div>`
+      : `<div class="small muted" style="margin-bottom:8px">${esc(t('as_adm_help', { n: +A.docs.help_n || 0, d: A.docs.help_at ? fmtDateTime(A.docs.help_at) : '–' }))}</div>`
+        + ((A.docs.qa || []).length ? `<div class="list">${A.docs.qa.map(q => `<div class="item"><div><b>${esc(q.title)}</b>${q.store ? ' ' + storeTag(q.store) : ''}</div>
+            <div class="small" style="white-space:pre-wrap">${esc((de ? q.body_de : q.body_zh) || q.body_zh || q.body_de || '')}</div>
+            <div class="small muted">${esc((q.roles || []).map(r => t('as_role_' + r)).join('、'))} · ${esc(fmtDateTime(q.at))}${q.by ? ' · ' + esc(q.by) : ''}</div>
+            ${state.viewAs ? '' : `<div class="acts"><button class="link danger" data-act="as-adm-retire" data-k="${esc(q.key)}">${esc(t('as_adm_retire'))}</button></div>`}</div>`).join('')}</div>`
+          : `<div class="empty">${esc(t('as_adm_docs_none'))}</div>`)}</div></details>`;
+  el.innerHTML = sum + week + seg + `<div class="list">${groups.map(grp).join('') || `<div class="empty">${esc(t(A.filter === 'todo' ? 'as_adm_none' : 'nothing'))}</div>`}</div>` + docsBlk;
+}
+function asAdmGroup(ids){ const d = state.asAdm && state.asAdm.data; return ((d && d.rows) || []).filter(x => ids.includes(x.id)); }
+// ✍ 回答：老板随便写一句 → ✨ AI 帮你写成中德文 + 给 AI 记住的一条 → 改 → 发（给每个问的人一条留言 + 推送）
+function asAnsOpen(ids){
+  const G = asAdmGroup(ids); if (!G.length) return;
+  const roles0 = [...new Set(G.flatMap(x => (x.roles || []).filter(r => ['front', 'kitchen'].includes(r))))];   // 默认只给问的人那一边（前场 / 后厨），不是所有人
+  const teach = G.every(x => !['redline', 'declined', 'error'].includes(x.status));   // 敏感问题、问别人数据的默认不教给 AI（多半是个人的事）
+  state.asAns = { ids, G, polish: null, roles: roles0.length ? roles0 : ['all'], store: '', teach };
+  asAnsRender(); $('#photoDlg').showModal();
+}
+function asAnsKeep(){
+  const A = state.asAns; if (!A) return;
+  ['raw', 'zh', 'de', 'title', 'bzh', 'bde'].forEach(k => { const e = $('#asa-' + k); if (e) A[k] = e.value; });
+  const tc = $('#asa-teach'); if (tc) A.teach = tc.checked; const st = $('#asa-store'); if (st) A.store = st.value;
+}
+function asAnsRender(){
+  const A = state.asAns, d = $('#photoDlg'); if (!A) return;
+  const v = k => esc(A[k] || '');
+  const ROLES = ['all', 'front', 'kitchen', 'tip', 'lead', 'sched', 'keeper'];
+  d.innerHTML = `<h2 style="margin-top:0">${esc(t('as_ans_title'))}</h2>
+    <div class="small" style="margin-bottom:10px">${A.G.map(x => `<div>· ${esc(x.name)}：${esc(x.q)}</div>`).join('')}</div>
+    <div class="field"><label for="asa-raw">${esc(t('as_ans_raw'))}</label><textarea class="input as-ta" id="asa-raw" rows="3" maxlength="1500" placeholder="${esc(t('as_ans_raw_ph'))}">${v('raw')}</textarea>
+      <button class="btn ghost" type="button" data-act="as-ans-ai" style="margin-top:6px;height:auto;min-height:42px"${A.busy ? ' disabled' : ''}>${AI_ICO} ${esc(t(A.busy ? 'as_ans_ai_busy' : 'as_ans_ai'))}</button></div>
+    <div class="field"><label for="asa-zh">${esc(t('as_ans_zh'))}</label><textarea class="input as-ta" id="asa-zh" rows="3" maxlength="1500">${v('zh')}</textarea></div>
+    <div class="field"><label for="asa-de">${esc(t('as_ans_de'))}</label><textarea class="input as-ta" id="asa-de" rows="3" maxlength="1500">${v('de')}</textarea>
+      <div class="small muted" style="margin-top:4px">${esc(t('as_ans_de_hint'))}</div></div>
+    <label class="row" style="gap:8px;align-items:flex-start;margin:4px 0 8px"><input type="checkbox" id="asa-teach" data-act="as-ans-teach" style="flex:none;width:22px;height:22px"${A.teach ? ' checked' : ''}><span>${esc(t('as_ans_teach'))}</span></label>
+    ${A.teach ? `<div class="sheet" style="margin-bottom:10px"><div class="field"><label for="asa-title">${esc(t('as_ans_t'))}</label><input class="input" id="asa-title" maxlength="160" value="${v('title')}" placeholder="${esc(A.G[0].q.slice(0, 80))}"></div>
+      <div class="field"><label for="asa-bzh">${esc(t('as_ans_bzh'))}</label><textarea class="input as-ta" id="asa-bzh" rows="3" maxlength="8000" placeholder="${esc(t('as_ans_b_ph'))}">${v('bzh')}</textarea></div>
+      <div class="field"><label for="asa-bde">${esc(t('as_ans_bde'))}</label><textarea class="input as-ta" id="asa-bde" rows="3" maxlength="8000" placeholder="${esc(t('as_ans_b_ph'))}">${v('bde')}</textarea></div>
+      <div class="field"><label>${esc(t('as_ans_roles'))}</label><div class="row" style="flex-wrap:wrap;gap:6px">${ROLES.map(r => `<button type="button" class="pchip${A.roles.includes(r) ? ' on' : ''}" data-act="as-ans-role" data-k="${r}" aria-pressed="${A.roles.includes(r)}" style="flex:none${A.roles.includes(r) ? ';background:var(--celadon-soft);border-color:var(--celadon)' : ''}">${esc(t('as_role_' + r))}</button>`).join('')}</div></div>
+      <div class="field" style="margin-bottom:0"><label for="asa-store">${esc(t('store'))}</label><select class="input" id="asa-store"><option value="">${esc(t('all_stores'))}</option>${STORES.map(s => `<option${A.store === s ? ' selected' : ''}>${s}</option>`).join('')}</select></div></div>` : ''}
+    <div class="row"><button class="btn ghost" type="button" data-act="photo-close">${esc(t('cancel'))}</button><button class="btn" type="button" data-act="as-ans-send"${A.busy ? ' disabled' : ''}>${esc(t('as_ans_send', { n: A.G.length }))}</button></div>`;
+}
+function asSopOpen(ids){
+  const G = asAdmGroup(ids); if (!G.length) return;
+  const same = state.asAns && [...state.asAns.ids].sort().join() === [...ids].sort().join();   // AI 帮写的只用在同一组
+  const P = (same && state.asAns.polish) || {};
+  const kit = G.some(x => (x.roles || []).includes('kitchen')) && !G.some(x => (x.roles || []).includes('front'));
+  state.asSop = { ids, G };
+  const d = $('#photoDlg');
+  d.innerHTML = `<h2 style="margin-top:0">${esc(t('as_sop_title'))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t('as_sop_hint'))}</div>
+    <div class="small" style="margin-bottom:10px">${G.map(x => `<div>· ${esc(x.q)}</div>`).join('')}</div>
+    <div class="field"><label for="ass-area">${esc(t('as_sop_area'))}</label><select class="input" id="ass-area"><option value="front"${kit ? '' : ' selected'}>${esc(t('as_role_front'))}</option><option value="kitchen"${kit ? ' selected' : ''}>${esc(t('as_role_kitchen'))}</option></select></div>
+    <div class="field"><label for="ass-zh">${esc(t('as_sop_zh'))}</label><textarea class="input as-ta" id="ass-zh" rows="2" maxlength="300">${esc(P.sop_zh || G[0].gap || '')}</textarea></div>
+    <div class="field"><label for="ass-de">${esc(t('as_sop_de'))}</label><textarea class="input as-ta" id="ass-de" rows="2" maxlength="300">${esc(P.sop_de || '')}</textarea></div>
+    <div class="row"><button class="btn ghost" type="button" data-act="photo-close">${esc(t('cancel'))}</button><button class="btn" type="button" data-act="as-sop-send">${esc(t('as_sop_send'))}</button></div>`;
+  d.showModal();
+}
+async function asAdmReload(){ const c = await adminCounts(true); if (c) state.adminCounts = c; if (state.tab === 'admin' && state.adminSub === 'feedback') render(); }
+
 const FBAI_KINDS = ['bug', 'howto', 'idea', 'other'];
 // 未处理的排序：急的在前，再按 bug → 操作问题 → 建议 → 其他，AI 还没看的在最后；同一类里照旧新的在前
 const fbAiRank = x => { const a = (state.fbAi || {})[x.id]; return a ? (a.urgent ? 0 : 10) + FBAI_KINDS.indexOf(a.kind) : 50; };
@@ -23403,7 +23749,7 @@ function openPinDialog(){
 }
 
 // v206：查看模式下点了只会被数据库挡住的动作（今天 / 录入 / 账本 / 周结 / 签收）；页面上大多已经不显示，这里兜底
-const VIEW_BLOCK = new Set(['pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-save', 'ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
+const VIEW_BLOCK = new Set(['as-up', 'as-down', 'as-down-send', 'as-adm-set', 'as-adm-ans', 'as-adm-sop', 'as-adm-retire', 'as-ans-ai', 'as-ans-send', 'as-sop-send', 'pf-open', 'pf-submit', 'pf-addr-edit', 'pf-addr-save', 'ot-new', 'ot-edit', 'ot-void', 'ot-preview', 'ot-save', 'ot-dispute', 'ot-confirm', 'ot-kind', 'ot-file-del', 'stk-rc-next', 'rcx-open', 'rcx-finish', 'dlv-go', 'dlv-skip', 'dlv-skip-t', 'dlv-here', 'dlv-h-send', 'dlv-done', 'sup-add', 'notice-ok', 'msg-read', 'msg-ans', 'hint-ack', 'pin-open', 'bon-submit', 'bon-edit-save', 'entry-save', 'entry-edit', 'entry-del', 'bearer', 'dispute', 'resolve', 'adj-add', 'lock',
   'rc-sign', 'rc-wrong', 'rc-paper', 'rc-admin-pay', 'settle-undo', 'arc-saved', 'count', 'cnt-ok', 'cnt-diff', 'rs-send', 'so-k-ok', 'ord-t-all']);   // v280
 ['pa-fo-dl', 'pa-fo-done', 'pa-fo-save', 'pa-fo-skip', 'pa-fo-undo', 'pa-fo-gone', 'pa-fo-regone', 'pa-fo-share'].forEach(k => VIEW_BLOCK.add(k));   // v274
 ['nb-set-save', 'nb-extend', 'nb-end'].forEach(k => VIEW_BLOCK.add(k));   // v275：新人期
@@ -26783,6 +27129,90 @@ document.addEventListener('click', async ev => {
     case 'mine-retry': MINE.key = null; loadMine(); break;   // v206
     case 'bon-edit-save': saveBonEdit(); break;
     case 'banner-go': state.banner = false; state.tab = 'plan'; state.planSub = 'mine'; state.planWeek = addDays(mondayOf(today()), 7); render(); break;
+    // v285：问 AI
+    case 'as-open': asOpen(); break;
+    case 'as-close': asClose(); break;
+    case 'as-send': asSend(); break;
+    case 'as-retry': asSend(+el.dataset.i); break;
+    case 'as-ex': { const ta = $('#as-text'); if (ta){ ta.value = t(el.dataset.k); ta.focus(); } break; }
+    case 'as-up': asRate(+el.dataset.i, true); break;
+    case 'as-down': { const x = state.as && state.as.turns[+el.dataset.i]; if (x && !x.rated){ x.downOpen = true; asRender(); const i = $('#as-down-' + el.dataset.i); if (i){ i.focus(); i.closest('.as-downbox').scrollIntoView({ block: 'nearest' }); } } break; }
+    case 'as-down-send': { const i = +el.dataset.i, n = el.dataset.skip ? '' : ((($('#as-down-' + i) || {}).value) || '').trim(); asRate(i, false, n); break; }
+    case 'as-fb': asFb(+el.dataset.i); break;
+    case 'as-go': asGo(el.dataset.k); break;
+    // v285：老板的 AI 问答
+    case 'as-adm-f': (state.asAdm = state.asAdm || {}).filter = el.dataset.k === 'all' ? 'all' : 'todo'; render(); break;
+    case 'fb-sub': state.fbSub = el.dataset.k === 'as' ? 'as' : 'fb'; render(); break;
+    case 'as-adm-docs': { const A = state.asAdm = state.asAdm || {}, dt = el.parentElement; A.docsOpen = !(dt && dt.open);
+      if (A.docsOpen && !A.docs){ ev.preventDefault(); const r = await soft(rpc('admin_assist_docs', tok()), null); if (r){ A.docs = r; } else { A.docsOpen = false; toast(t('err_NETWORK'), true); } keepScroll(render); } break; }
+    case 'as-adm-retire': {
+      if (!confirm(t('as_adm_retire_q'))) break;
+      el.disabled = true;
+      try { await rpc('admin_assist_doc_retire', { ...tok(), p_key: el.dataset.k }); const A = state.asAdm || {}; A.docs = await soft(rpc('admin_assist_docs', tok()), A.docs); toast(t('as_adm_retired')); keepScroll(render); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
+    case 'as-adm-set': {
+      const ids = el.dataset.ids.split(','), k = el.dataset.k;
+      let note = null;
+      if (k === 'to_claude'){ note = prompt(t('as_adm_claude_q')); if (note === null) break; }
+      el.disabled = true;
+      try { await rpc('admin_assist_set', { ...tok(), p_ids: ids, p_state: k, p_note: note || null }); toast(t('as_adm_set_' + k)); await asAdmReload(); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
+    case 'as-adm-ans': asAnsOpen(el.dataset.ids.split(',')); break;
+    case 'as-adm-sop': asSopOpen(el.dataset.ids.split(',')); break;
+    case 'as-ans-teach': asAnsKeep(); asAnsRender(); break;
+    case 'as-ans-role': { asAnsKeep(); const A = state.asAns, k = el.dataset.k; if (!A) break;
+      if (k === 'all') A.roles = ['all']; else { A.roles = A.roles.filter(r => r !== 'all'); A.roles = A.roles.includes(k) ? A.roles.filter(r => r !== k) : A.roles.concat(k); if (!A.roles.length) A.roles = ['all']; }
+      asAnsRender(); break; }
+    case 'as-ans-ai': {
+      asAnsKeep(); const A = state.asAns; if (!A) break;
+      if (!(A.raw || '').trim()) { toast(t('err_ASSIST_POLISH_EMPTY'), true); break; }
+      A.busy = true; asAnsRender();
+      const F = ['zh', 'de', 'title', 'bzh', 'bde'], snap = Object.fromEntries(F.map(k => [k, A[k] || '']));
+      const live = () => state.asAns === A && $('#photoDlg').open && !!$('#asa-raw');   // 窗口关了、换成别的了：不再画
+      try {
+        const r = await callTasks({ action: 'assist_polish', ids: A.ids, text: A.raw.trim() });
+        if (!live()) break;
+        asAnsKeep();   // 等 AI 的时候自己改过的格子留着，没动过的才换成 AI 写的
+        const ai = { zh: r.reply_zh, de: r.reply_de, title: r.title, bzh: r.body_zh, bde: r.body_de };
+        A.polish = r; F.forEach(k => { if ((A[k] || '') === snap[k] && ai[k]) A[k] = ai[k]; });
+        if ((r.roles || []).length) A.roles = r.roles;
+      } catch(e){ toast(asErrText(e), true); }
+      if (live()){ A.busy = false; asAnsRender(); }
+      break;
+    }
+    case 'as-ans-send': {
+      asAnsKeep(); const A = state.asAns; if (!A) break;
+      let zh = (A.zh || '').trim(), de = (A.de || '').trim();
+      if (!zh && !de){ zh = (A.raw || '').trim(); }
+      if (!zh && !de){ toast(t('err_MESSAGE_EMPTY'), true); break; }
+      // 教给 AI 的内容要老板自己看过：标题和至少一种语言的内容都要有（不再自动拿员工的原话填）
+      if (A.teach && (!(A.title || '').trim() || (!(A.bzh || '').trim() && !(A.bde || '').trim()))){ toast(t('as_ans_teach_need'), true); break; }
+      const doc = A.teach ? { title: A.title.trim(), body_zh: (A.bzh || '').trim(), body_de: (A.bde || '').trim(), roles: A.roles, store: A.store || null } : null;
+      A.busy = true; asAnsRender();
+      try {
+        const r = await rpc('admin_assist_answer', { ...tok(), p_ids: A.ids, p_text_zh: zh || null, p_text_de: de || null, p_teach: !!A.teach, p_doc: doc });
+        (r.message_ids || []).forEach(id => callPush('message', { message_id: id }));
+        const d = $('#photoDlg'); d.close(); d.innerHTML = ''; state.asAns = null;
+        toast(t('as_ans_sent', { n: (r.message_ids || []).length }) + (r.doc_key ? ' ' + t('as_ans_taught') : ''));
+        if (state.asAdm) state.asAdm.docs = null;
+        await asAdmReload();
+      } catch(e){ toast(errText(e), true); if (state.asAns === A){ A.busy = false; asAnsRender(); } }
+      break;
+    }
+    case 'as-sop-send': {
+      const S = state.asSop; if (!S) break;
+      const zh = ($('#ass-zh').value || '').trim(), de = ($('#ass-de').value || '').trim();
+      if (!zh && !de){ toast(t('err_MESSAGE_EMPTY'), true); break; }
+      el.disabled = true;
+      try { await rpc('admin_assist_sop', { ...tok(), p_ids: S.ids, p_area: $('#ass-area').value, p_text_zh: zh || null, p_text_de: de || null });
+        const d = $('#photoDlg'); d.close(); d.innerHTML = ''; state.asSop = null; toast(t('as_sop_sent')); await asAdmReload(); }
+      catch(e){ toast(errText(e), true); el.disabled = false; }
+      break;
+    }
     case 'fb-open': fbOpen(); break;
     case 'fb-close': $('#fbDlg').close(); state.fb = null; break;
     case 'fb-noshot': state.fb.shot = null; fbRender(); break;
@@ -27097,7 +27527,7 @@ document.addEventListener('click', async ev => {
       } catch(e){ toast(errText(e), true); }
       break;
     }
-    case 'photo-close': { const d = $('#photoDlg'); d.close(); d.innerHTML = ''; break; }   // v273：关掉就清掉（下一个人看不到）
+    case 'photo-close': { const d = $('#photoDlg'); d.close(); d.innerHTML = ''; state.asAns = null; state.asSop = null; break; }   // v273：关掉就清掉（下一个人看不到）
     case 'ba-open': baDialog(el.dataset.staff, el.dataset.day); break;   // v154
     case 'ba-photo': baPhoto(el.dataset.id); break;
     case 'print-go': printGo(); break;
