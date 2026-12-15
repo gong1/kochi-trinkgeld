@@ -965,7 +965,9 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v290';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v291';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+// v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
+function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -1662,8 +1664,8 @@ zh: {
   request_sent:'已提交，等老板批准', ask_del_reason:'删除理由（需要老板批准）', pending_tag:'待批准',
   admin_requests:'审批', approve:'批准', reject:'拒绝', ask_reject:'拒绝理由（可不填）', approved:'已批准', rejected:'已拒绝',
   req_update:'申请修改', req_delete:'申请删除', before:'原来', after:'改为', no_requests:'没有待审批的申请',
-  reset_pin:'重置 PIN 为 888888（1 小时内有效）', pin_reset_done:'已重置。请告诉 {n}：用 888888 在 {t} 前登录（1 小时内有效），登录后马上设置自己的 PIN。', pin_forgot:'忘记 PIN？', pin_forgot_confirm:'向老板申请重置 {n} 的 PIN？老板重置后，用 888888 在 1 小时内登录。', pin_forgot_sent:'已发给老板。老板重置后，用 888888 在 1 小时内登录。', pin_forgot_again:'已经申请过了，正在等老板处理。', pinreq_title:'重置 PIN 申请（{n}）', pinreq_hint:'员工在登录页点了「忘记 PIN？」。确认是本人后点「重置」，告诉他用 888888 在 1 小时内登录。不是本人申请的，点「忽略」。', pinreq_reset:'重置为 888888', pinreq_dismiss:'忽略', pinreq_at:'{t} 申请', new_staff_pin:'已添加。请告诉 {n}：用 888888 在 {t} 前登录（1 小时内有效）。', confirm_reset:'确定把 {n} 的 PIN 重置为 888888？只在 1 小时内有效，请在 {n} 马上要登录时再重置。',
-  initial_pin_hint:'初始 PIN 是 888888，只在 1 小时内有效：建好后请让员工马上登录，改成自己的 6 位 PIN。', needs_pin:'未设 PIN',
+  reset_pin:'重置 PIN 为 888888（24 小时内有效）', pin_reset_done:'已重置。请告诉 {n}：用 888888 在 {t} 前登录（24 小时内有效），登录后马上设置自己的 PIN。', pin_forgot:'忘记 PIN？', pin_forgot_confirm:'向老板申请重置 {n} 的 PIN？老板重置后，用 888888 在 24 小时内登录。', pin_forgot_sent:'已发给老板。老板重置后，用 888888 在 24 小时内登录。', pin_forgot_again:'已经申请过了，正在等老板处理。', pinreq_title:'重置 PIN 申请（{n}）', pinreq_hint:'员工在登录页点了「忘记 PIN？」。确认是本人后点「重置」，告诉他用 888888 在 24 小时内登录。不是本人申请的，点「忽略」。', pinreq_reset:'重置为 888888', pinreq_dismiss:'忽略', pinreq_at:'{t} 申请', new_staff_pin:'已添加。请告诉 {n}：用 888888 在 {t} 前登录（24 小时内有效）。', confirm_reset:'确定把 {n} 的 PIN 重置为 888888？24 小时内有效，最好在 {n} 当天要登录时再重置。',
+  initial_pin_hint:'初始 PIN 是 888888，24 小时内有效：建好后请让员工尽快登录，改成自己的 6 位 PIN。', needs_pin:'未设 PIN',
   up:'上移', down:'下移', people:'人员', amount_total:'金额',
   oe_title:'独立上岗考核', oe_ready_all:'带教清单全部「会了」', oe_ready_rec:'{n} 推荐（{d}）：{w}', oe_ready_none:'还没到提醒：清单还没全部会了，也还没有带教人推荐。也可以现在就考。',
   oe_todo:'{n} 可以考核了（独立上岗）', oe_tag:'可以考核了', oe_passed:'✓ 独立上岗 {d}（{n} 考核）',
@@ -2510,8 +2512,8 @@ de: {
   request_sent:'Beantragt. Wartet auf Freigabe durch den Chef.', ask_del_reason:'Grund für das Löschen (Freigabe durch den Chef nötig)', pending_tag:'wartet auf Freigabe',
   admin_requests:'Freigaben', approve:'Freigeben', reject:'Ablehnen', ask_reject:'Grund (optional)', approved:'Freigegeben', rejected:'Abgelehnt',
   req_update:'Änderung beantragt', req_delete:'Löschung beantragt', before:'Vorher', after:'Nachher', no_requests:'Keine offenen Freigaben',
-  reset_pin:'PIN auf 888888 zurücksetzen (1 Stunde gültig)', pin_reset_done:'Zurückgesetzt. Bitte {n} sagen: bis {t} mit 888888 anmelden (1 Stunde gültig) und sofort eine eigene PIN festlegen.', pin_forgot:'PIN vergessen?', pin_forgot_confirm:'Den Chef bitten, die PIN von {n} zurückzusetzen? Danach innerhalb 1 Stunde mit 888888 anmelden.', pin_forgot_sent:'An den Chef geschickt. Nach dem Zurücksetzen innerhalb 1 Stunde mit 888888 anmelden.', pin_forgot_again:'Bereits angefragt – der Chef kümmert sich darum.', pinreq_title:'PIN zurücksetzen ({n})', pinreq_hint:'Die Person hat auf der Anmeldeseite „PIN vergessen?“ getippt. Wenn sie es wirklich war: „Zurücksetzen“ tippen und ihr sagen, sich innerhalb 1 Stunde mit 888888 anzumelden. Sonst „Ignorieren“.', pinreq_reset:'Auf 888888 zurücksetzen', pinreq_dismiss:'Ignorieren', pinreq_at:'angefragt {t}', new_staff_pin:'Angelegt. Bitte {n} sagen: bis {t} mit 888888 anmelden (1 Stunde gültig).', confirm_reset:'PIN von {n} auf 888888 zurücksetzen? Nur 1 Stunde gültig – am besten erst, wenn {n} sich gleich anmeldet.',
-  initial_pin_hint:'Start-PIN ist 888888, nur 1 Stunde gültig: Bitte gleich anmelden lassen und eine eigene 6-stellige PIN festlegen.', needs_pin:'PIN offen',
+  reset_pin:'PIN auf 888888 zurücksetzen (24 Stunden gültig)', pin_reset_done:'Zurückgesetzt. Bitte {n} sagen: bis {t} mit 888888 anmelden (24 Stunden gültig) und sofort eine eigene PIN festlegen.', pin_forgot:'PIN vergessen?', pin_forgot_confirm:'Den Chef bitten, die PIN von {n} zurückzusetzen? Danach innerhalb von 24 Stunden mit 888888 anmelden.', pin_forgot_sent:'An den Chef geschickt. Nach dem Zurücksetzen innerhalb von 24 Stunden mit 888888 anmelden.', pin_forgot_again:'Bereits angefragt – der Chef kümmert sich darum.', pinreq_title:'PIN zurücksetzen ({n})', pinreq_hint:'Die Person hat auf der Anmeldeseite „PIN vergessen?“ getippt. Wenn sie es wirklich war: „Zurücksetzen“ tippen und ihr sagen, sich innerhalb von 24 Stunden mit 888888 anzumelden. Sonst „Ignorieren“.', pinreq_reset:'Auf 888888 zurücksetzen', pinreq_dismiss:'Ignorieren', pinreq_at:'angefragt {t}', new_staff_pin:'Angelegt. Bitte {n} sagen: bis {t} mit 888888 anmelden (24 Stunden gültig).', confirm_reset:'PIN von {n} auf 888888 zurücksetzen? 24 Stunden gültig – am besten erst, wenn {n} sich am selben Tag anmeldet.',
+  initial_pin_hint:'Start-PIN ist 888888, 24 Stunden gültig: Bitte bald anmelden lassen und eine eigene 6-stellige PIN festlegen.', needs_pin:'PIN offen',
   up:'Nach oben', down:'Nach unten', people:'Personen', amount_total:'Betrag',
   oe_title:'Prüfung: selbstständig arbeiten', oe_ready_all:'Checkliste komplett „Kann es“', oe_ready_rec:'{n} empfiehlt ({d}): {w}', oe_ready_none:'Noch keine Erinnerung: Checkliste nicht komplett, keine Empfehlung. Prüfen geht trotzdem jederzeit.',
   oe_todo:'{n} kann geprüft werden (selbstständig arbeiten)', oe_tag:'Prüfung möglich', oe_passed:'✓ Selbstständig seit {d} (geprüft von {n})',
@@ -2994,7 +2996,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=117'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=118'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3609,7 +3611,7 @@ const ERR_ZH = {
   MESSAGE_ANSWERED: '这个问题已经回答过了。如果还要补充，请直接找老板。',
   MESSAGE_TOO_LONG: '留言太长了，请写短一点。',
   LOGIN_FAILED: 'PIN 不对。连续输错 5 次会锁定 15 分钟，再被锁时间加倍。忘记 PIN 请点下面「忘记 PIN？」。',
-  PIN_EXPIRED: '888888 已过期（重置后只在 1 小时内有效）。请点下面「忘记 PIN？」，或直接找老板重新重置。',
+  PIN_EXPIRED: '888888 已过期（新建或重置后只在 24 小时内有效）。请点下面「忘记 PIN？」，或直接找老板重新重置。',
   PIN_REQ_LIMIT: '今天已经申请太多次了。请直接找老板。',
   LOCKED: '连续输错太多次，账号已锁定（第一次 15 分钟，每再锁一次时间加倍，最长 24 小时）。请等一会儿再试；想不起 PIN 就别再猜：点「忘记 PIN？」或找老板重置 PIN。',   // v267（数据库 v193）
   INVALID_SERVER: '选择的服务员无效（已不在职或不存在）。请重新选择。',
@@ -4139,7 +4141,7 @@ const ERR_DE = {
   MESSAGE_ANSWERED: 'Diese Frage wurde schon beantwortet. Für Ergänzungen bitte direkt den Chef ansprechen.',
   MESSAGE_TOO_LONG: 'Die Nachricht ist zu lang. Bitte kürzer fassen.',
   LOGIN_FAILED: 'PIN falsch. Nach 5 Fehlversuchen wird für 15 Minuten gesperrt, jede weitere Sperre dauert doppelt so lang. PIN vergessen? Unten auf „PIN vergessen?“ tippen.',
-  PIN_EXPIRED: '888888 ist abgelaufen (nach dem Zurücksetzen nur 1 Stunde gültig). Bitte unten „PIN vergessen?“ tippen oder den Chef direkt fragen.',
+  PIN_EXPIRED: '888888 ist abgelaufen (nach dem Anlegen oder Zurücksetzen nur 24 Stunden gültig). Bitte unten „PIN vergessen?“ tippen oder den Chef direkt fragen.',
   PIN_REQ_LIMIT: 'Heute schon zu oft angefragt. Bitte direkt den Chef fragen.',
   LOCKED: 'Zu viele Fehlversuche – das Konto ist gesperrt (beim ersten Mal 15 Minuten, jede weitere Sperre doppelt so lang, höchstens 24 Stunden). Bitte später erneut versuchen; wenn du die PIN nicht mehr weißt, nicht weiter raten: „PIN vergessen?“ tippen oder den Chef um Zurücksetzen der PIN bitten.',   // v267（Datenbank v193）
   INVALID_SERVER: 'Ungültige Servicekraft (nicht mehr aktiv oder nicht vorhanden). Bitte neu auswählen.',
@@ -24801,7 +24803,7 @@ document.addEventListener('click', async ev => {
     case 'pinreq-reset': {
       if (!confirm(t('confirm_reset', { n: el.dataset.name }))) break;
       el.disabled = true;   // v206（admin-14）
-      try { await rpc('admin_reset_pin', { ...tok(), p_id: el.dataset.staff }); pinInfo(t('pin_reset_done', { n: el.dataset.name, t: new Date(Date.now() + 3600e3).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) })); render(); } catch(e){ toast(errText(e), true); el.disabled = false; }
+      try { await rpc('admin_reset_pin', { ...tok(), p_id: el.dataset.staff }); pinInfo(t('pin_reset_done', { n: el.dataset.name, t: pinTempUntil() })); render(); } catch(e){ toast(errText(e), true); el.disabled = false; }
       break;
     }
     case 'pinreq-dismiss': {   // v206（admin-11）：先问（关掉以后员工就等不到重置了）；防连点
@@ -26882,7 +26884,7 @@ document.addEventListener('click', async ev => {
     }
     case 'staff-reset': {
       const s = state.staffEdit; if (!confirm(t('confirm_reset', { n: s.name }))) break;
-      try { await rpc('admin_reset_pin', { ...tok(), p_id: s.id }); pinInfo(t('pin_reset_done', { n: s.name, t: new Date(Date.now() + 3600e3).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) })); state.staffEdit = null; render(); } catch(e){ toast(errText(e), true); }
+      try { await rpc('admin_reset_pin', { ...tok(), p_id: s.id }); pinInfo(t('pin_reset_done', { n: s.name, t: pinTempUntil() })); state.staffEdit = null; render(); } catch(e){ toast(errText(e), true); }
       break;
     }
     case 'week-prev': state.weekNav = true; state.week = addDays(state.week, -7); render(); break;
@@ -27158,7 +27160,7 @@ document.addEventListener('click', async ev => {
       const ask = on('#s-mgr') && anyArea && (adds || !s.is_tip_manager);
       if (ask && !confirm(t('area_tip_q'))) return;
       if (s.id && !s._created && kind0 !== 'office' && office && !confirm(t('kind_office_q', { n: nm }))) return;   // v290：改成办公室会清掉会做的岗位、排班，这个人要重新登录；改回来要重新设
-      const until = () => new Date(Date.now() + 3600e3).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+      const until = () => pinTempUntil();
       if ($('#s-new')) s._wantNb = on('#s-new') && (!$('#s-insched') || $('#s-insched').checked);   // v275：每次保存前从表上读（表重画了就用上次记下的）
       s._busy = true; el.disabled = true; el.textContent = t('staff_saving');
       let step = null, fresh = false;
