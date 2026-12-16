@@ -967,7 +967,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v296';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v297';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -2988,6 +2988,8 @@ Object.assign(I18N.zh, {"__v295": 1, "pair_cov_h": "卖出去的饮料，有多�
 Object.assign(I18N.de, {"__v295": 1, "pair_cov_h": "Wie viel der verkauften Getränke vom Bestand abgebucht wird", "pair_cov_sub": "Letzte {d} Tage, nach verkauften Portionen. Zugeordnet oder „bucht keinen Bestand ab“ zählt.", "pair_cov_open": "{s}: {n} nicht zugeordnete Kassenartikel, {q} verkauft.", "pair_gap": "⚠ {s}: {n} zugeordnet, aber ohne Abbuchung (Inhalt pro Flasche fehlt oder Zutat ohne Bestandsführung): {a}", "pair_ai_btn": "🤖 KI-Vorschläge für die übrigen {n}", "pair_ai_busy": "🤖 Die KI schaut sich die offenen Kassenartikel an und schreibt Vorschläge … (etwa eine Minute, du kannst solange weitermachen)", "pair_ai_done": "Die KI hat {n} Vorschläge geschrieben", "pair_ai_none": "Die KI hat diesmal keine neuen Vorschläge geschrieben", "pair_ai_h": "🤖 KI-Vorschlag", "pair_k_ignore": "Bucht keinen Bestand ab (nichts aus dem Bestand)", "pair_k_new": "„{n}“ ist noch nicht im Bestand: über „Zuordnen“ neu anlegen oder „bucht keinen Bestand ab“", "pair_only": "nur {s}", "pair_use": "✓ KI-Vorschlag übernehmen", "pair_edit": "Ändern", "pair_rej": "✗ Falsch", "pair_used_r": "Zugeordnet: {a} → {x} (änderbar unter „📖 Rezepte“)", "pair_used_i": "„{a}“ bucht keinen Bestand ab", "pair_rej_done": "Vorschlag verworfen – die KI macht beim nächsten Mal einen anderen", "pair_off": "Ein Getränk im Vorschlag ist deaktiviert – bitte „Ändern“", "drk_todo_line3": "🍹 {s}: {n} Kassenartikel nicht zugeordnet{k} · Abdeckung {p} %", "drk_todo_ai": ", KI hat {k} Vorschläge", "err_INV_PAIR_DONE": "Dieser Vorschlag wurde schon bearbeitet. Die Seite ist neu geladen – bitte die aktuelle Liste ansehen.", "err_INV_PAIR_STALE": "Dieser Kassenartikel ist schon zugeordnet (vielleicht gerade woanders). Der Vorschlag wird nicht mehr gebraucht; die Seite ist neu geladen.", "err_INV_PAIR_NEW": "Dieses Getränk ist noch nicht im Bestand und kann nicht direkt übernommen werden. Bitte „Zuordnen“ (neu anlegen) oder „bucht keinen Bestand ab“.", "err_INV_PAIR_AI_FAILED": "Die KI konnte diesmal keine Vorschläge schreiben (Server ausgelastet oder Netz schlecht). Bitte später noch einmal „🤖 KI-Vorschläge für die übrigen …“ tippen.", "rc_boss": "Neues Getränk soll in die Bestellung → auf der Artikelkarte den Hauptlieferanten eintragen. Bei Lieferanten mit Artikelkatalog (Doppstadt) zusätzlich bei seinen Artikeln verknüpfen: nur dann mit Artikelnummer in der Bestellung und beim Wareneingang erkannt.\nNeuer Artikel in Lightspeed → „📈 Verkauf & Liste → Offen“: Die KI schlägt die Zuordnung vor, passende mit „✓ KI-Vorschlag übernehmen“ speichern. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen; erst ab 95 % Abdeckung stimmt der Soll-Bestand.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
 Object.assign(I18N.zh, {"__v296": 1, "stk_l_new": "🆕 库存里还没有（新饮料）", "stk_l_new_btn": "🆕 新饮料（库存里还没有）", "stk_l_new_tag": "🆕 新饮料", "stk_l_new_ai": "AI 读的名字：{n}", "stk_l_new_hint": "照样数、放好。老板建好这件饮料以后，这一行自动补记入库。", "stk_rc_new_n": "另有 {n} 行新饮料：老板建好以后补记入库", "rcx_no_place_new": "新饮料，还没有固定位置：写一下放在哪（比如「吧台下面」），放好以后点一下。", "rcx_new_wait": "{n} 行新饮料等老板建好再入库。", "buy_h": "🛒 买进来的这边", "buy_sub": "送货单上还没配好的行、没有供应商的饮料。AI 先出建议，你点了才生效。", "buy_ai_busy": "🤖 AI 正在看送货单上的新饮料和没有供应商的饮料、写建议……（大约一分钟，可以先处理别的）", "buy_new_h": "送货单上的新饮料（{n}）", "buy_new_sub": "收货的人标了「库存里还没有」。新建或者配到已有的饮料以后，这一行补记入库，下次同样的名字自动认出来。", "buy_old_h": "以前标「不进库存」的（{n}）", "buy_old_sub": "最近 60 天的送货单。是饮料就新建或配好（只记住名字，以后自动认出来；旧单不补记，入库以后已经盘点过）；确实不是就点「确实不进库存」。", "buy_l_cnt": "数到 {q} {u}", "buy_l_doc": "单上 {q} {u}", "buy_l_times": "最近 60 天出现 {n} 次", "buy_l_waiting": "这张单还在等确认", "buy_l_known": "这个名字后来配过了", "buy_l_known_btn": "✓ 配到它", "buy_ai_item": "是已有的：{n}（这张单上 1 个单位 = {p} 瓶）", "buy_ai_new": "新建：{n}", "buy_pk": "一箱 {n} 瓶", "buy_ai_use_look": "✓ 用 AI 的（先看一眼再存）", "buy_l_new": "🆕 新建这件饮料", "buy_l_map": "配到已有的饮料", "buy_l_other_ok": "✓ 确实不进库存", "buy_other_q": "「{x}」不进库存？以后同样的名字自动标「不进库存」。", "buy_map_note": "送货单上：{x}。选库存里的是哪一件。", "buy_ed_new_h": "新建饮料", "buy_ed_map_h": "配到：{n}", "buy_f_de": "德文名字（带容量，比如 Jinro Chamisul 0,36 l）", "buy_f_zh": "中文名字", "buy_f_ml": "每瓶多少 ml", "buy_f_pk": "一箱几瓶（散买空着）", "buy_f_sup": "在哪买", "buy_ed_pu": "这张单上 1 {u} = 几瓶", "buy_ed_book": "保存后补记入库：{q} 瓶（按数到的）。", "buy_ed_wait": "这张单还在等确认：确认入库时一起记。", "buy_ed_old": "旧单不补记（入库以后已经盘点过），只记住这个名字，以后自动认出来。", "buy_ed_save_book": "保存并入库", "buy_need_pu": "请填「1 {u} = 几瓶」（大于 0 的数）。", "buy_need_ml": "「每瓶多少 ml」要填大于 0 的数，或者空着。", "buy_done_book": "已存好「{n}」，补记入库 {q} 瓶。下次同样的名字自动认出来。", "buy_done_counted": "已存好「{n}」。入库以后 {d} 盘点时已经数过，不再补记（免得算两遍）。", "buy_done_wait": "已存好「{n}」。这张单确认入库时一起记。", "buy_done_learn": "已记住：以后「{x}」自动认成「{n}」。", "buy_done_other": "已标「不进库存」，以后同样的名字自动认出来。", "buy_sup_h": "没有供应商的饮料", "buy_sup_cov": "有供应商的饮料 {a} / {b}", "buy_sup_sub": "不知道在哪买，就没法提醒订货。在亚超买的选「Asia-Markt (亚超)」。", "buy_sup_new": "{s}（名单上还没有，用了会新加进名单）", "buy_sup_pick": "— 自己选一家 —", "buy_sup_used": "「{n}」在 {s} 买。", "buy_sup_more": "显示全部 {n} 个", "buy_sup_none": "饮料都有供应商了。", "buy_todo_line": "🆕 送货单上 {n} 行新饮料等你建（建好才进库存）", "err_INV_BUY_STALE": "这一行已经处理过了（可能刚在别的地方改的）。页面已经刷新，请看现在的清单。", "err_INV_BUY_DONE": "这条建议已经处理过了。页面已经刷新，请看现在的清单。", "err_INV_BUY_RC_OPEN": "收货的人还没收完这张单（还没数完、放好）。收完以后再处理这一行。"});
 Object.assign(I18N.de, {"__v296": 1, "stk_l_new": "🆕 Noch nicht im Bestand (neues Getränk)", "stk_l_new_btn": "🆕 Neues Getränk (noch nicht im Bestand)", "stk_l_new_tag": "🆕 Neues Getränk", "stk_l_new_ai": "Name laut KI: {n}", "stk_l_new_hint": "Trotzdem zählen und einräumen. Sobald der Chef das Getränk angelegt hat, wird die Zeile automatisch nachgebucht.", "stk_rc_new_n": "Dazu {n} Zeile(n) mit neuem Getränk: werden nachgebucht, sobald der Chef es angelegt hat", "rcx_no_place_new": "Neues Getränk, noch kein fester Platz: kurz notieren, wo es steht (z. B. „unter der Bar“), dann antippen.", "rcx_new_wait": "{n} Zeile(n) mit neuem Getränk werden gebucht, sobald der Chef sie angelegt hat.", "buy_h": "🛒 Einkauf", "buy_sub": "Lieferschein-Zeilen ohne Zuordnung und Getränke ohne Lieferant. Die KI schlägt vor; es gilt erst, wenn du tippst.", "buy_ai_busy": "🤖 Die KI schaut sich neue Getränke auf Lieferscheinen und Getränke ohne Lieferant an … (etwa eine Minute, du kannst solange weitermachen)", "buy_new_h": "Neue Getränke auf Lieferscheinen ({n})", "buy_new_sub": "Beim Wareneingang als „noch nicht im Bestand“ markiert. Nach dem Anlegen oder Zuordnen wird die Zeile nachgebucht; gleiche Namen werden künftig erkannt.", "buy_old_h": "Früher als „nicht in den Bestand“ markiert ({n})", "buy_old_sub": "Lieferscheine der letzten 60 Tage. Ist es ein Getränk: anlegen oder zuordnen (nur der Name wird gemerkt; alte Lieferscheine werden nicht nachgebucht, seitdem wurde gezählt). Sonst „Wirklich nicht in den Bestand“.", "buy_l_cnt": "gezählt: {q} {u}", "buy_l_doc": "laut Lieferschein: {q} {u}", "buy_l_times": "{n}× in den letzten 60 Tagen", "buy_l_waiting": "Lieferschein wartet noch auf Bestätigung", "buy_l_known": "Dieser Name wurde inzwischen zugeordnet", "buy_l_known_btn": "✓ Zuordnen", "buy_ai_item": "Vorhanden: {n} (auf diesem Lieferschein 1 Einheit = {p} Fl.)", "buy_ai_new": "Neu anlegen: {n}", "buy_pk": "{n} Fl. pro Kiste", "buy_ai_use_look": "✓ KI-Vorschlag (erst prüfen, dann speichern)", "buy_l_new": "🆕 Getränk anlegen", "buy_l_map": "Vorhandenem Getränk zuordnen", "buy_l_other_ok": "✓ Wirklich nicht in den Bestand", "buy_other_q": "„{x}“ nicht in den Bestand? Gleiche Namen werden künftig automatisch so markiert.", "buy_map_note": "Auf dem Lieferschein: {x}. Welches Getränk im Bestand ist es?", "buy_ed_new_h": "Neues Getränk anlegen", "buy_ed_map_h": "Zuordnen zu: {n}", "buy_f_de": "Deutscher Name (mit Größe, z. B. Jinro Chamisul 0,36 l)", "buy_f_zh": "Chinesischer Name", "buy_f_ml": "ml pro Flasche", "buy_f_pk": "Fl. pro Kiste (einzeln: leer)", "buy_f_sup": "Lieferant", "buy_ed_pu": "Auf diesem Lieferschein: 1 {u} = wie viele Flaschen", "buy_ed_book": "Nach dem Speichern nachgebucht: {q} Fl. (gezählt).", "buy_ed_wait": "Der Lieferschein wartet noch auf Bestätigung: wird beim Bestätigen mitgebucht.", "buy_ed_old": "Alter Lieferschein: keine Nachbuchung (seitdem wurde gezählt); nur der Name wird gemerkt und künftig erkannt.", "buy_ed_save_book": "Speichern und buchen", "buy_need_pu": "Bitte „1 {u} = wie viele Flaschen“ ausfüllen (Zahl größer 0).", "buy_need_ml": "„ml pro Flasche“ muss größer 0 sein – oder leer bleiben.", "buy_done_book": "„{n}“ gespeichert, {q} Fl. nachgebucht. Gleiche Namen werden künftig erkannt.", "buy_done_counted": "„{n}“ gespeichert. Bei der Inventur am {d} schon mitgezählt – keine Nachbuchung (sonst doppelt).", "buy_done_wait": "„{n}“ gespeichert. Wird beim Bestätigen des Lieferscheins mitgebucht.", "buy_done_learn": "Gemerkt: „{x}“ wird künftig als „{n}“ erkannt.", "buy_done_other": "Als „nicht in den Bestand“ markiert; gleiche Namen werden künftig erkannt.", "buy_sup_h": "Getränke ohne Lieferant", "buy_sup_cov": "Getränke mit Lieferant: {a} / {b}", "buy_sup_sub": "Ohne Lieferant gibt es keine Bestell-Erinnerung. Im Asia-Markt gekauft: „Asia-Markt (亚超)“ wählen.", "buy_sup_new": "{s} (noch nicht in der Liste, wird beim Übernehmen angelegt)", "buy_sup_pick": "— Selbst wählen —", "buy_sup_used": "„{n}“ wird bei {s} gekauft.", "buy_sup_more": "Alle {n} anzeigen", "buy_sup_none": "Alle Getränke haben einen Lieferanten.", "buy_todo_line": "🆕 {n} neue Getränke auf Lieferscheinen warten aufs Anlegen (erst dann im Bestand)", "err_INV_BUY_STALE": "Diese Zeile wurde schon bearbeitet (vielleicht gerade woanders). Die Seite ist neu geladen, bitte die aktuelle Liste ansehen.", "err_INV_BUY_DONE": "Dieser Vorschlag wurde schon bearbeitet. Die Seite ist neu geladen, bitte die aktuelle Liste ansehen.", "err_INV_BUY_RC_OPEN": "Der Wareneingang ist noch nicht abgeschlossen (noch nicht fertig gezählt und eingeräumt). Bitte danach bearbeiten."});
+Object.assign(I18N.zh, {"__v297": 1, "sup_new_opt": "＋ 新供应商…", "sup_pick_hint": "选平时订货的那家。偶尔在别的地方买的，收货时照样收，不用改这里。", "buy_sup_sub2": "不知道在哪买，就没法提醒订货。选平时订货的那家；在亚超买的选「Asia-Markt (亚超)」；名单里没有的选最下面「＋ 新供应商…」。", "sup_ren_btn": "改名字", "sup_ren_t": "「{s}」改成什么名字？", "sup_ren_hint": "物品上记的供应商名字会一起改。收货时 App 按名字认送货单是哪家，新名字最好还包含送货单上印的名字。", "sup_ren_warn": "新名字「{n}」和旧名字「{o}」互相不包含：以后送货单上印「{o}」的，App 可能认不出是这家（要在收货时自己选）。还是要改吗？", "sup_ren_done": "改好了：{o} → {n}（{k} 件物品跟着改）", "sup_ren_same": "名字没变。", "pair_go_btn": "🔗 配对：卖的、买的对上库存", "pair_go_cov": "{s} 卖出去的 {p} % 能扣库存", "pair_go_left": "还有 {n} 件等你看", "pair_go_done": "都处理好了", "buy_idle_h": "好像不卖了 · {n}", "buy_idle_sub": "这些饮料最近 60 天收银没扣过、也没进过货。不卖了就「下架」：不再盘点、不再订货，库存和记录都留着，物品卡上能恢复。还在卖就点「还在卖」，以后不再列在这里。App 不会自己下架。", "buy_idle_stock": "现在应有：{x}", "buy_idle_off": "下架（不再盘点和订货）", "buy_idle_keep": "还在卖", "buy_idle_kept": "好的：「{n}」以后不列在「好像不卖了」里。", "ic_bought_h": "在哪买过（最近一年的送货单）", "ic_bought_row": "{s} · 最近 {d} · {n} 次，共 {q} 瓶", "ic_bought_cost": "每瓶 {e}", "ic_bought_nosup": "（单上没写供应商）", "dp_new_btn": "＋ 名单里没有：新建「{q}」", "dp_new_any": "＋ 名单里没有：新建一件饮料", "dpn_h": "新建一件饮料", "dpn_sub": "建好以后直接选进这一行配方。收货、盘点也能找到它（先在「还没放位置」里）。", "dpn_cq": "一瓶 / 一盒有多少（按杯、按克扣时要填）", "dpn_cq_hint": "例：糖浆 0,7 升填 700 ml。按整瓶扣的空着。", "dpn_cq_bad": "没存：每瓶多少要填大于 0、最多 100000 的数字（或者空着）。请改好再建。", "dpn_go": "建好并选上", "dpn_back": "← 回到名单", "dpn_done": "建好了：{n}（已选进配方，记得保存配方）", "err_INV_DRINK_EXISTS": "已经有同名的饮料了。请回到名单里搜这个名字，直接选它。"});   // v297：配对的 7 条改进
+Object.assign(I18N.de, {"__v297": 1, "sup_new_opt": "＋ Neuer Lieferant …", "sup_pick_hint": "Den Lieferanten wählen, bei dem normalerweise bestellt wird. Ware, die mal woanders gekauft wird, wird beim Wareneingang trotzdem angenommen – hier nichts ändern.", "buy_sup_sub2": "Ohne Lieferant gibt es keine Bestellerinnerung. Den üblichen Lieferanten wählen; im Asia-Markt gekauft: „Asia-Markt (亚超)“; nicht in der Liste: ganz unten „＋ Neuer Lieferant …“.", "sup_ren_btn": "Umbenennen", "sup_ren_t": "Neuer Name für „{s}“?", "sup_ren_hint": "Der Lieferantenname bei den Artikeln wird mitgeändert. Beim Wareneingang erkennt die App den Lieferanten am Namen – der neue Name sollte den Namen auf dem Lieferschein noch enthalten.", "sup_ren_warn": "Der neue Name „{n}“ und der alte „{o}“ enthalten sich nicht gegenseitig: Lieferscheine mit „{o}“ erkennt die App dann evtl. nicht mehr (beim Wareneingang selbst wählen). Trotzdem ändern?", "sup_ren_done": "Geändert: {o} → {n} ({k} Artikel mitgeändert)", "sup_ren_same": "Name unverändert.", "pair_go_btn": "🔗 Zuordnen: Verkauf und Einkauf zum Bestand", "pair_go_cov": "{s}: {p} % der Verkäufe buchen ab", "pair_go_left": "noch {n} offen", "pair_go_done": "alles erledigt", "buy_idle_h": "Scheinbar nicht mehr verkauft · {n}", "buy_idle_sub": "Diese Getränke wurden in den letzten 60 Tagen weder über die Kasse abgebucht noch geliefert. Nicht mehr im Verkauf: „Auslisten“ – nicht mehr zählen, nicht mehr bestellen; Bestand und Verlauf bleiben, auf der Artikelkarte wieder aktivierbar. Noch im Verkauf: „Wird noch verkauft“ – dann erscheint es hier nicht mehr. Die App listet nichts selbst aus.", "buy_idle_stock": "Soll-Bestand jetzt: {x}", "buy_idle_off": "Auslisten (nicht mehr zählen/bestellen)", "buy_idle_keep": "Wird noch verkauft", "buy_idle_kept": "OK: „{n}“ erscheint nicht mehr unter „Scheinbar nicht mehr verkauft“.", "ic_bought_h": "Wo gekauft (Lieferscheine, letztes Jahr)", "ic_bought_row": "{s} · zuletzt {d} · {n}×, zusammen {q} Fl.", "ic_bought_cost": "{e} pro Fl.", "ic_bought_nosup": "(kein Lieferant auf dem Schein)", "dp_new_btn": "＋ Nicht in der Liste: „{q}“ neu anlegen", "dp_new_any": "＋ Nicht in der Liste: neues Getränk anlegen", "dpn_h": "Neues Getränk anlegen", "dpn_sub": "Wird danach direkt in diese Rezeptzeile übernommen. Auch beim Wareneingang und bei der Inventur auffindbar (zuerst unter „noch kein Platz“).", "dpn_cq": "Inhalt pro Flasche/Packung (nötig für Abbuchung pro Glas/Gramm)", "dpn_cq_hint": "z. B. Sirup 0,7 l: 700 ml. Bei Abbuchung pro ganze Flasche leer lassen.", "dpn_cq_bad": "Nicht gespeichert: Inhalt muss eine Zahl über 0 und höchstens 100000 sein (oder leer). Bitte korrigieren.", "dpn_go": "Anlegen und auswählen", "dpn_back": "← Zurück zur Liste", "dpn_done": "Angelegt: {n} (in das Rezept übernommen – Rezept noch speichern)", "err_INV_DRINK_EXISTS": "Ein Getränk mit diesem Namen gibt es schon. Bitte in der Liste danach suchen und es auswählen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3010,7 +3012,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=123'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=124'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -14342,6 +14344,7 @@ function renderInvHome(){
     <div id="inv-mid"${S.q.trim() ? ' hidden' : ''}>
     ${W && (H.admin || ((S.stock || {}).count_stores || []).length || rcpStores().length) ? hintCardHTML('inv_moved') : ''}
     ${ihTodoHTML(state.invTodo)}
+    ${boss ? pairGoHTML() : ''}
     ${ihGridHTML()}
     ${kcTilesHTML()}
     <div class="btn2" style="margin-top:6px"><button class="btn ghost" data-act="ih-all">${esc(t('ih_all'))}</button>${W && H.sup ? `<button class="btn ghost" data-act="inv-new">${esc(t('inv_new'))}</button>` : ''}<button class="btn ghost" data-act="ih-rooms">${esc(t('ih_rooms'))}</button></div>
@@ -14663,6 +14666,14 @@ async function viewInvCard(){
   S.card = x; S.item = x; renderInvCard();   // S.item：编辑、再放一处、标签、合并这些旧的功能还读它
   icSupCatLoad(x);   // v245
   icCatLoad(x);   // v283：「🧴 缺了」要知道分类代码（纸品、一次性、清洁剂、瓦斯）
+  icBoughtLoad(x);   // v297
+}
+// v297：「在哪买过」：最近一年的送货单按供应商（数据库 v217 inv_item_bought；进价只有老板）。读到了再补画，读不到不提
+async function icBoughtLoad(X){
+  const S = invS(); if (!X || !('supplier' in X) || !X.track_stock || X.merged_into) return;
+  const L = await soft(rpc('inv_item_bought', { ...tok(), p_item: X.id }), null); if (!Array.isArray(L)) return;
+  S.bought = { id: X.id, L };
+  if (L.length && invHere('card') && S.card && S.card.id === X.id && !S.icEdit) await keepScroll(renderInvCard);
 }
 function icBoss(){ return !!(state.me && state.me.is_admin) && !state.viewAs; }
 function icH(title, btn, id){ return `<div class="ic-h"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3>${btn || ''}</div>`; }
@@ -14725,6 +14736,8 @@ function icBuyHTML(X){
   const rows = [icRow(t('ic_sup'), name, W && C.supplier ? icBtn('ic-sup', t('ic_edit')) : '')];
   const mix = icSupMix(X); if (mix) rows.push(mix);   // v243
   const none = icSupNone(X); if (none) rows.push(none);   // v245
+  const BG = S.bought && S.bought.id === X.id ? S.bought.L : [];   // v297：在哪买过（一件饮料可以在几家买；订货照样按上面的主供应商）
+  if (BG.length) rows.push(`<div class="small muted" style="margin:8px 0 2px">${esc(t('ic_bought_h'))}</div>${BG.map(b => `<div class="small">· ${esc(t('ic_bought_row', { s: b.supplier || t('ic_bought_nosup'), d: dayLabel(b.last_day), n: b.n, q: drkNum(b.qty) }))}${b.cost_cents != null ? esc(' · ' + t('ic_bought_cost', { e: eur(b.cost_cents) })) : ''}</div>`).join('')}`);
   if ('cost_cents' in X){
     if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cost">${esc(t('ic_cost'))}</label><input class="input" id="ic-cost" enterkeyhint="done" value="${esc(X.cost_cents != null ? eurInput(X.cost_cents) || '0' : '')}" inputmode="decimal" placeholder="6,40">
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-act="ic-cost-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="ic-x">${esc(t('drk_f_cancel'))}</button></div></div>`);
@@ -14966,7 +14979,7 @@ async function icSupOpen(){
   const sp = X.supplier || {}, L = ((S.stock || {}).suppliers || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name))), dlg = $('#photoDlg');
   const cur = sp.id || (sp.text ? '__other' : '');
   const opt = (v, label) => `<label class="ic-opt"><input type="radio" name="ic-sup" value="${esc(v)}"${v === cur ? ' checked' : ''}> <span>${esc(label)}</span></label>`;
-  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('ic_sup_pick'))}</h2><div class="small muted" style="margin-bottom:8px">${esc(invName(X))}</div>
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('ic_sup_pick'))}</h2><div class="small muted" style="margin-bottom:8px">${esc(invName(X))}<br>${esc(t('sup_pick_hint'))}</div>
     <div class="ic-opts">${L.map(s => opt(s.id, s.name)).join('')}${opt('__other', t('ic_sup_other'))}
     <input class="input" id="ic-sup-text" value="${esc(sp.id ? '' : sp.text || '')}" maxlength="80" placeholder="${esc(t('ic_sup_text_ph'))}" aria-label="${esc(t('ic_sup_text_ph'))}" style="margin:4px 0 8px">
     ${opt('', t('ic_sup_none'))}</div>
@@ -15862,6 +15875,13 @@ function invDecideItems(T){
   if (T && T.misses) out.push(invMissRowHTML(T));
   return out;
 }
+// v297（老板 12-16：配对页藏得太深）：物品首页一个大按钮，写清配到哪了、还有几件，点了直接到「待处理」
+function pairGoHTML(){
+  const S = invS(), P = S.pair, B = S.buy; if (!P && !B) return '';
+  const st = curStore(), pc = P && (P.cov || []).find(c => c.store === st), nU = S.drinks ? drkUnFor(st).length : 0, nB = B ? (B.lines || []).length + (B.sup || []).length : 0, n = nU + nB;
+  const bits = [pc && +pc.total > 0 ? t('pair_go_cov', { s: st, p: Math.floor(100 * +pc.ok / +pc.total) }) : '', B ? t('buy_sup_cov', { a: B.sup_ok, b: B.sup_total }) : '', n ? t('pair_go_left', { n }) : t('pair_go_done')].filter(Boolean);
+  return `<button class="btn ghost" data-act="drk-todo" style="height:auto;min-height:56px;padding:10px 14px;margin:0 0 12px;text-align:left;display:block;width:100%"><strong>${esc(t('pair_go_btn'))}</strong>${n ? ` <span class="tag pend">${n}</span>` : ''}<div class="small muted" style="font-weight:400;margin-top:2px;white-space:normal">${esc(bits.join(' · '))}</div></button>`;
+}
 function invTodoLines(T){ return invTodoItems(T).map(x => x.html); }   // 「今天」页的物品待办（E6）
 function invTodoCardHTML(T){   // 「今天」页：主管（老板的「今天」是每日核对，看底部「物品」上的数字）
   const L = invTodoLines(T); if (!L.length) return '';
@@ -16272,7 +16292,7 @@ function buyEdHTML(E){
   const body = E.mode === 'item' ? `<strong>${esc(t('buy_ed_map_h', { n: E.item_name || '?' }))}</strong>`
     : `<strong>${esc(t('buy_ed_new_h'))}</strong>${f('name_de', t('buy_f_de'), ' maxlength="80"')}${f('name_zh', t('buy_f_zh'), ' maxlength="80"')}
       <div class="row" style="gap:8px">${f('content_qty', t('buy_f_ml'), ' inputmode="decimal" style="flex:1"')}${f('pack_qty', t('buy_f_pk'), ' inputmode="numeric" style="flex:1"')}</div>
-      <div class="field" style="margin:6px 0 0"><label>${esc(t('buy_f_sup'))}</label><select class="input" data-buye="supplier_id"><option value="">—</option>${sups.map(s => `<option value="${s.id}"${s.id === E.supplier_id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>`;
+      <div class="field" style="margin:6px 0 0"><label>${esc(t('buy_f_sup'))}</label><select class="input" data-buye="supplier_id"><option value="">—</option>${sups.map(s => `<option value="${s.id}"${s.id === E.supplier_id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}<option value="__new">${esc(t('sup_new_opt'))}</option></select><div class="small muted">${esc(t('sup_pick_hint'))}</div></div>`;   // v297
   return `<div class="sheet" style="margin-top:8px;padding:10px 12px">${body}${puRow}${book ? `<div class="small muted" style="margin-top:6px">${esc(book)}</div>` : ''}
     <div class="row" style="margin-top:10px;gap:8px"><button class="btn" data-act="buy-ed-save">${esc(t(E.src === 'new' && E.done ? 'buy_ed_save_book' : 'save'))}</button><button class="btn ghost" data-act="buy-ed-cancel">${esc(t('cancel'))}</button></div></div>`;
 }
@@ -16297,21 +16317,24 @@ function buySupHTML(d){
   return `<div class="item"><div><strong>${esc(invName(d) || '?')}</strong>${(d.stores || []).map(s => ' ' + storeTag(s)).join('')}</div>
     ${a ? `<div class="pair-ai"><div class="small muted">${esc(t('pair_ai_h'))}</div><strong>${esc(a.supplier_name || t('buy_sup_new', { s: a.new_supplier || '?' }))}</strong>${note ? `<div class="small muted">${esc(note)}</div>` : ''}
       <div class="rc-quick"><button class="main" data-act="buy-sup-use" data-id="${a.id}">${esc(t('pair_use'))}</button><button data-act="buy-rej" data-id="${a.id}">${esc(t('pair_rej'))}</button></div></div>` : ''}
-    <select class="input" data-buysup="${d.id}" style="margin-top:6px" aria-label="${esc(t('buy_f_sup'))}"><option value="">${esc(t('buy_sup_pick'))}</option>${sups.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>`;
+    <select class="input" data-buysup="${d.id}" style="margin-top:6px" aria-label="${esc(t('buy_f_sup'))}"><option value="">${esc(t('buy_sup_pick'))}</option>${sups.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}<option value="__new">${esc(t('sup_new_opt'))}</option></select></div>`;   // v297：下拉里直接加新供应商
 }
 // 「待处理」：收银商品那一块下面
 function buyBoxHTML(){
   const S = invS(), B = S.buy; if (!B || !(state.me && state.me.is_admin) || state.viewAs) return '';
   const L = B.lines || [], nw = L.map((x, i) => ({ x, i })).filter(o => o.x.src === 'new'), old = L.map((x, i) => ({ x, i })).filter(o => o.x.src === 'other');
-  const sup = B.sup || [], all = !!S.buyAll, show = all ? sup : sup.slice(0, 8);
+  const sup = (B.sup || []).filter(d => !d.idle), idle = (B.sup || []).filter(d => d.idle), all = !!S.buyAll, show = all ? sup : sup.slice(0, 8);   // v297：好像不卖了的单独一块
   const ai = S.buyBusy ? `<div class="small" style="margin:6px 0">${esc(t('buy_ai_busy'))}</div>`
     : +B.ai_todo > 0 ? `<button class="btn ghost" data-act="buy-ai" style="margin:6px 0">${esc(t('pair_ai_btn', { n: B.ai_todo }))}</button>` : '';
   return `<h3 style="margin-top:18px">${esc(t('buy_h'))}</h3><div class="small muted" style="margin-bottom:6px">${esc(t('buy_sub'))}</div>${ai}
     ${nw.length ? `<h4 style="margin:10px 0 4px">${esc(t('buy_new_h', { n: nw.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_new_sub'))}</div><div class="list">${nw.map(o => buyLineHTML(o.x, o.i)).join('')}</div>` : ''}
     ${old.length ? `<h4 style="margin:14px 0 4px">${esc(t('buy_old_h', { n: old.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_old_sub'))}</div><div class="list">${old.map(o => buyLineHTML(o.x, o.i)).join('')}</div>` : ''}
     <h4 style="margin:14px 0 4px">${esc(t('buy_sup_h'))} · <span style="color:${sup.length ? 'var(--copper)' : 'var(--celadon)'}">${esc(t('buy_sup_cov', { a: B.sup_ok, b: B.sup_total }))}</span></h4>
-    ${sup.length ? `<div class="small muted" style="margin-bottom:6px">${esc(t('buy_sup_sub'))}</div><div class="list">${show.map(buySupHTML).join('')}</div>
-      ${sup.length > show.length ? `<button class="link" data-act="buy-all" style="margin:6px 0">${esc(t('buy_sup_more', { n: sup.length }))}</button>` : ''}` : `<div class="small muted">${esc(t('buy_sup_none'))}</div>`}`;
+    ${sup.length ? `<div class="small muted" style="margin-bottom:6px">${esc(t('buy_sup_sub2'))}</div><div class="list">${show.map(buySupHTML).join('')}</div>
+      ${sup.length > show.length ? `<button class="link" data-act="buy-all" style="margin:6px 0">${esc(t('buy_sup_more', { n: sup.length }))}</button>` : ''}` : idle.length ? '' : `<div class="small muted">${esc(t('buy_sup_none'))}</div>`}
+    ${idle.length ? `<h4 style="margin:14px 0 4px">${esc(t('buy_idle_h', { n: idle.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_idle_sub'))}</div>
+      <div class="list">${(S.buyIdleAll ? idle : idle.slice(0, 8)).map(buyIdleHTML).join('')}</div>
+      ${idle.length > 8 && !S.buyIdleAll ? `<button class="link" data-act="buy-idle-all" style="margin:6px 0">${esc(t('buy_sup_more', { n: idle.length }))}</button>` : ''}` : ''}`;
 }
 async function buyReload(msg){ const S = invS(); S.buyEd = null; S.stockAt = 0; await drkReload(msg); }   // drkReload 也读 buy（pairLoad）；新建的饮料要进收货的清单
 async function buyLineSet(x, mode, extra, btn){
@@ -16348,15 +16371,36 @@ async function buyEdSave(btn){
   buyLineSet(x, 'create', { per_unit: pu, ai: E.ai, p_new: { name_de: String(E.name_de || '').trim(), name_zh: String(E.name_zh || '').trim(),
     content_qty: ml > 0 ? ml : null, content_unit: ml > 0 ? 'ml' : null, pack_qty: String(E.pack_qty || '').trim() ? pk : null, supplier_id: E.supplier_id || null } }, btn);
 }
-document.addEventListener('input', ev => { const k = ev.target && ev.target.dataset && ev.target.dataset.buye, E = invS().buyEd; if (k && E) E[k] = ev.target.value; });   // v296：表里填的，页面重画（AI 写完建议）时不丢
+document.addEventListener('input', ev => { const k = ev.target && ev.target.dataset && ev.target.dataset.buye, E = invS().buyEd; if (k && E && ev.target.value !== '__new') E[k] = ev.target.value; });   // v296：表里填的，页面重画（AI 写完建议）时不丢
 document.addEventListener('change', async ev => {   // v296：没有供应商的饮料，自己选一家
-  if (ev.target && ev.target.dataset && ev.target.dataset.buye){ const E = invS().buyEd; if (E) E[ev.target.dataset.buye] = ev.target.value; return; }
+  if (ev.target && ev.target.dataset && ev.target.dataset.buye){ const E = invS().buyEd;
+    if (ev.target.value === '__new'){ ev.target.value = (E && E.supplier_id) || ''; supNewAsk(async r => { const E2 = invS().buyEd; if (E2) E2.supplier_id = r.id; await buyLoad(); if (invHere('drinks')) keepScroll(() => renderInvDrinks()); }); return; }   // v297
+    if (E) E[ev.target.dataset.buye] = ev.target.value; return; }
   const id = ev.target && ev.target.dataset && ev.target.dataset.buysup; if (!id || !ev.target.value) return;
-  const S = invS(), sel = ev.target; sel.disabled = true;
-  try { const r = await rpc('inv_item_supplier_set', { ...tok(), p_item: id, p_supplier: sel.value, p_text: null });
-    const d = ((S.buy || {}).sup || []).find(x => x.id === id); await buyLoad(); if (invHere('drinks')) keepScroll(() => renderInvDrinks()); toast(t('buy_sup_used', { n: d ? invName(d) : '', s: (r && r.supplier) || '' })); }
-  catch(e){ toast(errText(e), true); sel.disabled = false; }
+  if (ev.target.value === '__new'){ ev.target.value = ''; supNewAsk(r => buySupSet(id, r.id, null)); return; }   // v297：先加供应商，加好直接用在这件饮料上
+  buySupSet(id, ev.target.value, ev.target);
 });
+async function buySupSet(id, sup, sel){
+  const S = invS(); if (sel) sel.disabled = true;
+  try { const r = await rpc('inv_item_supplier_set', { ...tok(), p_item: id, p_supplier: sup, p_text: null });
+    const d = ((S.buy || {}).sup || []).find(x => x.id === id); await buyLoad(); if (invHere('drinks')) keepScroll(() => renderInvDrinks()); toast(t('buy_sup_used', { n: d ? invName(d) : '', s: (r && r.supplier) || '' })); }
+  catch(e){ toast(errText(e), true); if (sel) sel.disabled = false; }
+}
+// v297：在下拉里加新供应商（老板）：加好以后 done(新供应商) 接着用它；订货、收货用的名单也要重读
+function supNewAsk(done){
+  rsOpen({ title: t('sup_add_t'), hint: t('sup_add_hint'), ph: 'Ueno Gourmet', btn: t('sup_add_go'), need: true, send: async v => {
+    const r = await rpc('inv_supplier_add', { ...tok(), p_name: v }); const S = invS(); S.stock = null; S.stockAt = 0; S.ord = null;
+    toast(t('sup_added', { s: r.name })); await done(r); } });
+}
+// v297：两个供应商名字算不算同一家（和数据库 _inv_rc_sup_ok 一样：去掉大小写和标点，一个包含另一个）
+function supNameOk(a, b){ const n = x => String(x || '').toLowerCase().replace(/[^0-9a-zäöüß\u4e00-\u9fff]+/g, ''); const x = n(a), y = n(b); return !!(x && y && (x.includes(y) || y.includes(x))); }
+// v297：没有供应商、好像不卖了的饮料（60 天没从收银扣过、没进过货）：老板「下架」或「还在卖」，App 不自己下架
+function buyIdleHTML(d){
+  const st = d.stock ? Object.entries(d.stock).map(([s, v]) => `${s} ${drkNum(v)}`).join(' · ') : '';
+  return `<div class="item"><div><strong>${esc(invName(d) || '?')}</strong>${(d.stores || []).map(s => ' ' + storeTag(s)).join('')}</div>
+    ${st ? `<div class="small muted">${esc(t('buy_idle_stock', { x: st }))}</div>` : ''}
+    <div class="rc-quick"><button data-act="buy-idle-off" data-id="${d.id}">${esc(t('buy_idle_off'))}</button><button data-act="buy-idle-keep" data-id="${d.id}">${esc(t('buy_idle_keep'))}</button></div></div>`;
+}
 function drkImportsHTML(D){
   const rows = (D.imports || []).map(i => {
     const L = i.last, bad = L && L.status === 'bad' && !(L.day && i.last_day && L.day <= i.last_day);   // 这天已经有读好的就不提
@@ -16610,6 +16654,7 @@ function renderInvSups(){
       ${boss && sp.catalog !== false ? `<button class="link" data-act="ord-si" data-sup="${sp.id}" data-name="${esc(sp.name)}" style="margin-top:8px;white-space:normal;text-align:left">${esc(t('ord_si_btn', { s: sp.name, n: (+sp.items || 0) - (+sp.main_items || 0) }))}</button>` : ''}
       ${boss && W && sp.catalog === false && +sp.items > 0 ? `<div><button class="link" data-act="sup-bulk" data-f="sup" data-sup="${sp.id}" data-name="${esc(sp.name)}" style="margin-top:8px;white-space:normal;text-align:left">${esc(t('isu_main_list', { n: +sp.items }))}</button></div>` : ''}
       ${boss && W ? `<div><button class="link" data-act="sup-bulk" data-sup="${sp.id}" data-name="${esc(sp.name)}" style="margin-top:6px;white-space:normal;text-align:left">${esc(t('sb_btn'))}</button></div>` : ''}
+      ${boss && W ? `<div><button class="link" data-act="sup-ren" data-sup="${sp.id}" data-name="${esc(sp.name)}" style="margin-top:6px">${esc(t('sup_ren_btn'))}</button></div>` : ''}
       <div><button class="link" data-act="ord-home" style="margin-top:6px">${esc(t('isu_orders'))}</button></div></div>`;
   const un = boss ? (D.unlinked || []) : [], sps = st.suppliers || [];
   $('#main').innerHTML = `${head}
@@ -17871,11 +17916,43 @@ function dpRowsHTML(act, q, hint, cur, list, like){
 function drkPickOpen(P){
   state.dp = Object.assign({ q: '', at: Date.now() }, P); const dlg = $('#photoDlg');
   dlg.innerHTML = `<h2 style="margin-top:0;outline:0" tabindex="-1" autofocus>${esc(t('dp_h'))}</h2>${P.note ? `<div class="small muted">${esc(P.note)}</div>` : P.hint ? `<div class="small muted">${esc(t('stk_l_on_note', { x: P.hint }))}</div>` : ''}
-    <input type="search" class="input" id="dp-q" placeholder="${esc(t('qp_q'))}" autocomplete="off" style="margin-top:8px">
-    <div class="dp-list" id="dp-list">${dpRowsHTML('dp-pick', '', P.hint, P.cur, P.list, P.like)}</div>
+    <input type="search" class="input" id="dp-q" placeholder="${esc(t('qp_q'))}" autocomplete="off" style="margin-top:8px" value="${esc(P.q || '')}">
+    <div class="dp-list" id="dp-list">${dpRowsHTML('dp-pick', P.q || '', P.hint, P.cur, P.list, P.like)}</div><div id="dp-new">${dpNewBtnHTML(P)}</div>
     ${(P.extra || []).length ? `<div class="rc-quick" style="margin:0 0 12px">${P.extra.map(x => `<button data-act="dp-pick" data-id="${esc(x[0])}">${esc(x[1])}</button>`).join('')}</div>` : ''}
     <button class="btn ghost" data-act="dp-close">${esc(t('dp_close'))}</button>`;
   if (!dlg.open) dlg.showModal();
+}
+// v297（老板 12-16：配方里找不到原料就直接建）：P.mk = { store, added(新饮料) } 才有「＋ 新建」
+function dpNewBtnHTML(P){ if (!P || !P.mk || !invW()) return ''; const q = String(P.q || '').trim();
+  return `<button class="btn ghost" data-act="dp-new" style="margin:0 0 10px;white-space:normal;height:auto;min-height:46px">${esc(q ? t('dp_new_btn', { q }) : t('dp_new_any'))}</button>`; }
+async function dpNewForm(){
+  const P = state.dp, dlg = $('#photoDlg'); if (!P || !P.mk) return;
+  const boss = !!(state.me && state.me.is_admin) && !state.viewAs, S = invS();
+  if (boss && !((S.buy || {}).suppliers || (S.stock || {}).suppliers)){ const d = await soft(rpc('inv_stock_home', tok()), null); if (d){ S.stock = d; S.stockAt = Date.now(); } }
+  if (state.dp !== P) return;
+  const F = P.nf || (P.nf = { de: String(P.q || '').trim(), zh: '', cq: '', cu: 'ml', pk: '', sup: '' }), sups = ((S.buy || {}).suppliers || (S.stock || {}).suppliers || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('dpn_h'))}</h2><div class="small muted" style="margin-bottom:8px">${esc(t('dpn_sub'))}</div>
+    <div class="field"><label for="dpn-de">${esc(t('buy_f_de'))}</label><input class="input" id="dpn-de" data-dpn="de" maxlength="80" autocomplete="off" value="${esc(F.de)}"></div>
+    <div class="field"><label for="dpn-zh">${esc(t('buy_f_zh'))}</label><input class="input" id="dpn-zh" data-dpn="zh" maxlength="80" autocomplete="off" value="${esc(F.zh)}"></div>
+    <div class="field"><label for="dpn-cq">${esc(t('dpn_cq'))}</label><div class="row" style="gap:8px"><input class="input" id="dpn-cq" data-dpn="cq" inputmode="decimal" placeholder="700" autocomplete="off" value="${esc(F.cq)}" style="flex:1">${drkCuSel('data-dpn="cu" style="flex:none;width:90px" aria-label="ml / l / g"', F.cu, ['ml', 'l', 'g'])}</div><div class="small muted">${esc(t('dpn_cq_hint'))}</div></div>
+    <div class="field"><label for="dpn-pk">${esc(t('buy_f_pk'))}</label><input class="input" id="dpn-pk" data-dpn="pk" inputmode="numeric" autocomplete="off" value="${esc(F.pk)}"></div>
+    ${boss && sups.length ? `<div class="field"><label for="dpn-sup">${esc(t('buy_f_sup'))}</label><select class="input" id="dpn-sup" data-dpn="sup"><option value="">—</option>${sups.map(x => `<option value="${x.id}"${F.sup === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><div class="small muted">${esc(t('sup_pick_hint'))}</div></div>` : ''}
+    <button class="btn" data-act="dpn-go" style="margin:10px 0 8px">${esc(t('dpn_go'))}</button><button class="link" data-act="dpn-back">${esc(t('dpn_back'))}</button>`;
+  if (!dlg.open) dlg.showModal();
+}
+['input', 'change'].forEach(e => document.addEventListener(e, ev => { const k = ev.target && ev.target.dataset && ev.target.dataset.dpn, P = state.dp; if (k && P && P.nf) P.nf[k] = ev.target.value; }));   // v297：新建表里填的
+async function dpNewGo(el){
+  const P = state.dp; if (!P || !P.nf || !P.mk) return; const F = P.nf, de = String(F.de || '').trim(), zh = String(F.zh || '').trim(), cqs = String(F.cq || '').trim(), pks = String(F.pk || '').trim();
+  if (!de && !zh){ toast(t('err_INV_NAME_EMPTY'), true); return; }
+  if (cqs && !drkCqChk(cqs, F.cu)) return;   // 格式不对就提示；写成 0,7 ml、40 升这种先问一句
+  const ci = cqs ? drkCqIn(cqs, F.cu) : null, cq = ci ? stkNum(ci.q) : null, cu = ci && ci.u === 'g' ? 'g' : 'ml'; if (cqs && !(cq > 0 && cq <= 100000)){ toast(t('dpn_cq_bad'), true); return; }
+  const pk = pks ? Number(pks.replace(',', '.')) : null; if (pks && !(Number.isInteger(pk) && pk >= 2 && pk <= 500)){ toast(t('err_INV_PACK_BAD'), true); return; }
+  await invLock(el, async () => { let r;
+    try { r = await rpc('inv_drink_quick_new', { ...tok(), p_data: { name_de: de || null, name_zh: zh || null, content_qty: cq, content_unit: cq ? cu : null, pack_qty: pk, supplier_id: F.sup || null, store: P.mk.store || null } }); }
+    catch(e){ toast(errText(e), true); return; }
+    if (state.dp !== P) return;
+    const S = invS(); S.home = null; S.res = null; S.stockAt = 0;
+    P.mk.added(r); toast(t('dpn_done', { n: invName(r) })); drkPickDone(r.id); });
 }
 function drkPickDone(v){ const P = state.dp, dlg = $('#photoDlg'); state.dp = null; if (dlg.open) dlg.close(); if (!P || !v) return; if (stkDrink(v) || (P.list || []).some(d => d.id === v)) dpRemember(v); P.on(v); }
 // 数量的 −/＋：减到 0 以下就不动（没填或填错时从 1 开始）
@@ -18307,6 +18384,7 @@ function ilAfter(kind, ch, store){
     if (kind === 'off' || kind === 'stop'){ Q.data.drinks = (Q.data.drinks || []).filter(x => !gone.has(x.id)); keepScroll(renderInvQplace); }
     else viewInvQplace(); return; }
   if (S.view === 'card') keepScroll(viewInvCard);
+  if (S.view === 'drinks'){ if (S.buy) S.buy.sup = (S.buy.sup || []).filter(x => !gone.has(x.id)); keepScroll(() => drkReload()); }   // v297：配对页「下架」
 }
 // 每行的 ⋯：这家店不卖了 / 又卖了、停用、打开物品卡
 function ilMore(id){
@@ -20392,6 +20470,7 @@ function rsOpen(o){
     <button type="button" class="btn${o.danger ? ' warn' : ''}" data-act="rs-send" style="margin-bottom:8px">${esc(o.btn)}</button>
     <button type="button" class="btn ghost" data-act="rs-close">${esc(t('cancel'))}</button>`;
   if (!dlg.open) dlg.showModal();
+  if (o.val){ const x = $('#rs-text'); if (x) x.value = o.val; }   // v297：改名字时先填好旧的
   setTimeout(() => { const x = $('#rs-text'); if (x) x.focus(); }, 50);
 }
 async function rsSend(el){
@@ -24180,6 +24259,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
 ['il-off', 'il-on', 'il-stop', 'il-restart', 'il-go-off', 'il-go-on', 'il-go-stop', 'il-go-restart', 'il-undo', 'il-m-off', 'il-m-on', 'il-m-stop', 'il-m-restart', 'il-unplaced-off', 'ic-move', 'ic-move-go', 'ic-store', 'ic-sup', 'ic-sup-save', 'ic-stock-sw', 'ic-stop', 'ic-stop-go', 'ic-restart',
   'ic-target', 'ic-target-save', 'ic-content', 'ic-content-save', 'ic-cost', 'ic-cost-save', 'ic-cost-use', 'ic-unlink', 'ic-pack', 'ic-rc', 'inv-stop', 'qp-stop', 'drk-off'].forEach(a => VIEW_BLOCK.add(a));   // v236（数据库 v163）：这家店卖不卖、停用、物品卡的「改」   // v206（网页 3/4）：饮料 / 订货
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
+['buy-idle-off', 'buy-idle-keep', 'sup-ren', 'dp-new', 'dpn-go'].forEach(a => VIEW_BLOCK.add(a));   // v297
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-c-start', 'sup-c-done', 'sup-c-cancel', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['mrb-go'].forEach(a => VIEW_BLOCK.add(a));   // 一次判几条：查看模式只能看（按钮本来就不显示，这里兜底）
 ['tkx-sticky'].forEach(a => VIEW_BLOCK.add(a));   // v262：下面固定的大按钮（查看模式本来就不显示）
@@ -28164,7 +28244,7 @@ document.addEventListener('click', async ev => {
     }
     case 'inv-misses': { const S = invS(); S.fromSets = S.view === 'sets' ? 'misses' : null; invGo('misses'); break; }
     case 'inv-drinks': { const S = invS(), y = S.dl ? S.backY || 0 : 0; S.dEdit = null; S.drkFrom = null; S.dl = null; S.dInfo = null; S.rcp = null; invGo('drinks'); if (y) window.scrollTo(0, y); break; }   // v137：饮料库存；v184：从「配到饮料」取消回来，停在原来的位置
-    case 'drk-tab': { const S = invS(); S.drkTab = el.dataset.k; renderInvDrinks(); break; }
+    case 'drk-tab': { const S = invS(); S.drkTab = el.dataset.k; renderInvDrinks(); if (S.drkTab === 'todo'){ pairAuto(); buyAuto(); } break; }   // v297：从「销量」那一栏切过来也自动叫 AI（以前只有一打开就在「待处理」才叫）
     case 'drk-week': { const S = invS(); S.wkFrom = S.view === 'home' ? 'home' : 'reports';   // v187：每周饮料小结
       if (storeOk(el.dataset.store) && el.dataset.store !== curStore()){ state.storeSel = { s: el.dataset.store, at: Date.now(), auto: autoStore() }; LS.set('curStore', el.dataset.store); }
       invGo('dweek'); break; }
@@ -28280,6 +28360,9 @@ document.addEventListener('click', async ev => {
     case 'dp-pick': if (state.dp && Date.now() - state.dp.at < 400) break;   // 窗口刚打开：连点的第二下不算
       drkPickDone(el.dataset.id); break;
     case 'dp-close': { state.dp = null; const d = $('#photoDlg'); if (d.open) d.close(); break; }
+    case 'dp-new': dpNewForm(); break;   // v297
+    case 'dpn-go': dpNewGo(el); break;
+    case 'dpn-back': { const P = state.dp; if (P) drkPickOpen(P); break; }
     case 'stk-dup-view': if (el.dataset.inline) state.dupQ = null; stkDupView(el.dataset.id); break;   // v188：好像已经登记过的那张（从页面上的黄框点的：没有「回去」）
     case 'stk-dup-back': stkDupDlg(); break;
     case 'stk-dup-ok': stkDupOk(el); break;
@@ -28517,7 +28600,9 @@ document.addEventListener('click', async ev => {
     case 'drk-rc-q': { rcpKeep(); const R = invS().rcp, l = R && R.lines[+el.dataset.i]; if (l){ l.qty = el.dataset.q; l.unit = el.dataset.u; keepScroll(() => renderInvRecipe()); } break; }   // 整瓶 / 一杯 170 ml / shot 60 ml
     case 'drk-rc-pick': { rcpKeep(); const S = invS(), R = S.rcp, l = R && R.lines[+el.dataset.i]; if (!l) break;
       const PL = (R.k ? (S.rh || {}).drinks : (S.drinks || {}).drinks) || [];   // v220：配方页用不带进价的那份清单
-      drkPickOpen({ list: PL, hint: R.article, note: t('drk_rc_note', { a: R.article }), cur: l.item_id || null, on: v => {
+      drkPickOpen({ list: PL, hint: R.article, note: t('drk_rc_note', { a: R.article }), cur: l.item_id || null,
+        mk: invW() ? { store: R.store || (S.rh || {}).store || curStore(), added: d => { if (!PL.some(x => x.id === d.id)) PL.push(d); S.drkAt = 0; } } : null,   // v297：找不到就新建（建好放进这份名单、直接选上）
+        on: v => {
         const R2 = invS().rcp; if (R2 !== R || !R.lines.includes(l) || state.tab !== 'inv' || invS().view !== 'recipe') return; rcpKeep();
         if (l.item_id !== v){ l.item_id = v; l.cq = ''; l.cu = ''; const d = PL.find(x => x.id === v); if (!(d && d.content_unit && l.unit === d.content_unit)){ l.unit = 'unit'; l.qty = '1'; } }   // 换了饮料：先按整瓶，要按杯点下面的按钮
         keepScroll(() => renderInvRecipe()); } }); break; }
@@ -28572,6 +28657,17 @@ document.addEventListener('click', async ev => {
     case 'pair-ai': pairAiRun(true); break;   // v295
     case 'buy-ai': buyAiRun(true); break;   // v296
     case 'buy-all': invS().buyAll = true; keepScroll(() => renderInvDrinks()); break;
+    case 'buy-idle-all': invS().buyIdleAll = true; keepScroll(() => renderInvDrinks()); break;   // v297
+    case 'buy-idle-off': { const d = (((invS().buy || {}).sup) || []).find(x => x.id === el.dataset.id); if (d) ilConfirm('stop', [d.id], { store: curStore(), rows: [d] }); break; }   // v297：用原来的「停用」（不再盘点、不再订货）
+    case 'buy-idle-keep': { const S = invS(), d = ((S.buy || {}).sup || []).find(x => x.id === el.dataset.id); if (!d) break;
+      await invLock(el, async () => { try { await rpc('inv_pair_keep_set', { ...tok(), p_item: d.id }); } catch(e){ toast(errText(e), true); return; }
+        await buyLoad(); if (invHere('drinks')) keepScroll(() => renderInvDrinks()); toast(t('buy_idle_kept', { n: invName(d) })); }); break; }
+    case 'sup-ren': { const id = el.dataset.sup, old = el.dataset.name || '';   // v297：供应商改名字（老板）
+      rsOpen({ title: t('sup_ren_t', { s: old }), hint: t('sup_ren_hint'), val: old, btn: t('inv_save'), need: true, send: async v => {
+        const nv = v.replace(/\s+/g, ' ').trim(); if (nv === old){ toast(t('sup_ren_same')); return; }
+        if (!supNameOk(old, nv) && !confirm(t('sup_ren_warn', { n: nv, o: old }))) return;
+        const r = await rpc('inv_supplier_rename', { ...tok(), p_id: id, p_name: nv }); const S = invS(); S.stock = null; S.stockAt = 0; S.buy = null; S.card = null;
+        toast(t('sup_ren_done', { o: r.old, n: r.name, k: r.items })); ordReload(); } }); break; }
     case 'buy-ed-cancel': invS().buyEd = null; keepScroll(() => renderInvDrinks()); break;
     case 'buy-ed-save': buyEdSave(el); break;
     case 'buy-l-new': case 'buy-l-map': case 'buy-l-other': case 'buy-l-known': case 'buy-l-ai': {
@@ -29430,7 +29526,7 @@ document.addEventListener('input', ev => {
   if (ev.target.dataset && (ev.target.dataset.ctk || (ev.target.dataset.ct && ev.target.classList.contains('ct-b')))){ ctTot(ev.target.dataset.ctk || ev.target.dataset.ct); return; }   // v233
   if (ev.target.dataset && (ev.target.dataset.otg || ev.target.dataset.otgk)){ otgTot(ev.target.dataset.otg || ev.target.dataset.otgk); return; }   // v233
   if (id === 'ord-si-q'){ const O = invS().osi, b = document.getElementById('ord-si-list'); if (O && O.items && b){ O.q = ev.target.value; b.innerHTML = ordSiListHTML(O); } return; }   // v188
-  if (id === 'dp-q'){ const P = state.dp, b = document.getElementById('dp-list'); if (P && b){ P.q = ev.target.value; b.innerHTML = dpRowsHTML('dp-pick', P.q, P.hint, P.cur, P.list, P.like); b.scrollTop = 0; } return; }   // v181：选饮料的窗口
+  if (id === 'dp-q'){ const P = state.dp, b = document.getElementById('dp-list'); if (P && b){ P.q = ev.target.value; b.innerHTML = dpRowsHTML('dp-pick', P.q, P.hint, P.cur, P.list, P.like); b.scrollTop = 0; const nb = document.getElementById('dp-new'); if (nb) nb.innerHTML = dpNewBtnHTML(P); } return; }   // v181：选饮料的窗口
   if (id === 'ls-q'){ const L = invS().ls, b = document.getElementById('ls-list'); if (L && b){ L.q = ev.target.value; b.innerHTML = dpRowsHTML('ls-pick', L.q, '', L.item_id); } return; }   // v181：报损页找饮料
   if (id === 'ls-qty'){ const L = invS().ls, b = document.getElementById('ls-go'); if (L){ L.qty_note = ev.target.value; if (b) b.textContent = lsGoText(L); } return; }
   if (id === 'drk-q'){ invS().drkFind = ev.target.value; const b = document.getElementById('drk-list'); if (b) b.innerHTML = drkListHTML(invS().drinks || {}); return; }   // v235
