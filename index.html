@@ -747,6 +747,8 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .rc-line small{display:block;color:var(--muted);font-size:13px}
 .rc-x{min-width:40px;min-height:40px;font-size:18px;text-align:right}
 .rc-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pair-ai{margin-top:8px;padding:8px 10px;border-left:4px solid var(--celadon);background:#f6faf8;border-radius:var(--r-s)}   /* v295：AI 的配对建议 */
+.pair-ai .rc-quick{margin-top:6px}
 .rc-quick button{border:1.5px solid var(--line);background:#fff;border-radius:var(--r-s);padding:9px 12px;font-weight:600;font-size:14px;color:var(--ink)}
 @keyframes rcflash{0%{background:#FFF1C9}100%{background:transparent}}
 .rc-flash{animation:rcflash 1.8s ease-out}
@@ -965,7 +967,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v294';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v295';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -2982,6 +2984,8 @@ Object.assign(I18N.zh, {"__v292": 1, "arv_note_ph": "告诉 AI 为什么（可�
 Object.assign(I18N.de, {"__v292": 1, "arv_note_ph": "Der KI sagen, warum (freiwillig). Z. B.: Handys in der weißen Schale reicht, Laden nicht nötig", "arv_note_hint": "Wird als KI-Regel für diese Aufgabe gespeichert: Die KI prüft Fotos dieser Aufgabe künftig danach. Die KI schaut auch, ob die Aufgabe geändert werden sollte – Vorschläge kommen unter „Verwaltung → KI-Vorschläge“.", "arv_note_fixed": "Diese Aufgabe nutzt eine früher geschriebene Prüfanleitung, KI-Regeln greifen hier nicht. Die KI schaut aber, ob die Aufgabe geändert werden sollte (Vorschlag unter „Verwaltung → KI-Vorschläge“).", "arv_rules_n": "🤖 Diese Aufgabe hat schon {n} KI-Regeln: {x}", "arv_ref": "So ist es künftig auch erledigt (bei „Kein Problem“ dieses Foto als Vergleichsfoto „So sieht fertig aus“ hinzufügen)", "arv_ref_full": "Vergleichsfotos sind voll (die KI nutzt höchstens 3). Für „So ist es künftig auch erledigt“ zuerst eins in der Aufgabe löschen.", "arv_rule_saved": ", Regel gespeichert", "arv_ref_done": "Als Vergleichsfoto „So sieht fertig aus“ hinzugefügt", "arv_sugg_new": "💡 KI schlägt eine Änderung der Aufgabe vor: {t} (unter „Verwaltung → KI-Vorschläge“)", "arv_note_short": "Bitte mindestens 2 Zeichen schreiben oder das Feld leer lassen.", "tf_rules_t": "🤖 Deine Regeln für die KI ({n})", "tf_rules_hint": "Das „Warum“ aus „Fotos, bei denen die KI zweifelt“. Die KI prüft Fotos dieser Aufgabe danach. Nicht mehr nötig: „Deaktivieren“ (bleibt gespeichert).", "tf_rules_fixed": "Dieser Punkt nutzt eine früher geschriebene Prüfanleitung, die KI nutzt die Regeln hier nicht.", "tf_rule_ok": "geschrieben bei „Kein Problem“", "tf_rule_bad": "geschrieben bei „Wirklich ein Problem“", "tf_rule_off": "Deaktivieren", "tf_rule_off_conf": "Diese Regel deaktivieren? Die KI richtet sich dann nicht mehr danach (bleibt gespeichert).", "tf_rule_offed": "Deaktiviert", "tf_rule_sugg": "💡 KI-Vorschlag: {t}", "err_TASK_RULE_BAD": "Das „Warum“ muss 2 bis 300 Zeichen lang sein. Bitte kürzen und nochmal tippen.", "err_TASK_RULE_MANY": "Für diesen Punkt gibt es schon 10 KI-Regeln (die KI liest höchstens 10). Bitte zuerst in der Aufgabe ein paar nicht mehr nötige deaktivieren.", "err_TASK_REF_NOT_OK": "Nur Fotos mit „Kein Problem“ können als „So sieht fertig aus“ gespeichert werden.", "err_TASK_REF_FULL": "Die Vergleichsfotos dieser Aufgabe sind voll (KI nutzt höchstens 3, höchstens 4 Fotos). Bitte zuerst eins in der Aufgabe löschen.", "err_TASK_REF_ADDED": "Dieses Foto ist schon ein Vergleichsfoto.", "err_TASK_REF_FIXED": "Diese Aufgabe nutzt eine früher geschriebene Prüfanleitung (oder nur Abhaken) – die KI nutzt Vergleichsfotos hier nicht, daher nicht hinzugefügt.", "err_TASK_REF_NO_PHOTO": "Dieser Eintrag hat kein Foto und kann kein Vergleichsfoto werden.", "err_TASK_REF_COPY_FAILED": "Das Foto konnte nicht als Vergleichsfoto kopiert werden („Kein Problem“ ist gespeichert). Bitte später in der Aufgabe selbst ein Vergleichsfoto hinzufügen oder einen Screenshot an den Chef schicken.", "err_TASK_ROW_BAD": "Die Foto-Nummer stimmt nicht. Bitte „Heute“ neu öffnen und nochmal versuchen.", "err_TASK_REF_MULTI": "Diese Aufgabe hat mehrere Punkte; Vergleichsfotos gelten für die ganze Aufgabe und würden mit den anderen Punkten verglichen – daher geht „So ist es künftig auch erledigt“ hier nicht. Bitte stattdessen das „Warum“ schreiben.", "arv_ref_multi": "Diese Aufgabe hat mehrere Punkte; Vergleichsfotos würden mit den anderen Punkten verglichen – hier daher kein „So ist es künftig auch erledigt“. Schreib einfach oben das „Warum“."});
 Object.assign(I18N.zh, {"__v294": 1, "ord_no_items": "{p} 还没有能订的饮料：把饮料的主供应商设成 {p}（⚙ 设置 → 🚚 供应商 →「＋ 批量加货品」），这里就能出订货建议。", "ord_main_note": "{p} 在 App 里没有商品目录：按物品卡上的主供应商订，单上没有货号；确认以后照着清单去那边下单。", "hint_inv_orders": "商品配饮料、「忙的时候多订」在「⚙ 设置 → 🚚 供应商」。订货日、送货日：老板在每张供应商卡片下面「改订货日、送货日」直接改。", "ord_boss_ro": "{p} 由老板下单：订货日只提醒老板。", "ord_main_tag": "没有货号", "isu_items_main": "{n} 种饮料（按物品卡上的主供应商）", "isu_main_part": "其中 {m} 种还没配 {p} 的商品：订货单上没有货号，收货时认不出货号。", "isu_main_list": "看是哪 {n} 种 ›", "sup_boss_lbl": "老板自己下单：订货日只提醒老板，不提醒库管和前场主管（两家店一样）", "sup_boss_on": "以后 {p} 的订货日只提醒你", "sup_boss_off": "以后 {p} 的订货日也提醒这家店的库管和前场主管", "ic_none": "主供应商是 {a}，但 {a} 的商品里还没有配它 → 它照样会出现在 {a} 的订货单里，只是没有货号；收货时也认不出送货单上它的货号。", "ord_moved_cat": "「{n}」已换成 {b}{q}。下一张 {b} 的订货单会带上它；{b} 的商品目录里还没配它，单上没有货号，在物品卡里配上更好。", "ord_moved_nocat": "「{n}」已换成 {b}{q}。下一张 {b} 的订货单会带上它（按物品卡上的主供应商）。", "rc_boss": "新饮料要进订货单 → 物品卡上设好主供应商。有商品目录的供应商（Doppstadt）再在它的商品里「配」上：单上才有货号，收货才认得出。\nLightspeed 里有新商品 → 「🔗 收银商品配对」。不配的话卖了不扣库存。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。"});   // v294：没有商品目录的供应商（JFC）按主供应商订货（数据库 v214）
 Object.assign(I18N.de, {"__v294": 1, "ord_no_items": "{p} hat noch keine bestellbaren Getränke: Bei den Getränken {p} als Hauptlieferanten eintragen (⚙ Einstellungen → 🚚 Lieferanten → „＋ Mehrere Artikel zuordnen“), dann gibt es hier einen Bestellvorschlag.", "ord_main_note": "{p} hat in der App keinen Artikelkatalog: Bestellt wird nach dem Hauptlieferanten auf der Artikelkarte, ohne Artikelnummer; nach dem Bestätigen die Liste dort bestellen.", "hint_inv_orders": "Artikelzuordnung und „Mehr bestellen bei viel Betrieb“ sind unter „⚙ Einstellungen → 🚚 Lieferanten“. Bestell- und Liefertag ändert der Chef direkt unter jeder Lieferantenkarte („Bestelltag, Liefertag ändern“).", "ord_boss_ro": "{p} bestellt der Chef: Die Bestelltag-Erinnerung bekommt nur der Chef.", "ord_main_tag": "ohne Art.-Nr.", "isu_items_main": "{n} Getränke (nach Hauptlieferant auf der Artikelkarte)", "isu_main_part": "Davon {m} noch nicht mit einem Artikel von {p} verknüpft: in der Bestellung ohne Artikelnummer, beim Wareneingang wird die Nummer nicht erkannt.", "isu_main_list": "Welche {n} sind es? ›", "sup_boss_lbl": "Chef bestellt selbst: Bestelltag-Erinnerung nur an den Chef, nicht an Lagerverwalter und Servicechef (beide Filialen)", "sup_boss_on": "Bestelltag-Erinnerung für {p} jetzt nur an dich", "sup_boss_off": "Bestelltag-Erinnerung für {p} jetzt auch an Lagerverwalter und Servicechef der Filiale", "ic_none": "Hauptlieferant ist {a}, aber unter den Artikeln von {a} ist es noch nicht verknüpft → es steht trotzdem in der Bestellung bei {a}, nur ohne Artikelnummer; beim Wareneingang wird seine Nummer auf dem Lieferschein nicht erkannt.", "ord_moved_cat": "„{n}“ kommt jetzt von {b}{q}. Die nächste Bestellung bei {b} enthält es; im Katalog von {b} ist es noch nicht verknüpft, also ohne Artikelnummer – besser auf der Artikelkarte verknüpfen.", "ord_moved_nocat": "„{n}“ kommt jetzt von {b}{q}. Die nächste Bestellung bei {b} enthält es (nach dem Hauptlieferanten auf der Artikelkarte).", "rc_boss": "Neues Getränk soll in die Bestellung → auf der Artikelkarte den Hauptlieferanten eintragen. Bei Lieferanten mit Artikelkatalog (Doppstadt) zusätzlich bei seinen Artikeln verknüpfen: nur dann mit Artikelnummer in der Bestellung und beim Wareneingang erkannt.\nNeuer Artikel in Lightspeed → „🔗 Kassenartikel zuordnen“. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
+Object.assign(I18N.zh, {"__v295": 1, "pair_cov_h": "卖出去的饮料，有多少能从库存扣", "pair_cov_sub": "最近 {d} 天，按卖了几份算。配好了、或者标了「不扣库存」的都算。", "pair_cov_open": "{s}：还没配的 {n} 个收银商品卖了 {q} 份。", "pair_gap": "⚠ {s} 有 {n} 个配了但扣不了（按 ml 的饮料没填每瓶多少，或者原料不管库存）：{a}", "pair_ai_btn": "🤖 让 AI 给剩下的 {n} 个出建议", "pair_ai_busy": "🤖 AI 正在看还没配的收银商品、写建议……（大约一分钟，可以先处理别的）", "pair_ai_done": "AI 写好了 {n} 条建议", "pair_ai_none": "AI 这次没有写出新的建议", "pair_ai_h": "🤖 AI 建议", "pair_k_ignore": "不扣库存（库存里没有它用的东西）", "pair_k_new": "库存里还没有「{n}」：点「配到饮料」新建，或者标「不扣库存」", "pair_only": "只 {s}", "pair_use": "✓ 用 AI 的", "pair_edit": "改", "pair_rej": "✗ 不对", "pair_used_r": "已配好：{a} → {x}（在「📖 配方」里能改）", "pair_used_i": "「{a}」已标「不扣库存」", "pair_rej_done": "这条建议作废了，AI 下次换一个想法", "pair_off": "建议里有已经停用的饮料，请点「改」", "drk_todo_line3": "🍹 {s}：{n} 个收银商品还没配{k} · 完整度 {p} %", "drk_todo_ai": "，AI 写好了 {k} 条建议", "err_INV_PAIR_DONE": "这条建议已经处理过了。页面已经刷新，请看现在的清单。", "err_INV_PAIR_STALE": "这个收银商品已经配好了（可能刚在别的地方配的），这条建议不用了。页面已经刷新。", "err_INV_PAIR_NEW": "库存里还没有这件饮料，不能直接用。请点「配到饮料」新建，或者标「不扣库存」。", "err_INV_PAIR_AI_FAILED": "AI 这次没写成建议（服务器忙或者网络不好）。请过一会儿再点「🤖 让 AI 给剩下的……出建议」。", "rc_boss": "新饮料要进订货单 → 物品卡上设好主供应商。有商品目录的供应商（Doppstadt）再在它的商品里「配」上：单上才有货号，收货才认得出。\nLightspeed 里有新商品 → 「📈 销量和清单 → 待处理」：AI 先写好建议，对的点「✓ 用 AI 的」。不配的话卖了不扣库存；完整度到 95 % 以上，库存的「应有」才准。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。"});
+Object.assign(I18N.de, {"__v295": 1, "pair_cov_h": "Wie viel der verkauften Getränke vom Bestand abgebucht wird", "pair_cov_sub": "Letzte {d} Tage, nach verkauften Portionen. Zugeordnet oder „bucht keinen Bestand ab“ zählt.", "pair_cov_open": "{s}: {n} nicht zugeordnete Kassenartikel, {q} verkauft.", "pair_gap": "⚠ {s}: {n} zugeordnet, aber ohne Abbuchung (Inhalt pro Flasche fehlt oder Zutat ohne Bestandsführung): {a}", "pair_ai_btn": "🤖 KI-Vorschläge für die übrigen {n}", "pair_ai_busy": "🤖 Die KI schaut sich die offenen Kassenartikel an und schreibt Vorschläge … (etwa eine Minute, du kannst solange weitermachen)", "pair_ai_done": "Die KI hat {n} Vorschläge geschrieben", "pair_ai_none": "Die KI hat diesmal keine neuen Vorschläge geschrieben", "pair_ai_h": "🤖 KI-Vorschlag", "pair_k_ignore": "Bucht keinen Bestand ab (nichts aus dem Bestand)", "pair_k_new": "„{n}“ ist noch nicht im Bestand: über „Zuordnen“ neu anlegen oder „bucht keinen Bestand ab“", "pair_only": "nur {s}", "pair_use": "✓ KI-Vorschlag übernehmen", "pair_edit": "Ändern", "pair_rej": "✗ Falsch", "pair_used_r": "Zugeordnet: {a} → {x} (änderbar unter „📖 Rezepte“)", "pair_used_i": "„{a}“ bucht keinen Bestand ab", "pair_rej_done": "Vorschlag verworfen – die KI macht beim nächsten Mal einen anderen", "pair_off": "Ein Getränk im Vorschlag ist deaktiviert – bitte „Ändern“", "drk_todo_line3": "🍹 {s}: {n} Kassenartikel nicht zugeordnet{k} · Abdeckung {p} %", "drk_todo_ai": ", KI hat {k} Vorschläge", "err_INV_PAIR_DONE": "Dieser Vorschlag wurde schon bearbeitet. Die Seite ist neu geladen – bitte die aktuelle Liste ansehen.", "err_INV_PAIR_STALE": "Dieser Kassenartikel ist schon zugeordnet (vielleicht gerade woanders). Der Vorschlag wird nicht mehr gebraucht; die Seite ist neu geladen.", "err_INV_PAIR_NEW": "Dieses Getränk ist noch nicht im Bestand und kann nicht direkt übernommen werden. Bitte „Zuordnen“ (neu anlegen) oder „bucht keinen Bestand ab“.", "err_INV_PAIR_AI_FAILED": "Die KI konnte diesmal keine Vorschläge schreiben (Server ausgelastet oder Netz schlecht). Bitte später noch einmal „🤖 KI-Vorschläge für die übrigen …“ tippen.", "rc_boss": "Neues Getränk soll in die Bestellung → auf der Artikelkarte den Hauptlieferanten eintragen. Bei Lieferanten mit Artikelkatalog (Doppstadt) zusätzlich bei seinen Artikeln verknüpfen: nur dann mit Artikelnummer in der Bestellung und beim Wareneingang erkannt.\nNeuer Artikel in Lightspeed → „📈 Verkauf & Liste → Offen“: Die KI schlägt die Zuordnung vor, passende mit „✓ KI-Vorschlag übernehmen“ speichern. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen; erst ab 95 % Abdeckung stimmt der Soll-Bestand.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3004,7 +3008,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=121'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=122'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -13601,11 +13605,12 @@ async function viewInvHome(){
   // v237：只为「📷 收货」要知道有没有等着收的单的人（一般员工）：5 分钟内读过就不再读（inv_stock_home 很大）
   const stkLight = () => invW() && !(S.stock && Date.now() - (S.stockAt || 0) < 300000);
   const stkWho = () => { const m = state.me || {}; return !!(m.is_admin || isSup() || invIsKeeper() || state.viewAs || stkLight() || ((S.home || {}).keeper || []).length); };   // v237：会写的人都要（「📷 收货」要知道有没有等着收的单，才能直接开相机）   // 可能管饮料库存的人才去要（盘点 / 订货的格子）
-  const [h, mine, , drk, stk, wk] = await Promise.all([soft(rpc('inv_home', tok()), null), soft(rpc('inv_inbox_mine', tok()), null), invTodoLoad(),
+  const [h, mine, , drk, stk, wk, pr] = await Promise.all([soft(rpc('inv_home', tok()), null), soft(rpc('inv_inbox_mine', tok()), null), invTodoLoad(),
     boss ? soft(rpc('inv_drinks', tok()), null) : null, stkWho() ? soft(rpc('inv_stock_home', tok()), null) : null,
-    boss ? soft(rpc('inv_week_list', tok()), null) : null]);   // v187：每周饮料小结   // v94：待办、我登记的；v137：老板的饮料库存（几件要处理）
+    boss ? soft(rpc('inv_week_list', tok()), null) : null, boss && !state.viewAs ? soft(rpc('inv_pair_home', tok()), null) : null]);   // v295：配对完整度   // v187：每周饮料小结   // v94：待办、我登记的；v137：老板的饮料库存（几件要处理）
   if (state.tab !== 'inv' || invS().view !== 'home') return;
   if (h) S.home = h; if (mine) S.ibMine = mine; if (drk) S.drinks = drk; if (stk) S.stock = stk; if (wk) S.week = wk;
+  if (pr){ S.pair = pr; S.pairAt = Date.now(); }   // v295
   if (stk) S.stockAt = Date.now();
   if (h){ state.invKeep = h.keeper || []; invKeeperMark(state.invKeep.length > 0); if (state.invKeep.length && !state.invTodo) await invTodoLoad(); } refreshInvBadge();   // v174：v173 把这一句误放进了上一行的注释里（新库管认不出来、看不到库管待办），放回来
   if (!stk && h && stkWho()){ const k = await soft(rpc('inv_stock_home', tok()), null); if (state.tab !== 'inv' || invS().view !== 'home') return; if (k){ S.stock = k; S.stockAt = Date.now(); } }   // 第一次在这台设备上、刚知道是库管
@@ -15847,7 +15852,8 @@ function invMissRowHTML(T){ return `<div class="item" data-act="inv-misses" styl
 function invDecideItems(T){
   if (!(state.me && state.me.is_admin) || state.viewAs) return [];
   const out = [], n = invS().drinks ? drkUnFor(curStore()).length : 0;
-  if (n) out.push(`<div class="item" data-act="drk-todo" style="cursor:pointer">${esc(t('drk_todo_line2', { s: curStore(), n }))}</div>`);   // v184
+  const P = invS().pair, pc = P && (P.cov || []).find(c => c.store === curStore()), k = P ? drkUnFor(curStore()).filter(u => pairFor(u.article, curStore())).length : 0;   // v295：这家店还没配的里面，有 AI 建议的几个
+  if (n) out.push(`<div class="item" data-act="drk-todo" style="cursor:pointer">${esc(pc ? t('drk_todo_line3', { s: curStore(), n, p: +pc.total > 0 ? Math.floor(100 * +pc.ok / +pc.total) : 100, k: k ? t('drk_todo_ai', { k }) : '' }) : t('drk_todo_line2', { s: curStore(), n }))}</div>`);   // v184
   wkUnread().forEach(x => out.push(`<div class="item" data-act="drk-week" data-store="${x.store}" style="cursor:pointer"><strong>${esc(t('drk_wk_line', { s: x.store, a: dm(x.week), b: dm(x.week_end) }))}</strong></div>`));   // v187
   if (T && T.misses) out.push(invMissRowHTML(T));
   return out;
@@ -16160,6 +16166,59 @@ async function viewInvDrinks(){
     if (state.tab !== 'inv' || S.view !== 'drinks') return;
     S.drinks = D; keepScroll(() => renderInvDrinks()); refreshInvBadge(); }
   soft(rpc('inv_recipe_hints', tok()), []).then(h => { const had = (S.rHints || []).length; S.rHints = h || []; if (state.tab === 'inv' && S.view === 'drinks' && (S.rHints.length || had)) keepScroll(() => renderInvDrinks()); });   // v170：改配方的建议
+  pairLoad().then(p => { if (p && invHere('drinks')){ keepScroll(() => renderInvDrinks()); pairAuto(); } });   // v295
+}
+// ============ v295（数据库 v215 / 文件服务 tasks v69，老板 2026-12-16「做第 1 步」）：卖了、没配的收银商品，AI 先写好建议 + 配对完整度 ============
+// 只给老板（和饮料页一样）。AI 的建议只是建议：老板点「✓ 用 AI 的」才存配方 / 标不扣库存（数据库 inv_pair_ai_use）。
+// 和数据库 _inv_norm 一样的写法（收银商品按它认）
+function invNormA(v){ const a = 'äöüàáâãåéèêëíìîïóòôõúùûçñÿ', b = 'aouaaaaaeeeeiiiioooouuucny';
+  let x = [...String(v || '').toLowerCase()].map(c => { const i = a.indexOf(c); return i >= 0 ? b[i] : c; }).join('');
+  x = x.replace(/ß/g, 'ss').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+  return x.replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7a3]+/g, ' ').trim(); }
+async function pairLoad(){ const S = invS(); if (!(state.me && state.me.is_admin) || state.viewAs) return null;
+  const p = await soft(rpc('inv_pair_home', tok()), null); if (p){ S.pair = p; S.pairAt = Date.now(); } return p; }
+// 叫 AI：一次最多 40 个，还有剩的、这一轮写出了东西就再叫，最多 3 轮
+async function pairAiRun(manual){
+  const S = invS(); if (S.pairBusy || state.viewAs || !(state.me && state.me.is_admin)) return;
+  S.pairBusy = true; let saved = 0, err = null;
+  if (invHere('drinks')) keepScroll(() => renderInvDrinks());
+  try {
+    for (let k = 0; k < 3; k++){
+      const r = await callTasks({ action: 'inv_pair_ai' }); const n = +(r && r.saved) || 0; saved += n;
+      const p = await pairLoad(); if (!p || !(+p.ai_todo > 0) || !n) break;
+    }
+  } catch(e){ err = errText(e); }
+  finally { S.pairBusy = false; S.pairAiAt = Date.now(); }
+  if (!err) await pairLoad();
+  if (invHere('drinks')) keepScroll(() => renderInvDrinks());
+  if (err) toast(err, true); else if (saved) toast(t('pair_ai_done', { n: saved })); else if (manual) toast(t('pair_ai_none'));
+}
+// 打开「待处理」时：有还没有建议的，10 分钟内没叫过 → 自动叫一次
+function pairAuto(){ const S = invS(), P = S.pair; if (P && +P.ai_todo > 0 && !S.pairBusy && Date.now() - (S.pairAiAt || 0) > 600000 && (S.drkTab || 'todo') === 'todo') pairAiRun(false); }
+// 这个收银商品在这家店的 AI 建议（只给这家店的优先）
+function pairFor(article, st){ const P = invS().pair, n = invNormA(article); if (!P || !n || state.viewAs) return null;
+  const L = (P.ai || []).filter(g => g.norm === n && (!g.store || g.store === st)); return L.find(g => g.store) || L[0] || null; }
+function pairLineTxt(l){ return l.unit === 'unit' ? `${invName(l)} × ${drkNum4(l.qty)}` : `${invName(l)} · ${drkNum4(l.qty)} ${l.unit}`; }
+function pairTxt(g){ return g.kind === 'recipe' ? (g.lines || []).map(pairLineTxt).join(' + ') : g.kind === 'ignore' ? t('pair_k_ignore') : t('pair_k_new', { n: g.new_name || '' }); }
+function pairCardHTML(g, i){
+  const note = state.lang === 'zh' ? g.note_zh || g.note_de : g.note_de || g.note_zh, off = (g.lines || []).some(l => l.off);
+  return `<div class="pair-ai"><div class="small muted">${esc(t('pair_ai_h'))}${g.store ? ` · ${esc(t('pair_only', { s: g.store }))}` : ''}</div><strong>${esc(pairTxt(g))}</strong>
+    ${note ? `<div class="small muted">${esc(note)}</div>` : ''}${off ? `<div class="small" style="color:var(--copper)">${esc(t('pair_off'))}</div>` : ''}
+    <div class="rc-quick">${g.kind !== 'new' && !off ? `<button class="main" data-act="pair-use" data-id="${g.id}">${esc(t('pair_use'))}</button>` : ''}${g.kind === 'recipe' ? `<button data-act="pair-edit" data-id="${g.id}" data-i="${i}">${esc(t('pair_edit'))}</button>` : ''}<button data-act="pair-rej" data-id="${g.id}">${esc(t('pair_rej'))}</button></div></div>`;
+}
+// 「待处理」最上面：完整度 + AI 的状态
+function pairBoxHTML(){
+  const S = invS(), P = S.pair; if (!P || !(state.me && state.me.is_admin) || state.viewAs) return '';
+  const st = curStore(), C = P.cov || [], pct = c => +c.total > 0 ? Math.floor(100 * +c.ok / +c.total) : 100;
+  const me = C.find(c => c.store === st) || {}, gap = me.gap || [];
+  const ai = S.pairBusy ? `<div class="small" style="margin-top:6px">${esc(t('pair_ai_busy'))}</div>`
+    : +P.ai_todo > 0 ? `<button class="btn ghost" data-act="pair-ai" style="margin-top:8px">${esc(t('pair_ai_btn', { n: P.ai_todo }))}</button>` : '';
+  return `<div class="sheet ai-box" style="padding:10px 12px"><strong>${esc(t('pair_cov_h'))}</strong>
+    <div style="margin:4px 0;font-size:18px">${C.map(c => `${storeTag(c.store)} <strong style="color:${pct(c) >= 95 ? 'var(--celadon)' : 'var(--copper)'}">${pct(c)} %</strong>`).join(' &nbsp; ')}</div>
+    <div class="small muted">${esc(t('pair_cov_sub', { d: P.days || 30 }))}</div>
+    ${+me.open_n > 0 ? `<div class="small" style="margin-top:4px">${esc(t('pair_cov_open', { s: st, n: me.open_n, q: drkNum(me.open_qty) }))}</div>` : ''}
+    ${gap.length ? `<div class="small" style="color:var(--copper);margin-top:4px">${esc(t('pair_gap', { s: st, n: gap.length, a: gap.slice(0, 5).map(x => x.article).join('、') + (gap.length > 5 ? ' …' : '') }))}</div>` : ''}
+    ${ai}</div>`;
 }
 function drkImportsHTML(D){
   const rows = (D.imports || []).map(i => {
@@ -16217,10 +16276,10 @@ function drkUnlinkedHTML(D){
   const other = STORES.filter(x => x !== st).map(x => all.filter(u => drkUnIn(u, x) && !drkUnIn(u, st)).length).reduce((a, b) => a + b, 0);
   const sel = S.drkSel || {}, groups = {};
   U.forEach(v => { const g = v.u.grp || ''; (groups[g] = groups[g] || []).push(v); });
-  const card = ({ u, i }) => { const g = drkGuess(u.article);
+  const card = ({ u, i }) => { const ai = pairFor(u.article, st), g = ai ? null : drkGuess(u.article);   // v295
     return `<div class="item"><label class="drk-un"><input type="checkbox" data-drksel="${esc(u.article)}"${sel[u.article] ? ' checked' : ''}><div><strong>${esc(u.article)}</strong>
       <div class="meta">${esc(t('drk_un_30', { s: `Flingern ${drkNum(u.f)} · Bismarck ${drkNum(u.b)}` }))}</div></div></label>
-      <div class="rc-quick">${g ? `<button class="main" data-act="drk-guess" data-i="${i}" data-id="${g.id}">${esc(t('drk_guess', { n: invName(g) }))}</button>` : ''}<button data-act="drk-link" data-i="${i}">${esc(t(g ? 'drk_link_other' : 'drk_link'))}</button><button data-act="drk-rc-new" data-i="${i}">${esc(t('drk_rc_btn'))}</button><button data-act="drk-ignore" data-i="${i}">${esc(t('drk_ignore'))}</button></div></div>`; };
+      ${ai ? pairCardHTML(ai, i) : ''}<div class="rc-quick">${g ? `<button class="main" data-act="drk-guess" data-i="${i}" data-id="${g.id}">${esc(t('drk_guess', { n: invName(g) }))}</button>` : ''}<button data-act="drk-link" data-i="${i}">${esc(t(g ? 'drk_link_other' : 'drk_link'))}</button><button data-act="drk-rc-new" data-i="${i}">${esc(t('drk_rc_btn'))}</button><button data-act="drk-ignore" data-i="${i}">${esc(t('drk_ignore'))}</button></div></div>`; };
   const keys = Object.keys(groups).sort((a, b) => (a === '') - (b === '') || a.localeCompare(b));
   return `<h3>${esc(t('drk_un_h', { n: U.length }))} ${storeTag(st)}</h3>
     <details class="fold" style="margin-bottom:8px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('drk_un_hint'))}</div></details>
@@ -16256,7 +16315,7 @@ async function drkBatch(jobs){
       if (d2){ d2.unlinked = (d2.unlinked || []).filter(u => !S.drkQ.some(q => q.article === u.article)); S.drinks = d2; }   // 等的时候又排进来的：先不让它们在清单上闪回来
     } while (S.drkQ.length);
   } finally { if (S.drkBusy === me) S.drkBusy = 0; }
-  await paint(); refreshInvBadge();
+  await pairLoad(); await paint(); refreshInvBadge();   // v295：完整度跟着变
   if (bad.length) toast(t('drk_ign_fail', { n: bad.length }), true);
   else if (ok.length){ S.drkUndo = ok.map(j => j.article);
     toastAction(ok.length === 1 && ok[0].mode === 'item' ? t('drk_l_done', { a: ok[0].article, n: ok[0].name || '' }) : ok.every(j => j.mode === 'ignore') ? t('drk_ign_n', { n: ok.length }) : t('drk_done_n', { n: ok.length }), t('stk_undo'), { act: 'drk-ign-undo' }); }
@@ -16282,11 +16341,11 @@ function renderInvDrinks(){
   $('#main').innerHTML = `<button class="link" data-act="inv-stock" style="margin:2px 0 6px">${esc(invBackLbl())}</button><div class="stabs-row"><h2>${esc(t('drk_title'))}</h2>${storeTabsHTML()}</div>
     <details class="fold" style="margin-bottom:8px"><summary>${esc(t('dt_how'))}</summary><div class="inner small muted">${esc(t('drk_step'))}</div></details>
     <div class="seg sm" style="margin-bottom:12px">${tb('todo', t('drk_tab_todo'), nTodo)}${tb('sales', t('drk_tab_sales'))}${tb('ign', t('drk_tab_ign'), nIgn)}</div>
-    ${tab === 'todo' ? `${aihRecipeHTML()}${drkSuggHTML(D)}${drkUnlinkedHTML(D)}${drkSelBarHTML()}` : tab === 'sales' ? `${drkImportsHTML(D)}<h3>${esc(t('drk_list_h', { n: (D.drinks || []).length }))}</h3>${(D.drinks || []).length ? `<input class="input" id="drk-q" type="search" value="${esc(S.drkFind || '')}" placeholder="${esc(t('drk_q_ph'))}" autocomplete="off" style="margin-bottom:8px">` : ''}<div id="drk-list">${drkListHTML(D)}</div>` : drkIgnoredHTML(D)}`;
+    ${tab === 'todo' ? `${pairBoxHTML()}${aihRecipeHTML()}${drkSuggHTML(D)}${drkUnlinkedHTML(D)}${drkSelBarHTML()}` : tab === 'sales' ? `${drkImportsHTML(D)}<h3>${esc(t('drk_list_h', { n: (D.drinks || []).length }))}</h3>${(D.drinks || []).length ? `<input class="input" id="drk-q" type="search" value="${esc(S.drkFind || '')}" placeholder="${esc(t('drk_q_ph'))}" autocomplete="off" style="margin-bottom:8px">` : ''}<div id="drk-list">${drkListHTML(D)}</div>` : drkIgnoredHTML(D)}`;
   if (S.drkImpJump && tab === 'sales'){ S.drkImpJump = false; setTimeout(() => { const e = document.getElementById('drk-imp'); if (e) e.scrollIntoView({ block: 'start' }); }, 0); }   // v236：📊 报表 →「销售导入状态」
 }
 function drkEditKeep(){ const E = invS().dEdit; if (!E) return; document.querySelectorAll('[data-drke]').forEach(e => { E[e.dataset.drke] = e.value; }); }
-async function drkReload(msg){ const S = invS(); if (msg) toast(msg); try { S.drinks = await rpc('inv_drinks', tok()); } catch(e){ toast(errText(e), true); }
+async function drkReload(msg){ const S = invS(); if (msg) toast(msg); try { S.drinks = await rpc('inv_drinks', tok()); } catch(e){ toast(errText(e), true); } await pairLoad();   // v295
   if (state.tab === 'inv' && S.view === 'drinks') renderInvDrinks(); else if (state.tab === 'inv' && S.view === 'card') keepScroll(viewInvCard); else if (state.tab === 'inv' && S.view === 'dmenu') renderInvDmenu(); }
 async function drkSugg(g, action, item, data){
   const name = action === 'link' ? invName(((g.matches || []).find(m => m.id === item)) || {}) : invName(data && (data.name_de || data.name_zh) ? data : g);
@@ -16875,7 +16934,7 @@ function rcpOpen(m, from){
   invGo('recipe');
 }
 // 还没配的商品：按名字猜（名字里有哪件饮料的词；Glas / 150 ml = 170 ml，shot / 50 ml = 60 ml，其余 1 个）
-function rcpNew(article, store, from, list, grp){   // v220：list = 配方页的饮料清单；grp = Warengruppe（菜不猜、默认不在酒水单上）
+function rcpNew(article, store, from, list, grp, pre){   // v220：list = 配方页的饮料清单；grp = Warengruppe（菜不猜、默认不在酒水单上）；v295：pre = AI 建议的几行（先填好）
   const S = invS(), D = S.drinks || {}, a = String(article || '').toLowerCase(), food = grp != null && !rcpDrinkGrp(grp); S.backY = window.scrollY;
   let best = null, bs = 0;
   if (!food) (list || D.drinks || []).forEach(x => { const w = String(x.name_de || '').toLowerCase().split(/[^a-z0-9äöüßàèéìòùâêîôûç’']+/).filter(v => v.length >= 3 && !/^\d/.test(v));
@@ -16883,6 +16942,7 @@ function rcpNew(article, store, from, list, grp){   // v220：list = 配方页�
   const glass = /glas|150\s*ml/i.test(article), shot = !glass && /shot|50\s*ml/i.test(article), byMl = !!best && best.content_unit === 'ml' && (glass || shot);
   S.rcp = { article, store: store || '', id: null, rstore: null, price: '', on_menu: !food, from: from || 'drinks', k: from === 'recipes', guess: !!best, grp: grp || null,
             lines: [best ? { item_id: best.id, qty: byMl ? (shot ? '60' : '170') : '1', unit: byMl ? 'ml' : 'unit' } : { item_id: '', qty: '1', unit: 'unit' }] };
+  if (pre && pre.length){ S.rcp.lines = pre; S.rcp.guess = false; }   // v295
   invGo('recipe');
 }
 function rcpKeep(){
@@ -28355,6 +28415,19 @@ document.addEventListener('click', async ev => {
       const a = R.article; if (R.k) await rcpReloadK(); else { try { S.drinks = await rpc('inv_drinks', tok()); } catch(e){} }   // v220
       toast(t('drk_rc_ended', { a })); rcpBack(); break; }
     case 'drk-link': { const u = ((invS().drinks || {}).unlinked || [])[+el.dataset.i]; if (u) drkLinkOpen(u.article); break; }
+    case 'pair-use': { const S = invS(), g = ((S.pair || {}).ai || []).find(x => x.id === el.dataset.id); if (!g || el.disabled) break; el.disabled = true;   // v295
+      try { await rpc('inv_pair_ai_use', { ...tok(), p_id: g.id }); }
+      catch(e){ const c = e && e.message; toast(errText(e), true); if (c === 'INV_PAIR_DONE' || c === 'INV_PAIR_STALE' || c === 'NOT_FOUND') await keepScroll(() => drkReload()); else el.disabled = false; break; }
+      S.pair.ai = (S.pair.ai || []).filter(x => x.id !== g.id);
+      await keepScroll(() => drkReload(g.kind === 'ignore' ? t('pair_used_i', { a: g.article }) : t('pair_used_r', { a: g.article, x: pairTxt(g) }))); refreshInvBadge(); break; }
+    case 'pair-edit': { const S = invS(), g = ((S.pair || {}).ai || []).find(x => x.id === el.dataset.id), u = ((S.drinks || {}).unlinked || [])[+el.dataset.i]; if (!g) break;   // v295：配方页，AI 的几行先填好
+      const a = u ? u.article : g.article;
+      const L = (g.lines || []).filter(l => !l.off).map(l => ({ item_id: l.item_id, qty: drkNum4(l.qty), unit: l.unit || 'unit' }));
+      rcpNew(a, g.store || (u && !(+u.f > 0 && +u.b > 0) ? (+u.b > 0 ? 'Bismarck' : +u.f > 0 ? 'Flingern' : '') : ''), 'drinks', null, null, L); break; }
+    case 'pair-rej': { const S = invS(), g = ((S.pair || {}).ai || []).find(x => x.id === el.dataset.id); if (!g || el.disabled) break; el.disabled = true;   // v295
+      try { await rpc('inv_pair_ai_reject', { ...tok(), p_id: g.id }); } catch(e){ toast(errText(e), true); el.disabled = false; break; }
+      S.pair.ai = (S.pair.ai || []).filter(x => x.id !== g.id); S.pair.ai_todo = (+S.pair.ai_todo || 0) + 1; toast(t('pair_rej_done')); keepScroll(() => renderInvDrinks()); break; }
+    case 'pair-ai': pairAiRun(true); break;   // v295
     case 'drk-ignore': { const u = ((invS().drinks || {}).unlinked || [])[+el.dataset.i]; if (!u) break; drkIgnoreMany([u.article]); break; }   // v184：卡片马上消失，底部 5 秒可以撤销
     case 'drk-unignore': { const x = ((invS().drinks || {}).ignored || [])[+el.dataset.i]; if (!x) break;
       if (await drkLinkSave(x.article, 'none')) keepScroll(() => drkReload(t('drk_back_un'))); break; }
