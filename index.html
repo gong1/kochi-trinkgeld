@@ -969,7 +969,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v300';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v301';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3018,7 +3018,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=126'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=127'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3428,6 +3428,7 @@ const ERR_ZH = {
   INV_SUP_SAME: '选的就是这张订货单的供货商。请选另外一家。',   // v270
   BON_FAILED: '识别服务暂时没有响应（可能是网络或服务繁忙）。请等一分钟后点「重新识别」；一直不行请告诉老板。',
   TOO_MANY_READS: '24 小时内识别次数已达上限（30 次），为防止滥用暂时停止。请联系老板。',
+  AI_LIMIT: '今天你用 AI 的次数到上限了（防止有人乱用的保护），这一次 AI 没有看。明天 0 点自动恢复；急用请找老板。',   // v301（数据库 v225 / bon v29 / tasks v72）
   UPLOAD_FAILED: '照片上传失败，多半是网络不稳定。请检查网络后重拍。',
   DB_ERROR: '保存识别结果时出错。请点「重新识别」；一直不行请告诉老板。',
   INVALID_AMOUNT: '金额格式不对，或超出合理范围。请只输入数字，例如 123,45。',
@@ -3958,6 +3959,7 @@ const ERR_DE = {
   INV_SUP_SAME: 'Das ist bereits der Lieferant dieser Bestellung. Bitte einen anderen wählen.',   // v270
   BON_FAILED: 'Das Auslesen reagiert gerade nicht (Netzwerk oder Dienst ausgelastet). Bitte in einer Minute „Erneut auslesen“ tippen; klappt es weiterhin nicht, bitte dem Chef Bescheid geben.',
   TOO_MANY_READS: 'Die Höchstzahl an Auslesevorgängen in 24 Stunden (30) ist erreicht. Bitte den Chef kontaktieren.',
+  AI_LIMIT: 'Du hast heute die Höchstzahl an KI-Anfragen erreicht (Schutz vor Missbrauch) – die KI hat diesmal nicht geprüft. Ab 0 Uhr geht es wieder; wenn es eilt, bitte den Chef fragen.',   // v301
   UPLOAD_FAILED: 'Foto-Upload fehlgeschlagen, meist wegen schwacher Verbindung. Bitte Netzwerk prüfen und neu fotografieren.',
   DB_ERROR: 'Fehler beim Speichern des Ergebnisses. Bitte „Erneut auslesen“ tippen; klappt es weiterhin nicht, bitte dem Chef Bescheid geben.',
   INVALID_AMOUNT: 'Der Betrag ist ungültig oder außerhalb des sinnvollen Bereichs. Bitte nur Zahlen eingeben, z. B. 123,45.',
