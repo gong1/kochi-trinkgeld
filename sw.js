@@ -12,6 +12,9 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) if ('focus' in c) return c.focus();
-    return self.clients.openWindow((e.notification.data && e.notification.data.url) || './');
+    // v300（数据安全检查 2026-12-17）：只打开自己网站的地址（推送里带的别的网址一律当成首页）
+    let url = './';
+    try { const u = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope); if (u.origin === self.location.origin) url = u.href; } catch(_){}
+    return self.clients.openWindow(url);
   }));
 });

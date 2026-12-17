@@ -960,6 +960,8 @@ label.item.il-row{display:block;cursor:pointer}.il-row.on{background:var(--celad
 <dialog id="rsDlg" class="tks"></dialog>
 
 <script>
+// v300（数据安全检查 2026-12-17）：不让别的网站把 App 嵌在自己的页面里（GitHub Pages 不能发 X-Frame-Options）：被嵌入就跳出来；跳不出来就不显示
+if (window.top !== window.self){ try { window.top.location.replace(location.href); } catch(e){} document.documentElement.style.display = 'none'; }
 // ============ 配置 ============
 const SUPABASE_URL = 'https://hxegfkyviumkdbxcuokw.supabase.co';
 // 手机推送（Web Push）的公钥：公开的，私钥只在 Supabase Secrets 里
@@ -967,7 +969,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v299';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v300';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -982,7 +984,7 @@ zh: {
   rcp_has:'现在扣：{x}', rcp_has_none:'还没配', rcp_has_ign:'标了「不扣库存」', rcp_dishes:'菜和别的（{n}）', rcp_dishes_none:'还没有。在上面搜菜的名字，就能给它配饮料（例如啤酒锅用 2 瓶 Cass）。', rcp_drinks:'饮料（{n}）',
   rcp_unlinked:'还没配的饮料（{n}）', rcp_new_btn:'配配方', rcp_only:'只 {s}', rcp_link:'按瓶配的', rcp_sold0:'30 天没卖', rcp_by:'{n} {d} 存的', rcp_none:'这家店还没有配方。', rcp_drinks_none:'最近 30 天没有卖过配了配方的饮料。', rcp_idle:'30 天没卖的（{n}）', rcp_combo:'这是套餐那一行：每卖一个套餐算一个。套餐和套餐里的菜只配一处，两处都配会扣两次（例如啤酒锅配在「G02 …」这一行）。',
   rcp_no_store:'{s} 的配方只有这家店的库管、主管和老板能改。请点上面换一家店。', rcp_shared_note:'现在两家店共用这一个配方。你存了以后只改 {s}，另一家店照旧。',
-  // v112：Bon 上的日期读错时（老板 2026-10-28：Hang 28 号的 Bon 被读成 26 号）
+  // v112：Bon 上的日期读错时（老板 2026-10-28：一位员工 28 号的 Bon 被读成 26 号）
   bon_date_q:'Bon 上的日期读出来是 {d}，对吗？', bon_date_q_hint:'请看一眼纸上 Bon 顶部的日期（Anfangsdatum）。热敏纸上 8 和 6、3 和 8 容易读错。',
   bon_date_yes:'对，是 {d}', bon_date_no:'不对，是{d}', bon_date_none:'都不对，重拍', bon_date_need:'请先确认 Bon 上的日期（上面黄色的框）。',
   bon_date_ok:'日期：{d}（已确认）', bon_date_set:'日期按 {d} 存（AI 读的是 {a}）', bon_date_change:'改', bon_date_ai:'（AI 读的是 {d}）',
@@ -4481,6 +4483,8 @@ function setMenu(on){
 // v68：启动 / 登录后等数据时显示，不再白屏
 function splash(){ $('#app').innerHTML = `<div class="splash" role="status"><b>${esc(t('app'))}</b><span class="muted">${esc(t('loading'))}</span></div>`; }
 function logoutLocal(){ if (state.sopF) sopFollowClose(); clearTimeout(state.vcT); state.viewCache = null; LS.del('vcache'); SS.del('vcache');   // v102：退出登录清掉存着的页面
+  SS.del('lastAct');   // v300：上次操作的时间（关掉 / 刷新页面后按它判断是不是已经该退出）
+  if (!state.personal){ try { localStorage.removeItem('en_tx'); Object.keys(EN_TX).forEach(k => delete EN_TX[k]); } catch(e){} }   // v300：店里的设备：英文翻译（任务、公告、留言）不留给下一个人
   state.viewAs = null; state.token = null; state.me = null; SS.del('token'); SS.del('me'); LS.del('token'); LS.del('me'); LS.del('personal'); state.personal = false; state.loginPick = null; state.menu = false;
   resetPersonState();
 }
@@ -4505,12 +4509,13 @@ function resetPersonState(){
   try { clearInterval(OPN_TICK); OPN_TICK = null; } catch(e){}   // v231：「开门前做完」每分钟换字的计时   // v206（网页 2/4）：上一个人的任务照片 / 物品照片链接不留给下一个人
   try { [DOC_URLS, SOP_URLS, SOP_FOLLOW].forEach(o => Object.keys(o).forEach(k => delete o[k])); } catch(e){}   // v206（网页 3/4）：证件照片链接（个人信息）、SOP 照片链接也不留
   try { Object.keys(LF_URLS).forEach(k => delete LF_URLS[k]); } catch(e){}   // v215：失物照片链接（预订照片里有客人信息）也不留
+  try { OPEN_WINS.forEach(w => { try { if (!w.closed) w.close(); } catch(x){} }); OPEN_WINS.clear(); } catch(e){}   // v300：App 打开的档案 / 工资单 / 店外小费文件窗口一起关掉（退出、自动退出、换人）
 }
 // ============ 手机推送（v27）============
 const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
 const isStandalone = () => window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-// v90：iPhone 的系统版本（读不出来 = null）。网页 App 的推送要 iOS 16.4 起才有（2026-10-16 Theresa 是 iOS 16.3.1，已加到主屏幕也开不了）
+// v90：iPhone 的系统版本（读不出来 = null）。网页 App 的推送要 iOS 16.4 起才有（2026-10-16 一位员工是 iOS 16.3.1，已加到主屏幕也开不了）
 const iosVer = () => { const m = navigator.userAgent.match(/(?:iPhone|iPod)[^)]*? OS (\d+)_(\d+)/); return m ? [+m[1], +m[2]] : null; };
 function b64uToBytes(s){ const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
 async function pushSub(){ if (!pushSupported()) return null; const reg = await navigator.serviceWorker.getRegistration(); return reg ? reg.pushManager.getSubscription() : null; }
@@ -9767,6 +9772,9 @@ async function lockUpload(input){
 }
 // ============ 员工证件（v156，数据库 v115 / 文件服务 tasks v29 / 推送 push v15，老板 2026-11-08）============
 const DOC_TYPES = ['ifsg', 'haccp'], DOC_URLS = {};
+// v300：App 自己开的装着个人文件的窗口（工资单、档案、店外小费发票）：退出时关掉（resetPersonState）
+const OPEN_WINS = new Set(), trackWin = w => { if (w){ try { w.opener = null; } catch(e){} OPEN_WINS.add(w); } return w; };
+const DOC_URL_MS = 4 * 60e3;   // v300：档案链接服务器只给 5 分钟（tasks v71），手机上最多用 4 分钟
 const DOC_LINKS = { ifsg: 'https://duesseldorf.mindlane.de/veranstaltungen?my_target_group=false&page=1&ordering=begin', haccp: 'https://www.metro.de/wissen/etraining/haccp' };
 const DOC_REASONS = [['看不清，请重新拍清楚', 'unscharf, bitte neu und deutlich aufnehmen'], ['不是这份证件', 'das ist nicht der richtige Nachweis'], ['上面的名字不对', 'der Name stimmt nicht'], ['没拍全', 'nicht vollständig aufgenommen']];
 function docTodo(x){ return ['missing', 'rejected', 'expired'].includes(x.status); }
@@ -9774,7 +9782,7 @@ function docPendingN(D){ return ((D || {}).rows || []).reduce((a, r) => a + DOC_
 const docF = k => { const M = state.docForm = state.docForm || {}; return M[k] = M[k] || { files: [], note: '' }; };
 const docFileOut = f => ({ path: f.path, kind: f.kind, name: f.name, bytes: f.bytes });
 async function docLoadFiles(){
-  const now = Date.now(), fresh = p => DOC_URLS[p] && now - DOC_URLS[p].at < 50 * 60e3;
+  const now = Date.now(), fresh = p => DOC_URLS[p] && now - DOC_URLS[p].at < DOC_URL_MS;
   const need = [...new Set([...document.querySelectorAll('[data-df]')].map(e => e.dataset.df).filter(p => !fresh(p)))];
   for (let i = 0; i < need.length && i < 90; i += 30) try { const r = await callTasks({ action: 'doc_file_urls', paths: need.slice(i, i + 30) }); Object.entries(r.urls || {}).forEach(([p, u]) => { if (u) DOC_URLS[p] = { url: u, at: now }; }); } catch(e){ break; }   // v271：多于 30 个分几次
   document.querySelectorAll('[data-df]').forEach(e => { const u = DOC_URLS[e.dataset.df]; if (!u) return;
@@ -12813,7 +12821,7 @@ function payOpen(path, el, miss){   // v273：miss = 文件打不开时的错误
   if (!path) return;
   const who = state.token;   // v273 审查：链接回来时已经换人（退出了）就不打开
   const c = DOC_URLS[path];
-  if (c && Date.now() - c.at < 50 * 60e3){ delete DOC_URLS[path]; window.open(c.url, '_blank', 'noopener'); return; }   // 上次新窗口被挡住时留下的
+  if (c && Date.now() - c.at < DOC_URL_MS){ delete DOC_URLS[path]; trackWin(window.open(c.url, '_blank')); return; }   // 上次新窗口被挡住时留下的
   if (el && isStandalone()){   // 装在手机主屏幕上（iOS 不能先开空窗口再放链接）：先拿链接，按钮变成真的链接，再点一下打开
     el.disabled = true;
     callTasks({ action: 'doc_file_urls', paths: [path] }).then(r => {
@@ -12823,8 +12831,7 @@ function payOpen(path, el, miss){   // v273：miss = 文件打不开时的错误
     }).catch(e => { el.disabled = false; toast(payErrText(e), true); });
     return;
   }
-  const w = window.open('', '_blank');   // 先开窗口（还在点的那一下里），拿到链接再放进去
-  if (w) try { w.opener = null; } catch(e){}
+  const w = trackWin(window.open('', '_blank'));   // 先开窗口（还在点的那一下里），拿到链接再放进去
   callTasks({ action: 'doc_file_urls', paths: [path] }).then(r => {
     if (state.token !== who){ if (w) try { w.close(); } catch(x){} return; }
     const u = ((r || {}).urls || {})[path]; if (!u) throw new Error(miss || 'PAY_FILE_MISSING');
@@ -14168,7 +14175,7 @@ function kcTaskActs(c, it, photo, cam){
 }
 
 // v236（物品改版第 5 版）：首页 = 搜索 → 要处理（最多 3 行）→ 每天的工作（固定顺序的格子）→ 🍢 → 物品一行 → ⚙ 设置 / 📊 报表
-// ============ v250（数据库 v174，老板 2026-12-03：清洁 Jerin「Please include needed chemical and disposables items options」）：🧴 缺什么 ============
+// ============ v250（数据库 v174，老板 2026-12-03：清洁员工反馈要能报化学品和一次性用品）：🧴 缺什么 ============
 // 员工报用完了 / 快没了的清洁用品、一次性用品（常用清单点一下，或者自己写名字）→ 老板和这家店的库管收到推送、点「买了」/「不用买」→ 报的人收到推送。
 // 同一家店同一样还没买的 → 算「我也要」（不再多一条）。页面只用 supply_home 一个读，写完返回新的整页数据。
 const SUP_GRPS = ['clean', 'disposable', 'other'];
@@ -19297,7 +19304,7 @@ async function doLogin0(){
   if (own){
     try { await rpc('mark_session_personal', { p_token: r.token }); state.personal = true; LS.set('personal', true); } catch(e){ toast(t('own_mark_fail', { o: t('own_device') }), true); }   // v273：以前不说，文件就默默打不开
   }
-  state.token = r.token; state.me = r.me; authStore().set('token', r.token); authStore().set('me', r.me);
+  state.token = r.token; state.me = r.me; authStore().set('token', r.token); authStore().set('me', r.me); lastAct = Date.now(); actSave(true);   // v300
   UL.start();   // v163：操作记录从登录开始
   state.loginErr = ''; state.loginInfo = ''; state.loginPick = null; state.loginAdmin = false;
   resetPersonState();   // v206：上一个人留下的页面状态（垫付表单、签收页、任务表单、小费统计……）全部清掉
@@ -21528,7 +21535,7 @@ function otAiBank(F){
   else F.aiMatched = [];
 }
 async function otFileOpen(path){
-  const w = window.open('about:blank', '_blank');   // 先开窗口（手机浏览器只让点按钮的那一下开新窗口），拿到链接再跳过去
+  const w = trackWin(window.open('about:blank', '_blank'));   // 先开窗口（手机浏览器只让点按钮的那一下开新窗口），拿到链接再跳过去
   try { const r = await callFn({ action: 'ot_file', path }); if (w) w.location.href = r.url; else window.location.assign(r.url); }
   catch(e){ if (w) w.close(); toast(errText(e), true); }
 }
@@ -25875,7 +25882,7 @@ document.addEventListener('click', async ev => {
       const p = el.dataset.tf; el.dataset.busy = '1';
       try { const r = await callTasks({ action: 'task_file_urls', paths: [p] }), u = (r.urls || {})[p]; if (!u){ toast(t('tkx_doc_gone'), true); delete el.dataset.busy; break; }
         TF_URLS[p] = { url: u, at: Date.now() }; el.href = u; el.classList.remove('off');
-        if (!window.open(u, '_blank')) toast(t('tkx_doc_popup')); }
+        { const w = window.open(u, '_blank'); if (w){ try { w.opener = null; } catch(x){} } else toast(t('tkx_doc_popup')); } }
       catch(err){ toast(t('tkx_doc_fail', { e: tkxErr(err) }), true); }
       delete el.dataset.busy; break; }
     case 'tk-how': state.tkHowOpen = !state.tkHowOpen; keepScroll(renderTaskRun); break;
@@ -26392,7 +26399,7 @@ document.addEventListener('click', async ev => {
     case 'pay-open': payOpen(el.dataset.path, el, el.dataset.miss); break;   // 工资单：点的时候才要链接；v273：档案的 PDF 也走这里
     case 'pay-list-retry': await paRedraw(); break;
     case 'pay-bundle-for': payBundle(el.dataset.id); break;
-    case 'pay-prev': { const w = window.open('', '_blank'); payPreview(el.dataset.k, w); break; }   // 先开窗口（还在点的那一下里），拆好再放进去
+    case 'pay-prev': { const w = trackWin(window.open('', '_blank')); payPreview(el.dataset.k, w); break; }   // 先开窗口（还在点的那一下里），拆好再放进去
     case 'pay-pub': payPublish(); break;
     case 'pay-orig-save': payOrigSave(el.dataset.m); break;   // v299：整月原件
     case 'pay-orig-reload': payOrigLoad(true); break;
@@ -29921,6 +29928,12 @@ async function signOut(){
 // 员工 90 秒无操作自动退出；管理员和小费管理员 5 分钟
 const idleLimit = () => { const m = state.viewAs ? state.viewAs.adminMe : (state.me || {}); return (m.is_admin || m.is_tip_manager || m.is_scheduler || (m.areas || []).length) ? 300 : 90; };   // v82：区域主管同排班员
 let lastAct = Date.now(), hiddenAt = null;
+// v300（数据安全检查 2026-12-17）：店里的设备：上次操作的时间也存进 sessionStorage。以前只在内存里：页面被手机系统清掉后重新打开、
+//   或者有人「重新打开关掉的标签」，上一个人的登录又回来了，90 秒 / 5 分钟从头算。现在启动时超过时间就先退出（idleExpired）。
+let actSavedAt = 0;
+function actSave(force){ if (!state.token || state.personal) return; const n = Date.now(); if (!force && n - actSavedAt < 5000) return; actSavedAt = n; SS.set('lastAct', lastAct); }
+// 没有记录（v300 以前就开着的页面）= 不算超时，从现在开始记
+function idleExpired(){ if (!state.token || state.personal) return false; const la = SS.get('lastAct', null); return typeof la === 'number' && Date.now() - la > idleLimit() * 1000; }
 function hideIdleBar(){ document.querySelectorAll('.idlebar').forEach(n => n.remove()); }
 function showIdleBar(n){
   let bar = document.querySelector('.idlebar');
@@ -29928,12 +29941,12 @@ function showIdleBar(n){
   bar.textContent = t('idle_warn', { n });
 }
 ['pointerdown', 'keydown', 'input', 'change', 'scroll', 'touchstart'].forEach(ev =>
-  document.addEventListener(ev, () => { lastAct = Date.now(); hideIdleBar(); }, { passive: true, capture: true }));
+  document.addEventListener(ev, () => { lastAct = Date.now(); hideIdleBar(); actSave(); }, { passive: true, capture: true }));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden){ UL.push(['h']); UL.flush(); hiddenAt = Date.now(); return; }   // v163：切后台时把记录发出去
+  if (document.hidden){ UL.push(['h']); UL.flush(); hiddenAt = Date.now(); actSave(true); return; }   // v163：切后台时把记录发出去
   UL.push(['v']);
   const away = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0; hiddenAt = null;
-  if (state.token && !state.personal && away > idleLimit()) signOut(); else lastAct = Date.now();
+  if (state.token && !state.personal && (away > idleLimit() || idleExpired())) signOut(); else { lastAct = Date.now(); actSave(true); }
   if (state.token && state.me && isOffice(state.me) && away > 5){ const snap = () => JSON.stringify([state.offMsgs || [], state.myDocs || null]), was = snap();   // v290：办公室：回来时重读老板的消息和自己的档案（点推送回来也一样：新工资单、要签的协议）；有变化、没在写字才重画
     Promise.all([offMsgLoad(), offDocsLoad()]).then(() => { const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
       if (snap() !== was && !typing && state.tab === 'more' && state.docPage && !state.fbPage && !$('#photoDlg[open]')) keepScroll(render); }); }
@@ -29947,7 +29960,7 @@ setInterval(() => {
     if ((state.loginPick || state.loginAdmin) && idle > 60){ state.loginPick = null; state.loginAdmin = false; state.loginErr = ''; renderLogin(); }
     return;
   }
-  if (state.personal || (state.bon && state.bon.busy)){ lastAct = Date.now(); return; } // 正在识别单据时不计时
+  if (state.personal || (state.bon && state.bon.busy)){ lastAct = Date.now(); actSave(); return; } // 正在识别单据时不计时
   const left = idleLimit() - idle;
   if (left <= 0) signOut(); else if (left <= 15) showIdleBar(Math.ceil(left));
 }, 1000);
@@ -29994,6 +30007,8 @@ invHashQr(false); window.addEventListener('hashchange', () => invHashQr(true)); 
 taxHashGmail(); window.addEventListener('hashchange', () => { taxHashGmail(); taxGmailBack(); });   // v276：连接 Gmail 回来（#tax_gmail=ok / err_代码）：记下，页面画好以后提示
 (async () => {
   if (state.en){ try { await loadEn(); } catch(e){} }   // v159：选了英文的手机先读英文表，读不到就显示德语
+  if (idleExpired()){ const tk0 = state.token; logoutLocal(); try { await sb.rpc('logout', { p_token: tk0 }); } catch(e){} }   // v300：店里的设备：离开超过 90 秒 / 5 分钟才重新打开 → 先退出，不接着用上一个人的登录
+  else if (state.token){ const la = SS.get('lastAct', null); lastAct = (!state.personal && typeof la === 'number') ? la : Date.now(); actSave(true); }   // 计时接着上次操作算，不因为重新打开就从头算
   if (state.token){
     UL.start();   // v163：打开 App 就是一个新会话
     if (!bootShell()) splash();   // v68；v102：有上次的内容就先显示（页面最上面的细线 = 正在更新）
