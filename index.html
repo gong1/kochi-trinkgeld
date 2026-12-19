@@ -977,7 +977,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v307';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v308';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -1717,7 +1717,7 @@ zh: {
   sched_line:'按排班（{s}）：Runner {r} · 吧台 {b}', sched_auto:'已按排班自动选好，和实际不一样请直接点名字增减。', sched_empty:'排班里这个班没有排{r}，请自己选；确实没有就点「{none}」。', and_word:'和',
   miss_banner:'你有 {n} 个班还没交 Bon：{list}。请尽快拍照交上；如果那天没有上班，请告诉排班员把班删掉。', miss_go:'去交 Bon',
   env_line:'排班 {s} 个班 · 已交 {c} 个班（{n} 个信封）', env_line_nosched:'这天没有发布排班 · 已交 {n} 个信封', env_line_noshift:'这家店这天没有排服务班 · 已交 {n} 个信封',
-  env_missing:'还没交：{list}', env_missing_late:'逾期没交：{list}', rk_bon_waived:'{m} 没交（钱对得上，不用管）', em_title:'还没交 Bon（{n}）', em_hint:'有信封要点的那几天，这些人排了班还没交。可以帮忙拍照或录入；当天的钱和全天报告对上以后就不用管了。', em_photo:'📷 帮忙拍照', em_manual:'✍️ 帮忙录入', px_m_title:'帮 {n} 录入 Bon', tt_line:'本月 {m} · 今年 {y} · 累计 {t}', tt_title:'我的小费统计', tt_back:'← 账本', tt_year:'{y} 年合计', tt_years:'每年', tt_total:'累计（{d} 起）', tt_none:'还没有周结过的周。', tt_none_y:'这一年还没有周结过的周。', tt_note:'只算已经周结的周，每周的数和周结里一样（分到的小费减去自己承担的差额，再加减调整）；一周算进它周一所在的月份。本周还没周结，周结后才算进来。', at_prev:'前一天', at_next:'后一天', at_title_day:'我管的区域', at_roster_none_d:'这天厨房没有排人', at_no_tasks_d:'这天没有任务', env_elsewhere:'在别的店交了：{list}', env_elsewhere_one:'{n}（已在 {s} 交）',
+  env_missing:'还没交：{list}', env_missing_late:'逾期没交：{list}', rk_bon_waived:'{m} 没交（钱对得上，不用管）', em_title:'还没交 Bon（{n}）', em_hint:'有信封要点的那几天，这些人排了班还没交。可以帮忙拍照或录入；当天的钱和全天报告对上以后就不用管了。', em_photo:'📷 帮忙拍照', em_manual:'✍️ 帮忙录入', px_m_title:'帮 {n} 录入 Bon', tt_line:'本月 {m} · 今年 {y} · 累计 {t}', tt_title:'我的小费统计', tt_old:'用 App 以前的小费（到 {d}）', tt_old_line:'App 以前 {t}', tt_old_note:'收银机的记录：客人在你收钱的单上给的小费。当时下班就留在你手里了；后来分给同事的部分没有记录，所以没有减掉。没输进收银机的现金小费不在里面。这笔钱不会再发一次，也不算进累计。', tt_back:'← 账本', tt_year:'{y} 年合计', tt_years:'每年', tt_total:'累计（{d} 起）', tt_none:'还没有周结过的周。', tt_none_y:'这一年还没有周结过的周。', tt_note:'只算已经周结的周，每周的数和周结里一样（分到的小费减去自己承担的差额，再加减调整）；一周算进它周一所在的月份。本周还没周结，周结后才算进来。', at_prev:'前一天', at_next:'后一天', at_title_day:'我管的区域', at_roster_none_d:'这天厨房没有排人', at_no_tasks_d:'这天没有任务', env_elsewhere:'在别的店交了：{list}', env_elsewhere_one:'{n}（已在 {s} 交）',
   env_should:'信封应有', env_unsched:'未排班', env_shift_at:'排在 {s}', env_guess:'班次按提交先后推断', env_bon_time:'Bon {a}–{b}', env_counted_all:'这组的信封都已点收 ✓',
   pay_sum:'待发放 {n} 人 · 共 {x}', pay_sum_in:'待收回 {n} 人 · 共 {x}', pay_all_done:'这周都发完了 ✓',
   grp_todo_pay:'待发放（{n}）', grp_wait_sign:'已发放、等签收（{n}）', grp_done:'已完成（{n}）', grp_zero:'无需发放（{n}）',
@@ -2565,7 +2565,7 @@ de: {
   sched_line:'Laut Dienstplan ({s}): Runner {r} · Bar {b}', sched_auto:'Automatisch nach Dienstplan ausgewählt. Wenn es anders war, einfach Namen an- oder abwählen.', sched_empty:'Für diese Schicht ist im Dienstplan niemand als {r} eingeplant – bitte selbst wählen; wenn wirklich niemand da war, „{none}“ tippen.', and_word:' und ',
   miss_banner:'Dein Bon fehlt noch ({n}): {list}. Bitte so bald wie möglich einreichen. Falls du an dem Tag nicht gearbeitet hast, sag bitte der Dienstplanung Bescheid, damit die Schicht gelöscht wird.', miss_go:'Bon eintragen',
   env_line:'Geplant {s} Schichten · abgegeben {c} ({n} Umschläge)', env_line_nosched:'Kein veröffentlichter Dienstplan · {n} Umschläge abgegeben', env_line_noshift:'Kein Service eingeplant · {n} Umschläge abgegeben',
-  env_missing:'Fehlt noch: {list}', env_missing_late:'Überfällig: {list}', rk_bon_waived:'{m}: kein Bon (Geld stimmt, nichts zu tun)', em_title:'Noch kein Bon ({n})', em_hint:'An den Tagen mit offenen Umschlägen waren diese Personen eingeplant und haben noch keinen Bon abgegeben. Du kannst das Foto machen oder von Hand eintragen. Sobald das Geld mit dem Tagesbericht übereinstimmt, ist nichts mehr zu tun.', em_photo:'📷 Foto machen', em_manual:'✍️ Von Hand eintragen', px_m_title:'Bon für {n} eintragen', tt_line:'Diesen Monat {m} · dieses Jahr {y} · insgesamt {t}', tt_title:'Meine Trinkgeld-Statistik', tt_back:'← Konto', tt_year:'Summe {y}', tt_years:'Pro Jahr', tt_total:'Insgesamt (seit {d})', tt_none:'Noch keine abgeschlossene Woche.', tt_none_y:'In diesem Jahr noch keine abgeschlossene Woche.', tt_note:'Nur abgeschlossene Wochen; jede Woche wie im Wochenabschluss (erhaltenes Trinkgeld minus selbst getragener Fehlbetrag, plus/minus Korrekturen). Eine Woche zählt zum Monat ihres Montags. Die laufende Woche kommt nach dem Abschluss dazu.', at_prev:'Vortag', at_next:'Nächster Tag', at_title_day:'Meine Bereiche', at_roster_none_d:'An diesem Tag niemand in der Küche eingeplant', at_no_tasks_d:'An diesem Tag keine Aufgaben', env_elsewhere:'Im anderen Restaurant abgegeben: {list}', env_elsewhere_one:'{n} (in {s} abgegeben)',
+  env_missing:'Fehlt noch: {list}', env_missing_late:'Überfällig: {list}', rk_bon_waived:'{m}: kein Bon (Geld stimmt, nichts zu tun)', em_title:'Noch kein Bon ({n})', em_hint:'An den Tagen mit offenen Umschlägen waren diese Personen eingeplant und haben noch keinen Bon abgegeben. Du kannst das Foto machen oder von Hand eintragen. Sobald das Geld mit dem Tagesbericht übereinstimmt, ist nichts mehr zu tun.', em_photo:'📷 Foto machen', em_manual:'✍️ Von Hand eintragen', px_m_title:'Bon für {n} eintragen', tt_line:'Diesen Monat {m} · dieses Jahr {y} · insgesamt {t}', tt_title:'Meine Trinkgeld-Statistik', tt_old:'Trinkgeld vor der App (bis {d})', tt_old_line:'vor der App {t}', tt_old_note:'Laut Kasse: Trinkgeld der Gäste auf den Rechnungen, die du kassiert hast. Du hast es damals bei Schichtende direkt behalten; was du danach an Kollegen weitergegeben hast, ist nicht erfasst und deshalb nicht abgezogen. Bar-Trinkgeld, das nicht in die Kasse eingegeben wurde, fehlt hier. Der Betrag wird nicht noch einmal ausgezahlt und zählt nicht zur Gesamtsumme.', tt_back:'← Konto', tt_year:'Summe {y}', tt_years:'Pro Jahr', tt_total:'Insgesamt (seit {d})', tt_none:'Noch keine abgeschlossene Woche.', tt_none_y:'In diesem Jahr noch keine abgeschlossene Woche.', tt_note:'Nur abgeschlossene Wochen; jede Woche wie im Wochenabschluss (erhaltenes Trinkgeld minus selbst getragener Fehlbetrag, plus/minus Korrekturen). Eine Woche zählt zum Monat ihres Montags. Die laufende Woche kommt nach dem Abschluss dazu.', at_prev:'Vortag', at_next:'Nächster Tag', at_title_day:'Meine Bereiche', at_roster_none_d:'An diesem Tag niemand in der Küche eingeplant', at_no_tasks_d:'An diesem Tag keine Aufgaben', env_elsewhere:'Im anderen Restaurant abgegeben: {list}', env_elsewhere_one:'{n} (in {s} abgegeben)',
   env_should:'Soll im Umschlag', env_unsched:'nicht eingeplant', env_shift_at:'eingeplant in {s}', env_guess:'Schicht nach Abgabe-Reihenfolge geschätzt', env_bon_time:'Bon {a}–{b}', env_counted_all:'Alle Umschläge dieser Gruppe gezählt ✓',
   pay_sum:'Auszuzahlen: {n} · {x}', pay_sum_in:'Einzusammeln: {n} · {x}', pay_all_done:'Diese Woche alles ausgezahlt ✓',
   grp_todo_pay:'Auszuzahlen ({n})', grp_wait_sign:'Ausgezahlt, Quittung offen ({n})', grp_done:'Erledigt ({n})', grp_zero:'Keine Auszahlung ({n})',
@@ -3038,7 +3038,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=133'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=134'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4317,7 +4317,7 @@ const RPC_RO = new Set(('admin_assist_list admin_assist_docs assist_my admin_out
   + 'inv_drinks inv_home inv_inbox_list inv_inbox_mine inv_item inv_labels inv_misses inv_order_home inv_order_targets inv_pick inv_place inv_qr_find inv_quick_place inv_receipt inv_receipt_dups inv_recipe_hints '
   + 'inv_stock_home inv_stock_levels inv_supplier_items_list inv_target_hints inv_todo inv_week_list kitchen_hours ksched_pending library_item list_disputes list_login_staff list_rates list_requests '
   + 'list_staff lock_rounds_open miss_reviews month_archive_state my_announcements my_audits my_bon_status my_hint_acks my_led_tasks my_library my_miss_results my_notices my_receipts my_store_tasks my_task_misses my_task_record my_tasks '
-  + 'my_tip_totals my_week onb_check_mine onb_checklist onb_mine onb_sched_info push_status receipt_image receipts_open recon_day recon_home recon_imports recon_overview recon_report_file sched_bon_helpers sched_bon_helpers_at '
+  + 'my_old_tips my_tip_totals my_week onb_check_mine onb_checklist onb_mine onb_sched_info push_status receipt_image receipts_open recon_day recon_home recon_imports recon_overview recon_report_file sched_bon_helpers sched_bon_helpers_at '
   + 'sched_notices sched_pending_changes sched_tip_check sched_week settle_payers settlement sop_gaps sop_item sop_tree task_catalog task_named_list task_roles week_adjustments week_envelopes week_extras week_overview week_receipts').split(' '));
 ['lost_list', 'admin_lost_old'].forEach(f => RPC_RO.add(f));   // v215：失物招领（数据库 v149，stable）
 ['inv_recipe_home', 'inv_recipe_find'].forEach(f => RPC_RO.add(f));   // v220：配方页（数据库 v153，stable）
@@ -20961,14 +20961,19 @@ function whyPayHTML(d){
   return why.length ? `<div class="small" style="margin-top:6px">${why.map(esc).join('<br>')}</div>` : '';
 }
 // v164（数据库 v119，厨房账户 2026-11-10 反馈）：账本页本周下面一行「本月 · 今年 · 累计」（只算周结过的周），点开看按月统计
+// v308（老板 2026-12-19）：用 App 以前的小费，一个总数（数据库 v231）；换了人（店里的手机、查看模式）绝不显示上一个人的
+const oldTipOf = () => state.oldTip && state.oldTip.who === state.token ? state.oldTip.v : null;
 function tipTotLine(){
-  const T = state.tipTot; if (!T || !(T.months || []).length) return '';
+  const T = state.tipTot || {}, old = oldTipOf();
+  const lnk = x => `<button class="link" type="button" data-act="tip-stats" style="display:block;text-align:left;margin:-6px 0 14px;font-size:14px;white-space:normal">${esc(x)} ›</button>`;
+  const oldT = old ? t('tt_old_line', { t: eur(+old.cents) }) : '';
+  if (!(T.months || []).length) return oldT ? lnk(oldT) : '';
   const ym = today().slice(0, 7), y = ym.slice(0, 4);
   const m = +((T.months.find(x => x.month === ym) || {}).cents || 0), yr = T.months.filter(x => x.month.startsWith(y)).reduce((a, x) => a + +x.cents, 0);
-  return `<button class="link" type="button" data-act="tip-stats" style="display:block;text-align:left;margin:-6px 0 14px;font-size:14px;white-space:normal">${esc(t('tt_line', { m: eur(m), y: eur(yr), t: eur(+T.total_cents) }))} ›</button>`;
+  return lnk(t('tt_line', { m: eur(m), y: eur(yr), t: eur(+T.total_cents) }) + (oldT ? ' · ' + oldT : ''));
 }
 function viewTipStats(){
-  const T = state.tipTot || { months: [] }, months = T.months || [], years = [...new Set(months.map(x => x.month.slice(0, 4)))].sort(), cur = today().slice(0, 4);
+  const old = oldTipOf(), T = state.tipTot || { months: [] }, months = T.months || [], years = [...new Set(months.map(x => x.month.slice(0, 4)))].sort(), cur = today().slice(0, 4);
   const Y = years.includes(state.tipYear) ? state.tipYear : years.includes(cur) ? cur : years[years.length - 1] || cur, i = years.indexOf(Y);
   const mon = mm => state.lang === 'de' ? new Date(+Y, +mm - 1, 1).toLocaleDateString(state.en ? 'en-GB' : 'de-DE', { month: 'short' }) : (+mm) + '月';
   const dmy = x => { const [a, b, c] = String(x || '').split('-'); return state.lang === 'de' ? `${c}.${b}.${a}` : `${a}年${+b}月${+c}日`; };
@@ -20986,7 +20991,8 @@ function viewTipStats(){
       <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><strong>${esc(t('tt_year', { y: Y }))}</strong><strong class="num">${eur(sum(Y))}</strong></div></div>
     ${years.length > 1 ? `<h3>${esc(t('tt_years'))}</h3><div class="list">${years.slice().reverse().map(yy => `<div class="item"><div class="top"><div>${yy}</div><div class="amt num">${eur(sum(yy))}</div></div></div>`).join('')}</div>` : ''}
     <div class="hero" style="margin-top:14px"><div class="muted small">${esc(t('tt_total', { d: dmy(T.first_week) }))}</div><div class="big num">${eur(+T.total_cents)}</div></div>`}
-    <div class="small muted" style="margin-top:10px">${esc(t('tt_note'))}</div>`;
+    <div class="small muted" style="margin-top:10px">${esc(t('tt_note'))}</div>
+    ${old ? `<div class="sheet" style="margin-top:18px"><div class="muted small">${esc(t('tt_old', { d: dmy(old.until) }))}</div><div class="num" style="font-size:24px;font-weight:700;margin:2px 0 8px">${eur(+old.cents)}</div><div class="small muted">${esc(t('tt_old_note'))}</div></div>` : ''}`;   // v308
 }
 async function viewLedger(){
   if (state.tipStats) return viewTipStats();   // v164
@@ -20995,7 +21001,9 @@ async function viewLedger(){
   $('#main').innerHTML = weekNav() + `<div class="loading">${esc(t('loading'))}</div>`;
   let d, tt;
   try { [d, tt] = await Promise.all([rpc('my_week', { ...tok(), p_week_start: wk }), soft(rpc('my_tip_totals', tok()), null),   // v164：月 / 年 / 累计（数据库 v119）
-    state.rcAt && Date.now() - state.rcAt < 60000 ? null : soft(loadReceipts(), null)]); }   // v206（一分钟内翻周不重复要）：签收状态每次重新取（以前只在登录时取：小费管理员刚发了钱，员工要重新登录才看到「去签收」）
+    state.rcAt && Date.now() - state.rcAt < 60000 ? null : soft(loadReceipts(), null),
+    state.oldTip && state.oldTip.who === who ? null : soft(rpc('my_old_tips', tok()).then(v => { if (state.token === who) state.oldTip = { who, v }; }), null)]); }   // v308：这个数不会变，每次登录只取一次
+    // v206（一分钟内翻周不重复要）：签收状态每次重新取（以前只在登录时取：小费管理员刚发了钱，员工要重新登录才看到「去签收」）
   catch(e){ if (!gone()) $('#main').innerHTML = weekNav() + retryHTML(errText(e)); return; }
   if (gone()) return;
   state.tipTot = tt;
