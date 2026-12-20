@@ -977,7 +977,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v309';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v310';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3038,7 +3038,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=135'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=136'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4286,6 +4286,9 @@ const ERR_DE = {
   TAX_FILE_SENT: "Das ist schon beim Steuerbüro. Zum erneuten Abgeben zuerst unter „Zuletzt ans Steuerbüro gegeben“ rückgängig machen.",   // v287
 };
 Object.keys(ERR_ZH).forEach(k => { I18N.zh['err_' + k] = ERR_ZH[k]; I18N.de['err_' + k] = ERR_DE[k]; });
+// v310（数据库 v233，老板 2026-12-20）：复核以前的日子
+Object.assign(I18N.zh, { rv_hint_l:"钱（应交现金和刷卡小费）对上，或写了说明后才能点。信封当时没点，周已锁，不用再点。", admin_rcrev:"复核以前的日子", rv_hint:"按现在的规则，把每日核对开始以来的每一天重新算一遍，只列出有问题的。点一天打开那天的核对页；看过了在那里点「核对完成」，它就移到最下面。这一页自己不改任何数据。", rv_stop:"这一天以前已经核对完成。按现在的规则，下面几项请再看一眼：", rv_locked:"周已锁", rv_note:"{n} 的说明：{x}", rv_env_less:"信封点出来比员工申报的少 {x}", rv_env_more:"信封点出来比员工申报的多 {x}", rv_s_short:"信封里少的钱：{x}（{n} 天）。从员工小费里扣 {a}，店里承担 {b}", rv_s_less:"Bon 上的现金比报告少：{x}（{n} 天）", rv_s_more:"Bon 上的现金比报告多：{x}（{n} 天）", rv_s_env:"信封点出来比员工申报的少：{x}（{n} 天）", rv_s_none:"✓ 没有发现少钱或差额", rv_s_hint:"这几项不能相加：同一笔钱可能出现在两项里。差额多半是缺一张 Bon 或报告不全，点进那一天看原因。", rv_sum:"{a} 到 {b}，查了 {n} 次（每家店每天算一次）", rv_sum_part:"到现在为止：{a} 到 {b}，查了 {n} 次（还没查完）", rv_a:"钱不对、还没看过的（{n}）", rv_a0:"✓ 没有还要看的钱不对的日子", rv_b:"没核对完的（{n}）", rv_c:"已经看过或写了说明的（{n}）", rv_busy:"正在查…… 已经查到 {d}", rv_fail:"没查完，只查到 {d}。", rv_go_on:"接着查", rv_again:"重新查一遍", rv_stale:"刚才那一天没能重新读，列表可能是旧的。请点最下面的「重新查一遍」。", rv_old:"数据库还没有升级，过几分钟再打开这一页。", wo_mail:"邮件报告的数字不一样", ad_env_open:"没点的信封（周已锁）", rv_env_l:"有 {n} 个信封当时没点。这一周已经锁定，不能再点了；看过就点最下面的「核对完成」，日志里会记下。", rv_env_lk:"信封当时没点，周已锁、不能再点", rv_s_cless:"刷卡小费漏算：{x}（{n} 天）", rv_s_cmore:"刷卡小费多算：{x}（{n} 天）", rv_s_envm:"信封点出来比员工申报的多：{x}（{n} 天）" });
+Object.assign(I18N.de, { rv_hint_l:"Möglich, wenn das Geld (Bargeld-Soll und Kartentrinkgeld) stimmt oder eine Erklärung gespeichert ist. Umschläge müssen nicht mehr gezählt werden, die Woche ist abgeschlossen.", admin_rcrev:"Frühere Tage prüfen", rv_hint:"Jeder Tag seit Beginn des Tagesabgleichs wird nach den heutigen Regeln neu gerechnet; gezeigt werden nur Tage mit Auffälligkeiten. Tag antippen öffnet den Abgleich; nach dem Ansehen dort „Abgleich abschließen“ tippen, dann rückt er nach unten. Diese Seite selbst ändert nichts.", rv_stop:"Dieser Tag wurde früher schon abgeschlossen. Nach den heutigen Regeln bitte diese Punkte noch einmal ansehen:", rv_locked:"Woche zu", rv_note:"Erklärung von {n}: {x}", rv_env_less:"Im Umschlag {x} weniger gezählt als angegeben", rv_env_more:"Im Umschlag {x} mehr gezählt als angegeben", rv_s_short:"Fehlt in den Umschlägen: {x} ({n} Tage). Vom Trinkgeld abgezogen {a}, vom Laden getragen {b}", rv_s_less:"Bargeld auf den Bons niedriger als im Bericht: {x} ({n} Tage)", rv_s_more:"Bargeld auf den Bons höher als im Bericht: {x} ({n} Tage)", rv_s_env:"Weniger gezählt als angegeben: {x} ({n} Tage)", rv_s_none:"✓ Kein Fehlbetrag und keine Differenz gefunden", rv_s_hint:"Diese Beträge nicht addieren: dasselbe Geld kann zweimal vorkommen. Differenzen entstehen meist durch einen fehlenden Bon oder unvollständigen Bericht – Grund am jeweiligen Tag ansehen.", rv_sum:"{a} bis {b}, {n} Prüfungen (je Laden und Tag eine)", rv_sum_part:"Bisher: {a} bis {b}, {n} Prüfungen (noch nicht fertig)", rv_a:"Geld stimmt nicht, noch nicht angesehen ({n})", rv_a0:"✓ Keine offenen Tage mit falschem Geldbetrag", rv_b:"Nicht abgeschlossen ({n})", rv_c:"Schon angesehen oder erklärt ({n})", rv_busy:"Wird geprüft … bisher bis {d}", rv_fail:"Nicht fertig, nur bis {d} geprüft.", rv_go_on:"Weiter prüfen", rv_again:"Neu prüfen", rv_stale:"Der eben geöffnete Tag konnte nicht neu geladen werden, die Liste ist evtl. veraltet. Bitte unten „Neu prüfen“ tippen.", rv_old:"Die Datenbank ist noch nicht aktualisiert. Bitte in ein paar Minuten erneut öffnen.", wo_mail:"E-Mail-Bericht hat andere Zahlen", ad_env_open:"Nicht gezählte Umschläge (Woche zu)", rv_env_l:"{n} Umschläge wurden damals nicht gezählt. Die Woche ist abgeschlossen, Zählen geht nicht mehr. Nach dem Ansehen unten „Abgleich abschließen“ tippen; es wird im Protokoll vermerkt.", rv_env_lk:"Umschlag damals nicht gezählt, Woche zu – nicht mehr möglich", rv_s_cless:"Kartentrinkgeld nicht erfasst: {x} ({n} Tage)", rv_s_cmore:"Kartentrinkgeld zu viel erfasst: {x} ({n} Tage)", rv_s_envm:"Mehr gezählt als angegeben: {x} ({n} Tage)" });
 // v309（数据库 v232，老板 2026-12-20）：核对堵漏洞、欠款从以后的小费扣、没有电子确认的付款
 Object.assign(I18N.zh, { sh_stop_l:"信封里的钱不够：少 {x}（{m}）。这一周已经锁定，算谁的不能再改；看过就点最下面的「核对完成」。", bb_stop_l:"{n} 张 Bon{m}的数字自己对不上。这一周已经锁定，Bon 不能再改；看过就点最下面的「核对完成」，日志里会记下。", ad_status:"状态", ad_note:"说明", debt_done:"{x} 已从以后的小费里扣", debt_ask_h:"以前没交的钱把这一周的小费正好扣完了，所以没有钱发、也不用签收。觉得不对，锁定后 14 天内可以点下面告诉老板。", debt_ask_open:"你对这一周提了疑问，老板会处理。", wl_d_disp:"{n}：KW {w} 的 {x} 提了疑问、还没处理，这次不扣。要现在扣，先取消，到「疑问」里处理完再锁", ad_diff:"差额（现金 / 刷卡小费）", ad_short:"信封里少的钱", ad_mail_diff:"邮件报告的数字", ad_bon_bad:"数字对不上的 Bon", py_s_ok:"到账了", py_s_missing:"没到账", py_s_open:"改回没对过", err_DEBT_SELF:"这是你自己要交回的钱，不能自己勾「收到了」。请把钱交给老板，让老板来勾；不交的话，下次结算会自动从小费里扣。", env_sum2:' · 刷卡小费合计 {c}', env_sum3:' · 少 {x}', sh_line:"信封里的钱不够：少 {x}（{m}）", sh_staff:"{n} {x}，从他的小费里扣", sh_store:"{n} {x}，店里承担", sh_stop:"信封里的钱不够：少 {x}（{m}）。单据对得上，但店里少收了这笔现金。看一下算谁的（在信封下面可以改成店里承担），没问题就点最下面的「核对完成」。", bb_stop:"{n} 张 Bon{m}的数字自己对不上（刷卡小费 + 现金小费 ≠ 信封 − 应交现金）。请打开那张 Bon 点「修改」，再保存一次，系统会重新算。", md_line:"邮件里的全天报告和现在用的数字不一样：邮件是 现金 {a}、刷卡小费 {b}；现在用的是 现金 {c}、刷卡小费 {d}。", md_do:"邮件的对：在上面的报告点「修正」，改成邮件的数字。现在用的对：直接点最下面的「核对完成」。", chg_report:"核对完成以后，全天报告的数字变了，请重新核对", chg_mail:"核对完成以后，邮件里来了数字不一样的全天报告，请看一下", note_stale:"差额变了：下面的说明是按以前的差额写的。请看一下现在差在哪里，改好说明（或者还是同样的原因），再点「保存说明」。", eq_title:"这一天的现金应该有多少", eq_cash:"报告：店里应收的现金", eq_card:"+ 报告：刷卡小费（用现金付给员工）", eq_tip:"+ 现金小费（信封里多出来的）", eq_short:"− 信封里少的钱", eq_man:"− 手动录入的刷卡小费（没有信封）", eq_soll:"= 信封里应该有", eq_ist:"信封实际点出", eq_diff:"差", eq_wait:"还有 {n} 个信封没点", eq_note:"现金小费 = 信封 − 应交现金 − 刷卡小费，是算出来的：客人当面给了多少现金小费，单据上看不出来。", ho_short:"少 {x}", oo_title:"更早还没核对完的（{n}）", wo_no_report:"没有全天报告", wo_envelopes:"信封没点完", wo_diff:"有差额、没说明", wo_changed:"完成后有改动", wo_short:"信封里少钱，还没看过", wo_bon:"Bon 的数字对不上", wo_todo:"还没点「核对完成」", wl_title:"锁定第 {w} 周", wl_days:"这 {n} 天还没核对完。锁定以后 Bon 就不能再改了，那几天要是少钱，也没法再从小费里扣：", wl_tm:"请老板先在「今天 → 核对」里核对完这几天，然后再锁定。", wl_debts:"以前没交的钱，这次从小费里扣：", wl_debt:"{n}：欠 {x}（第 {w} 周），这周小费 {y} → {z}", wl_d_get:"还能领 {x}", wl_d_owe:"还欠 {x}，下次接着扣", wl_d_zero:"正好扣完，这周没有钱发", wl_d_stay:"{n}：欠 {x}（第 {w} 周），这周没有小费，先不动", wl_debt_hint:"已经收到现金的：先取消，在「周结」那一周他的那一行勾「已发放」（= 这笔钱已经收到），就不会再扣。", wl_go:"确定锁定", wl_go_any:"我知道了，仍然锁定", wl_changed:"刚才有人改了数据，内容已经更新，请再看一遍。", debt_in:"以前没交的（第 {w} 周）", debt_moved:"没交，已经从第 {w} 周的小费里扣了", debt_grp:"已转到以后的周扣（{n}）", debt_tag:"→ 第 {w} 周扣", debt_open:"你以前还有 {x} 没交，这周结算时会自动从小费里扣。", debt_next:"没交的话，下次结算时自动从你的小费里扣。", debt_why:"其中以前没交的 {x}", admin_paychk:"要对银行的付款", py_hint:"这些付款收银机没有电子确认（刷卡备用机 Kartezahlung Backup、Rechnung、转账）：有人在收银机上点了一下，钱到没到账要看银行或刷卡机的单子。对过了点「到账了」。不影响每天的「核对完成」。", py_open:"还没对的（{n} 笔 · {x}）", py_none:"✓ 都对过了", py_miss_h:"没到账的（{n} 笔 · {x}）", py_done:"最近 30 天对过的（{n}）", py_last:"收银数据到：{x}", py_ok:"✓ 到账了", py_miss:"没到账", py_undo:"撤销", py_st_ok:"✓ 到账了 · {n} {t}", py_st_missing:"✗ 没到账 · {n} {t}", py_miss_t:"这笔钱没到账", py_miss_d:"{x}。写一句查到什么（可以不写），它会一直留在清单最上面，直到你点「到账了」。", py_miss_b:"记下「没到账」", py_day_h:"没有电子确认的付款（{n}）", py_all:"看全部 ›", py_todo:"{n} 笔付款还没对过或没到账 · {x}", py_tip:"{a} + 小费 {b}", py_gift:"卖券，金额请看收银机", py_fail:"付款清单没读出来。", act_pay_check:"核对付款到账", ad_open_days:"没核对完的日子", ad_debts:"扣的欠款", err_RECON_BON_MATH:"有一张 Bon 的数字自己对不上（刷卡小费 + 现金小费 ≠ 信封 − 应交现金），不能核对完成。请打开红字里写的那张 Bon 点「修改」再保存一次，系统会重新算。", err_RECON_ONE_TAP_LOOK:"这一天有信封少钱、Bon 数字不对或邮件报告数字不一样，不能一键确认。什么都没保存，请一个一个点信封，看清上面的提示再点「核对完成」。", err_WEEK_DAYS_OPEN:"这一周还有没核对完的日子，不能锁定。请老板先在「今天 → 核对」里核对完，然后再锁定。", err_LOCK_CONFIRM:"这一周有要先看一眼的内容（没核对完的日子，或要从小费里扣的欠款），还没有锁定。请重新打开 App，再点一次「锁定本周」。", err_BON_ENTRY:"这是拍照交的 Bon，不能在手动录入里改（信封金额会对不上）。请打开这张 Bon 点「修改」。", err_BON_REQUEST_OLD:"这条申请是旧的格式，没有信封金额，批准了钱会对不上。请点「拒绝」，让员工在那张 Bon 上重新提交修改。", err_DEBT_MOVED:"这笔钱已经从后面一周的小费里扣了，不用再收。页面刷新后就能看到转到了哪一周。" });
 Object.assign(I18N.de, { sh_stop_l:"Im Umschlag fehlt Geld: {x} ({m}). Die Woche ist schon abgeschlossen, wer es trägt, lässt sich nicht mehr ändern. Nach dem Ansehen unten „Abgleich abschließen“ tippen.", bb_stop_l:"Bei {n} Bon(s){m} stimmen die Zahlen in sich nicht. Die Woche ist schon abgeschlossen, Bons lassen sich nicht mehr ändern. Nach dem Ansehen unten „Abgleich abschließen“ tippen; es wird im Protokoll vermerkt.", ad_status:"Status", ad_note:"Notiz", debt_done:"{x} schon vom späteren Trinkgeld abgezogen", debt_ask_h:"Ein offener Betrag aus früheren Wochen hat das Trinkgeld dieser Woche genau aufgebraucht: keine Auszahlung, keine Quittung nötig. Stimmt etwas nicht, kannst du es dem Chef bis 14 Tage nach dem Abschluss hier melden.", debt_ask_open:"Du hast eine Frage zu dieser Woche gestellt. Der Chef kümmert sich darum.", wl_d_disp:"{n}: zu {x} (KW {w}) ist eine Frage offen – wird diesmal nicht abgezogen. Zum Abziehen erst abbrechen, die Frage klären und dann abschließen", ad_diff:"Differenz (Bargeld / Kartentrinkgeld)", ad_short:"Fehlt im Umschlag", ad_mail_diff:"Zahlen aus der E-Mail", ad_bon_bad:"Bons mit falscher Rechnung", py_s_ok:"eingegangen", py_s_missing:"nicht eingegangen", py_s_open:"zurück auf ungeprüft", err_DEBT_SELF:"Das ist dein eigener Betrag – den kannst du nicht selbst als erhalten abhaken. Bitte gib das Geld dem Chef, er hakt es ab; sonst wird es bei der nächsten Abrechnung vom Trinkgeld abgezogen.", env_sum2:' · Kartentrinkgeld {c}', env_sum3:' · fehlt {x}', sh_line:"Im Umschlag fehlt Geld: {x} ({m})", sh_staff:"{n} {x}, wird vom Trinkgeld abgezogen", sh_store:"{n} {x}, trägt der Laden", sh_stop:"Im Umschlag fehlt Geld: {x} ({m}). Die Belege stimmen, aber dieses Bargeld fehlt dem Laden. Bitte prüfen, wer es trägt (änderbar unter dem Umschlag), dann unten „Abgleich abschließen“ tippen.", bb_stop:"Bei {n} Bon(s){m} stimmen die Zahlen in sich nicht (Karten- + Bar-Trinkgeld ≠ Umschlag − Abgabe). Bitte den Bon über „Bearbeiten“ öffnen und erneut speichern, dann wird neu gerechnet.", md_line:"Der Tagesbericht aus der E-Mail hat andere Zahlen: E-Mail Bargeld {a}, Kartentrinkgeld {b}; verwendet werden Bargeld {c}, Kartentrinkgeld {d}.", md_do:"E-Mail richtig: oben beim Bericht „Korrigieren“ tippen und die Zahlen der E-Mail eintragen. Verwendete Zahlen richtig: unten „Abgleich abschließen“ tippen.", chg_report:"Nach dem Abgleich hat sich der Tagesbericht geändert – bitte neu abgleichen", chg_mail:"Nach dem Abgleich kam per E-Mail ein Tagesbericht mit anderen Zahlen – bitte ansehen", note_stale:"Die Differenz hat sich geändert: Die Erklärung unten gehört zur alten Differenz. Bitte prüfen, Erklärung anpassen (oder unverändert lassen) und „Erklärung speichern“ tippen.", eq_title:"Wie viel Bargeld muss an diesem Tag da sein", eq_cash:"Bericht: Bargeld für den Laden", eq_card:"+ Bericht: Kartentrinkgeld (bar ans Team)", eq_tip:"+ Bar-Trinkgeld (Mehrbetrag in den Umschlägen)", eq_short:"− Fehlbetrag in den Umschlägen", eq_man:"− Manuell erfasstes Kartentrinkgeld (ohne Umschlag)", eq_soll:"= Soll in den Umschlägen", eq_ist:"Tatsächlich gezählt", eq_diff:"Differenz", eq_wait:"{n} Umschläge noch nicht gezählt", eq_note:"Bar-Trinkgeld = Umschlag − Abgabe − Kartentrinkgeld, also errechnet: Wie viel Trinkgeld Gäste bar gegeben haben, steht auf keinem Beleg.", ho_short:"fehlt {x}", oo_title:"Ältere Tage ohne Abgleich ({n})", wo_no_report:"kein Tagesbericht", wo_envelopes:"Umschläge nicht gezählt", wo_diff:"Differenz ohne Erklärung", wo_changed:"nach Abschluss geändert", wo_short:"Fehlbetrag, noch nicht geprüft", wo_bon:"Bon-Zahlen stimmen nicht", wo_todo:"Abgleich nicht abgeschlossen", wl_title:"KW {w} abschließen", wl_days:"Diese {n} Tage sind noch nicht abgeglichen. Danach können Bons nicht mehr geändert werden; fehlt dort Geld, kann es nicht mehr verrechnet werden:", wl_tm:"Bitte zuerst den Chef diese Tage unter „Heute → Abgleich“ abschließen lassen, danach die Woche abschließen.", wl_debts:"Offene Beträge aus früheren Wochen werden jetzt vom Trinkgeld abgezogen:", wl_debt:"{n}: offen {x} (KW {w}), Trinkgeld diese Woche {y} → {z}", wl_d_get:"bekommt noch {x}", wl_d_owe:"noch offen {x}, wird nächstes Mal weiter verrechnet", wl_d_zero:"damit ausgeglichen, keine Auszahlung", wl_d_stay:"{n}: offen {x} (KW {w}), diese Woche kein Trinkgeld – bleibt stehen", wl_debt_hint:"Schon bar erhalten? Erst abbrechen und in der betreffenden Woche in der Zeile der Person „Ausgezahlt“ ankreuzen (= Geld ist da), dann wird nichts abgezogen.", wl_go:"Jetzt abschließen", wl_go_any:"Verstanden, trotzdem abschließen", wl_changed:"Die Daten haben sich gerade geändert – bitte noch einmal prüfen.", debt_in:"Offen aus KW {w}", debt_moved:"Nicht gezahlt, in KW {w} mit dem Trinkgeld verrechnet", debt_grp:"In spätere Wochen übernommen ({n})", debt_tag:"→ KW {w}", debt_open:"Es sind noch {x} offen; sie werden bei der Abrechnung dieser Woche automatisch vom Trinkgeld abgezogen.", debt_next:"Falls nicht gezahlt: wird bei der nächsten Abrechnung automatisch vom Trinkgeld abgezogen.", debt_why:"davon offen aus früheren Wochen {x}", admin_paychk:"Zahlungen prüfen", py_hint:"Für diese Zahlungen gibt es keine elektronische Bestätigung (Kartezahlung Backup, Rechnung, Überweisung): In der Kasse wurde nur getippt. Ob das Geld da ist, zeigt nur die Bank bzw. der Terminalbeleg. Geprüft? „Eingegangen“ tippen. Blockiert den Tagesabgleich nicht.", py_open:"Noch zu prüfen ({n} · {x})", py_none:"✓ Alles geprüft", py_miss_h:"Nicht eingegangen ({n} · {x})", py_done:"In den letzten 30 Tagen geprüft ({n})", py_last:"Kassendaten bis: {x}", py_ok:"✓ Eingegangen", py_miss:"Nicht eingegangen", py_undo:"Rückgängig", py_st_ok:"✓ Eingegangen · {n} {t}", py_st_missing:"✗ Nicht eingegangen · {n} {t}", py_miss_t:"Zahlung nicht eingegangen", py_miss_d:"{x}. Kurz notieren, was geprüft wurde (optional). Der Eintrag bleibt oben in der Liste, bis „Eingegangen“ getippt wird.", py_miss_b:"Als „nicht eingegangen“ speichern", py_day_h:"Zahlungen ohne elektronische Bestätigung ({n})", py_all:"Alle ansehen ›", py_todo:"{n} Zahlungen nicht geprüft oder nicht eingegangen · {x}", py_tip:"{a} + Trinkgeld {b}", py_gift:"Gutscheinverkauf, Betrag siehe Kasse", py_fail:"Zahlungsliste konnte nicht geladen werden.", act_pay_check:"Zahlungseingang geprüft", ad_open_days:"Tage ohne Abgleich", ad_debts:"Verrechnete offene Beträge", err_RECON_BON_MATH:"Bei einem Bon stimmen die Zahlen in sich nicht (Karten- + Bar-Trinkgeld ≠ Umschlag − Abgabe). Bitte den Bon über „Bearbeiten“ öffnen und erneut speichern, dann den Abgleich abschließen.", err_RECON_ONE_TAP_LOOK:"An diesem Tag fehlt Geld im Umschlag, ein Bon stimmt nicht oder der E-Mail-Bericht weicht ab – die Schnellbestätigung geht nicht. Nichts wurde gespeichert. Bitte die Umschläge einzeln zählen, Hinweise oben lesen, dann abschließen.", err_WEEK_DAYS_OPEN:"In dieser Woche sind noch Tage ohne Abgleich – Abschluss nicht möglich. Bitte zuerst den Chef unter „Heute → Abgleich“ abschließen lassen.", err_LOCK_CONFIRM:"Für diese Woche gibt es etwas zu bestätigen (offene Tage oder Beträge, die vom Trinkgeld abgezogen werden). Noch nicht abgeschlossen. Bitte die App neu öffnen und erneut „Woche abschließen“ tippen.", err_BON_ENTRY:"Das ist ein fotografierter Bon und kann nicht über die manuelle Eingabe geändert werden (der Umschlag würde nicht mehr stimmen). Bitte den Bon öffnen und „Bearbeiten“ tippen.", err_BON_REQUEST_OLD:"Dieser Antrag hat ein altes Format ohne Umschlagbetrag; nach Genehmigung würde das Geld nicht stimmen. Bitte ablehnen und die Änderung am Bon neu einreichen lassen.", err_DEBT_MOVED:"Dieser Betrag wurde bereits in einer späteren Woche vom Trinkgeld abgezogen und muss nicht mehr eingesammelt werden. Nach dem Neuladen siehst du, in welcher Woche." });
@@ -4328,6 +4331,7 @@ const RPC_RO = new Set(('admin_assist_list admin_assist_docs assist_my admin_out
 ['gs_my', 'gs_my_asks', 'gs_overview', 'gs_day', 'gs_week'].forEach(f => RPC_RO.add(f));   // v230：Gutschein（数据库 v161，stable）
 ['sd_uber', 'outside_sales_list'].forEach(f => RPC_RO.add(f));   // v238：Uber Eats、店外账单（数据库 v165，stable）
 ['week_lock_check', 'recon_old_open', 'pay_checks', 'pay_checks_due'].forEach(f => RPC_RO.add(f));   // v309（数据库 v232，stable）
+RPC_RO.add('recon_review');   // v310（数据库 v233，stable）
 ['sd_overview'].forEach(f => RPC_RO.add(f));   // v242：销售概览也是只读（数据库 v168，stable）：「今天」上的销售块不再算「数据变了」，超时会自动重试
 ['sd_ai_list', 'sd_menu', 'sd_menu2', 'sd_product', 'sd_products_list'].forEach(f => RPC_RO.add(f));   // v280（AI 建议 2026-12-11）：销售菜品页的只读请求（数据库里都是 stable；sd_curve、sd_alltime 不是，不放）：同样的不重发、超时自动等 1.5 秒再读一次
 // 不是 stable、但对这台手机来说只是「看」的请求（顺带记一下最后在线、补记漏做、记搜不到的词）：不合并，也不算「做事」
@@ -5901,7 +5905,9 @@ const bbText = r => { const L = [...(r.entries || []), ...(r.envelope_list || []
 const mdText = r => { const m = r.mail_diff, p = r.report || {}; return t('md_line', { a: eurSigned(m.schluss_cents), b: eur(m.card_cents), c: eurSigned(p.schluss_cents), d: eur(p.card_cents) }); };
 const rcChgText = r => { const w = r.changed_why || []; return t(w.includes('entries') || !w.length ? 'rk_changed' : w.includes('report') ? 'chg_report' : 'chg_mail'); };
 // v60：核对完成后离开核对页，回到每日核对首页（停在这一天，能看到另一家店还剩什么）
-function reconLeave(){ const d = state.recon && state.recon.day; state.recon = null; state.repForm = null; state.reconOneTap = null; if (d){ state.reconDay = d; state.reconDayPick = bizToday(); } window.scrollTo(0, 0); render(); }
+function reconLeave(R0, day0){   // v310：请求还没回来就去了别的地方 / 别的日子：不拉回来，只更新复核列表里的那一天
+  if (R0 && (state.recon !== R0 || R0.day !== day0)){ const V = state.rv; if (V){ if (!V.done && day0 <= V.next) V.redo.push(day0); else rvDay(V, day0).then(rvDraw); } return; }
+  if (rvBack()) return; const d = state.recon && state.recon.day; state.recon = null; state.repForm = null; state.reconOneTap = null; if (d){ state.reconDay = d; state.reconDayPick = bizToday(); } window.scrollTo(0, 0); render(); }
 // v135（数据库 v97，老板 2026-11-03 选 2A）：这一天已经有邮件导入的全天报告时，再存一张会报 REPORT_EMAIL_EXISTS。
 // ask = true：问老板要不要用这次的替换它，点了就带 p_replace 再存一次；不替换 → 抛 CANCELLED（不提示）。ask = false：照样抛出，调用的地方自己处理。
 async function repSaveX(args, ask){
@@ -6360,16 +6366,17 @@ async function viewReconDay(){
   const envSum = r.envelopes ? `<div class="grp-sum">${esc(t('rk_env_sum', { a: r.envelopes - r.envelopes_todo, b: r.envelopes, x: eurSigned(sy.schluss_cents), y: eurSigned(cashTips) }))}${esc(t('env_sum2', { c: eur(r.entries.filter(e => e.is_bon).reduce((a, e) => a + (+e.card_cents || 0), 0)) }))}${r.short ? esc(t('env_sum3', { x: eur(r.short.cents) })) : ''}</div>` : '';   // v309：加上刷卡小费和少的钱，几个数加起来正好是信封合计
   // v59：报告录了、信封点完了，但没能自动完成 → 顶部列出原因
   const stops = [];
-  if (edit && r.reports.length && !r.envelopes_todo && !(r.completed_at && !r.changed_after)){
-    stops.push(...rcDiffParts(df, false));   // v263：和上面同样的说法（Bon 上的现金比报告少 / 刷卡小费漏算…），说清往哪边差
-    if (r.envelopes_diff) stops.push(t('rk_stop_envdiff', { n: r.envelopes_diff }));
+  if (edit && r.reports.length && (!r.envelopes_todo || r.week_locked) && (!(r.completed_at && !r.changed_after) || r.look_old)){   // v310：look_old = v232 以前完成的，按新规则要再看一眼（只写以前没有提醒过的几项）
+    if (r.envelopes_todo) stops.push(t('rv_env_l', { n: r.envelopes_todo }));   // v310：周锁了就点不了信封了，老板看过可以完成
+    if (!r.look_old) stops.push(...rcDiffParts(df, false));   // v263：和上面同样的说法（Bon 上的现金比报告少 / 刷卡小费漏算…），说清往哪边差
+    if (r.envelopes_diff && !r.look_old) stops.push(t('rk_stop_envdiff', { n: r.envelopes_diff }));
     if (r.short) stops.push(shText(r, r.status !== 'ok' ? 'sh_line' : r.week_locked ? 'sh_stop_l' : 'sh_stop'));   // v309
     if (r.bon_bad) stops.push(bbText(r));
-    if (r.mail_diff && !r.mail_seen) stops.push(mdText(r) + ' ' + t('md_do'));
-    if (reconMiss(r).length) stops.push(t('rk_stop_missing', { m: reconMiss(r).map(m => m.name).join('、') }));
+    if (r.mail_diff && (!r.mail_seen || r.look_old)) stops.push(mdText(r) + ' ' + t('md_do'));
+    if (reconMiss(r).length && !r.look_old) stops.push(t('rk_stop_missing', { m: reconMiss(r).map(m => m.name).join('、') }));
     if (LOCK_ON && r.lock && +r.lock.done_count < +r.lock.total) stops.push(t('rk_stop_lock', { m: r.lock.missing.map(c => state.lang === 'de' ? c.name_de : c.name_zh).join('、') }));
   }
-  const stopHTML = stops.length ? `<div class="errbox"><strong>${esc(t('rk_stop_title'))}</strong>${stops.map(x => `<div style="margin-top:4px">· ${esc(x)}</div>`).join('')}<div style="margin-top:6px">${esc(t('rk_stop_end'))}</div></div>` : '';
+  const stopHTML = stops.length ? `<div class="errbox"><strong>${esc(t(r.look_old ? 'rv_stop' : 'rk_stop_title'))}</strong>${stops.map(x => `<div style="margin-top:4px">· ${esc(x)}</div>`).join('')}<div style="margin-top:6px">${esc(t('rk_stop_end'))}</div></div>` : '';
   const allDone = edit && r.status === 'ok' && !r.envelopes_todo && !r.envelopes_diff && !reconMiss(r).length && !rcLook(r) && !(r.completed_at && !r.changed_after);
   // v179（数据库 v179，AI 建议 2026-11-16，老板采纳方案 A）：报告到了、现金和刷卡小费差 0、点过的信封都一致、只剩信封没点 →
   // 老板把没点的信封全部数一遍、输入合计；服务器再查一遍每一条，合计一分不差才一次点收 + 核对完成，不一样什么都不写（照旧一个一个点）
@@ -6404,8 +6411,8 @@ async function viewReconDay(){
       <textarea class="input" id="rc-note" rows="3" placeholder="${esc(t('rk_note_ph'))}">${esc(r.note || '')}</textarea>
       ${r.note_by ? `<div class="small muted" style="margin-top:4px">${esc(t('rk_rep_by', { n: r.note_by, t: fmtDateTime(r.note_at) }))}</div>` : ''}
       <button class="btn ghost" style="margin-top:8px" data-act="recon-note">${esc(t('rk_note_save'))}</button></div>` : ''}
-    <button class="btn" style="margin-top:12px" data-act="recon-complete">${esc(r.completed_at && !r.changed_after ? t('rk_complete_ok') : t('rk_complete'))}</button>
-    <div class="small muted" style="margin-top:6px;text-align:center">${esc(t('rk_complete_hint'))}</div>`;
+    <button class="btn" style="margin-top:12px" data-act="recon-complete">${esc(r.completed_at && !r.changed_after && !r.look_old ? t('rk_complete_ok') : t('rk_complete'))}</button>
+    <div class="small muted" style="margin-top:6px;text-align:center">${esc(t(r.week_locked && r.envelopes_todo ? 'rv_hint_l' : 'rk_complete_hint'))}</div>`;
   const resDone = ['ok', 'noted'].includes(r.status);
   $('#main').innerHTML = `<button class="link" data-act="recon-back" style="margin:2px 0 8px">${esc(t('rk_back'))}</button>
     <div class="weeknav"><button data-act="recon-day" data-d="-1" aria-label="${esc(t('rk_prev'))}">‹</button>
@@ -13888,6 +13895,82 @@ async function gsDayGet(store, day, fresh){
   const d = await rpc('gs_day', { ...tok(), p_store: store, p_day: day });
   GS_DAYC[k] = { d, at: Date.now() }; gsTypesKeep(d && d.types);
   return d;
+}
+// ============ v310（数据库 v233，老板 2026-12-20「之前的数据呢？可以复核吗」）：复核以前的日子：14 天一段，从新到旧，只列有问题的 ============
+const RV = { seq: 0 }, RV_STEP = 14, RV_DAYS = 366;
+const RV_MONEY = ['short', 'diff', 'noted', 'envdiff', 'bon', 'mail'];
+function rvFolds(){ const R = state.rv, o = $('#rv-b'), c = $('#rv-c'); if (R && o) R.openB = o.open; if (R && c) R.openC = c.open; }
+function rvDraw(){ const b = state.tab === 'admin' && state.adminSub === 'rcrev' && !state.viewAs ? $('#rv') : null; if (!b) return; rvFolds(); b.innerHTML = rvHTML(); }
+// 打开页面：10 分钟内查过的直接画；从某一天回来的，只把看过的那几天重新查
+async function rvOpen(el){
+  el().innerHTML = `<h2 style="margin:0 0 6px">${esc(t('admin_rcrev'))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t('rv_hint'))}</div><div id="rv"></div>`;
+  const R = state.rv;
+  if (!R || R.who !== state.token || (!R.back && ((R.done && Date.now() - R.at > 600000) || R.w !== rpcQ.w))) return rvStart(true);   // 在别的地方核对过、点过信封：重新查
+  R.back = false; R.w = rpcQ.w;
+  rvDraw(); if (R.y != null){ window.scrollTo(0, R.y); R.y = null; }
+  if (!R.done && !R.busy) rvStart(false);
+}
+async function rvStart(fresh){
+  if (fresh || !state.rv) state.rv = { who: state.token, at: Date.now(), w: rpcQ.w, redo: [], next: addDays(bizToday(), -1), items: [], n: 0, done: false };
+  const R = state.rv, my = ++RV.seq, lim = addDays(bizToday(), -RV_DAYS); R.busy = true; R.err = null; rvDraw();
+  try {
+    while (!R.done){
+      const to = R.next, from = addDays(to, 1 - RV_STEP), d = await rpc('recon_review', { ...tok(), p_from: from, p_to: to });
+      if (my !== RV.seq || state.rv !== R || state.token !== R.who) return;
+      R.start = d.start > lim ? d.start : lim; R.last = R.last || d.last; R.items.push(...(d.items || [])); R.n += +d.days || 0; R.next = addDays(from, -1);
+      for (const day of R.redo.splice(0)) if (day > R.next) await rvDay(R, day); else R.redo.push(day);
+      if (state.rv !== R || my !== RV.seq) return;
+      if (R.next < R.start) R.done = true;
+      rvDraw();
+    }
+  } catch(e){ if (my === RV.seq) R.err = fnGone(e) ? t('rv_old') : errText(e); }
+  if (my === RV.seq){ R.busy = false; rvDraw(); }
+}
+// 只重新查一天，换掉列表里这一天的
+async function rvDay(R, day){
+  try {
+    const d = await rpc('recon_review', { ...tok(), p_from: day, p_to: day });
+    if (state.rv === R) R.items = R.items.filter(i => i.day !== day).concat(d.items || []).sort((a, b) => String(b.day).localeCompare(String(a.day)) || String(b.store).localeCompare(String(a.store)));
+  } catch(e){ R.stale = true; }
+}
+// 从复核页点进去的那一天：返回 / 核对完成以后回到复核页，只重查看过的那几天
+function rvBack(){
+  const x = state.recon && state.recon.rv; if (!x) return false;
+  state.recon = null; state.repForm = null; state.reconOneTap = null; state.tab = 'admin'; state.adminSub = 'rcrev';
+  const R = state.rv;
+  if (R){ R.y = x.y || 0; R.back = true; } render();   // 画好以后回到原来的位置（rvOpen）
+  if (R){ x.d.forEach(day => { if (!R.done && day <= R.next) R.redo.push(day); else rvDay(R, day).then(rvDraw); }); }   // 还没查到的：查到那一段以后再查一次（路上那一份可能是旧的）
+  return true;
+}
+function rvRow(x){
+  const L = [], w = x.why || [];
+  if (x.short) L.push(shText(x));
+  if (x.diff) L.push(...rcDiffParts(x.diff, false));
+  if (+x.env_less) L.push(t('rv_env_less', { x: eur(x.env_less) }));
+  if (+x.env_more) L.push(t('rv_env_more', { x: eur(x.env_more) }));
+  if (w.includes('envelopes') && x.week_locked) L.push(t('rv_env_lk'));
+  w.filter(k => !['short', 'diff', 'noted', 'envdiff'].includes(k) && !(k === 'envelopes' && x.week_locked)).forEach(k => L.push(t('wo_' + k)));
+  if (w.includes('diff')) L.push(t('wo_diff'));
+  return `<div class="item" data-act="recon-open" data-from="rv" data-store="${esc(x.store)}" data-day="${x.day}" style="cursor:pointer"><div class="top"><div><strong>${esc(dayLabel(x.day))}</strong>${storeTag(x.store)}${x.week_locked ? `<span class="tag off">${esc(t('rv_locked'))}</span>` : ''}
+      ${L.map(l => `<div class="meta">${x.open && w.some(k => RV_MONEY.includes(k)) ? `<span class="negc">${esc(l)}</span>` : esc(l)}</div>`).join('')}${x.note ? `<div class="meta">${esc(t('rv_note', { n: x.note_by || '?', x: x.note }))}</div>` : ''}</div><span aria-hidden="true">›</span></div></div>`;
+}
+function rvHTML(){
+  const R = state.rv; if (!R) return '';
+  const I = R.items, money = I.filter(x => x.why.some(k => RV_MONEY.includes(k))), A = money.filter(x => x.open), B = I.filter(x => x.open && !money.includes(x)), C = I.filter(x => !x.open);
+  const sum = (L, f) => L.reduce((a, x) => a + (+f(x) || 0), 0), days = f => new Set(I.filter(x => +f(x) > 0).map(x => x.day)).size;
+  const sh = x => x.short && x.short.cents, st = x => x.short && x.short.staff_cents, less = x => x.diff ? Math.max(+x.diff.schluss_cents || 0, 0) : 0, more = x => x.diff ? Math.max(-x.diff.schluss_cents || 0, 0) : 0;
+  const li = (f, key, p) => sum(I, f) ? `<div style="margin-top:4px">· ${esc(t(key, { x: eur(sum(I, f)), n: days(f), ...(p || {}) }))}</div>` : '';
+  const cd = k => x => x.diff ? Math.max(k * x.diff.card_cents || 0, 0) : 0;
+  const tot = li(sh, 'rv_s_short', { a: eur(sum(I, st)), b: eur(sum(I, sh) - sum(I, st)) }) + li(less, 'rv_s_less') + li(more, 'rv_s_more') + li(cd(1), 'rv_s_cless') + li(cd(-1), 'rv_s_cmore') + li(x => x.env_less, 'rv_s_env') + li(x => x.env_more, 'rv_s_envm');
+  const list = L => `<div class="list">${L.map(rvRow).join('')}</div>`, part = !R.done;
+  return (R.err ? `<div class="errbox">${esc(t('rv_fail', { d: dayLabel(addDays(R.next, 1)) }))} ${esc(R.err)}<div style="margin-top:8px"><button class="btn ghost sm" type="button" data-act="rv-more">${esc(t('rv_go_on'))}</button></div></div>`
+      : part ? `<div class="infobox">${esc(R.n ? t('rv_busy', { d: dayLabel(addDays(R.next, 1)) }) : t('loading'))}</div>` : '')
+    + (R.stale ? `<div class="warnbox">${esc(t('rv_stale'))}</div>` : '')
+    + (R.n ? `<div class="sheet"><strong>${esc(t(part ? 'rv_sum_part' : 'rv_sum', { a: dayLabel(part ? addDays(R.next, 1) : R.start), b: dayLabel(R.last), n: R.n }))}</strong>${tot || (part || money.length ? '' : `<div class="pos" style="margin-top:4px">${esc(t('rv_s_none'))}</div>`)}${tot ? `<div class="small muted" style="margin-top:6px">${esc(t('rv_s_hint'))}</div>` : ''}</div>` : '')
+    + (A.length ? `<h3 class="negc">${esc(t('rv_a', { n: A.length }))}</h3>${list(A)}` : R.done ? `<div class="infobox">${esc(t('rv_a0'))}</div>` : '')
+    + (B.length > 8 ? `<details class="fold" id="rv-b" style="margin-top:14px"${R.openB ? ' open' : ''}><summary>${esc(t('rv_b', { n: B.length }))}</summary><div class="inner">${list(B)}</div></details>` : B.length ? `<h3>${esc(t('rv_b', { n: B.length }))}</h3>${list(B)}` : '')
+    + (C.length ? `<details class="fold" id="rv-c" style="margin-top:14px"${R.openC ? ' open' : ''}><summary>${esc(t('rv_c', { n: C.length }))}</summary><div class="inner">${list(C)}</div></details>` : '')
+    + (R.done ? `<button class="link" type="button" data-act="rv-load" style="margin-top:12px">${esc(t('rv_again'))}</button>` : '');
 }
 // ============ v309（数据库 v232，老板 2026-12-20）：没有电子确认的付款（刷卡备用机、Rechnung、转账）：老板在银行 / 刷卡机对过后打勾 ============
 const PY = {};   // 门店|编号 → 这一笔（按钮用）
@@ -22202,7 +22285,7 @@ function staffOptions(withKitchen){
 }
 
 // ============ 管理（超级管理员）============
-const ADMIN_MORE = (LOCK_ON ? ['lock'] : []).concat(['paychk', 'bonfails', 'rates', 'report', 'deleted', 'audit', 'perf', 'lost']);   // v96：速度记录   // v69：锁门检查点暂时隐藏
+const ADMIN_MORE = (LOCK_ON ? ['lock'] : []).concat(['paychk', 'rcrev', 'bonfails', 'rates', 'report', 'deleted', 'audit', 'perf', 'lost']);   // v96：速度记录   // v69：锁门检查点暂时隐藏
 // v61：「管理」上的待办数字分到「审批」「反馈」两个按钮上（反馈 = 未处理的反馈，审批 = 其余：修改申请、待核对的 Bon、工号绑定、忘记 PIN）
 // v206（admin-1，数据库 v143）：标签上的数字一次算好（admin_badge_counts，以前每次重画都要 6 个请求，其中 admin_onb_list、admin_docs 很重）。
 //   60 秒内、这台手机没做过事（rpcQ.w 没变）就用上次的；做了任何事（批准、核对、处理反馈……）以后自动重新要。
@@ -22240,7 +22323,7 @@ async function viewAdmin(){
   $('#main').innerHTML = segHTML(state.adminCounts) + `<div id="asub"><div class="loading">${esc(t('loading'))}</div></div>` + (inner ? '' : admMoreHTML());
   segOn();
   // v102：上面的数字和下面的内容一起要（以前先等数字）
-  const segSet = c => { const b = state.tab === 'admin' && $('#aseg'); if (b){ b.outerHTML = segHTML(c); segOn(); } };
+  const segSet = c => { const b = state.tab === 'admin' && $('#aseg'); if (b){ const y = window.scrollY; b.outerHTML = segHTML(c); segOn(); if (window.scrollY !== y) window.scrollTo(0, y); } };   // v310：数字晚到时不把正在往下看的页面拉回顶部
   const cP = adminCounts().then(c => { if (c && c !== state.adminCounts){ state.adminCounts = c; if (seq === VA_SEQ){ segSet(c); stmPaint(); } } return c || {}; });
   // 从别的页点「管理」进来：审批没有待办、反馈有 → 直接打开反馈（这时要先等数字）
   if (state.adminPick){ state.adminPick = false; const c = await cP; if (seq !== VA_SEQ) return; if (!c.requests && c.feedback && state.adminSub === 'requests'){ state.adminSub = 'feedback'; segSet(c); }
@@ -22307,6 +22390,8 @@ async function viewAdmin(){
       el().innerHTML = await baListHTML();
     } else if (state.adminSub === 'paychk'){   // v309：要对银行的付款（数据库 v232）
       state.pyAll = await rpc('pay_checks', tok()); el().innerHTML = pyPageHTML();
+    } else if (state.adminSub === 'rcrev'){   // v310：复核以前的日子（数据库 v233）
+      await rvOpen(el);
     } else if (state.adminSub === 'perf'){   // v96：速度记录
       el().innerHTML = perfHTML();
     } else if (state.adminSub === 'ai'){   // v163：AI 建议（数据库 v118）
@@ -26741,9 +26826,11 @@ document.addEventListener('click', async ev => {
       catch(e){ toast(errText(e), true); }
       break;
     }
-    case 'recon-open': state.recon = { store: el.dataset.store, day: el.dataset.day }; state.repForm = null; state.tab = 'today'; state.reconFocus = el.dataset.focus || null; window.scrollTo(0, 0); render(); break;
-    case 'recon-back': { repKeep(); const d = state.recon && state.recon.day; state.recon = null; state.repForm = null; if (d){ state.reconDay = d; state.reconDayPick = bizToday(); } render(); break; }   // v206：回到首页停在刚才那天
-    case 'recon-day': repKeep(); state.recon.day = addDays(state.recon.day, +el.dataset.d); state.repForm = null; render(); break;
+    case 'recon-open': state.recon = { store: el.dataset.store, day: el.dataset.day }; if (el.dataset.from === 'rv') { state.recon.rv = { y: window.scrollY, d: [el.dataset.day] }; rvFolds(); } state.repForm = null; state.tab = 'today'; state.reconFocus = el.dataset.focus || null; window.scrollTo(0, 0); render(); break;
+    case 'recon-back': { repKeep(); if (rvBack()) break; const d = state.recon && state.recon.day; state.recon = null; state.repForm = null; if (d){ state.reconDay = d; state.reconDayPick = bizToday(); } render(); break; }   // v206：回到首页停在刚才那天
+    case 'recon-day': repKeep(); state.recon.day = addDays(state.recon.day, +el.dataset.d); if (state.recon.rv && !state.recon.rv.d.includes(state.recon.day)) state.recon.rv.d.push(state.recon.day); state.repForm = null; render(); break;
+    case 'rv-load': rvStart(true); break;   // v310：重新查一遍
+    case 'rv-more': rvStart(false); break;   // v310：断了接着查
     case 'recon-home-day': state.reconDay = addDays(state.reconDay, +el.dataset.d); state.reconDayPick = bizToday(); render(); break;   // v206（recon-7）：老板自己翻的日子才记住（只记到这个营业日）
     case 'recon-home-today': state.reconDay = bizToday(); state.reconDayPick = bizToday(); render(); break;
     case 'recon-home-go': state.reconDay = el.dataset.d; state.reconDayPick = bizToday(); render(); break;   // v68：点顶部的小格子
@@ -26838,25 +26925,25 @@ document.addEventListener('click', async ev => {
     case 'recon-complete': {
       if (el.disabled) break;
       el.disabled = true;
-      const R = state.recon, box = $('#rc-note');
+      const R = state.recon, D0 = R.day, box = $('#rc-note');
       try {
         // v206（recon-3）：说明框里写了、还没点「保存说明」：先存说明再核对完成（以前报「还有差额，请先写说明」，写的字刷新后也丢了）
-        if (box && box.value.trim() !== (state.reconNote0 || '').trim()){ await rpc('recon_note', { ...tok(), p_store: R.store, p_day: R.day, p_note: box.value }); state.reconNote0 = box.value; }
-        const A = { ...tok(), p_store: R.store, p_day: R.day };   // v309：看着红字自己点的用 _x；自动完成的用旧的（有短款 / 邮件数字不一样时数据库不让）
+        if (box && box.value.trim() !== (state.reconNote0 || '').trim()){ await rpc('recon_note', { ...tok(), p_store: R.store, p_day: D0, p_note: box.value }); state.reconNote0 = box.value; }
+        const A = { ...tok(), p_store: R.store, p_day: D0 };   // v309：看着红字自己点的用 _x；自动完成的用旧的（有短款 / 邮件数字不一样时数据库不让）
         try { await rpc('recon_complete_x', A); } catch(e){ if (!fnGone(e)) throw e; await rpc('recon_complete', A); }
-        toast(t('rk_complete_ok')); reconLeave(); }
+        toast(t('rk_complete_ok')); reconLeave(R, D0); }
       catch(e){ el.disabled = false;
         if (String(e && e.message) === 'RECON_DIFF_NOTE' && $('#rc-note-box')) fieldErr('#rc-note-box', errText(e)); else toast(errText(e), true); }
       break;
     }
     case 'rot-go': {   // v179（数据库 v179）：全部对上 — 一键确认
       if (el.disabled) break;
-      const R = state.recon, inp = $('#rot-sum'), v = parseEur(inp && inp.value);
+      const R = state.recon, D0 = R && R.day, inp = $('#rot-sum'), v = parseEur(inp && inp.value);
       if (!R || !inp || inp.value.trim() === '' || isNaN(v)){ fieldErr('#rot-f', t('rot_need')); break; }
       el.disabled = true;
       try {
         const r = await rpc('recon_one_tap', { ...tok(), p_store: R.store, p_day: R.day, p_total_cents: v });
-        toast(t('rot_done', { n: r && r.one_tap ? r.one_tap.envelopes : '', x: eur(v) })); reconLeave(); }
+        toast(t('rot_done', { n: r && r.one_tap ? r.one_tap.envelopes : '', x: eur(v) })); reconLeave(R, D0); }
       catch(e){ el.disabled = false; const m = String(e && e.message);
         if (fnGone(e)){ state.rotOff = true; toast(t('rot_gone'), true); keepScroll(viewReconDay); break; }   // 一键确认暂时不能用：卡片收起，照旧一个一个点
         if (m === 'RECON_ONE_TAP_TOTAL'){ state.reconOneTap = { key: R.store + R.day, typed: v }; keepScroll(viewReconDay); }   // 不一样：什么都没写，告诉老板一个一个点
