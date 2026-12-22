@@ -182,5 +182,22 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "iv_line_err": "There is a problem with “{n}”; nothing has been created yet: {x}",
   "err_INV_MAKE_SUP": "The supplier is missing. Please choose one above or enter a new name (at least 2 characters).",
   "err_IV_FILE_BAD": "This file cannot be opened. Please use PDF, JPG or PNG, or upload a screenshot.",
-  "err_IV_PDF_PW": "This PDF is password-protected. Please use a file without a password or a screenshot."
+  "err_IV_PDF_PW": "This PDF is password-protected. Please use a file without a password or a screenshot.",
+  "rcc_gain": "Margin €",
+  "rcc_pct": "Margin %",
+  "rcc_line": "this portion {v} (cost {c} / {u})",
+  "rcc_line0": "cost {c} / {u}",
+  "rcc_need": "No purchase price yet. What does 1 {u} cost (€, net)?",
+  "rcc_miss": "Purchase price missing: {n}. Enter it in the line above.",
+  "rcc_bad": "One line still needs its quantity or bottle size.",
+  "rcc_none": "Choose a drink and enter the quantity; cost and margin appear here.",
+  "rcc_noprice": "Enter the sales price to see the margin.",
+  "rcc_till": "No sales price entered; calculated with the till price {p}.",
+  "rcc_how": "Sales price incl. VAT, purchase price net, same as in “Drinks menu & costs”.",
+  "rcc_part": "Only the drinks entered here; the other ingredients have no purchase price, so no margin is shown.",
+  "rcc_fail": "Purchase prices could not be loaded (connection). You can still save the recipe.",
+  "rcc_cost_bad": "Not saved: please enter a price above 0, e.g. 1.79.",
+  "rcc_big": "Right now each sale deducts {n} whole units ({u}).",
+  "rcc_big_go": "Change to {n} {m}",
+  "rcc_big_q": "“{i}”: each sale deducts {n} whole units ({u}). Is that right?\n\nIf you mean {n} {m}, press Cancel and change the unit to {m}."
 };

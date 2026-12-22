@@ -981,7 +981,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v313';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v314';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3024,6 +3024,8 @@ Object.assign(I18N.zh, {"__v311": 1, "ord_more_q": "加数量", "ord_more_by": "
 Object.assign(I18N.de, {"__v311": 1, "ord_more_q": "Menge erhöhen", "ord_more_by": "{n} hat erhöht: bestätigt {a}, dazu {b}", "ord_more_h": "Menge ändern", "ord_more_qty": "Gesamtmenge ({u})", "ord_more_hint": "Bitte die Gesamtmenge eintragen, nicht nur das Zusätzliche. Bestätigt waren {q}; die Menge kann nur erhöht werden. Danach bitte auch bei {p} auf diese Zahl ändern.", "ord_more_min": "Bestätigt waren schon {q}; weniger geht hier nicht. Für weniger bitte direkt {p} kontaktieren, für mehr eine Zahl größer als {q} eintragen.", "ord_more_ok_open": "Menge von „{n}“ geändert", "ord_add_t_have": "Schon bestellt: {q} · antippen zum Ändern", "rot_body0": "Der Tagesbericht ist da, Abgabe und Karten-Trinkgeld stimmen auf den Cent. Bei den übrigen {n} Umschlägen haben die Mitarbeiter kein Bargeld angegeben (0,00 €). Bitte kurz nachsehen, dass wirklich nichts drin ist, und dann unten bestätigen. Ist doch Geld drin: nicht bestätigen, sondern unten beim Umschlag „Betrag weicht ab“ tippen.", "rot_go0": "Bestätigen: kein Bargeld, Abgleich fertig"});
 Object.assign(I18N.zh, {"__v313": 1, "drk_u_Beutel": "袋", "drk_u_Glas": "罐（玻璃）", "iv_no_pk": "单上写的是整箱，没写一箱几瓶。请填上，不填就不记进价。", "iv_err_ai": "AI 这次没读出来，什么都没建。请再放一次；还不行就换一张清楚的照片，或者手动填。", "iv_err_lib": "读 PDF 的工具没下载下来（网络问题）。请再试一次，或者放一张截图。", "iv_btn": "📄 放一张 Rechnung，AI 自动建", "iv_hint": "照片或 PDF，最多 5 页；电脑上可以直接拖进来。", "iv_h": "用 Rechnung 建饮料", "iv_read1": "正在准备页面…", "iv_read2": "AI 在读每一行，长的单要一两分钟。请不要关掉这个窗口。", "iv_sub": "看一眼对不对，再点最下面的按钮。只建名字和进价，不加库存：到货照旧走「收货」。", "iv_sup": "供应商", "iv_have": "已经有了，不重复建", "iv_new": "新建的", "iv_pack": "一箱 {n}", "iv_cost": "进价 {c} / 件", "iv_edit": "改", "iv_less": "收起", "iv_look": "AI 没把握，请看一眼。单上写：{x}", "iv_no_cq": "单上没写每瓶多少。要按 ml 扣就在这里填，空着也能建。", "iv_same": "是已经有的哪一件？", "iv_same_no": "都不是，新建", "iv_oth": "不像饮料原料的 {n} 行（默认不建，要的话打勾）", "iv_pfand": "Pfand {n} 行没有列出来。", "iv_cut": "只读了前 5 页。后面的页请建好以后再放一次。", "iv_nothing": "这张单上没读到饮料或原料。请换一张清楚的照片，或者点「手动填」。", "iv_go": "建好 {n} 件", "iv_go_have": "用这 {n} 件已有的", "iv_go0": "请至少勾一行", "iv_manual": "← 手动填", "iv_which": "都好了（供应商：{s}）。配方里这一行用哪一件？选了以后只要填多少 ml。", "iv_none": "都不是，回到名单", "iv_done": "建好了 {n} 件（供应商：{s}）", "iv_line_err": "「{n}」这一行有问题，整张都还没建：{x}", "err_INV_MAKE_SUP": "还没有供应商的名字。请在上面选一家，或者填新供应商的名字（至少 2 个字）。", "err_IV_FILE_BAD": "这个文件打不开。请用 PDF、JPG 或 PNG，或者截个图再放进来。", "err_IV_PDF_PW": "这个 PDF 有密码，读不了。请放没有密码的文件，或者截图。"});
 Object.assign(I18N.de, {"__v313": 1, "drk_u_Beutel": "Beutel", "drk_u_Glas": "Glas", "iv_no_pk": "Auf der Rechnung steht ein ganzer Karton ohne Stückzahl. Bitte eintragen, sonst wird kein Einkaufspreis gespeichert.", "iv_err_ai": "Die KI konnte die Rechnung nicht lesen, es wurde nichts angelegt. Bitte noch einmal versuchen, ein schärferes Foto nehmen oder von Hand eintragen.", "iv_err_lib": "Das PDF-Werkzeug wurde nicht geladen (Verbindung). Bitte erneut versuchen oder einen Screenshot verwenden.", "iv_btn": "📄 Rechnung einlesen – KI legt alles an", "iv_hint": "Foto oder PDF, bis zu 5 Seiten; am Computer einfach hierher ziehen.", "iv_h": "Aus Rechnung anlegen", "iv_read1": "Seiten werden vorbereitet …", "iv_read2": "Die KI liest jede Zeile, bei langen Rechnungen ein bis zwei Minuten. Bitte dieses Fenster offen lassen.", "iv_sub": "Kurz prüfen, dann unten bestätigen. Es werden nur Artikel und Einkaufspreise angelegt, kein Bestand: Lieferungen weiter über „Wareneingang“ buchen.", "iv_sup": "Lieferant", "iv_have": "schon vorhanden, wird nicht doppelt angelegt", "iv_new": "neu angelegt", "iv_pack": "{n} pro Karton", "iv_cost": "EK {c} / Stück", "iv_edit": "Ändern", "iv_less": "Zuklappen", "iv_look": "KI ist unsicher, bitte prüfen. Auf der Rechnung: {x}", "iv_no_cq": "Inhalt steht nicht auf der Rechnung. Für ml-Rezepte hier eintragen; leer geht auch.", "iv_same": "Ist das ein vorhandener Artikel?", "iv_same_no": "Nein, neu anlegen", "iv_oth": "{n} Zeilen, wohl keine Getränkezutat (nicht angelegt; bei Bedarf ankreuzen)", "iv_pfand": "{n} Pfandzeilen ausgeblendet.", "iv_cut": "Nur die ersten 5 Seiten wurden gelesen. Die übrigen Seiten bitte danach noch einmal einlesen.", "iv_nothing": "Keine Getränke oder Zutaten erkannt. Bitte ein schärferes Foto nehmen oder „Von Hand eintragen“ wählen.", "iv_go": "{n} Artikel anlegen", "iv_go_have": "{n} vorhandene Artikel übernehmen", "iv_go0": "Bitte mindestens eine Zeile ankreuzen", "iv_manual": "← Von Hand eintragen", "iv_which": "Alles angelegt (Lieferant: {s}). Welcher Artikel gehört in diese Rezeptzeile? Danach nur noch die ml eintragen.", "iv_none": "Keiner davon, zurück zur Liste", "iv_done": "{n} Artikel angelegt (Lieferant: {s})", "iv_line_err": "Zeile „{n}“ hat ein Problem, es wurde noch nichts angelegt: {x}", "err_INV_MAKE_SUP": "Der Lieferant fehlt. Bitte oben einen auswählen oder einen neuen Namen eingeben (mindestens 2 Zeichen).", "err_IV_FILE_BAD": "Die Datei lässt sich nicht öffnen. Bitte PDF, JPG oder PNG verwenden oder einen Screenshot hochladen.", "err_IV_PDF_PW": "Das PDF ist passwortgeschützt. Bitte eine Datei ohne Passwort oder einen Screenshot verwenden."});
+Object.assign(I18N.zh, {"__v314": 1, "rcc_gain": "毛利", "rcc_pct": "毛利率", "rcc_line": "这份 {v}（进价 {c} / {u}）", "rcc_line0": "进价 {c} / {u}", "rcc_need": "还没有进价。1 {u} 多少钱（€，不含税）？", "rcc_miss": "还差进价：{n}。在上面那一行填。", "rcc_bad": "有一行的数量或每瓶多少还没填好，填好就能算。", "rcc_none": "选好饮料、填好数量，这里会算出成本和毛利率。", "rcc_noprice": "填上卖价就能看到毛利率。", "rcc_till": "没填卖价，按收银实际卖的 {p} 算。", "rcc_how": "卖价含税，进价不含税，和「酒水单和成本」一样算。", "rcc_part": "只算了这里写的饮料，菜的其他原料没有进价，所以不算毛利率。", "rcc_fail": "进价没读出来（网络问题），配方照样能存。", "rcc_cost_bad": "没存：进价要填大于 0 的数，比如 1,79。请改好再点保存。", "rcc_big": "现在卖 1 份会扣 {n} 整{u}。", "rcc_big_go": "改成 {n} {m}", "rcc_big_q": "「{i}」卖 1 份会扣 {n} 整{u}，对吗？\n\n如果是 {n} {m}，请点「取消」，把旁边的单位改成 {m}。"});
+Object.assign(I18N.de, {"__v314": 1, "rcc_gain": "Marge €", "rcc_pct": "Marge %", "rcc_line": "Anteil {v} (EK {c} / {u})", "rcc_line0": "EK {c} / {u}", "rcc_need": "Einkaufspreis fehlt. Was kostet 1 {u} (€, netto)?", "rcc_miss": "Einkaufspreis fehlt: {n}. Bitte oben in der Zeile eintragen.", "rcc_bad": "In einer Zeile fehlt noch die Menge oder der Flascheninhalt.", "rcc_none": "Getränk und Menge eintragen, dann stehen hier Kosten und Marge.", "rcc_noprice": "Mit dem Verkaufspreis erscheint hier die Marge.", "rcc_till": "Ohne Verkaufspreis wird mit dem Kassenpreis {p} gerechnet.", "rcc_how": "Verkaufspreis brutto, Einkaufspreis netto, wie unter „Getränkekarte & Kosten“.", "rcc_part": "Nur die hier eingetragenen Getränke; für die übrigen Zutaten gibt es keine Einkaufspreise, daher keine Marge.", "rcc_fail": "Einkaufspreise konnten nicht geladen werden (Verbindung). Das Rezept lässt sich trotzdem speichern.", "rcc_cost_bad": "Nicht gespeichert: Bitte einen Preis über 0 eintragen, z. B. 1,79.", "rcc_big": "Aktuell werden pro Verkauf {n} ganze Einheiten ({u}) abgezogen.", "rcc_big_go": "Auf {n} {m} ändern", "rcc_big_q": "„{i}“: Pro Verkauf werden {n} ganze Einheiten ({u}) abgezogen. Stimmt das?\n\nFalls {n} {m} gemeint sind, bitte „Abbrechen“ und die Einheit auf {m} ändern."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3046,7 +3048,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=138'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=139'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -17964,6 +17966,47 @@ function rcpKeep(){
   document.querySelectorAll('[data-rcp]').forEach(e => { const k = e.dataset.rcp, i = e.dataset.i;
     if (i != null){ if (R.lines[+i]) R.lines[+i][k] = e.value; } else R[k] = e.type === 'checkbox' ? e.checked : e.value; });
 }
+// v314（老板 2026-12-22「这个页面直接可以计算出成本多少、毛利率多少」）：配方页边填边算。只有老板看得到；进价单独读（配方页自己的清单故意不带进价）。
+// 算法和「酒水单和成本」一样：每行 扣几瓶 × 进价 加起来；毛利率 =（卖价 − 成本）÷ 卖价；没填卖价用收银实际卖的
+function rcpMoney(R){ return !!R && rcMoney() && (!R.k || !!(invS().rh || {}).boss); }
+async function rcpCostLoad(force){
+  const S = invS(), R = S.rcp; if (!rcpMoney(R)) return;
+  if (!S.rcCost && S.drinks) S.rcCost = { at: S.drkAt || 0, m: Object.fromEntries((S.drinks.drinks || []).map(d => [d.id, d.cost_cents])) };
+  if (S.rcCostBusy || (!force && S.rcCost && S.drkAt !== 0 && Date.now() - S.rcCost.at < 60000)) return;
+  S.rcCostBusy = true; const d = await soft(rpc('inv_drinks', tok()), null); S.rcCostBusy = false;
+  if (d) S.rcCost = { at: Date.now(), m: Object.fromEntries((d.drinks || []).map(x => [x.id, x.cost_cents])) }; else if (!S.rcCost) S.rcCost = { at: Date.now(), m: null };
+  if (S.rcp && state.tab === 'inv' && S.view === 'recipe') rcpCostDraw();
+}
+function rcpDrinksOf(R){ const S = invS(); return (R.k ? (S.rh || {}).drinks : (S.drinks || {}).drinks) || []; }
+// 一行扣几瓶（和数据库 _inv_use 一样）：整瓶 = 数量；ml / g = 数量 ÷ 每瓶多少；算不出 → null
+function rcpFactor(l, x){ const q = parseFloat(String(l.qty || '').trim().replace(',', '.')); if (!x || !(q > 0)) return null; return l.unit === 'unit' ? q : x.content_unit === l.unit && +x.content_qty > 0 ? q / +x.content_qty : null; }
+function rcpBig(l, x){ return !!x && l.unit === 'unit' && !!x.content_unit && parseFloat(String(l.qty || '').replace(',', '.')) >= 10; }   // 一份扣 10 整瓶以上：多半是 ml 忘了选
+function rcpCalc(R){
+  const D = rcpDrinksOf(R), M = (invS().rcCost || {}).m, out = { lines: [], sum: 0, miss: [], bad: false, n: 0 };
+  R.lines.forEach((l, i) => { const x = l.off ? null : D.find(d => d.id === l.item_id); if (!x){ if (l.off) out.bad = true; return; }
+    const f = rcpFactor(l, x), c = M ? M[x.id] : null; out.n++; const v = f != null && c != null ? f * c : null; out.lines[i] = { x, f, c, v };
+    if (c == null) out.miss.push(invName(x)); if (f == null) out.bad = true; if (v != null) out.sum += v; });
+  out.cost = out.n && !out.bad && !out.miss.length ? Math.round(out.sum) : null;
+  const pc = drkCents(R.price); out.price = pc !== '' && !Number.isNaN(pc) ? pc : R.till != null ? R.till : null; out.till = pc === '' && R.till != null; return out;
+}
+// 只换小字，不重画整页（正在打字，重画会丢光标）
+function rcpCostDraw(){
+  const S = invS(), R = S.rcp; if (!R || S.view !== 'recipe') return; const D = rcpDrinksOf(R);
+  R.lines.forEach((l, i) => { const e = document.getElementById('rcp-big-' + i); if (!e) return; const x = D.find(d => d.id === l.item_id), on = rcpBig(l, x);
+    e.innerHTML = on ? `<div class="iv-note" style="margin:8px 0 0">${esc(t('rcc_big', { n: l.qty, u: drkUnit(x.unit) || t('drk_rc_u_unit'), m: x.content_unit }))} <button class="link" data-act="rcc-ml" data-i="${i}" style="width:auto;min-height:36px">${esc(t('rcc_big_go', { n: l.qty, m: x.content_unit }))}</button></div>` : ''; });
+  if (!rcpMoney(R)) return; const box = document.getElementById('rcp-cost'); if (!box) return;
+  if (!S.rcCost){ box.innerHTML = `<div class="small muted">${esc(t('loading'))}</div>`; return; }
+  if (!S.rcCost.m){ box.innerHTML = `<div class="small" style="color:var(--copper)">${esc(t('rcc_fail'))} <button class="link" data-act="rcc-retry" style="width:auto">${esc(t('retry_btn'))}</button></div>`; return; }
+  const C = rcpCalc(R);
+  R.lines.forEach((l, i) => { const e = document.getElementById('rcp-lc-' + i), o = C.lines[i]; if (!e) return; const need = !!o && o.c == null, u = o ? drkUnit(o.x.unit) || t('drk_rc_u_unit') : '';
+    if (need){ if (e.dataset.need !== o.x.id){ e.dataset.need = o.x.id; e.innerHTML = `<div class="small" style="color:var(--copper);margin-top:8px"><label for="rcp-cc-${i}">${esc(t('rcc_need', { u }))}</label></div><div class="row" style="gap:8px;margin-top:4px"><input class="input" id="rcp-cc-${i}" data-rcp="cc" data-i="${i}" value="${esc(l.cc || '')}" inputmode="decimal" autocomplete="off" placeholder="1,79" style="flex:0 0 110px"><button class="btn ghost" data-act="rcc-save" data-i="${i}" style="height:48px;font-size:15px">${esc(t('inv_save'))}</button></div>`; } return; }
+    delete e.dataset.need; e.innerHTML = o ? `<div class="small muted" style="margin-top:8px">${esc(o.v != null ? t('rcc_line', { v: rcpEur(o.v), c: eur(o.c), u }) : t('rcc_line0', { c: eur(o.c), u }))}</div>` : ''; });
+  const part = R.grp != null && !rcpDrinkGrp(R.grp), g = C.cost != null && C.price > 0 ? C.price - C.cost : null, cell = (a, b, col) => `<div style="text-align:center"><div class="small muted">${esc(a)}</div><strong style="font-size:20px${col ? ';color:var(--neg)' : ''}">${esc(b)}</strong></div>`;
+  box.innerHTML = !C.n ? `<div class="small muted">${esc(t('rcc_none'))}</div>` : `<div class="row">${cell(t('drk_m_col_c'), C.cost != null ? eur(C.cost) : '—')}${part ? '' : cell(t('rcc_gain'), g != null ? eur(g) : '—', g < 0) + cell(t('rcc_pct'), g != null ? Math.round(g / C.price * 100) + ' %' : '—', g < 0)}</div>
+    <div class="small muted" style="margin-top:6px">${esc([C.miss.length ? t('rcc_miss', { n: [...new Set(C.miss)].join('、') }) : '', !C.miss.length && C.bad ? t('rcc_bad') : '', part ? t('rcc_part') : C.price > 0 ? (C.till ? t('rcc_till', { p: eur(C.price) }) : '') : t('rcc_noprice'), part ? '' : t('rcc_how')].filter(Boolean).join(' '))}</div>`;
+}
+function rcpEur(c){ return c > 0 && c < 1 ? (c / 100).toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' €' : eur(Math.round(c)); }   // 不到 1 分的写三位小数，不写成 0,00 €
+['input', 'change'].forEach(e => document.addEventListener(e, ev => { const k = ev.target && ev.target.dataset && ev.target.dataset.rcp; if (!k || !invS().rcp || k === 'cq' || k === 'cu') return; rcpKeep(); if (k !== 'cc') rcpCostDraw(); }));
 // v185：门店是三个按钮；饮料点一下开「选饮料」窗口（能搜索，名字像这个收银商品的排最前）；每行三个快捷按钮「整瓶 / 一杯 170 ml / shot 60 ml」；
 // 没填每瓶多少的饮料当场填（存进这件饮料，之后才能按 ml 扣）
 function renderInvRecipe(){
@@ -17984,7 +18027,7 @@ function renderInvRecipe(){
       <button class="dp-btn${x ? '' : ' none'}" data-act="drk-rc-pick" data-i="${i}"><span>${esc(x ? invName(x) : t('drk_rc_pick'))}${x && drkContent(x) ? `<small>${esc(drkContent(x))}</small>` : ''}</span><span class="muted">▾</span></button>
       ${x ? `<div class="rc-quick">${qb('1', 'unit', t('drk_rc_q_unit'))}${ml ? qb('170', 'ml', t('drk_rc_q_glass')) + qb('60', 'ml', t('drk_rc_q_shot')) : ''}</div>` : ''}
       <div class="row" style="gap:8px;align-items:flex-end;margin-top:8px"><div class="field" style="flex:1;min-width:0;margin-bottom:0"><label for="rcp-qty-${i}">${esc(t('drk_rc_qty'))}</label><input class="input" id="rcp-qty-${i}" data-rcp="qty" data-i="${i}" value="${esc(l.qty)}" inputmode="decimal"></div>
-      <select class="input" data-rcp="unit" data-i="${i}" aria-label="${esc(t('drk_rc_qty'))}" style="width:150px">${units.map(u => `<option value="${u}"${u === l.unit ? ' selected' : ''}>${esc(u === 'unit' ? t('drk_rc_u_unit') : u)}</option>`).join('')}</select></div>
+      <select class="input" data-rcp="unit" data-i="${i}" aria-label="${esc(t('drk_rc_qty'))}" style="width:150px">${units.map(u => `<option value="${u}"${u === l.unit ? ' selected' : ''}>${esc(u === 'unit' ? t('drk_rc_u_unit') : u)}</option>`).join('')}</select></div><div id="rcp-big-${i}"></div>${rcpMoney(R) ? `<div id="rcp-lc-${i}"></div>` : ''}
       ${x && !x.content_unit ? `<div class="small muted" style="margin-top:8px">${esc(t('drk_rc_nocontent'))}</div>
         <div class="row" style="gap:8px;align-items:center;margin-top:4px"><input class="input" data-rcp="cq" data-i="${i}" value="${esc(l.cq || '')}" inputmode="decimal" placeholder="750" aria-label="${esc(t('drk_rc_cq'))}" style="flex:0 0 100px">${drkCuSel(`data-rcp="cu" data-i="${i}" aria-label="${esc(t('drk_rc_cq'))}" style="flex:0 0 72px;width:72px;padding:0 6px"`, l.cu || 'ml', ['ml', 'l'])}<button class="btn ghost" data-act="drk-rc-cq" data-i="${i}" style="height:48px;font-size:15px">${esc(t('drk_rc_cq_save'))}</button></div>` : ''}
       ${R.lines.length > 1 ? `<button class="link danger" data-act="drk-rc-del" data-i="${i}" style="margin-top:6px">${esc(t('drk_rc_del'))}</button>` : ''}</div>`; };
@@ -17997,8 +18040,10 @@ function renderInvRecipe(){
     <h3>${esc(t('drk_rc_lines'))}</h3>${R.lines.some(l => l.off) ? `<div class="warnbox" style="text-align:left;margin:0 0 8px">${esc(t('ic_rc_off_hint'))}</div>` : ''}${R.lines.map(line).join('')}
     <button class="btn ghost" data-act="drk-rc-add" style="margin-bottom:12px">${esc(t('drk_rc_add'))}</button>
     ${boss ? `<div class="field"><label for="rcp-price">${esc(t('drk_rc_price'))}</label><input class="input" id="rcp-price" data-rcp="price" value="${esc(R.price)}" inputmode="decimal" placeholder="${R.till != null ? esc(eurInput(R.till) || '0') : '6,90'}">${R.till != null ? `<div class="small muted" style="margin-top:4px">${esc(t('drk_rc_till', { p: eur(R.till) }))}</div>` : ''}</div>
-    <label class="row" style="gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" data-rcp="on_menu"${R.on_menu ? ' checked' : ''}> ${esc(t('drk_rc_onmenu'))}</label>` : ''}
+    <label style="display:flex;gap:10px;align-items:center;margin-bottom:12px;min-height:40px"><input type="checkbox" data-rcp="on_menu"${R.on_menu ? ' checked' : ''} style="flex:none;width:22px;height:22px"> ${esc(t('drk_rc_onmenu'))}</label>` : ''}
+    ${rcpMoney(R) ? `<div class="sheet" id="rcp-cost" aria-live="polite" style="margin-bottom:12px"></div>` : ''}
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="drk-rc-save"${R.lines.some(l => l.off) ? ' disabled' : ''}>${esc(t('drk_rc_save'))}</button>${canEnd ? `<button class="btn ghost danger" data-act="drk-rc-end">${esc(t('drk_rc_end'))}</button>` : ''}</div>`;
+  rcpCostDraw(); rcpCostLoad();
 }
 // v206（网页 3/4，drinks-13）：查看模式下饮料页、订货页上会写数据的按钮都拿掉（数据库会挡，但不该让人点了才知道）
 const DRK_W = ['ord-off', 'ord-off-undo', 'otg-off', 'otg-off-undo', 'sup-bulk', 'sb-save', 'ord-draft-del', 'aih-r-ok', 'aih-r-one', 'aih-t-ok', 'aih-no', 'drk-grp-ign', 'drk-guess', 'drk-ignore', 'drk-link', 'drk-m-fix', 'drk-m-fix-save', 'drk-off', 'drk-rc-add', 'drk-rc-cq',
@@ -29770,12 +29815,22 @@ document.addEventListener('click', async ev => {
         try { for (const id of Object.keys(by)) await rpc('inv_drink_save', { ...tok(), p_item: id, p_data: by[id] }); } catch(e){ toast(errText(e), true); return; }
         S.mFix = null; await keepScroll(() => drkReload(t('drk_i_saved'))); });
       break; }
+    case 'rcc-retry': rcpCostLoad(true); break;   // v314
+    case 'rcc-ml': { rcpKeep(); const R = invS().rcp, l = R && R.lines[+el.dataset.i], x = l && rcpDrinksOf(R).find(d => d.id === l.item_id); if (x && x.content_unit){ l.unit = x.content_unit; keepScroll(() => renderInvRecipe()); } break; }
+    case 'rcc-save': { rcpKeep(); const S = invS(), R = S.rcp, l = R && R.lines[+el.dataset.i]; if (!l || !l.item_id) break; const c = drkCents(l.cc), id = l.item_id;   // 当场补进价（存进这件饮料）
+      if (!(c > 0)){ toast(t('rcc_cost_bad'), true); break; }
+      await invLock(el, async () => {
+        try { await rpc('inv_drink_save', { ...tok(), p_item: id, p_data: { cost_cents: c } }); } catch(e){ toast(errText(e), true); return; }
+        l.cc = ''; S.drkAt = 0; if (S.rcCost && S.rcCost.m) S.rcCost.m[id] = c; toast(t('drk_i_saved')); });
+      if (S.rcp === R && state.tab === 'inv' && S.view === 'recipe'){ rcpKeep(); rcpCostDraw(); } break; }
     case 'drk-rc-add': { rcpKeep(); const R = invS().rcp; if (!R || R.lines.length >= 12) break; R.lines.push({ item_id: '', qty: '1', unit: 'unit' }); keepScroll(() => renderInvRecipe()); break; }
     case 'drk-rc-del': { rcpKeep(); const R = invS().rcp; if (!R) break; R.lines.splice(+el.dataset.i, 1); if (!R.lines.length) R.lines.push({ item_id: '', qty: '1', unit: 'unit' }); keepScroll(() => renderInvRecipe()); break; }
     case 'drk-rc-save': { rcpKeep(); const S = invS(), R = S.rcp; if (!R) break;
       if (R.lines.some(l => l.off)){ toast(t('ic_rc_off_hint'), true); break; }   // v236：停用了的原料先删掉（不然数据库报 INV_RECIPE_ITEM）
       const lines = R.lines.filter(l => l.item_id).map(l => ({ item_id: l.item_id, qty: String(l.qty || '').trim(), unit: l.unit || 'unit' }));
       if (!lines.length || lines.some(l => !(parseFloat(l.qty.replace(',', '.')) > 0))){ toast(t('drk_rc_need'), true); break; }
+      const big = R.lines.find(l => rcpBig(l, rcpDrinksOf(R).find(d => d.id === l.item_id)));   // v314：一份扣 100 整瓶 = 多半忘了选 ml
+      if (big){ const x = rcpDrinksOf(R).find(d => d.id === big.item_id); if (!confirm(t('rcc_big_q', { n: big.qty, u: drkUnit(x.unit) || t('drk_rc_u_unit'), i: invName(x), m: x.content_unit }))) break; }
       const pc = drkCents(R.price); if (Number.isNaN(pc)){ toast(t('drk_rc_price_bad'), true); const e = document.getElementById('rcp-price'); if (e) e.focus(); break; }   // v185：说清是哪一格
       await invLock(el, async () => {   // v184：连点不会存两版
         try { await rpc('inv_recipe_save', { ...tok(), p_article: R.article, p_store: R.store || null, p_lines: lines, p_price_cents: pc === '' ? null : pc, p_on_menu: !!R.on_menu }); }
