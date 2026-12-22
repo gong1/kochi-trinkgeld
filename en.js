@@ -199,5 +199,16 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "rcc_cost_bad": "Not saved: please enter a price above 0, e.g. 1.79.",
   "rcc_big": "Right now each sale deducts {n} whole units ({u}).",
   "rcc_big_go": "Change to {n} {m}",
-  "rcc_big_q": "“{i}”: each sale deducts {n} whole units ({u}). Is that right?\n\nIf you mean {n} {m}, press Cancel and change the unit to {m}."
+  "rcc_big_q": "“{i}”: each sale deducts {n} whole units ({u}). Is that right?\n\nIf you mean {n} {m}, press Cancel and change the unit to {m}.",
+  "rcc_price": "Sales price",
+  "rcc_price_own": "Sales price (€)",
+  "rcc_price_edit": "Change",
+  "rcc_src_both": "Same on the drinks menu and the till, filled in automatically",
+  "rcc_src_till": "Current till price, filled in automatically",
+  "rcc_src_menu": "From the drinks menu, filled in automatically (not sold at the till yet)",
+  "rcc_menu_diff": "The drinks menu says {m}, the till sells it for {p}. Please check which is right.",
+  "rcc_other": "{s} sells it for {p}; that price is not used here.",
+  "rcc_price_diff": "This price differs from the actual price {p}.",
+  "rcc_price_auto": "Use {p} (automatic)",
+  "rcc_ex": "e.g. {v}"
 };
