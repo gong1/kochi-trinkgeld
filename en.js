@@ -54,7 +54,7 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "debt_next": "If not paid, it is deducted automatically from your tips at the next settlement.",
   "debt_why": "of which open from earlier weeks {x}",
   "admin_paychk": "Payments to verify",
-  "py_hint": "These payments have no electronic confirmation (backup card terminal, invoice, bank transfer): someone only tapped it in the till. Only the bank or the terminal slip shows whether the money arrived. Once checked, tap “Received”. This does not block the daily check.",
+  "py_hint": "These payments have no electronic confirmation (invoice, bank transfer): someone only tapped it in the till. Only the bank shows whether the money arrived. Card payments (including Kartezahlung Backup) need no check. Once checked, tap “Received”. This does not block the daily check.",
   "py_open": "To verify ({n} · {x})",
   "py_none": "✓ All verified",
   "py_miss_h": "Not received ({n} · {x})",
