@@ -472,5 +472,9 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "ct_new_ok_st": "“{n}” created at {c}. {s} does not have it, so there is nothing to count here.",
   "ct_new_same": "This item already exists: nothing was created and no place was added. To put it here, tap “＋” on the shelf, find it and tap “Add”.",
   "ct_dup_q": "Is it the same item? Then tap it: nothing new is created and no place is added, you go back to the count.",
-  "ct_walk_n0": "no drinks yet"
+  "ct_walk_n0": "no drinks yet",
+  "ct_omv_hint": "Not counted – only the place changes.",
+  "ct_otake_q": "{n} is no longer at {c}?\n\nIt is only removed from this place and stays at {o}.",
+  "ct_otake_q1": "{n} is no longer at {c}?\n\nThis is its only place in this store. After that the app no longer shows where it is. If it is somewhere else now, please tap “Move to…”. The item stays in the system.",
+  "ct_oth_gone": "{n} is no longer at {c} (maybe just changed on another phone). The list is up to date."
 };
