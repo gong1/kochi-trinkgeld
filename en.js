@@ -442,5 +442,11 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "lv_why_unknown": "Counted twice, reason unknown",
   "act_inv_count_check": "Count: difference checked / reason given",
   "err_INV_COUNT_CHANGED": "This number was just changed. Please check the current number and answer again.",
-  "ct_ask_h": "These drinks do not match – please answer first"
+  "ct_ask_h": "These drinks do not match – please answer first",
+  "ct_emp_none": "no drink here yet",
+  "ct_emp_lv": "no drink on these levels yet, tap one to add",
+  "ct_emp_room": "{a}: places without a drink",
+  "ct_emp_floor": "Drinks must not stand directly on the floor, put them on a shelf. If crates have to stay here, the boss adds them.",
+  "ct_emp_fold": "{a}: empty spots in fridges and cabinets",
+  "ct_hint_emp": "Empty shelves are listed too: tap a button like “＋ A” to add a drink to that level, then enter the number."
 };

@@ -733,6 +733,11 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .nf-art-q{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nf-art-q .input{width:92px;margin:0}
 .ct-ed{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-size:18px;color:var(--ink);padding:0}
 .ct-jump button.ct-ord{border-style:dashed;border-color:var(--ink)}
+.ct-eb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ct-eb button{min-height:46px;min-width:50px;padding:4px 6px;line-height:1.15;border:1.5px dashed var(--line);border-radius:var(--r-s);background:#fff;font-weight:600;font-size:15px;color:var(--ink)}
+.ct-eb small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ct-eb button.w{padding:4px 14px}
+.ct-eu + .ct-eu{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .ct-put{flex:none;min-height:32px;padding:0 4px;font-size:14px}
 .ct-dl{max-height:46vh;overflow:auto;margin:0 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ct-dr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 0;border-top:1px solid var(--line)}
@@ -1011,7 +1016,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v321';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v322';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3071,6 +3076,9 @@ Object.assign(I18N.de, {"__v320": 1, "rc_boss": "Neues Getränk → „＋ Neuer
 // v321：盘点当场核对
 Object.assign(I18N.zh, {"__v321": 1, "ctc_again": "和账对不上。请再数一遍，也看看别的地方有没有。数错了，直接改上面的数。", "ctc_same": "和「{x}」一样多（{t}）。是不是填到同一种上了？请两种分开再数一遍。", "ctc_today": "今天卖掉的还没扣", "ctc_rc_draft": "还有一张 {s} 的送货单没登记完，先把它做完或关掉。", "ctc_same_n": "再数过了，还是 {t}", "ctc_go": "回去数", "ctc_low": "少 {d}：应有 {e}，数到 {t}", "ctc_high": "多 {d}：应有 {e}，数到 {t}", "ctc_l_base": "上次（{d}）{n}", "ctc_l_none": "{x}，之后没有进货也没有卖", "ctc_l_rc": "进货 {n}", "ctc_l_tr": "调货 {n}", "ctc_l_ls": "报损 {n}", "ctc_l_so": "卖掉 {n}", "ctc_moves": "看登记过的进货、调货、报损", "ctc_m_receipt": "进货", "ctc_m_transfer": "调货", "ctc_m_loss": "报损", "ctc_double": "{a} 和 {b} 都登记了 {n} 瓶进来或出去，是同一批吗？", "ctc_double1": "{a} 登记了两次，每次 {n} 瓶，是同一批吗？", "ctc_r_double": "是同一批，登记了两遍", "ctc_why": "为什么？", "ctc_why2": "不是的话，为什么？", "ctc_fix": "数错了，去改", "ctc_r_else": "别的地方还有", "ctc_r_staff": "自己喝了，没登记", "ctc_r_broken": "坏了，没登记", "ctc_r_tr_out": "调去 {s}，没登记", "ctc_r_tr_in": "从 {s} 调来，没登记", "ctc_r_receipt": "到货了，没登记", "ctc_r_unknown": "不知道，交给老板", "ctc_q_staff": "自己喝了几瓶？", "ctc_q_broken": "坏了几瓶？", "ctc_q_transfer": "从 {a} 调到 {b} 几瓶？", "ctc_q_else": "请把那边的也数进来：在那个位置的这一行填数。那个位置下面没有这种饮料，就点那个位置旁边的 ✎ 加上它。", "ctc_q_receipt": "有送货单：先去登记收货，再回来完成盘点，已经数的都留着。没有送货单：点「单子不在手上」，这次数的数照样算准，以后不要再补登记，不然会算两遍。", "ctc_book": "记下", "ctc_back": "返回", "ctc_rc_go": "去登记收货", "ctc_rc_no": "单子不在手上", "ctc_ok_ls": "已记报损：{x} · {n} 瓶", "ctc_ok_tr": "已记调货：{x} · {n} 瓶", "ctc_ok_why": "记下了，老板会看到", "ctc_ok_receipt": "记下了。这批货以后不用再补登记", "lv_why_double": "同一批登记了两遍", "lv_why_receipt": "到货没登记，已算进盘点，不要再补", "lv_why_unknown": "再数过了，不知道原因", "act_inv_count_check": "盘点：对不上，再数过 / 说了原因", "err_INV_COUNT_CHANGED": "这个数刚刚被改过了。请看一眼现在的数，再回答一次。", "ct_ask_h": "这几样和账对不上，请先回答"});
 Object.assign(I18N.de, {"__v321": 1, "ctc_again": "Passt nicht zum Bestand laut App. Bitte noch einmal zählen, auch an anderen Plätzen nachsehen. Verzählt? Einfach die Zahl oben ändern.", "ctc_same": "Gleich viel wie „{x}“ ({t}). Aus Versehen zweimal dieselbe Sorte gezählt? Bitte beide getrennt noch einmal zählen.", "ctc_today": "Heutige Verkäufe sind noch nicht abgezogen", "ctc_rc_draft": "Ein Lieferschein für {s} ist noch offen. Bitte zuerst fertig machen oder schließen.", "ctc_same_n": "Noch einmal gezählt: {t} stimmt", "ctc_go": "Zurück zum Zählen", "ctc_low": "{d} zu wenig: Soll {e}, gezählt {t}", "ctc_high": "{d} zu viel: Soll {e}, gezählt {t}", "ctc_l_base": "Letzte Zählung ({d}) {n}", "ctc_l_none": "{x}, seitdem keine Buchung und kein Verkauf", "ctc_l_rc": "Lieferung {n}", "ctc_l_tr": "Umlagerung {n}", "ctc_l_ls": "Verlust {n}", "ctc_l_so": "verkauft {n}", "ctc_moves": "Gebuchte Lieferungen, Umlagerungen, Verluste ansehen", "ctc_m_receipt": "Lieferung", "ctc_m_transfer": "Umlagerung", "ctc_m_loss": "Verlust", "ctc_double": "Am {a} und am {b} wurden je {n} Flaschen gebucht. War das dieselbe Ware?", "ctc_double1": "Am {a} wurden zweimal {n} Flaschen gebucht. War das dieselbe Ware?", "ctc_r_double": "Ja, doppelt gebucht", "ctc_why": "Woran liegt es?", "ctc_why2": "Wenn nicht: Woran liegt es?", "ctc_fix": "Verzählt, ändern", "ctc_r_else": "Woanders steht noch mehr", "ctc_r_staff": "Selbst getrunken, nicht gebucht", "ctc_r_broken": "Bruch, nicht gebucht", "ctc_r_tr_out": "Nach {s} gebracht, nicht gebucht", "ctc_r_tr_in": "Aus {s} geholt, nicht gebucht", "ctc_r_receipt": "Lieferung nicht gebucht", "ctc_r_unknown": "Weiß ich nicht, an den Chef", "ctc_q_staff": "Wie viele Flaschen selbst getrunken?", "ctc_q_broken": "Wie viele Flaschen zu Bruch gegangen?", "ctc_q_transfer": "Wie viele Flaschen von {a} nach {b}?", "ctc_q_else": "Bitte dort auch zählen und die Zahl beim jeweiligen Platz eintragen. Fehlt das Getränk an diesem Platz, dort über ✎ hinzufügen.", "ctc_q_receipt": "Lieferschein da: erst den Wareneingang buchen, dann die Zählung abschließen; alles Gezählte bleibt erhalten. Kein Lieferschein: „Schein nicht zur Hand“ antippen. Deine Zählung gilt trotzdem; die Lieferung danach nicht mehr nachbuchen, sonst zählt sie doppelt.", "ctc_book": "Buchen", "ctc_back": "Zurück", "ctc_rc_go": "Wareneingang buchen", "ctc_rc_no": "Schein nicht zur Hand", "ctc_ok_ls": "Verlust gebucht: {x} · {n} Fl.", "ctc_ok_tr": "Umlagerung gebucht: {x} · {n} Fl.", "ctc_ok_why": "Notiert, der Chef sieht es", "ctc_ok_receipt": "Notiert. Diese Lieferung bitte nicht mehr nachbuchen", "lv_why_double": "Doppelt gebucht", "lv_why_receipt": "Lieferung nicht gebucht, schon mitgezählt, nicht nachbuchen", "lv_why_unknown": "Zweimal gezählt, Grund unbekannt", "act_inv_count_check": "Zählung: Abweichung geprüft / Grund angegeben", "err_INV_COUNT_CHANGED": "Die Zahl wurde gerade geändert. Bitte die aktuelle Zahl ansehen und noch einmal antworten.", "ct_ask_h": "Diese Getränke passen nicht zum Bestand – bitte zuerst beantworten"});
+// v322：盘点页也列出还没登记饮料的位置
+Object.assign(I18N.zh, {"__v322": 1, "ct_emp_none": "还没登记饮料", "ct_emp_room": "{a}：还没登记饮料的位置", "ct_emp_floor": "饮料不能直接放地面，要放货架上。整箱一定要放这里的，请老板来加。", "ct_emp_lv": "这几层还没登记饮料，点一层就能加", "ct_emp_fold": "{a}：冰箱、柜子里还没登记饮料的格子", "ct_hint_emp": "货架是空的也会列出来：点「＋ A」这样的按钮，把饮料加到那一层，再填数。"});
+Object.assign(I18N.de, {"__v322": 1, "ct_emp_none": "noch kein Getränk eingetragen", "ct_emp_room": "{a}: Plätze ohne Getränk", "ct_emp_floor": "Getränke nicht direkt auf den Boden stellen, sondern ins Regal. Müssen Kisten hier stehen, trägt der Chef sie ein.", "ct_emp_lv": "diese Ebenen sind noch ohne Getränk – zum Hinzufügen antippen", "ct_emp_fold": "{a}: Fächer in Kühlschränken und Schränken ohne Getränk", "ct_hint_emp": "Auch leere Regale stehen in der Liste: auf „＋ A“ usw. tippen, Getränk dieser Ebene hinzufügen, dann die Zahl eintragen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3093,7 +3101,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=146'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=147'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -15990,7 +15998,7 @@ function invCodeCtx(id){
   const S = invS(), G = m[1] === 'invs' ? (S.view === 'aform' && S.sform && !S.sform.id ? S.sform : null) : (S.pkNew && S.pkNew.kind === 'room' ? S.pkNew : null);
   return G ? { G, pre: m[1], f: m[2], st: G.store } : null;
 }
-document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ct-aq'){ const S = invS(), p = ctPlace(S.ctPl), b = document.getElementById('ct-al'); if (S.ctAdd && p && b){ S.ctAdd.q = ev.target.value; b.innerHTML = ctAddRows(p, S.ctAdd.q); b.scrollTop = 0; } } });   // v319：加饮料到这里：搜索
+document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ct-aq'){ const S = invS(), p = ctPlaceE(S.ctPl), b = document.getElementById('ct-al'); if (S.ctAdd && p && b){ S.ctAdd.q = ev.target.value; b.innerHTML = ctAddRows(p, S.ctAdd.q); b.scrollTop = 0; } } });   // v319：加饮料到这里：搜索
 document.addEventListener('input', ev => {   // v254：新房间（⚙ 设置 → 房间、选位置时「＋ 新房间」）
   const c = invCodeCtx(ev.target && ev.target.id); if (!c) return;
   const code = document.getElementById(c.pre + '-code'); if (!code) return;
@@ -19914,7 +19922,7 @@ async function viewInvCount(){
       else { const o = pl === 'x' ? null : ctPlace(pl), x0 = [...((o && o.items) || []), ...((S.count || {}).others || [])].find(x => x.id === it); if (String(bad[k]).trim() !== '') gone.push(t('ct_bad_gone', { n: x0 ? invName(x0) : '?', c: o ? o.code : t('ct_others'), v: bad[k] })); delete bad[k]; } });   // v319：没存上的数，那一格已经没了：说出来，不悄悄丢掉
     const show = (S.ctShow || {})[C.id] || {}; (C.rest || []).filter(x => show[x.id]).forEach(x => { C.rest = C.rest.filter(y => y.id !== x.id); (C.others = C.others || []).push({ ...x, qty: null }); }); }   // v319：手动加到「别的地方」、还没填数的行，重新读以后留着
   if (S.form && S.form.mode === 'ctmove' && !$('#photoDlg').open) S.form = null;   // v319：没做完的「移到…」不留着
-  S.count = C; renderInvCount(); if (S.ctAt !== C.id) ctAskLoad(null);   // v318
+  S.count = C; renderInvCount(); ctEmpLoad(); if (S.ctAt !== C.id) ctAskLoad(null);   // v318
   if (gone.length) toast(gone.join('\n'), true);
   if (S.ctGo){ const g = S.ctGo; S.ctGo = null; S.ctAt = C.id; ctJumpTo(document.querySelector(`.ct-place[data-ctp="${g}"]`)); }   // v319：从「改货架」回来：回到刚才那个位置
   if (S.ctAt !== C.id){ S.ctAt = C.id;   // v179：刚进来（或接着做）：滑到第一个还没填完的位置
@@ -19990,6 +19998,7 @@ function ctRefresh(){
   document.querySelectorAll('.ct-place').forEach(b => { const rows = [...b.querySelectorAll('.ct-row')];
     b.classList.toggle('ct-done', rows.length > 0 && rows.every(r => r.dataset.filled === '1'));
     b.classList.toggle('ct-hide', !b.querySelector('[data-ctadd]') && (only || !!q) && rows.length > 0 && rows.every(r => r.classList.contains('ct-hide'))); });
+  ctEmpHide();
 }
 function ctJumpTo(el){ if (!el) return; const hd = document.querySelector('header'), bar = document.querySelector('.ct-bar'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -((hd ? hd.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8)); }
 function renderInvCount(){
@@ -20006,7 +20015,7 @@ function renderInvCount(){
   if (old){ $('#main').innerHTML = top0 + ``; return; }   // v318：隔天的不能接着做，只能重新开始；v237：先选「接着做」还是「重新开始」，再显示能填的格子（以前两样一起出来，先填的数算到旧的那次）
   const hint1 = !LS.get('ctHintSeen', false); if (hint1) LS.set('ctHintSeen', true);   // v237：长说明第一次展开，以后收起来
   $('#main').innerHTML = `${top0}
-    <details class="fold" style="margin-bottom:8px"${hint1 ? ' open' : ''}><summary>${esc(t('ct_how'))}</summary><div class="inner small muted">${esc(t('ct_hint'))} ${esc(t('ct_hint3'))} ${esc(t('ct_hint2'))}</div></details>
+    <details class="fold" style="margin-bottom:8px"${hint1 ? ' open' : ''}><summary>${esc(t('ct_how'))}</summary><div class="inner small muted">${esc(t('ct_hint'))} ${esc(t('ct_hint3'))} ${ctEmpOn() ? esc(t('ct_hint_emp')) + ' ' : ''}${esc(t('ct_hint2'))}</div></details>
     ${ed && !LS.get('ctHint319', false) ? `<div class="infobox" id="ct-h319">${esc(t('ct_h319'))} <button class="link" data-act="ct-h319">${esc(t('ct_h319_ok'))}</button></div>` : ''}
     <div class="ct-bar" style="top:${top}px"><div class="ct-top"><div class="ct-prog" id="ct-prog"></div>
         <button data-act="ct-search" class="${S.ctQOn ? 'on' : ''}" aria-label="${esc(t('ct_q'))}">🔍</button><button data-act="ct-only" class="${S.ctOnly ? 'on' : ''}">${esc(t('ct_only'))}</button>${ed ? `<button class="go" data-act="ct-finish">${esc(t('ct_finish_short'))}</button>` : ''}</div>
@@ -20014,11 +20023,69 @@ function renderInvCount(){
       <div class="ct-jump">${ed && (C.places || []).length > 1 ? `<button class="ct-ord" data-act="ct-walk">${esc(t('ct_walk_btn'))}</button>` : ''}${areas.map(a => `<button data-act="ct-jump" data-a="${esc(a.k)}">${esc(a.name)}</button>`).join('')}<button data-act="ct-jump" data-a="x">${esc(t('ct_x'))}</button></div></div>
     ${(C.places || []).length ? (C.places || []).map(p => `<div class="sheet ct-place" data-cta="${esc(ctArea(p))}" data-ctp="${esc(p.id)}" style="margin-bottom:10px"><div class="inv-row" style="align-items:center">${invImg(p.photo_t, 'sm')}<div class="inv-txt">
         <strong>${esc(invName(p, 'area'))} · ${esc(invName(p, 'unit'))}</strong> <span class="ct-tick">✓</span><div class="small muted">${esc(p.code)}${p.pos ? ' · ' + esc(invPosText(p.pos)) : ''}</div></div>${ed && p.edit ? `<button class="ct-ed" data-act="ct-pl" data-id="${esc(p.id)}" aria-label="${esc(t('ct_pl_edit') + ' ' + p.code)}" title="${esc(t('ct_pl_edit'))}">✎</button>` : ''}</div>
-        ${(p.items || []).map(x => ctRow(x, p.id)).join('')}</div>`).join('') : C.kind === 'spot' ? '' : `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('ct_place_none'))}</div>`}
+        ${(p.items || []).map(x => ctRow(x, p.id)).join('')}</div>`).join('') : C.kind === 'spot' ? '' : `<div class="small" id="ct-none" style="color:var(--copper);margin-bottom:10px">${esc(t('ct_place_none'))}</div>`}
     <div data-cta="x"><h3>${esc(t('ct_others'))}</h3><div class="small muted">${esc(t('ct_others_hint'))}</div><div class="sheet ct-place" style="margin-bottom:10px">${others.map(x => ctRow(x, null)).join('')}
       ${ed && (more.length || (C.rest || []).length) ? `<select class="input" data-ctadd="1" aria-label="${esc(t('ct_add_more'))}" style="margin-top:8px"><option value="">${esc(t('ct_add_more'))}</option>${more.length ? `<optgroup label="${esc(t('ct_add_g1'))}">${more.map(x => `<option value="${x.id}">${esc(invName(x))}</option>`).join('')}</optgroup>` : ''}${(C.rest || []).length ? `<optgroup label="${esc(t('ct_add_g2'))}">${C.rest.map(x => `<option value="${x.id}">${esc(invName(x))}${x.off ? ' · ' + esc(t('il_f_off')) : ''}</option>`).join('')}</optgroup>` : ''}</select>` : ''}</div></div>
     ${ed ? `<button class="btn" data-act="ct-finish">${esc(t('ct_finish'))}</button><button class="link danger tap" data-act="ct-cancel" style="margin-top:12px">${esc(t('ct_cancel'))}</button>` : ''}`;
-  invLoadPhotos(); ctRefresh(); ctAskPaint();
+  ctEmpPaint(); invLoadPhotos(); ctRefresh(); ctAskPaint();
+}
+// ---------- v322（老板 2026-12-22「加进来的仓库在哪里啊」）：还没登记饮料的位置也列在盘点页上，点一下就能加饮料 ----------
+// 名单 = inv_pick（只有他能改的房间）减去盘点页上已经有的位置。看水吧 / 前场的房间、已经放了饮料的房间，和能放食品的共用仓库（新房间默认是共用；一瓶都没有时整个收成一行）；厨房的、不能放食品的房间（办公室、清洁间）不列。
+// 货架（R）和地面（F）直接列出来（一个货架一张卡片，一层一个按钮）；冰箱、柜子、抽屉的空格子多，收在这个房间最后，点开才看到。抽盘只数名单上的几种，不列
+// 点了一定会被挡住的不给按钮：只放气瓶的格子不列；地面（FOOD_FLOOR）只有老板能写原因放行，别人看到说明
+function ctEmpOn(){ const C = invS().count; return !!C && C.status === 'open' && C.kind !== 'spot' && stkCanWrite(); }
+function ctEmpPos(u, s){
+  if (!s) return null;
+  const g = /[0-9]/.test(s.slot), row = x => x.slot.charCodeAt(0) - 64, L = u.slots || [];
+  return { slot: s.slot, grid: g, row: row(s), rows: Math.max(...L.map(row)), col: g ? +s.slot.slice(1) : null, cols: g ? Math.max(...L.map(x => +x.slot.slice(1) || 1)) : null };
+}
+function ctEmpAreas(){
+  const S = invS(), C = S.count, own = S.ctOwn || {}, used = new Set(), full = {}, boss = !!(state.me && state.me.is_admin);
+  (C.places || []).forEach(p => { used.add(p.id); full[ctArea(p)] = true; });
+  return (S.pick || []).filter(a => { const o = own[a.id]; return a.store === C.store && o && (o.food ? full[a.code] || o.owner !== 'kitchen' : full[a.code] && boss); }).map(a => ({ ...a, sort: own[a.id].sort, has: !!full[a.code], shared: own[a.id].owner !== 'front' && !full[a.code],
+    units: (a.units || []).map(u => { const base = { area_zh: a.name_zh, area_de: a.name_de, unit_zh: u.name_zh, unit_de: u.name_de, unit_id: u.id, unit_code: u.code, edit: true, emp: true, items: [] };
+      const k = (String(u.code).split('-')[2] || '').replace(/[0-9]/g, '');
+      return { ...u, floor: k === 'F' && !boss, open: (own[a.id].owner === 'front' || !!full[a.code]) && (u.kind === 'spot' || k === 'R' || k === 'F'),   // spot = 没有货架的房间，整个房间就是一个位置
+        free: (u.holds ? [{ ...base, id: u.id, code: u.code, pos: null }] : (u.slots || []).filter(s => s.special !== 'gas').map(s => ({ ...base, id: s.id, code: s.code, pos: ctEmpPos(u, s) }))).filter(p => !used.has(p.id)) }; }).filter(u => u.free.length) }))
+    .filter(a => a.units.length);
+}
+function ctPlaceE(id){ const p = ctPlace(id); if (p || !ctEmpOn()) return p; for (const a of ctEmpAreas()) for (const u of a.units){ const q = u.free.find(x => x.id === id); if (q) return q; } return null; }
+function ctEmpBtns(u){ if (u.floor) return `<div class="small" style="margin-top:6px">${esc(t('ct_emp_floor'))}</div>`; return `<div class="ct-eb">${u.free.map(p => { const w = !p.pos ? '' : p.pos.grid || p.pos.rows < 2 || (p.pos.row > 1 && p.pos.row < p.pos.rows) ? '' : invPosText(p.pos);
+  return `<button data-act="ct-emp" data-id="${esc(p.id)}" aria-label="${esc(t('ct_add_h', { c: p.code }))}"${p.pos ? '' : ' class="w"'}>${p.pos ? `＋ ${esc(p.pos.slot)}${w ? ` <small>${esc(w)}</small>` : ''}` : esc(t('ct_add_here'))}</button>`; }).join('')}</div>`; }
+function ctEmpPaint(){
+  const m = $('#main'); if (!m) return; m.querySelectorAll('.ct-emp').forEach(e => e.remove());
+  const S = invS(), C = S.count, jump = m.querySelector('.ct-jump'), x = m.querySelector('div[data-cta="x"]'); if (!jump || !x || !ctEmpOn()) return;
+  const el = html => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+  const name = (a, u) => `${invName(a)} · ${invName(u) || u.code}`;
+  const seen = [...new Set((C.places || []).map(ctArea))], own = Object.values(S.ctOwn || {}).filter(o => o.store === C.store), so = k => (own.find(o => o.code === k) || {}).sort, by = (a, b) => a.sort - b.sort || (a.code < b.code ? -1 : 1);
+  const plain = seen.every((k, i) => !i || by({ code: seen[i - 1], sort: so(seen[i - 1]) }, { code: k, sort: so(k) }) < 0);   // 没有自己排过顺序：空房间排在放进第一种以后会在的地方，页面不跳；排过的（或保存过顺序的）：放进第一种以后排在最后
+  ctEmpAreas().sort(by).forEach(a => {
+    const cards = [...m.querySelectorAll(`.ct-place[data-cta="${a.code}"]`)]; let last = cards[cards.length - 1];
+    const next = a.has ? null : plain && seen.find(k => by(a, { code: k, sort: so(k) }) < 0), before = (next && m.querySelector(`.ct-place[data-cta="${next}"]`)) || x;
+    const put = (e, after) => { if (after) after.after(e); else before.before(e); return e; };
+    if (!a.has) (jump.querySelector(`[data-a="${next || 'x'}"]`)).before(el(`<button class="ct-emp" data-act="ct-jump" data-a="${esc(a.code)}">${esc(invName(a))}</button>`));
+    a.units.filter(u => u.open).forEach(u => {
+      const e = el(`<div class="sheet ct-emp ct-ec" data-cta="${esc(a.code)}" style="margin-bottom:10px"><strong>${esc(name(a, u))}</strong><div class="small muted">${esc(u.code)} · ${esc(t(u.holds ? 'ct_emp_none' : 'ct_emp_lv'))}</div>${ctEmpBtns(u)}</div>`);
+      const mine = cards.filter(c => (ctPlace(c.dataset.ctp) || {}).unit_id === u.id); if (mine.length) { const after = mine[mine.length - 1]; after.after(e); if (after === last) last = e; } else last = put(e, last); });
+    const fold = a.units.filter(u => !u.open), n = fold.reduce((s, u) => s + u.free.length, 0);
+    if (n) put(el(`<details class="fold ct-emp ct-ec" data-cta="${esc(a.code)}" data-ctemp="${esc(a.id)}"${(S.ctEmpOpen || {})[a.id] ? ' open' : ''}><summary>${esc(t(a.shared ? 'ct_emp_room' : 'ct_emp_fold', { a: invName(a) }))} <span class="muted">${n}</span></summary><div class="inner">${fold.map(u => `<div class="ct-eu"><strong>${esc(invName(u) || u.code)}</strong> <span class="small muted">${esc(u.code)}</span>${ctEmpBtns(u)}</div>`).join('')}</div></details>`), last);
+  });
+  const n0 = document.getElementById('ct-none'); if (n0) n0.style.display = m.querySelector('.ct-ec .ct-eb') ? 'none' : '';   // 下面就能放：不再说「先请库管放好」
+  ctEmpHide();
+}
+function ctEmpHide(){ const q = !!String(invS().ctQ || '').trim(); document.querySelectorAll('#main .ct-ec').forEach(e => e.classList.toggle('ct-hide', q)); }   // 搜一种饮料的时候不列空位置
+document.addEventListener('toggle', ev => { const d = ev.target, k = d.dataset && d.dataset.ctemp; if (!k || !d.isConnected) return; const S = invS(); (S.ctEmpOpen = S.ctEmpOpen || {})[k] = d.open; }, true);
+// 位置名单和「这个房间归谁」：盘点先显示，读到了再补上（正看着的那一行不动，正在打的数不受影响）。读不到就和以前一样，不报错
+async function ctEmpLoad(){
+  const S = invS(), C = S.count; if (!ctEmpOn()) return;
+  const now = Date.now(), old = JSON.stringify([S.pick, S.ctOwn]);
+  const take = h => { if (h) S.ctOwn = Object.fromEntries((h.areas || []).map(a => [a.id, { owner: a.owner, food: a.food_ok !== false, sort: a.sort, store: a.store, code: a.code }])); };
+  if (!S.pick || !S.pick.length || !S.ctOwn || !(now - S.ctPickAt < 60000)){   // 别的手机刚建的货架、刚改的房间归属也要看得到
+    const [k, h] = await Promise.all([soft(rpc('inv_pick', tok()), null), soft(rpc('inv_home', tok()), null)]); if (k){ S.pick = k; S.ctPickAt = now; } take(h); }
+  if ((S.pick || []).some(a => a.store === C.store && !(S.ctOwn || {})[a.id])) take(await soft(rpc('inv_home', tok()), null));
+  if (!invHere('count') || !S.count || S.count.id !== C.id || (old === JSON.stringify([S.pick, S.ctOwn]) && $('#main .ct-emp'))) return;
+  const bar = $('#main .ct-bar'), y0 = bar ? bar.getBoundingClientRect().bottom : 0, a = ctFocused() ? document.activeElement : [...document.querySelectorAll('#main .ct-place')].find(e => e.getBoundingClientRect().bottom > y0 && e.offsetHeight);
+  const y = a && (window.scrollY > 0 || ctFocused()) ? a.getBoundingClientRect().top : null; ctEmpPaint(); if (y != null) window.scrollBy(0, a.getBoundingClientRect().top - y);
 }
 // ---------- v319（数据库 v240，老板反馈 59f2a30a）：盘点页自己定顺序、直接改位置 ----------
 // 改位置以前：正在打的数先存完；这种饮料有没存上的数就先不动它（搬走以后那一格没了，数会丢）
@@ -20045,7 +20112,7 @@ function ctPlName(p){ return `${invName(p, 'area')} · ${invName(p, 'unit')}${p.
 function ctDlg(html, keep){ const d = $('#photoDlg'), y = keep ? d.scrollTop : 0, o = d.querySelector('.ct-dl'), y2 = keep && o ? o.scrollTop : 0; d.innerHTML = html; const h = d.querySelector('h2'); if (h) h.style.paddingRight = '62px'; if (!d.open) d.showModal(); d.scrollTop = y; const n = d.querySelector('.ct-dl'); if (n) n.scrollTop = y2; }
 // 操作失败：盘点已经结束 / 别的手机先搬走了 → 关掉窗口，把页面换成最新的
 function ctPlFail(e){ const m = String(e && e.message || ''), say = () => toast(errText(e), true);
-  if (['INV_COUNT_DONE', 'INV_COUNT_GONE', 'NOT_FOUND', 'INV_ITEM_OFF', 'INV_PLACE_OFF'].includes(m)){ const S = invS(), d = $('#photoDlg'); if (S.form && S.form.mode === 'ctmove') S.form = null; if (d.open) d.close(); if (m === 'INV_PLACE_OFF') S.pick = null; if (invHere('count')) ctReload().then(say, say); else say(); } else say(); }
+  if (['INV_COUNT_DONE', 'INV_COUNT_GONE', 'NOT_FOUND', 'INV_ITEM_OFF', 'INV_PLACE_OFF', 'INV_PICK_SLOT', 'INV_AREA_FORBIDDEN'].includes(m)){ const S = invS(), d = $('#photoDlg'); if (S.form && S.form.mode === 'ctmove') S.form = null; if (d.open) d.close(); if (['INV_PLACE_OFF', 'INV_PICK_SLOT', 'INV_AREA_FORBIDDEN'].includes(m)) S.pick = null; if (invHere('count')) ctReload().then(say, say); else say(); } else say(); }
 // 放不得的提醒里「换一个」：回到刚才的窗口，不是关掉重来
 function ctConflictBack(act){ const b = document.querySelector('#photoDlg [data-act="photo-close"]'); if (b) b.dataset.act = act; }
 // ✎：这个位置上有什么、加饮料、拍照、改货架
@@ -20091,9 +20158,10 @@ async function ctMvGo(force, note){
 }
 // 搬好 / 拿掉 / 加好以后：关窗口、读最新的；从 ✎ 来的再打开那个位置，接着改下一种
 async function ctMvDone(F, msg){
-  const S = invS(), d = $('#photoDlg'), back = F && F.pl !== undefined ? F.pl : F ? F.from : null; S.form = null; S.home = null; S.place = null; S.area = null; S.item = null; S.card = null; ilS().data = null;   // 别的页面（位置页、物品卡、物品表）下次重新读
+  const S = invS(), d = $('#photoDlg'), back = F && F.pl !== undefined ? F.pl : F ? F.from : null, fresh = back && !ctPlace(back); S.form = null; S.home = null; S.place = null; S.area = null; S.item = null; S.card = null; ilS().data = null;   // 别的页面（位置页、物品卡、物品表）下次重新读
   if (F && F.item && S.count) delete ((S.ctShow || {})[S.count.id] || {})[F.item];
   if (d.open) d.close(); await ctReload();
+  if (fresh && invHere('count') && !d.open) ctJumpTo(document.querySelector(`.ct-place[data-ctp="${back}"]`));   // v322：空位置刚放进第一种：窗口关掉以后就在它那里，直接填数
   if (back && invHere('count') && !d.open){ S.ctPl = back; if (ctPlace(back)) ctPlDraw(); }
   toast(msg);   // 最后才说：先说的会被重新打开的窗口挡住
 }
@@ -20112,9 +20180,10 @@ function ctAddList(p){
   return [...(C.others || []), ...(C.rest || [])].filter(x => !here.has(x.id) && !x.off && !seen.has(x.id) && seen.add(x.id)).map(x => ({ ...x, at: at[x.id] || [] }))
     .sort((a, b) => (a.at.length > 0) - (b.at.length > 0) || invName(a).localeCompare(invName(b)));
 }
-async function ctAddOpen(){ if (!await ctFlush()) return; const S = invS(); S.ctAdd = { q: '', pick: null }; ctAddDraw(); }
+function ctAddGone(p){ const C = invS().count; if (p) return false; if (C && invHere('count')) ctPlFail({ message: C.status === 'open' ? 'INV_PLACE_OFF' : 'INV_COUNT_DONE' }); return true; }   // v322：窗口开着的时候位置没了（别的手机停用了）：说出来，换成最新的页面
+async function ctAddOpen(id){ if (!await ctFlush()) return; const S = invS(); if (id) S.ctPl = id; S.ctAdd = { q: '', pick: null }; ctAddDraw(); }
 function ctAddDraw(){
-  const S = invS(), p = ctPlace(S.ctPl), A = S.ctAdd; if (!p || !A) return;
+  const S = invS(), p = ctPlaceE(S.ctPl), A = S.ctAdd; if (!A || ctAddGone(p)) return;
   const x = A.pick && ctAddList(p).find(i => i.id === A.pick);
   if (x) return ctDlg(`<h2 style="margin-top:0">${esc(invName(x))}</h2><div style="margin-bottom:12px;line-height:1.45">${esc(t('ct_add_where', { c: x.at.map(a => a.code).join(', '), h: p.code }))}</div>
     ${x.at.filter(a => a.edit).map(a => `<button class="btn" data-act="ct-add-mv" data-id="${esc(x.id)}" data-from="${esc(a.id)}" style="height:auto;min-height:50px;padding:8px 14px;margin-bottom:8px;white-space:normal">${esc(t(a.qty != null ? 'ct_add_mv_q' : 'ct_add_mv', { c: a.code, n: a.qty != null ? drkNum(a.qty) : '' }))}</button>`).join('')}
@@ -20124,14 +20193,14 @@ function ctAddDraw(){
     <input type="search" class="input" id="ct-aq" placeholder="${esc(t('ct_q'))}" value="${esc(A.q)}" autocomplete="off" style="margin-bottom:8px">
     <div class="ct-dl" id="ct-al">${ctAddRows(p, A.q)}</div>
     <div class="small muted" style="margin-bottom:10px">${esc(t(S.count.kind === 'spot' ? 'ct_add_hint_spot' : 'ct_add_hint'))}</div>
-    <button class="link tap" data-act="ct-pl-back">${esc(t('ct_miss_back2'))}</button>`);
+    <button class="link tap" data-act="${p.emp ? 'ct-miss-back' : 'ct-pl-back'}">${esc(t('ct_miss_back2'))}</button>`);   // v322：从空位置来的，「返回」= 回到盘点页
 }
 function ctAddRows(p, q){
   q = String(q || '').trim().toLowerCase(); const L = ctAddList(p).filter(x => !q || `${x.name_de || ''} ${x.name_zh || ''}`.toLowerCase().includes(q));
   return L.length ? L.map(x => `<div class="ct-dr"><span>${esc(invName(x))}<br><small class="muted">${esc(x.at.length ? x.at.map(a => a.code).join(', ') : x.placed ? t('ct_add_else') : t('ct_add_noplace'))}</small></span><button data-act="ct-add-go" data-id="${esc(x.id)}">${esc(t('ct_add_btn'))}</button></div>`).join('') : `<div class="empty">${esc(t('ct_add_none'))}</div>`;
 }
 async function ctAddGo(id, from){   // from：undefined = 看情况；null = 两个地方都有；编号 = 从那里搬过来
-  const S = invS(), C = S.count, p = ctPlace(S.ctPl), x = p && ctAddList(p).find(i => i.id === id); if (!C || !x || !await ctFlush(id)) return;
+  const S = invS(), C = S.count, p = ctPlaceE(S.ctPl), x = p && ctAddList(p).find(i => i.id === id); if (ctAddGone(p) || !C || !x || !await ctFlush(id)) return;
   if (from === undefined && x.at.length){ S.ctAdd.pick = id; return ctAddDraw(); }
   const run = async (force, note) => {
     try {
@@ -20139,7 +20208,7 @@ async function ctAddGo(id, from){   // from：undefined = 看情况；null = 两
       if (from || !x.placed) r = await rpc('inv_count_move', { ...tok(), p_id: C.id, p_item: id, p_from: from || null, p_to: p.id, p_force: !!force, p_note: note || null });   // 没有位置的：「别的地方」填过的数一起过来
       else await rpc('inv_place_item', { ...tok(), p_item: id, p_place: p.id, p_main: false, p_force: !!force, p_note: note || null });
       ctMvDone({ pl: p.id, item: id }, t(r && r.moved != null ? 'ct_mv_ok_q' : 'ct_mv_ok', { n: invName(x), c: p.code, q: r && r.qty != null ? drkNum(r.qty) : '' }));
-    } catch(e){ const d = $('#photoDlg'); if (String(e && e.message || '').startsWith('INV_CONFLICT:') && d.open) d.close(); if (invConflict(e, n => run(true, n))) ctConflictBack('ct-pl-back'); else ctPlFail(e); } };
+    } catch(e){ const d = $('#photoDlg'); if (String(e && e.message || '').startsWith('INV_CONFLICT:') && d.open) d.close(); if (invConflict(e, n => run(true, n))) ctConflictBack(p.emp ? 'ct-add' : 'ct-pl-back'); else ctPlFail(e); } };
   await run(false, null);
 }
 async function ctPlPhoto(file){
@@ -25991,7 +26060,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['ct-go', 'ct-nil', 'ct-ask-ok', 'ctc-why', 'ctc-book', 'ctc-rc', 'keg-go', 'keg-undo'].forEach(a => VIEW_BLOCK.add(a));   // v318
 ['src-add', 'src-edit', 'src-save', 'src-main', 'src-end', 'src-void', 'nf-art-add', 'nf-art-new'].forEach(a => VIEW_BLOCK.add(a));   // v320
-['ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
+['ct-emp', 'ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
 ['buy-idle-off', 'buy-idle-keep', 'sup-ren', 'dp-new', 'dpn-go'].forEach(a => VIEW_BLOCK.add(a));   // v297
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-c-start', 'sup-c-done', 'sup-c-cancel', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['mrb-go'].forEach(a => VIEW_BLOCK.add(a));   // 一次判几条：查看模式只能看（按钮本来就不显示，这里兜底）
@@ -30405,7 +30474,8 @@ document.addEventListener('click', async ev => {
     case 'keg-undo': kegUndo(el); break;
     case 'ct-only': { const S = invS(); S.ctOnly = !S.ctOnly; el.classList.toggle('on', S.ctOnly); document.querySelectorAll('.ct-row[data-keep]').forEach(r => { delete r.dataset.keep; }); ctRefresh(); break; }
     case 'ct-search': { const S = invS(); S.ctQOn = !S.ctQOn; if (!S.ctQOn) S.ctQ = ''; keepScroll(renderInvCount); const q = document.getElementById('ct-q'); if (q) q.focus(); break; }
-    case 'ct-jump': ctJumpTo(el.dataset.a === 'x' ? document.querySelector('[data-cta="x"]') : document.querySelector('.ct-place[data-cta="' + el.dataset.a + '"]:not(.ct-hide)')); break;
+    case 'ct-jump': { const q = c => document.querySelector(c + '[data-cta="' + el.dataset.a + '"]:not(.ct-hide)'); ctJumpTo(el.dataset.a === 'x' ? document.querySelector('[data-cta="x"]') : q('.ct-place') || q('.ct-ec')); break; }   // 先找有饮料的位置，都没有才跳到空货架
+    case 'ct-emp': await ctAddOpen(el.dataset.id); break;   // v322
     case 'ct-miss': ctMissJump(el.dataset.id); break;
     case 'ct-miss-back': { const dlg = $('#photoDlg'); if (dlg.open) dlg.close(); break; }
     case 'ct-finish-go': ctFinishGo(); break;
