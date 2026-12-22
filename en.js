@@ -210,5 +210,6 @@ window.KOCHI_EN={"admin_team": "Employees", "stm_todo_h": "To do", "stm_none": "
   "rcc_other": "{s} sells it for {p}; that price is not used here.",
   "rcc_price_diff": "This price differs from the actual price {p}.",
   "rcc_price_auto": "Use {p} (automatic)",
-  "rcc_ex": "e.g. {v}"
+  "rcc_ex": "e.g. {v}",
+  "py_year": "{y} ({n} · {x})"
 };

@@ -981,7 +981,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v316';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v317';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3028,6 +3028,8 @@ Object.assign(I18N.zh, {"__v314": 1, "rcc_gain": "毛利", "rcc_pct": "毛利率
 Object.assign(I18N.de, {"__v314": 1, "rcc_gain": "Marge €", "rcc_pct": "Marge %", "rcc_line": "Anteil {v} (EK {c} / {u})", "rcc_line0": "EK {c} / {u}", "rcc_need": "Einkaufspreis fehlt. Was kostet 1 {u} (€, netto)?", "rcc_miss": "Einkaufspreis fehlt: {n}. Bitte oben in der Zeile eintragen.", "rcc_bad": "In einer Zeile fehlt noch die Menge oder der Flascheninhalt.", "rcc_none": "Getränk und Menge eintragen, dann stehen hier Kosten und Marge.", "rcc_noprice": "Mit dem Verkaufspreis erscheint hier die Marge.", "rcc_till": "Ohne Verkaufspreis wird mit dem Kassenpreis {p} gerechnet.", "rcc_how": "Verkaufspreis brutto, Einkaufspreis netto, wie unter „Getränkekarte & Kosten“.", "rcc_part": "Nur die hier eingetragenen Getränke; für die übrigen Zutaten gibt es keine Einkaufspreise, daher keine Marge.", "rcc_fail": "Einkaufspreise konnten nicht geladen werden (Verbindung). Das Rezept lässt sich trotzdem speichern.", "rcc_cost_bad": "Nicht gespeichert: Bitte einen Preis über 0 eintragen, z. B. 1,79.", "rcc_big": "Aktuell werden pro Verkauf {n} ganze Einheiten ({u}) abgezogen.", "rcc_big_go": "Auf {n} {m} ändern", "rcc_big_q": "„{i}“: Pro Verkauf werden {n} ganze Einheiten ({u}) abgezogen. Stimmt das?\n\nFalls {n} {m} gemeint sind, bitte „Abbrechen“ und die Einheit auf {m} ändern."});
 Object.assign(I18N.zh, {"__v315": 1, "rcc_price": "卖价", "rcc_price_own": "卖价（€）", "rcc_price_edit": "改", "rcc_src_both": "酒水单和收银机一样，自动带出", "rcc_src_till": "收银机现在卖的价，自动带出", "rcc_src_menu": "酒水单上的价，自动带出（收银机还没卖过）", "rcc_menu_diff": "酒水单上写 {m}，收银机卖 {p}，请核对哪个对。", "rcc_other": "{s} 卖 {p}，这里没有按它算。", "rcc_price_diff": "这里存的和实际卖的 {p} 不一样。", "rcc_price_auto": "用 {p}（自动）", "rcc_ex": "例 {v}"});
 Object.assign(I18N.de, {"__v315": 1, "rcc_price": "Verkaufspreis", "rcc_price_own": "Verkaufspreis (€)", "rcc_price_edit": "Ändern", "rcc_src_both": "Laut Getränkekarte und Kasse, automatisch", "rcc_src_till": "Aktueller Kassenpreis, automatisch", "rcc_src_menu": "Laut Getränkekarte, automatisch (an der Kasse noch nicht verkauft)", "rcc_menu_diff": "Auf der Getränkekarte steht {m}, die Kasse verkauft für {p}. Bitte prüfen, was stimmt.", "rcc_other": "{s} verkauft für {p}; damit wird hier nicht gerechnet.", "rcc_price_diff": "Dieser Preis weicht vom tatsächlichen Preis {p} ab.", "rcc_price_auto": "{p} verwenden (automatisch)", "rcc_ex": "z. B. {v}"});
+Object.assign(I18N.zh, {"__v317": 1, "py_year": "{y} 年（{n} 笔 · {x}）"});
+Object.assign(I18N.de, {"__v317": 1, "py_year": "{y} ({n} · {x})"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3050,7 +3052,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=141'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=142'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -3098,8 +3100,12 @@ function parseD(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y,
 function addDays(s, n){ const d = parseD(s); d.setDate(d.getDate()+n); return ymd(d); }
 function mondayOf(s){ const d = parseD(s); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return ymd(d); }
 function wdIdx(s){ return (parseD(s).getDay()+6)%7; }
-function dm(s){ if (!s) return ''; const d = parseD(s), p = n => String(n).padStart(2, '0'); return state.lang==='de' ? p(d.getDate())+'.'+p(d.getMonth()+1)+'.' : (d.getMonth()+1)+'月'+d.getDate()+'日'; }
-function dayLabel(s){ return !s ? '' : t('wd')[wdIdx(s)] + ' ' + dm(s); }
+// v317（老板 2026-12-22「这几笔是去年的 你年不会写吗」）：不是今年、又离今天 45 天以上的日期自动带年份（刚过年时上周的、这周排到明年的不带，免得太长）。
+// y = 'y' 一定带、'n' 一定不带（图表下面的小字）
+function dmYear(s, y){ if (y === 'n' || y === 'y') return y === 'y'; const n = new Date(), d = parseD(s); return d.getFullYear() !== n.getFullYear() && Math.abs(d - n) > 45 * 864e5; }
+function dm(s, y){ if (!s) return ''; const d = parseD(s), p = n => String(n).padStart(2, '0'), Y = dmYear(s, y) ? d.getFullYear() : ''; return state.lang==='de' ? p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+Y : (Y ? Y+'年' : '')+(d.getMonth()+1)+'月'+d.getDate()+'日'; }
+function dayLabel(s, y){ return !s ? '' : t('wd')[wdIdx(s)] + ' ' + dm(s, y); }
+function dayLabelY(s){ return !s ? '' : dayLabel(s, String(s).slice(0, 4) !== today().slice(0, 4) ? 'y' : 'n'); }   // 只要不是今年就带年份（钱、Bon、时间）
 function isoWeek(s){ const d = parseD(s); d.setDate(d.getDate()+3-((d.getDay()+6)%7)); const w1 = new Date(d.getFullYear(),0,4); return 1+Math.round(((d-w1)/864e5-3+((w1.getDay()+6)%7))/7); }
 function eur(c){ return ((c||0)/100).toLocaleString('de-DE', {style:'currency', currency:'EUR'}); }
 function eurInput(c){ return c ? (c/100).toFixed(2).replace('.', ',') : ''; }
@@ -8697,7 +8703,7 @@ function sdTrendHTML(o){
   const lyv = w => m === 'rev' ? (w.ly_c ? +w.ly_c.rev : +w.ly || 0) : m === 'net' ? (w.ly_c ? +w.ly_c.net : +w.ly_net || 0) : 0;
   const val = w => { const c = cw(w); return m === 'rev' ? +c.rev : m === 'net' ? +c.net : m === 'cov' ? +c.cov : sdPc(c); };
   const bars = W.map((w, i) => { const last = i === W.length - 1, r = last ? 0 : lyv(w);   // 本周还没完：不画去年整周的点
-    return { v: val(w), ref: r || null, lbl: dm(w.w), dim: last,
+    return { v: val(w), ref: r || null, lbl: dm(w.w, 'n'), dim: last,
       tip: `${dayLabel(w.w)}: ${m === 'cov' ? lsN(val(w)) : eur(val(w))}${r ? ' · ' + t('sd2_ly') + ' ' + eur(r) : ''}${cw(w).prov ? ' · ' + t('sd3_prov') : ''}` }; });
   const mLbl = x => t(x === 'rev' ? 'sd3_brutto' : x === 'net' ? 'sd3_netto' : 'sd2_' + x);
   const seg = `<div class="seg sm" style="margin-bottom:6px">${['rev', 'net', 'cov', 'pc'].map(x => `<button data-act="sd-tm" data-m="${x}" class="${m === x ? 'on' : ''}">${esc(mLbl(x))}</button>`).join('')}</div>`;
@@ -8958,7 +8964,7 @@ function sdCumSVG(c){
     const n = sdDays(c.from, c.to), m = sdDays(c.cfrom, c.cto), N = Math.max(n, m); xs = []; for (let i = 0; i <= N; i++) xs.push(i);
     const by = (L, s, d0) => { const v = new Array(N + 1).fill(0); (L || []).forEach(x => { if (s && x.s !== s) return; const i = sdDays(d0, x.d); if (i >= 1 && i <= N) v[i] += +x.r || 0; }); for (let i = 1; i <= N; i++) v[i] += v[i - 1]; return v; };
     cur = st.map(s => by(c.days, s, c.from).map((v, i) => i <= n ? v : null)); cmp = by(c.cdays, null, c.cfrom).map((v, i) => i <= m ? v : null);
-    lbl = i => i === 0 ? '' : dm(addDays(c.from, i - 1));
+    lbl = i => i === 0 ? '' : dm(addDays(c.from, i - 1), 'n');
   }
   const showCmp = c.cmp_ok && cmp.some(v => v);
   const tot = xs.map((_, i) => cur.reduce((a, s) => a + (s[i] == null ? 0 : s[i]), 0));
@@ -9178,7 +9184,7 @@ function sdPdHTML(){
   const kpi = `<div class="sd-minis"><div class="sd-mini"><div class="small muted">${esc(t('sd5_pd_4w'))}</div><div class="num sd-mv">${lsN(q4)}</div><div class="small muted">${c4 ? esc(t('sd5_p100', { n: lsN(Math.round(q4 * 1000 / c4) / 10) })) : '&nbsp;'}</div></div>
     <div class="sd-mini"><div class="small muted">${esc(t('sd5_pd_price'))}</div><div class="num sd-mv">${pr != null ? eur(pr) : '—'}</div><div class="small">&nbsp;</div></div>
     ${d.slot && (+d.slot.lunch + +d.slot.dinner) ? `<div class="sd-mini"><div class="small muted">${esc(t('sd2_lunch'))} / ${esc(t('sd2_dinner'))}</div><div class="num sd-mv">${sdPctOf(+d.slot.lunch, +d.slot.lunch + +d.slot.dinner)}% / ${sdPctOf(+d.slot.dinner, +d.slot.lunch + +d.slot.dinner)}%</div><div class="small muted">${esc(t('sd5_pd_13w'))}</div></div>` : ''}</div>`;
-  const wk = W.length ? sdBox(t('sd5_pd_weeks'), sdBars(W.map((w, i) => ({ v: +w.c ? (+w.q + +w.qf) * 100 / +w.c : 0, lbl: dm(w.w), dim: i === W.length - 1, tip: `${dayLabel(w.w)}: ${lsN(+w.q + +w.qf)} × · ${sdE0(w.a)}${+w.c ? ' · ' + t('sd5_p100', { n: lsN(Math.round((+w.q + +w.qf) * 1000 / +w.c) / 10) }) : ''}` })), { h: 110, labels: 6, aria: t('sd5_pd_weeks') }), t('sd5_pd_weeks_hint')) : '';
+  const wk = W.length ? sdBox(t('sd5_pd_weeks'), sdBars(W.map((w, i) => ({ v: +w.c ? (+w.q + +w.qf) * 100 / +w.c : 0, lbl: dm(w.w, 'n'), dim: i === W.length - 1, tip: `${dayLabel(w.w)}: ${lsN(+w.q + +w.qf)} × · ${sdE0(w.a)}${+w.c ? ' · ' + t('sd5_p100', { n: lsN(Math.round((+w.q + +w.qf) * 1000 / +w.c) / 10) }) : ''}` })), { h: 110, labels: 6, aria: t('sd5_pd_weeks') }), t('sd5_pd_weeks_hint')) : '';
   const dw = d.dow || {}, dmax = Math.max(1, ...Object.values(dw).map(Number));
   const dow = Object.keys(dw).length ? sdBox(t('sd5_pd_dow'), sdBars([1, 2, 3, 4, 5, 6, 7].map(i => ({ v: +dw[i] || 0, lbl: sdWd(i).replace('周', ''), hi: +dw[i] === dmax, tip: `${sdWd(i)}: ${lsN(dw[i] || 0)} ×` })), { h: 80, labels: 7 }), t('sd5_pd_dow_hint')) : '';
   const st = d.stores || {}, stb = !S.store && Object.keys(st).length > 1 ? `<div class="small" style="margin-top:8px">${STORES.filter(s => st[s]).map(s => `${storeTag(s)} ${lsN(st[s].q)} × · ${sdE0(st[s].a)}`).join(' &nbsp; ')} <span class="muted">(${esc(t('sd5_pd_28d'))})</span></div>` : '';
@@ -9287,7 +9293,7 @@ function sdA(c, k){
 // Uber 只有周邮件、还没有 CSV 的天（临时）
 function sdProvAl(list){
   const L = list || []; if (!L.length) return '';
-  const days = [...new Set(L.map(x => x.day))].sort(), shown = days.slice(0, 8).map(dm).join(', ') + (days.length > 8 ? ' …' : '');
+  const days = [...new Set(L.map(x => x.day))].sort(), shown = days.slice(0, 8).map(x => dm(x)).join(', ') + (days.length > 8 ? ' …' : '');
   return `<div class="sd-al" data-act="sd-more" data-v="uber" style="cursor:pointer">${esc(t('sd3_prov_al', { n: days.length, d: shown }))}</div>`;
 }
 // 渠道：店内 / Uber Eats / 店外账单 / Dish，各自 Brutto、Netto、占几成
@@ -9311,7 +9317,7 @@ function sdChBox(c){
 const UB_PERS = ['m1', 'lm', 'm3', 'm12', 'all'];
 function ubS(){ const S = sdS(); return S.ub || (S.ub = { per: 'm12', store: S.store || '', cache: {} }); }
 // 一段时间：跨年的写上年份（12 个月、店外账单一年）
-const sdSpan = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${dayLabel(a)} – ${dayLabel(b)}` : `${dayLabel(a)} ${a.slice(0, 4)} – ${dayLabel(b)} ${b.slice(0, 4)}`;
+const sdSpan = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${dayLabel(a)} – ${dayLabel(b)}` : `${dayLabel(a, 'y')} – ${dayLabel(b, 'y')}`;
 const sdMonAdd = (m0, n) => { let [y, mo] = m0.split('-').map(Number); mo += n; while (mo < 1){ mo += 12; y--; } while (mo > 12){ mo -= 12; y++; } return `${y}-${String(mo).padStart(2, '0')}-01`; };
 function ubRange(){
   const U = ubS(), y = addDays(today(), -1), m0 = y.slice(0, 8) + '01';   // 1 号那天 = 上个月
@@ -14001,14 +14007,16 @@ function pyRow(x){
   const amt = x.gift ? t('py_gift') : x.tip_cents ? t('py_tip', { a: eur(x.total_cents), b: eur(x.tip_cents) }) : '';
   const when = x.checked_at && x.status !== 'open' ? t('py_st_' + x.status, { n: x.by || '', t: fmtDateTime(x.checked_at) }) : '';
   const b = (k, l, c) => `<button class="${c}" type="button" data-act="py-set" data-k="${k}" data-id="${esc(id)}"${c === 'link' ? '' : ' style="width:auto;flex:1"'}>${esc(t(l))}</button>`;
-  return `<div class="item" data-py="${esc(id)}"><div class="top"><div><strong>${esc(dayLabel(x.day))}</strong> <span class="muted num">${esc(x.at || '')}</span>${storeTag(x.store)}
+  return `<div class="item" data-py="${esc(id)}"><div class="top"><div><strong>${esc(dayLabelY(x.day))}</strong> <span class="muted num">${esc(x.at || '')}</span>${storeTag(x.store)}
       <div class="meta">${esc([x.tender, x.table, x.customer, x.staff].filter(Boolean).join(' · '))}</div>${amt ? `<div class="meta num">${esc(amt)}</div>` : ''}</div><div class="amt num">${x.gift ? '?' : eur((+x.total_cents || 0) + (+x.tip_cents || 0))}</div></div>
     ${when ? `<div class="meta ${x.status === 'ok' ? 'pos' : 'negc'}">${esc(when)}${x.note ? ' · ' + esc(x.note) : ''}</div>` : ''}
     <div class="acts" style="margin-top:8px">${x.status === 'ok' ? b('open', 'py_undo', 'link') : b('ok', 'py_ok', 'btn sm') + (x.status === 'missing' ? b('open', 'py_undo', 'link') : b('missing', 'py_miss', 'btn ghost sm'))}</div></div>`;
 }
 function pyPageHTML(){
   const D = state.pyAll || {}, all = D.open || [], miss = all.filter(x => x.status === 'missing'), open = all.filter(x => x.status !== 'missing'), done = D.done || [];
-  const list = L => `<div class="list">${L.map(pyRow).join('')}</div>`, last = D.last ? STORES.filter(x => D.last[x]).map(x => x + ' ' + dm(D.last[x])).join(' · ') : '';
+  const box = L => `<div class="list">${L.map(pyRow).join('')}</div>`, yr = x => String(x.day).slice(0, 4);
+  const list = L => { const Y = [...new Set(L.map(yr))].sort().reverse(); return Y.length < 2 ? box(L) : Y.map(y => { const G = L.filter(x => yr(x) === y); return `<div class="small" style="font-weight:700;margin:10px 0 6px">${esc(t('py_year', { y, n: G.length, x: eur(pySum(G)) }))}</div>` + box(G); }).join(''); },   // v317：有几年的就一年一段
+    last = D.last ? STORES.filter(x => D.last[x]).map(x => x + ' ' + dm(D.last[x])).join(' · ') : '';
   return `<h2 style="margin:0 0 6px">${esc(t('admin_paychk'))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t('py_hint'))}${last ? ' ' + esc(t('py_last', { x: last })) : ''}</div>
     ${miss.length ? `<h3 class="negc">${esc(t('py_miss_h', { n: miss.length, x: eur(pySum(miss)) }))}</h3>${list(miss)}` : ''}
     ${open.length ? `<h3>${esc(t('py_open', { n: open.length, x: eur(pySum(open)) }))}</h3>${list(open)}` : `<div class="infobox">${esc(t('py_none'))}</div>`}
@@ -20277,7 +20285,7 @@ function bonNumbersHTML(d){
     </div></div>`;
 }
 // v87：Bon 上的日期，不是今年的写上年份（年份读错时员工看得出来）
-function bonDayText(d){ const y = String(d || '').slice(0, 4); return (y && y !== today().slice(0, 4) ? (state.lang === 'de' ? y + ' ' : y + '年 ') : '') + dayLabel(d); }
+function bonDayText(d){ return dayLabelY(d); }
 // v87：识别的问题只有日期不对（bon v13 的 DATE_ODD）
 function bonDateOnly(){ return bonOnly('DATE_ODD'); }
 // v90：识别的问题只有某几种（例如只有工号对不上：bon v14 的 USER_ID_MISMATCH / USER_ID_ODD）
@@ -24660,8 +24668,7 @@ function fmtDateTime(iso){
   const d = new Date(iso);
   const day = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });   // YYYY-MM-DD
   const ts = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
-  const y = day.slice(0, 4), yr = y !== today().slice(0, 4) ? (state.lang === 'de' ? y + ' ' : y + '年 ') : '';
-  return yr + dayLabel(day) + ' ' + ts;
+  return dayLabelY(day) + ' ' + ts;
 }
 // 带年份的日期：「2026年1月1日」/「01.01.2026」
 function fullDate(s){ const [y, m, d] = String(s).slice(0, 10).split('-'); return state.lang === 'de' ? `${d}.${m}.${y}` : `${y}年${+m}月${+d}日`; }
