@@ -1016,7 +1016,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v322';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v323';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -1183,7 +1183,7 @@ zh: {
   inv_need_place:'请选放在哪里（房间 → 货架 → 层）。', inv_f_room:'这个房间没有货架：东西直接放在整个房间里，不用再选。', inv_f_room_chosen:'放在：{a}（整个房间）', inv_area_empty_tip:'小房间不用加货架：放东西时直接选这个房间就行。', inv_photo_wait:'照片还在上传，请等一下再保存。',
   inv_dup_h:'已经有差不多的东西了', inv_dup_q:'是同一件吗？是的话点它，只给它加这个位置，不用新建。', inv_dup_new:'不是，新建一件',
   inv_c_FOOD_AREA:'「{a}」规定不能放食品（饮料也算食品）。请换到能放食品的地方。', inv_c_CHEM_AREA:'清洁剂 / 化学品只能放在清洁间，「{a}」不行（不能和食品、餐具放在一起）。',
-  inv_c_DAMP:'这件东西怕潮，「{a}」潮湿，放久了会坏。请放到干燥的地方。', inv_c_FOOD_FLOOR:'食品不能直接放在地面区（{p}），要放到货架上。',
+  inv_c_DAMP:'这件东西怕潮，「{a}」潮湿，放久了会坏。请放到干燥的地方。', inv_c_FOOD_FLOOR:'食品不能直接放在地面区（{p}），要放到货架上。只有整箱的饮料可以放地面；这件是饮料的话，请先把分类改成「饮料」。',
   inv_c_GAS_PLACE:'瓦斯罐只能放在「瓦斯罐专用」的位置（Flingern：办公室门口储物柜 B1–B3），{p} 不是。', inv_c_GAS_ONLY:'{p} 是瓦斯罐专用的位置，不能放别的东西。',
   inv_c_change:'换一个位置', inv_c_only_boss:'只有老板可以确认后强制保存。', inv_c_force_lbl:'老板：确实要放这里，写一句原因（记进日志）',
   inv_c_force:'我确认，仍然保存', inv_c_note_need:'请写一句原因。', inv_placed:'已放到 {c}',
@@ -2015,7 +2015,7 @@ de: {
   inv_need_place:'Bitte den Platz wählen (Raum → Regal → Ebene).', inv_f_room:'Dieser Raum hat kein Regal: Die Sachen liegen einfach im ganzen Raum, mehr musst du nicht wählen.', inv_f_room_chosen:'Platz: {a} (ganzer Raum)', inv_area_empty_tip:'Ein kleiner Raum braucht kein Regal: Beim Einräumen einfach diesen Raum wählen.', inv_photo_wait:'Das Foto wird noch hochgeladen – bitte kurz warten.',
   inv_dup_h:'Es gibt schon etwas Ähnliches', inv_dup_q:'Ist es derselbe Artikel? Dann antippen – er bekommt nur diesen Platz dazu, kein neuer Artikel.', inv_dup_new:'Nein, neuen Artikel anlegen',
   inv_c_FOOD_AREA:'„{a}“: Hier dürfen keine Lebensmittel hin (Getränke zählen auch dazu). Bitte an einen Ort für Lebensmittel.', inv_c_CHEM_AREA:'Reiniger / Chemikalien nur in den Putzraum, nicht in „{a}“ (nicht zusammen mit Lebensmitteln und Geschirr).',
-  inv_c_DAMP:'Der Artikel verträgt keine Feuchtigkeit, „{a}“ ist feucht – er geht kaputt. Bitte an einen trockenen Ort.', inv_c_FOOD_FLOOR:'Lebensmittel nicht direkt auf die Bodenfläche ({p}), sondern ins Regal.',
+  inv_c_DAMP:'Der Artikel verträgt keine Feuchtigkeit, „{a}“ ist feucht – er geht kaputt. Bitte an einen trockenen Ort.', inv_c_FOOD_FLOOR:'Lebensmittel nicht direkt auf die Bodenfläche ({p}), sondern ins Regal. Nur Getränke in ganzen Kisten dürfen auf den Boden; ist das ein Getränk, bitte zuerst die Kategorie auf „Getränke“ ändern.',
   inv_c_GAS_PLACE:'Gaskartuschen nur an Plätze „nur Gaskartuschen“ (Flingern: Fächerschrank an der Bürotür B1–B3); {p} ist keiner.', inv_c_GAS_ONLY:'{p} ist nur für Gaskartuschen – nichts anderes hinlegen.',
   inv_c_change:'Anderen Platz wählen', inv_c_only_boss:'Nur der Chef kann das bestätigen und trotzdem speichern.', inv_c_force_lbl:'Chef: Wenn es wirklich hierher soll, kurz den Grund schreiben (kommt ins Protokoll)',
   inv_c_force:'Bestätigen und trotzdem speichern', inv_c_note_need:'Bitte einen Grund schreiben.', inv_placed:'Platz {c} eingetragen',
@@ -3077,8 +3077,8 @@ Object.assign(I18N.de, {"__v320": 1, "rc_boss": "Neues Getränk → „＋ Neuer
 Object.assign(I18N.zh, {"__v321": 1, "ctc_again": "和账对不上。请再数一遍，也看看别的地方有没有。数错了，直接改上面的数。", "ctc_same": "和「{x}」一样多（{t}）。是不是填到同一种上了？请两种分开再数一遍。", "ctc_today": "今天卖掉的还没扣", "ctc_rc_draft": "还有一张 {s} 的送货单没登记完，先把它做完或关掉。", "ctc_same_n": "再数过了，还是 {t}", "ctc_go": "回去数", "ctc_low": "少 {d}：应有 {e}，数到 {t}", "ctc_high": "多 {d}：应有 {e}，数到 {t}", "ctc_l_base": "上次（{d}）{n}", "ctc_l_none": "{x}，之后没有进货也没有卖", "ctc_l_rc": "进货 {n}", "ctc_l_tr": "调货 {n}", "ctc_l_ls": "报损 {n}", "ctc_l_so": "卖掉 {n}", "ctc_moves": "看登记过的进货、调货、报损", "ctc_m_receipt": "进货", "ctc_m_transfer": "调货", "ctc_m_loss": "报损", "ctc_double": "{a} 和 {b} 都登记了 {n} 瓶进来或出去，是同一批吗？", "ctc_double1": "{a} 登记了两次，每次 {n} 瓶，是同一批吗？", "ctc_r_double": "是同一批，登记了两遍", "ctc_why": "为什么？", "ctc_why2": "不是的话，为什么？", "ctc_fix": "数错了，去改", "ctc_r_else": "别的地方还有", "ctc_r_staff": "自己喝了，没登记", "ctc_r_broken": "坏了，没登记", "ctc_r_tr_out": "调去 {s}，没登记", "ctc_r_tr_in": "从 {s} 调来，没登记", "ctc_r_receipt": "到货了，没登记", "ctc_r_unknown": "不知道，交给老板", "ctc_q_staff": "自己喝了几瓶？", "ctc_q_broken": "坏了几瓶？", "ctc_q_transfer": "从 {a} 调到 {b} 几瓶？", "ctc_q_else": "请把那边的也数进来：在那个位置的这一行填数。那个位置下面没有这种饮料，就点那个位置旁边的 ✎ 加上它。", "ctc_q_receipt": "有送货单：先去登记收货，再回来完成盘点，已经数的都留着。没有送货单：点「单子不在手上」，这次数的数照样算准，以后不要再补登记，不然会算两遍。", "ctc_book": "记下", "ctc_back": "返回", "ctc_rc_go": "去登记收货", "ctc_rc_no": "单子不在手上", "ctc_ok_ls": "已记报损：{x} · {n} 瓶", "ctc_ok_tr": "已记调货：{x} · {n} 瓶", "ctc_ok_why": "记下了，老板会看到", "ctc_ok_receipt": "记下了。这批货以后不用再补登记", "lv_why_double": "同一批登记了两遍", "lv_why_receipt": "到货没登记，已算进盘点，不要再补", "lv_why_unknown": "再数过了，不知道原因", "act_inv_count_check": "盘点：对不上，再数过 / 说了原因", "err_INV_COUNT_CHANGED": "这个数刚刚被改过了。请看一眼现在的数，再回答一次。", "ct_ask_h": "这几样和账对不上，请先回答"});
 Object.assign(I18N.de, {"__v321": 1, "ctc_again": "Passt nicht zum Bestand laut App. Bitte noch einmal zählen, auch an anderen Plätzen nachsehen. Verzählt? Einfach die Zahl oben ändern.", "ctc_same": "Gleich viel wie „{x}“ ({t}). Aus Versehen zweimal dieselbe Sorte gezählt? Bitte beide getrennt noch einmal zählen.", "ctc_today": "Heutige Verkäufe sind noch nicht abgezogen", "ctc_rc_draft": "Ein Lieferschein für {s} ist noch offen. Bitte zuerst fertig machen oder schließen.", "ctc_same_n": "Noch einmal gezählt: {t} stimmt", "ctc_go": "Zurück zum Zählen", "ctc_low": "{d} zu wenig: Soll {e}, gezählt {t}", "ctc_high": "{d} zu viel: Soll {e}, gezählt {t}", "ctc_l_base": "Letzte Zählung ({d}) {n}", "ctc_l_none": "{x}, seitdem keine Buchung und kein Verkauf", "ctc_l_rc": "Lieferung {n}", "ctc_l_tr": "Umlagerung {n}", "ctc_l_ls": "Verlust {n}", "ctc_l_so": "verkauft {n}", "ctc_moves": "Gebuchte Lieferungen, Umlagerungen, Verluste ansehen", "ctc_m_receipt": "Lieferung", "ctc_m_transfer": "Umlagerung", "ctc_m_loss": "Verlust", "ctc_double": "Am {a} und am {b} wurden je {n} Flaschen gebucht. War das dieselbe Ware?", "ctc_double1": "Am {a} wurden zweimal {n} Flaschen gebucht. War das dieselbe Ware?", "ctc_r_double": "Ja, doppelt gebucht", "ctc_why": "Woran liegt es?", "ctc_why2": "Wenn nicht: Woran liegt es?", "ctc_fix": "Verzählt, ändern", "ctc_r_else": "Woanders steht noch mehr", "ctc_r_staff": "Selbst getrunken, nicht gebucht", "ctc_r_broken": "Bruch, nicht gebucht", "ctc_r_tr_out": "Nach {s} gebracht, nicht gebucht", "ctc_r_tr_in": "Aus {s} geholt, nicht gebucht", "ctc_r_receipt": "Lieferung nicht gebucht", "ctc_r_unknown": "Weiß ich nicht, an den Chef", "ctc_q_staff": "Wie viele Flaschen selbst getrunken?", "ctc_q_broken": "Wie viele Flaschen zu Bruch gegangen?", "ctc_q_transfer": "Wie viele Flaschen von {a} nach {b}?", "ctc_q_else": "Bitte dort auch zählen und die Zahl beim jeweiligen Platz eintragen. Fehlt das Getränk an diesem Platz, dort über ✎ hinzufügen.", "ctc_q_receipt": "Lieferschein da: erst den Wareneingang buchen, dann die Zählung abschließen; alles Gezählte bleibt erhalten. Kein Lieferschein: „Schein nicht zur Hand“ antippen. Deine Zählung gilt trotzdem; die Lieferung danach nicht mehr nachbuchen, sonst zählt sie doppelt.", "ctc_book": "Buchen", "ctc_back": "Zurück", "ctc_rc_go": "Wareneingang buchen", "ctc_rc_no": "Schein nicht zur Hand", "ctc_ok_ls": "Verlust gebucht: {x} · {n} Fl.", "ctc_ok_tr": "Umlagerung gebucht: {x} · {n} Fl.", "ctc_ok_why": "Notiert, der Chef sieht es", "ctc_ok_receipt": "Notiert. Diese Lieferung bitte nicht mehr nachbuchen", "lv_why_double": "Doppelt gebucht", "lv_why_receipt": "Lieferung nicht gebucht, schon mitgezählt, nicht nachbuchen", "lv_why_unknown": "Zweimal gezählt, Grund unbekannt", "act_inv_count_check": "Zählung: Abweichung geprüft / Grund angegeben", "err_INV_COUNT_CHANGED": "Die Zahl wurde gerade geändert. Bitte die aktuelle Zahl ansehen und noch einmal antworten.", "ct_ask_h": "Diese Getränke passen nicht zum Bestand – bitte zuerst beantworten"});
 // v322：盘点页也列出还没登记饮料的位置
-Object.assign(I18N.zh, {"__v322": 1, "ct_emp_none": "还没登记饮料", "ct_emp_room": "{a}：还没登记饮料的位置", "ct_emp_floor": "饮料不能直接放地面，要放货架上。整箱一定要放这里的，请老板来加。", "ct_emp_lv": "这几层还没登记饮料，点一层就能加", "ct_emp_fold": "{a}：冰箱、柜子里还没登记饮料的格子", "ct_hint_emp": "货架是空的也会列出来：点「＋ A」这样的按钮，把饮料加到那一层，再填数。"});
-Object.assign(I18N.de, {"__v322": 1, "ct_emp_none": "noch kein Getränk eingetragen", "ct_emp_room": "{a}: Plätze ohne Getränk", "ct_emp_floor": "Getränke nicht direkt auf den Boden stellen, sondern ins Regal. Müssen Kisten hier stehen, trägt der Chef sie ein.", "ct_emp_lv": "diese Ebenen sind noch ohne Getränk – zum Hinzufügen antippen", "ct_emp_fold": "{a}: Fächer in Kühlschränken und Schränken ohne Getränk", "ct_hint_emp": "Auch leere Regale stehen in der Liste: auf „＋ A“ usw. tippen, Getränk dieser Ebene hinzufügen, dann die Zahl eintragen."});
+Object.assign(I18N.zh, {"__v322": 1, "ct_emp_none": "还没登记饮料", "ct_emp_room": "{a}：还没登记饮料的位置", "ct_emp_floor": "地面只放整箱、没拆开的；单瓶放货架上。", "ct_emp_lv": "这几层还没登记饮料，点一层就能加", "ct_emp_fold": "{a}：冰箱、柜子里还没登记饮料的格子", "ct_hint_emp": "货架是空的也会列出来：点「＋ A」这样的按钮，把饮料加到那一层，再填数。"});
+Object.assign(I18N.de, {"__v322": 1, "ct_emp_none": "noch kein Getränk eingetragen", "ct_emp_room": "{a}: Plätze ohne Getränk", "ct_emp_floor": "Auf den Boden nur ganze, ungeöffnete Kisten; einzelne Flaschen ins Regal.", "ct_emp_lv": "diese Ebenen sind noch ohne Getränk – zum Hinzufügen antippen", "ct_emp_fold": "{a}: Fächer in Kühlschränken und Schränken ohne Getränk", "ct_hint_emp": "Auch leere Regale stehen in der Liste: auf „＋ A“ usw. tippen, Getränk dieser Ebene hinzufügen, dann die Zahl eintragen."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3101,7 +3101,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=147'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=148'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -19464,7 +19464,7 @@ function renderInvQplace(){
     ${open ? `<div${need ? ' class="qp-need"' : ''}><div class="qp-sec">${esc(t('qp_where'))}</div>${need ? `<div class="small" style="color:var(--copper);font-weight:600;margin:-2px 0 8px">${esc(t('qp_need_pick'))}</div>` : ''}
     ${areas.length ? `<div class="chips" style="margin-bottom:8px">${areas.slice().sort((x, y) => qpNoFood(x) - qpNoFood(y)).map(a => chip('qp-area', a.id, invName(a) + (qpNoFood(a) ? ' · ' + t('qp_nofood') : ''), A && a.id === A.id)).join('')}${pkRoomOk(Q.store) ? pkNewBtn('room', Q.store) : ''}</div>` : `<div class="empty">${esc(t('qp_no_area'))}</div>${pkRoomOk(Q.store) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', Q.store)}</div>` : ''}`}
     ${room ? `<div class="infobox">${esc(t('qp_room'))}</div>${pkUnitOk() ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('unit', Q.store, A.id)}</div>` : ''}` : ''}
-    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, (u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim()) + (qpFloorUnit(u) && !qpNoFood(A) ? ' · ' + t('qp_nofood') : ''), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', Q.store, A.id) : ''}</div>` : ''}
+    ${A && !room ? `<div class="chips" style="margin-bottom:8px">${A.units.map(u => chip('qp-unit', u.id, (u.kind === 'spot' ? invName(u) : `${u.code.split('-').slice(2).join('-')} ${invName(u)}`.trim()), U && u.id === U.id)).join('')}${pkUnitOk() ? pkNewBtn('unit', Q.store, A.id) : ''}</div>` : ''}
     ${U && (U.slots || []).length > 1 ? `<div style="margin-bottom:8px">${invSlotPicker(U, Q).split('data-act="inv-pick-slot"').join('data-act="qp-slot"')}</div>` : ''}</div>` : ''}
     <div class="qp-bar" style="top:${top}px"><div class="row"><div class="qp-cur">${h || room ? `${esc(open ? t('qp_cur').replace(/^①\s*/, '') : t('qp_cur'))} <span class="num">${esc(code)}</span><small>${esc(where)}</small>` : `<span style="color:var(--copper)">${esc(t('qp_cur_none'))}</span>`}</div>
       ${h || room ? `<button data-act="qp-top">${esc(t('qp_change'))}${open ? ' ▴' : ''}</button>` : ''}</div>
@@ -19516,7 +19516,6 @@ async function qpAltHTML(e, id){
 // v260：快速放位置的房间标出「不放食品」（饮料也算食品），能放的排前面；规矩从 inv_home 的房间读（S.home 放好一件就清空，所以另存在 Q.rules）
 function qpRule(areaId){ const r = (qpS().rules || {})[areaId]; return r || null; }
 function qpNoFood(a){ const r = qpRule(a.id); return !!(r && !r.food_ok && !r.inbox); }
-function qpFloorUnit(u){ return u && u.kind !== 'spot' && /^F\d/.test(String(u.code || '').split('-')[2] || ''); }
 async function qpTake(id, link){
   const S = invS(), Q = qpS(), D = Q.data; if (!D || Q.busy || !stkCanWrite()) return;
   const x = (D.drinks || []).find(d => d.id === id); if (!x) return;
@@ -20032,7 +20031,7 @@ function renderInvCount(){
 // ---------- v322（老板 2026-12-22「加进来的仓库在哪里啊」）：还没登记饮料的位置也列在盘点页上，点一下就能加饮料 ----------
 // 名单 = inv_pick（只有他能改的房间）减去盘点页上已经有的位置。看水吧 / 前场的房间、已经放了饮料的房间，和能放食品的共用仓库（新房间默认是共用；一瓶都没有时整个收成一行）；厨房的、不能放食品的房间（办公室、清洁间）不列。
 // 货架（R）和地面（F）直接列出来（一个货架一张卡片，一层一个按钮）；冰箱、柜子、抽屉的空格子多，收在这个房间最后，点开才看到。抽盘只数名单上的几种，不列
-// 点了一定会被挡住的不给按钮：只放气瓶的格子不列；地面（FOOD_FLOOR）只有老板能写原因放行，别人看到说明
+// 点了一定会被挡住的不给按钮：只放气瓶的格子不列。v323（数据库 v243）：饮料可以放地面，卡片上提醒只放整箱
 function ctEmpOn(){ const C = invS().count; return !!C && C.status === 'open' && C.kind !== 'spot' && stkCanWrite(); }
 function ctEmpPos(u, s){
   if (!s) return null;
@@ -20045,12 +20044,12 @@ function ctEmpAreas(){
   return (S.pick || []).filter(a => { const o = own[a.id]; return a.store === C.store && o && (o.food ? full[a.code] || o.owner !== 'kitchen' : full[a.code] && boss); }).map(a => ({ ...a, sort: own[a.id].sort, has: !!full[a.code], shared: own[a.id].owner !== 'front' && !full[a.code],
     units: (a.units || []).map(u => { const base = { area_zh: a.name_zh, area_de: a.name_de, unit_zh: u.name_zh, unit_de: u.name_de, unit_id: u.id, unit_code: u.code, edit: true, emp: true, items: [] };
       const k = (String(u.code).split('-')[2] || '').replace(/[0-9]/g, '');
-      return { ...u, floor: k === 'F' && !boss, open: (own[a.id].owner === 'front' || !!full[a.code]) && (u.kind === 'spot' || k === 'R' || k === 'F'),   // spot = 没有货架的房间，整个房间就是一个位置
+      return { ...u, floor: k === 'F', open: (own[a.id].owner === 'front' || !!full[a.code]) && (u.kind === 'spot' || k === 'R' || k === 'F'),   // spot = 没有货架的房间，整个房间就是一个位置
         free: (u.holds ? [{ ...base, id: u.id, code: u.code, pos: null }] : (u.slots || []).filter(s => s.special !== 'gas').map(s => ({ ...base, id: s.id, code: s.code, pos: ctEmpPos(u, s) }))).filter(p => !used.has(p.id)) }; }).filter(u => u.free.length) }))
     .filter(a => a.units.length);
 }
 function ctPlaceE(id){ const p = ctPlace(id); if (p || !ctEmpOn()) return p; for (const a of ctEmpAreas()) for (const u of a.units){ const q = u.free.find(x => x.id === id); if (q) return q; } return null; }
-function ctEmpBtns(u){ if (u.floor) return `<div class="small" style="margin-top:6px">${esc(t('ct_emp_floor'))}</div>`; return `<div class="ct-eb">${u.free.map(p => { const w = !p.pos ? '' : p.pos.grid || p.pos.rows < 2 || (p.pos.row > 1 && p.pos.row < p.pos.rows) ? '' : invPosText(p.pos);
+function ctEmpBtns(u){ return `${u.floor ? `<div class="small" style="margin-top:6px">${esc(t('ct_emp_floor'))}</div>` : ''}<div class="ct-eb">${u.free.map(p => { const w = !p.pos ? '' : p.pos.grid || p.pos.rows < 2 || (p.pos.row > 1 && p.pos.row < p.pos.rows) ? '' : invPosText(p.pos);
   return `<button data-act="ct-emp" data-id="${esc(p.id)}" aria-label="${esc(t('ct_add_h', { c: p.code }))}"${p.pos ? '' : ' class="w"'}>${p.pos ? `＋ ${esc(p.pos.slot)}${w ? ` <small>${esc(w)}</small>` : ''}` : esc(t('ct_add_here'))}</button>`; }).join('')}</div>`; }
 function ctEmpPaint(){
   const m = $('#main'); if (!m) return; m.querySelectorAll('.ct-emp').forEach(e => e.remove());
