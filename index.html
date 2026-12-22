@@ -686,6 +686,10 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .dp-btn.none{color:var(--celadon-deep);font-weight:600}
 .dp-btn small{display:block;color:var(--muted);font-size:13px}
 .dp-btn > span:first-child{flex:1;min-width:0}
+.iv-drop{border:2px dashed var(--line);border-radius:var(--r-s);padding:10px;margin:0 0 12px;text-align:center;position:relative} .iv-drop.on{border-color:var(--celadon-deep);background:var(--celadon-soft)}
+.iv-row{border:1px solid var(--line);border-radius:var(--r-s);padding:8px 10px;margin:0 0 8px;background:var(--card)} .iv-top{display:flex;align-items:center;gap:8px} .iv-top label{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-height:40px} .iv-top input{flex:none;width:22px;height:22px;margin-top:2px} .iv-top .link{flex:none;width:auto;min-height:44px;padding:0 6px} .iv-row .qp-n{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere} .iv-row small{color:var(--muted);font-size:13px} .iv-row small.iv-y{color:var(--copper);font-weight:600} .iv-f{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.iv-note{background:var(--copper-soft);border-radius:var(--r-s);padding:8px 10px;margin:0 0 10px;font-size:14px}
+#iv-oth{margin:8px 0} #iv-oth summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--celadon-deep);font-weight:600}
 .dp-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r-s);margin:8px 0 10px}
 .dp-list .qp-sec, .ls-list .qp-sec{margin:0;padding:6px 14px;font-size:13px;background:var(--paper);border-bottom:1px solid var(--line)}
 .qp-row.on{background:var(--celadon-soft)}
@@ -977,7 +981,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v312';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v313';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3018,6 +3022,8 @@ Object.assign(I18N.zh, {"__v307": 1, "no_shifts_from": "从昨天起，这周没
 Object.assign(I18N.de, {"__v307": 1, "no_shifts_from": "Ab gestern diese Woche keine Schichten für dich", "led_closed": "Diese Woche ist abgeschlossen: Hier steht nur noch die Summe, nicht mehr die einzelnen Tage. Fragen zum Betrag bitte an den Chef oder die Trinkgeld-Verwaltung.", "rc_check_first": "Bitte vor der Unterschrift jeden Tag oben prüfen. Nach dem Quittieren zeigt die App nur noch die Wochensumme, nicht mehr die Beträge pro Tag.", "cd_acked0": "Bestätigt", "ta_rec_old": "Früher nicht erledigt (ohne Datum)", "exp_settled": "Schon abgerechnet: {n} Auslagen, zusammen {x}. Einzelheiten bitte beim Chef erfragen.", "exp_none_open": "Keine offenen Auslagen", "lf_ret_line0": "Abgeholt · {t}", "lf_disp_line0": "Entsorgt ({h}) · {t}", "inv_ib_wait0": "Offen", "so_since0": "seit {d}", "sup_st0_bought": "✓ gekauft", "sup_st0_not_needed": "Wird nicht gekauft – {w}", "sup_st0_fx_not_needed": "Nichts tun – {w}", "sup_st0_fixed": "✓ repariert / ersetzt", "sup_st0_found": "✓ gefunden", "sup_st0_withdrawn": "Zurückgezogen", "sup_already0": "Schon gemeldet, noch nicht gekauft. Tippe „Ich auch“ – dann bekommst du auch Bescheid, wenn es gekauft ist.", "sup_already_mine0": "Du hast es schon gemeldet (oder „Ich auch“ getippt), noch nicht gekauft. Gibt es Neues (dringend, wie viel noch da)? Eintragen und senden.", "icf_sup_open0": "Steht auf der Einkaufsliste", "icf_already0": "Schon „{k}“ gemeldet, noch nicht erledigt. Senden = du wirst mit eingetragen und bekommst auch Bescheid, wenn es erledigt ist.", "icf_already_mine0": "Du hast es schon gemeldet, noch nicht erledigt. Gibt es Neues (dringend, Foto)? Eintragen und senden.", "dlv_st_rc0": "✓ angenommen · {t}", "dlv_st_none0": "Nicht geliefert", "dlv_st_here0": "Ware ist da · {t}"});
 Object.assign(I18N.zh, {"__v311": 1, "ord_more_q": "加数量", "ord_more_by": "{n} 加了数量：确认时 {a}，加了 {b}", "ord_more_h": "改数量", "ord_more_qty": "一共订多少（{u}）", "ord_more_hint": "这里填一共要多少，不是只填多加的。确认时订的是 {q}，只能往上加。改了以后，在 {p} 那边也要改成这个数。", "ord_more_min": "确认时已经订了 {q}，这里不能改得更少。要少订，请直接联系 {p}；要多订，请填比 {q} 大的数。", "ord_more_ok_open": "「{n}」的数量改好了", "ord_add_t_have": "单上已有 {q} · 点了改数量", "rot_body0": "全天报告到了，应交现金和刷卡小费都一分不差。剩下的 {n} 个信封，员工申报的都是没有现金（0,00 €）。看一眼里面确实没有钱，再点下面确认。有钱的话不要点，请在下面找到那个信封，点「金额不一致」。", "rot_go0": "确认：都没有现金，核对完成"});
 Object.assign(I18N.de, {"__v311": 1, "ord_more_q": "Menge erhöhen", "ord_more_by": "{n} hat erhöht: bestätigt {a}, dazu {b}", "ord_more_h": "Menge ändern", "ord_more_qty": "Gesamtmenge ({u})", "ord_more_hint": "Bitte die Gesamtmenge eintragen, nicht nur das Zusätzliche. Bestätigt waren {q}; die Menge kann nur erhöht werden. Danach bitte auch bei {p} auf diese Zahl ändern.", "ord_more_min": "Bestätigt waren schon {q}; weniger geht hier nicht. Für weniger bitte direkt {p} kontaktieren, für mehr eine Zahl größer als {q} eintragen.", "ord_more_ok_open": "Menge von „{n}“ geändert", "ord_add_t_have": "Schon bestellt: {q} · antippen zum Ändern", "rot_body0": "Der Tagesbericht ist da, Abgabe und Karten-Trinkgeld stimmen auf den Cent. Bei den übrigen {n} Umschlägen haben die Mitarbeiter kein Bargeld angegeben (0,00 €). Bitte kurz nachsehen, dass wirklich nichts drin ist, und dann unten bestätigen. Ist doch Geld drin: nicht bestätigen, sondern unten beim Umschlag „Betrag weicht ab“ tippen.", "rot_go0": "Bestätigen: kein Bargeld, Abgleich fertig"});
+Object.assign(I18N.zh, {"__v313": 1, "drk_u_Beutel": "袋", "drk_u_Glas": "罐（玻璃）", "iv_no_pk": "单上写的是整箱，没写一箱几瓶。请填上，不填就不记进价。", "iv_err_ai": "AI 这次没读出来，什么都没建。请再放一次；还不行就换一张清楚的照片，或者手动填。", "iv_err_lib": "读 PDF 的工具没下载下来（网络问题）。请再试一次，或者放一张截图。", "iv_btn": "📄 放一张 Rechnung，AI 自动建", "iv_hint": "照片或 PDF，最多 5 页；电脑上可以直接拖进来。", "iv_h": "用 Rechnung 建饮料", "iv_read1": "正在准备页面…", "iv_read2": "AI 在读每一行，长的单要一两分钟。请不要关掉这个窗口。", "iv_sub": "看一眼对不对，再点最下面的按钮。只建名字和进价，不加库存：到货照旧走「收货」。", "iv_sup": "供应商", "iv_have": "已经有了，不重复建", "iv_new": "新建的", "iv_pack": "一箱 {n}", "iv_cost": "进价 {c} / 件", "iv_edit": "改", "iv_less": "收起", "iv_look": "AI 没把握，请看一眼。单上写：{x}", "iv_no_cq": "单上没写每瓶多少。要按 ml 扣就在这里填，空着也能建。", "iv_same": "是已经有的哪一件？", "iv_same_no": "都不是，新建", "iv_oth": "不像饮料原料的 {n} 行（默认不建，要的话打勾）", "iv_pfand": "Pfand {n} 行没有列出来。", "iv_cut": "只读了前 5 页。后面的页请建好以后再放一次。", "iv_nothing": "这张单上没读到饮料或原料。请换一张清楚的照片，或者点「手动填」。", "iv_go": "建好 {n} 件", "iv_go_have": "用这 {n} 件已有的", "iv_go0": "请至少勾一行", "iv_manual": "← 手动填", "iv_which": "都好了（供应商：{s}）。配方里这一行用哪一件？选了以后只要填多少 ml。", "iv_none": "都不是，回到名单", "iv_done": "建好了 {n} 件（供应商：{s}）", "iv_line_err": "「{n}」这一行有问题，整张都还没建：{x}", "err_INV_MAKE_SUP": "还没有供应商的名字。请在上面选一家，或者填新供应商的名字（至少 2 个字）。", "err_IV_FILE_BAD": "这个文件打不开。请用 PDF、JPG 或 PNG，或者截个图再放进来。", "err_IV_PDF_PW": "这个 PDF 有密码，读不了。请放没有密码的文件，或者截图。"});
+Object.assign(I18N.de, {"__v313": 1, "drk_u_Beutel": "Beutel", "drk_u_Glas": "Glas", "iv_no_pk": "Auf der Rechnung steht ein ganzer Karton ohne Stückzahl. Bitte eintragen, sonst wird kein Einkaufspreis gespeichert.", "iv_err_ai": "Die KI konnte die Rechnung nicht lesen, es wurde nichts angelegt. Bitte noch einmal versuchen, ein schärferes Foto nehmen oder von Hand eintragen.", "iv_err_lib": "Das PDF-Werkzeug wurde nicht geladen (Verbindung). Bitte erneut versuchen oder einen Screenshot verwenden.", "iv_btn": "📄 Rechnung einlesen – KI legt alles an", "iv_hint": "Foto oder PDF, bis zu 5 Seiten; am Computer einfach hierher ziehen.", "iv_h": "Aus Rechnung anlegen", "iv_read1": "Seiten werden vorbereitet …", "iv_read2": "Die KI liest jede Zeile, bei langen Rechnungen ein bis zwei Minuten. Bitte dieses Fenster offen lassen.", "iv_sub": "Kurz prüfen, dann unten bestätigen. Es werden nur Artikel und Einkaufspreise angelegt, kein Bestand: Lieferungen weiter über „Wareneingang“ buchen.", "iv_sup": "Lieferant", "iv_have": "schon vorhanden, wird nicht doppelt angelegt", "iv_new": "neu angelegt", "iv_pack": "{n} pro Karton", "iv_cost": "EK {c} / Stück", "iv_edit": "Ändern", "iv_less": "Zuklappen", "iv_look": "KI ist unsicher, bitte prüfen. Auf der Rechnung: {x}", "iv_no_cq": "Inhalt steht nicht auf der Rechnung. Für ml-Rezepte hier eintragen; leer geht auch.", "iv_same": "Ist das ein vorhandener Artikel?", "iv_same_no": "Nein, neu anlegen", "iv_oth": "{n} Zeilen, wohl keine Getränkezutat (nicht angelegt; bei Bedarf ankreuzen)", "iv_pfand": "{n} Pfandzeilen ausgeblendet.", "iv_cut": "Nur die ersten 5 Seiten wurden gelesen. Die übrigen Seiten bitte danach noch einmal einlesen.", "iv_nothing": "Keine Getränke oder Zutaten erkannt. Bitte ein schärferes Foto nehmen oder „Von Hand eintragen“ wählen.", "iv_go": "{n} Artikel anlegen", "iv_go_have": "{n} vorhandene Artikel übernehmen", "iv_go0": "Bitte mindestens eine Zeile ankreuzen", "iv_manual": "← Von Hand eintragen", "iv_which": "Alles angelegt (Lieferant: {s}). Welcher Artikel gehört in diese Rezeptzeile? Danach nur noch die ml eintragen.", "iv_none": "Keiner davon, zurück zur Liste", "iv_done": "{n} Artikel angelegt (Lieferant: {s})", "iv_line_err": "Zeile „{n}“ hat ein Problem, es wurde noch nichts angelegt: {x}", "err_INV_MAKE_SUP": "Der Lieferant fehlt. Bitte oben einen auswählen oder einen neuen Namen eingeben (mindestens 2 Zeichen).", "err_IV_FILE_BAD": "Die Datei lässt sich nicht öffnen. Bitte PDF, JPG oder PNG verwenden oder einen Screenshot hochladen.", "err_IV_PDF_PW": "Das PDF ist passwortgeschützt. Bitte eine Datei ohne Passwort oder einen Screenshot verwenden."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3040,7 +3046,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=137'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=138'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -18740,10 +18746,10 @@ function dpRowsHTML(act, q, hint, cur, list, like){
 }
 // P = { hint: 送货单上那行字, cur: 现在选的, extra: [[值, 按钮上的字], …], on(值) }；标题先拿到焦点，手机不会一打开就弹出键盘
 function drkPickOpen(P){
-  state.dp = Object.assign({ q: '', at: Date.now() }, P); const dlg = $('#photoDlg');
+  state.dp = Object.assign({ q: '', at: Date.now() }, P, { iv: null }); const dlg = $('#photoDlg');
   dlg.innerHTML = `<h2 style="margin-top:0;outline:0" tabindex="-1" autofocus>${esc(t('dp_h'))}</h2>${P.note ? `<div class="small muted">${esc(P.note)}</div>` : P.hint ? `<div class="small muted">${esc(t('stk_l_on_note', { x: P.hint }))}</div>` : ''}
     <input type="search" class="input" id="dp-q" placeholder="${esc(t('qp_q'))}" autocomplete="off" style="margin-top:8px" value="${esc(P.q || '')}">
-    <div class="dp-list" id="dp-list">${dpRowsHTML('dp-pick', P.q || '', P.hint, P.cur, P.list, P.like)}</div><div id="dp-new">${dpNewBtnHTML(P)}</div>
+    <div class="dp-list" id="dp-list">${dpRowsHTML('dp-pick', P.q || '', P.hint, P.cur, P.list, P.like)}</div><div id="dp-new">${dpNewBtnHTML(P)}</div>${ivBtnHTML(P)}
     ${(P.extra || []).length ? `<div class="rc-quick" style="margin:0 0 12px">${P.extra.map(x => `<button data-act="dp-pick" data-id="${esc(x[0])}">${esc(x[1])}</button>`).join('')}</div>` : ''}
     <button class="btn ghost" data-act="dp-close">${esc(t('dp_close'))}</button>`;
   if (!dlg.open) dlg.showModal();
@@ -18757,7 +18763,7 @@ async function dpNewForm(){
   if (boss && !((S.buy || {}).suppliers || (S.stock || {}).suppliers)){ const d = await soft(rpc('inv_stock_home', tok()), null); if (d){ S.stock = d; S.stockAt = Date.now(); } }
   if (state.dp !== P) return;
   const F = P.nf || (P.nf = { de: String(P.q || '').trim(), zh: '', cq: '', cu: 'ml', pk: '', sup: '' }), sups = ((S.buy || {}).suppliers || (S.stock || {}).suppliers || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
-  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('dpn_h'))}</h2><div class="small muted" style="margin-bottom:8px">${esc(t('dpn_sub'))}</div>
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('dpn_h'))}</h2><div class="small muted" style="margin-bottom:8px">${esc(t('dpn_sub'))}</div>${ivBtnHTML(P)}
     <div class="field"><label for="dpn-de">${esc(t('buy_f_de'))}</label><input class="input" id="dpn-de" data-dpn="de" maxlength="80" autocomplete="off" value="${esc(F.de)}"></div>
     <div class="field"><label for="dpn-zh">${esc(t('buy_f_zh'))}</label><input class="input" id="dpn-zh" data-dpn="zh" maxlength="80" autocomplete="off" value="${esc(F.zh)}"></div>
     <div class="field"><label for="dpn-cq">${esc(t('dpn_cq'))}</label><div class="row" style="gap:8px"><input class="input" id="dpn-cq" data-dpn="cq" inputmode="decimal" placeholder="700" autocomplete="off" value="${esc(F.cq)}" style="flex:1">${drkCuSel('data-dpn="cu" style="flex:none;width:90px" aria-label="ml / l / g"', F.cu, ['ml', 'l', 'g'])}</div><div class="small muted">${esc(t('dpn_cq_hint'))}</div></div>
@@ -18780,7 +18786,154 @@ async function dpNewGo(el){
     const S = invS(); S.home = null; S.res = null; S.stockAt = 0;
     P.mk.added(r); toast(t('dpn_done', { n: invName(r) })); drkPickDone(r.id); });
 }
-function drkPickDone(v){ const P = state.dp, dlg = $('#photoDlg'); state.dp = null; if (dlg.open) dlg.close(); if (!P || !v) return; if (stkDrink(v) || (P.list || []).some(d => d.id === v)) dpRemember(v); P.on(v); }
+function drkPickDone(v){ const P = state.dp, dlg = $('#photoDlg'); state.dp = null; if (dlg.open) dlg.close(); if (!P || !v) return; if (stkDrink(v) || (P.list || []).some(d => d.id === v)) dpRemember(v); P.on(v, !!P.iv); }
+// v313（老板 2026-12-22「扔一个供货商的 rechnung，ai 自动完成所有，我只要填配方多少毫升」）：新建饮料的窗口里放一张 Rechnung（照片 / PDF，电脑上可以拖进来）
+// → 文件服务 tasks v75 读每一行 → 老板看一眼 → 数据库 v235 inv_invoice_make 一次建好饮料、供应商、货号、进价、一箱几瓶。不进库存。P.iv = 这张单的状态。
+function ivCan(){ const P = state.dp; return !!(P && P.mk && rcMoney()); }
+function ivBtnHTML(P){ if (!P || !P.mk || !rcMoney()) return '';
+  return `<div class="iv-drop" id="iv-drop"><label class="btn" style="display:flex;align-items:center;justify-content:center;margin:0;white-space:normal;height:auto;min-height:46px;cursor:pointer">${esc(t('iv_btn'))}<input type="file" id="iv-file" accept="image/*,application/pdf,.pdf" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label><div class="small muted" style="margin-top:6px">${esc(t('iv_hint'))}</div></div>`; }
+// 这张单的窗口还开着、里面还是它（按 Esc / 返回键关了、或者窗口给别的功能用了 → 读完也不要再弹出来）
+function ivLive(P, X){ const d = $('#photoDlg'); return state.dp === P && P.iv === X && d.open && !!d.querySelector('[data-ivh]'); }
+$('#photoDlg').addEventListener('close', ev => { if (!ev.target.open) state.dp = null; });
+async function ivPages(files){   // → [Blob]，最多 5 页；cut = 后面还有没读的页
+  const out = []; let cut = false;
+  for (const f of files){
+    if (out.length >= 5){ cut = true; break; }
+    if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name || '')){
+      const { pdfjsLib } = await payLoadLibs(); let task = null;
+      try {
+        task = pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }); const doc = await task.promise;
+        for (let p = 1; p <= doc.numPages; p++){
+          if (out.length >= 5){ cut = true; break; }
+          const page = await doc.getPage(p), v1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: 2000 / Math.max(v1.width, v1.height) });
+          const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+          await page.render({ canvasContext: g, viewport: vp, canvas: c }).promise;
+          out.push(await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.88)));
+        }
+      } catch(e){ throw new Error(e && e.name === 'PasswordException' ? 'IV_PDF_PW' : 'IV_FILE_BAD'); }
+      finally { try { if (task) await task.destroy(); } catch(e){} }
+    } else {
+      try { out.push(await (await fetch(await compressImage(f, 2000, 0.85))).blob()); } catch(e){ throw new Error('IV_FILE_BAD'); }
+    }
+  }
+  if (!out.length || out.some(b => !b)) throw new Error('IV_FILE_BAD');
+  return { pages: out, cut };
+}
+async function ivFiles(files){
+  const P = state.dp; files = [...(files || [])]; if (!ivCan() || !files.length) return;
+  if (P.iv && P.iv.step === 'read') return;
+  const X = P.iv = { step: 'read', msg: 'iv_read1' }; ivDraw();
+  const live = () => ivLive(P, X);
+  try {
+    const { pages, cut } = await ivPages(files); if (!live()) return;
+    const preps = await Promise.all(pages.map(b => stkPrepBig(b))), ups = await Promise.all(preps.map(x => invUpload('r', x))); if (!live()) return;
+    X.msg = 'iv_read2'; X.photos = ups.map(u => u.photo); ivDraw();
+    const [r, home] = await Promise.all([callTasks({ action: 'inv_ai_receipt', paths: X.photos, store: P.mk.store || '', caps: ['rc_new', 'rc_make'] }), soft(rpc('inv_stock_home', tok()), null)]);
+    if (!live()) return;
+    const S = invS(); if (home){ S.stock = home; S.stockAt = Date.now(); }
+    ivFill(P, X, r, cut);
+  } catch(e){ if (!live()) return; const m = String(e && e.message || ''); X.step = 'err'; X.err = e && e.net ? t('err_NETWORK') : m === 'PAY_LIB_LOAD' ? t('iv_err_lib') : /^(TASK_FAILED|INV_AI_FAILED)$/.test(m) ? t('iv_err_ai') : errText(e); }
+  ivDraw();
+}
+async function stkPrepBig(blob){ const s = await compressImage(blob, 320, 0.75); return { preview: s, big: blob, small: await (await fetch(s)).blob() }; }
+function ivSups(){ const S = invS(); return ((S.stock || {}).suppliers || (S.buy || {}).suppliers || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name))); }
+function ivFill(P, X, r, cut){
+  const low = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), sn = low(r.supplier), sups = ivSups();
+  const hit = sn ? sups.find(s => low(s.name) === sn) || sups.find(s => { const x = low(s.name); return x.length > 2 && sn.length > 2 && (x.includes(sn) || sn.includes(x)); }) : null;
+  Object.assign(X, { step: 'list', cut, sup: hit ? hit.id : 'new', supNew: r.supplier || '', doc_no: r.doc_no || null, doc_date: r.doc_date || null, note: state.lang === 'de' ? r.note_de : r.note_zh, pfand: 0, lines: [] });
+  const seen = new Set();
+  (r.lines || []).forEach(l => {
+    if (l.kind === 'pfand'){ X.pfand++; return; }
+    if (l.qty_note != null && l.qty_note < 0) return;   // 退货的行
+    const d = l.item_id ? (P.list || []).find(x => x.id === l.item_id) || stkDrink(l.item_id) : null, known = l.kind === 'item' && !!l.item_id;
+    const key = known ? 'i' + l.item_id : 'n' + low(l.new_name || l.text); if (key.length > 1 && seen.has(key)) return; seen.add(key);   // 同一件写了两行：建一次
+    const pu = +l.per_unit > 1 ? +l.per_unit : null, need = !known && l.kind !== 'other' && !(+l.content_qty > 0);
+    X.lines.push({ on: l.kind !== 'other' && (known ? l.sure !== false : true), oth: l.kind === 'other', item: known ? l.item_id : '', iname: d ? invName(d) : '', look: l.sure === false, open: need || (!known && l.kind !== 'other' && !(+l.per_unit > 0) && IV_PACK.test(String(l.unit_note || '').trim())) || (known && l.sure === false),
+      de: l.new_name || l.text || '', zh: l.new_zh || '', cq: +l.content_qty > 0 ? drkNum4(l.content_qty) : '', cu: l.content_unit === 'g' ? 'g' : 'ml', pk: pu && Number.isInteger(pu) && pu <= 500 ? String(pu) : '', src: l });
+  });
+}
+const IV_PACK = /^(kisten?|kasten|kästen|kst|ki|kis|kartons?|krt|ktn|kart|ct|carton|case|trays?|packs?|pck|pk)\.?$/i;
+// 单上 1 个单位 = 几件：老板改了「一箱几瓶」就按改的；整箱但不知道几瓶 → null（不算进价，不猜）
+function ivPu(l){ const a = +l.src.per_unit > 0 ? +l.src.per_unit : null, w = IV_PACK.test(String(l.src.unit_note || '').trim()), p = Number(String(l.pk || '').replace(',', '.'));
+  if (l.item) return a || (w ? null : 1); if (p > 1) return a === 1 && !w ? 1 : p; return a === null && w ? null : 1; }
+function ivCost(l){ const s = l.src, pu = ivPu(l), c = !pu ? null : +s.total_cents > 0 && +s.qty_note > 0 ? s.total_cents / (s.qty_note * pu) : +s.price_cents > 0 ? s.price_cents / pu : null; return c ? Math.round(c) : null; }
+function ivInfo(l){ const c = ivCost(l); return (l.item ? [t('iv_have')] : [l.zh, l.cq ? l.cq + ' ' + (l.cu === 'l' ? t('cu_l') : l.cu) : '', l.pk ? t('iv_pack', { n: l.pk }) : '', c ? t('iv_cost', { c: eur(c) }) : '']).filter(Boolean).join(' · '); }
+function ivRowHTML(l, i, opts){
+  const nm = l.item ? ((opts.find(o => o[0] === l.item) || [])[1] || l.iname || l.de) : l.de || l.zh;
+  return `<div class="iv-row"><div class="iv-top"><label><input type="checkbox" data-iv="on" data-i="${i}"${l.on ? ' checked' : ''}><span class="qp-n"><strong>${esc(nm)}</strong><small id="iv-inf${i}">${esc(ivInfo(l))}</small>${l.look ? `<small class="iv-y">${esc(t('iv_look', { x: l.src.text || '' }))}</small>` : ''}${!l.item && !l.cq && !l.oth ? `<small class="iv-y">${esc(t('iv_no_cq'))}</small>` : ''}${!l.item && ivPu(l) === null ? `<small class="iv-y">${esc(t('iv_no_pk'))}</small>` : ''}</span></label><button class="link" data-act="iv-open" data-i="${i}" aria-expanded="${!!l.open}">${esc(t(l.open ? 'iv_less' : 'iv_edit'))}</button></div>
+    ${l.open ? `<div class="iv-f"><div class="small muted">${esc(t('stk_l_on_note', { x: l.src.text || '' }))}</div>
+      <label class="small" for="iv-it${i}">${esc(t('iv_same'))}</label><select class="input" id="iv-it${i}" data-iv="item" data-i="${i}"><option value="">${esc(t('iv_same_no'))}</option>${opts.map(o => `<option value="${o[0]}"${o[0] === l.item ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>
+      ${l.item ? '' : `<label class="small" for="iv-de${i}">${esc(t('buy_f_de'))}</label><input class="input" id="iv-de${i}" data-iv="de" data-i="${i}" maxlength="80" autocomplete="off" value="${esc(l.de)}">
+      <label class="small" for="iv-zh${i}">${esc(t('buy_f_zh'))}</label><input class="input" id="iv-zh${i}" data-iv="zh" data-i="${i}" maxlength="80" autocomplete="off" value="${esc(l.zh)}">
+      <label class="small" for="iv-cq${i}">${esc(t('dpn_cq'))}</label><div class="row" style="gap:8px"><input class="input" id="iv-cq${i}" data-iv="cq" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(l.cq)}" style="flex:1">${drkCuSel(`data-iv="cu" data-i="${i}" style="flex:none;width:90px" aria-label="ml / l / g"`, l.cu, ['ml', 'l', 'g'])}</div>
+      <label class="small" for="iv-pk${i}">${esc(t('buy_f_pk'))}</label><input class="input" id="iv-pk${i}" data-iv="pk" data-i="${i}" inputmode="numeric" autocomplete="off" value="${esc(l.pk)}">`}</div>` : ''}</div>`;
+}
+function ivGoText(X){ const on = X.lines.filter(l => l.on), n = on.filter(l => !l.item).length; return !on.length ? t('iv_go0') : n ? t('iv_go', { n }) : t('iv_go_have', { n: on.length }); }
+function ivDraw(){
+  const P = state.dp, X = P && P.iv, dlg = $('#photoDlg'); if (!X) return; const top = dlg.scrollTop, head = `<h2 style="margin-top:0;outline:0" tabindex="-1" data-ivh>${esc(t('iv_h'))}</h2>`;
+  if (X.step === 'read') dlg.innerHTML = head + `<div class="row" style="gap:10px;margin:14px 0" role="status"><span aria-hidden="true" style="font-size:22px">⏳</span><span>${esc(t(X.msg))}</span></div><button class="link" data-act="iv-back">${esc(t('cancel'))}</button>`;
+  else if (X.step === 'err') dlg.innerHTML = head + `<div class="iv-note" role="alert">${esc(X.err)}</div>${ivBtnHTML(P)}<button class="link" data-act="iv-back">${esc(t('iv_manual'))}</button>`;
+  else if (X.step === 'done') dlg.innerHTML = head + `<div style="margin-bottom:10px">${esc(t('iv_which', { s: X.res.supplier.name }))}</div><div class="dp-list">${X.res.items.map(d => `<button class="qp-row" data-act="iv-pick" data-id="${d.id}"><span class="qp-n"><strong>${esc(invName(d))}</strong><small>${esc([drkContent(d), drkPack(d), t(d.made ? 'iv_new' : 'iv_have')].filter(Boolean).join(' · '))}</small></span></button>`).join('')}</div><button class="btn ghost" data-act="iv-none">${esc(t('iv_none'))}</button>`;
+  else {
+    const seen = new Set(), opts = (P.list || []).filter(d => !seen.has(d.id) && seen.add(d.id)).map(d => [d.id, invName(d) + (drkContent(d) ? ' · ' + drkContent(d) : '')]);
+    X.lines.forEach(l => { if (l.item && !seen.has(l.item)){ seen.add(l.item); opts.push([l.item, l.iname || l.de]); } }); opts.sort((a, b) => a[1].localeCompare(b[1]));
+    const rows = f => X.lines.map((l, i) => f(l) ? ivRowHTML(l, i, opts) : '').join(''), nOth = X.lines.filter(l => l.oth).length, sups = ivSups();
+    dlg.innerHTML = head + `<div class="small muted" style="margin-bottom:8px">${esc(t('iv_sub'))}</div>
+      ${X.cut ? `<div class="iv-note">${esc(t('iv_cut'))}</div>` : ''}${X.note ? `<div class="iv-note">${esc(X.note)}</div>` : ''}
+      <div class="field"><label for="iv-sup">${esc(t('iv_sup'))}</label><select class="input" id="iv-sup" data-iv="sup"><option value="new"${X.sup === 'new' ? ' selected' : ''}>${esc(t('sup_new_opt'))}</option>${sups.map(s => `<option value="${s.id}"${X.sup === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+      ${X.sup === 'new' ? `<input class="input" id="iv-supn" data-iv="supNew" maxlength="60" autocomplete="off" style="margin-top:6px" aria-label="${esc(t('iv_sup'))}" placeholder="Metro" value="${esc(X.supNew)}">` : ''}</div>
+      ${rows(l => !l.oth) || `<div class="empty">${esc(t('iv_nothing'))}</div>`}
+      ${nOth ? `<details id="iv-oth"${X.oth ? ' open' : ''}><summary>${esc(t('iv_oth', { n: nOth }))}</summary>${rows(l => l.oth)}</details>` : ''}
+      ${X.pfand ? `<div class="small muted" style="margin:6px 0">${esc(t('iv_pfand', { n: X.pfand }))}</div>` : ''}
+      <button class="btn" id="iv-go" data-act="iv-go" style="margin:10px 0 8px;white-space:normal;height:auto;min-height:46px"${X.lines.some(l => l.on) ? '' : ' disabled'}>${esc(ivGoText(X))}</button><button class="link" data-act="iv-back">${esc(t('iv_manual'))}</button>`;
+  }
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = top;
+}
+['input', 'change'].forEach(e => document.addEventListener(e, ev => {
+  const T = ev.target, P = state.dp; if (!T || !P) return;
+  if (T.id === 'iv-file'){ if (e === 'change' && T.files && T.files.length){ const f = [...T.files]; T.value = ''; ivFiles(f); } return; }
+  const k = T.dataset && T.dataset.iv, X = P.iv; if (!k || !X || X.step !== 'list') return;
+  if (k === 'sup' || k === 'supNew'){ X[k] = T.value; if (k === 'sup' && e === 'change') ivDraw(); return; }
+  const l = X.lines[+T.dataset.i]; if (!l) return;
+  if (k === 'on'){ l.on = T.checked; const b = document.getElementById('iv-go'); if (b){ b.disabled = !X.lines.some(x => x.on); b.textContent = ivGoText(X); } return; }
+  l[k] = T.value; if (k === 'item'){ if (e === 'change'){ l.on = true; l.look = false; ivDraw(); } return; }
+  const f = document.getElementById('iv-inf' + T.dataset.i); if (f) f.textContent = ivInfo(l);   // 只改这行小字（重画会吃掉紧接着的点击）
+}));
+document.addEventListener('toggle', ev => { if (ev.target && ev.target.id === 'iv-oth' && state.dp && state.dp.iv) state.dp.iv.oth = ev.target.open; }, true);
+// 拖进来：只在这个窗口开着、是老板的时候接；别处照旧
+['dragover', 'drop', 'dragleave'].forEach(e => document.addEventListener(e, ev => {
+  if (!ivCan() || !$('#photoDlg').open || !ev.dataTransfer || ![...(ev.dataTransfer.types || [])].includes('Files')) return;
+  const box = document.getElementById('iv-drop'); if (e === 'dragleave'){ if (box) box.classList.remove('on'); return; }
+  ev.preventDefault();   // 没接住浏览器会直接打开这个文件、离开 App
+  if (e === 'dragover'){ if (box) box.classList.add('on'); return; }
+  if (box){ box.classList.remove('on'); ivFiles(ev.dataTransfer.files); }
+}));
+function ivErr(e, on){ const m = String(e && e.message || '').match(/^INV_MAKE_LINE:(\d+):(.+)$/); if (!m) return errText(e); const l = on[+m[1] - 1]; return t('iv_line_err', { n: l ? l.de || l.iname || l.src.text : m[1], x: errText({ message: m[2] }) }); }
+async function ivGo(el){
+  const P = state.dp, X = P && P.iv; if (!X || X.step !== 'list') return; const on = X.lines.filter(l => l.on); if (!on.length) return;
+  if (X.sup === 'new' && String(X.supNew || '').trim().length < 2){ toast(t('err_INV_MAKE_SUP'), true); const n = document.getElementById('iv-supn'); if (n) n.focus(); return; }
+  const stop = (l, msg) => { l.open = true; if (l.oth) X.oth = true; ivDraw(); toast(t('iv_line_err', { n: l.de || l.src.text, x: msg }), true); };
+  const out = [];
+  for (const l of on){
+    const s = l.src, o = { text: s.text, art_no: s.art_no || null, unit_note: s.unit_note || null, per_unit: ivPu(l), qty_note: s.qty_note || null, price_cents: s.price_cents || null, total_cents: s.total_cents || null };
+    if (l.item){ out.push({ ...o, mode: 'item', item_id: l.item }); continue; }
+    if (!l.de.trim() && !l.zh.trim()) return stop(l, t('err_INV_NAME_EMPTY'));
+    const cqs = String(l.cq || '').trim(), pks = String(l.pk || '').trim(); if (cqs && !drkCqChk(cqs, l.cu)){ l.open = true; if (l.oth) X.oth = true; ivDraw(); return; }
+    const ci = cqs ? drkCqIn(cqs, l.cu) : null, cq = ci ? stkNum(ci.q) : null; if (cqs && !(cq > 0 && cq <= 100000)) return stop(l, t('dpn_cq_bad'));
+    const pk = pks ? Number(pks.replace(',', '.')) : null; if (pks && !(Number.isInteger(pk) && pk >= 2 && pk <= 500)) return stop(l, t('err_INV_PACK_BAD'));
+    out.push({ ...o, mode: 'new', name_de: l.de.trim() || null, name_zh: l.zh.trim() || null, unit: s.base_unit || 'Flasche', content_qty: cq, content_unit: cq ? (ci.u === 'g' ? 'g' : 'ml') : null, pack_qty: pk });
+  }
+  await invLock(el, async () => { let r;
+    try { r = await rpc('inv_invoice_make', { ...tok(), p_data: { supplier_id: X.sup === 'new' ? null : X.sup, supplier_new: X.sup === 'new' ? X.supNew.trim() : null, store: P.mk.store || null, doc_no: X.doc_no, doc_date: X.doc_date, photos: X.photos, lines: out } }); }
+    catch(e){ toast(ivErr(e, on), true); return; }
+    const S = invS(); S.home = null; S.res = null; S.stockAt = 0;
+    if (r.supplier.new) [S.stock, S.buy].forEach(H => { if (H && Array.isArray(H.suppliers) && !H.suppliers.some(x => x.id === r.supplier.id)) H.suppliers.push({ id: r.supplier.id, name: r.supplier.name }); });
+    const seen = new Set(); r.items = r.items.filter(d => !seen.has(d.id) && seen.add(d.id)); r.items.forEach(d => P.mk.added(d));
+    toast(t('iv_done', { n: r.made, s: r.supplier.name })); if (!ivLive(P, X)) return;
+    if (r.items.length === 1){ drkPickDone(r.items[0].id); return; }
+    r.items.sort((a, b) => (b.made ? 1 : 0) - (a.made ? 1 : 0)); X.res = r; X.step = 'done'; ivDraw(); });
+}
 // 数量的 −/＋：减到 0 以下就不动（没填或填错时从 1 开始）
 function stepQty(cur, d){ const c = stkNum(cur), v = Math.round(((c || 0) + d) * 1000) / 1000; return v > 0 ? v : (c > 0 ? c : 1); }
 // 撤销（送货单、调拨、报损）：原因点一下就行，「其他」才打字；原因照样存进记录
@@ -29345,6 +29498,11 @@ document.addEventListener('click', async ev => {
     case 'dp-close': { state.dp = null; const d = $('#photoDlg'); if (d.open) d.close(); break; }
     case 'dp-new': dpNewForm(); break;   // v297
     case 'dpn-go': dpNewGo(el); break;
+    case 'iv-open': { const X = (state.dp || {}).iv, l = X && X.lines && X.lines[+el.dataset.i]; if (l){ l.open = !l.open; ivDraw(); } break; }   // v313：Rechnung
+    case 'iv-go': ivGo(el); break;
+    case 'iv-pick': drkPickDone(el.dataset.id); break;
+    case 'iv-none': { const P = state.dp; if (P) drkPickOpen(P); break; }
+    case 'iv-back': { const P = state.dp; if (P){ P.iv = null; dpNewForm(); } break; }
     case 'dpn-back': { const P = state.dp; if (P) drkPickOpen(P); break; }
     case 'stk-dup-view': if (el.dataset.inline) state.dupQ = null; stkDupView(el.dataset.id); break;   // v188：好像已经登记过的那张（从页面上的黄框点的：没有「回去」）
     case 'stk-dup-back': stkDupDlg(); break;
@@ -29590,10 +29748,10 @@ document.addEventListener('click', async ev => {
       const PL = (R.k ? (S.rh || {}).drinks : (S.drinks || {}).drinks) || [];   // v220：配方页用不带进价的那份清单
       drkPickOpen({ list: PL, hint: R.article, note: t('drk_rc_note', { a: R.article }), cur: l.item_id || null,
         mk: invW() ? { store: R.store || (S.rh || {}).store || curStore(), added: d => { if (!PL.some(x => x.id === d.id)) PL.push(d); S.drkAt = 0; } } : null,   // v297：找不到就新建（建好放进这份名单、直接选上）
-        on: v => {
+        on: (v, iv) => {
         const R2 = invS().rcp; if (R2 !== R || !R.lines.includes(l) || state.tab !== 'inv' || invS().view !== 'recipe') return; rcpKeep();
-        if (l.item_id !== v){ l.item_id = v; l.cq = ''; l.cu = ''; const d = PL.find(x => x.id === v); if (!(d && d.content_unit && l.unit === d.content_unit)){ l.unit = 'unit'; l.qty = '1'; } }   // 换了饮料：先按整瓶，要按杯点下面的按钮
-        keepScroll(() => renderInvRecipe()); } }); break; }
+        if (l.item_id !== v){ l.item_id = v; l.cq = ''; l.cu = ''; const d = PL.find(x => x.id === v); if (!(d && d.content_unit && l.unit === d.content_unit)){ l.unit = 'unit'; l.qty = '1'; } if (iv && d && d.content_unit){ l.unit = d.content_unit; l.qty = ''; } }   // 换了饮料：先按整瓶，要按杯点下面的按钮
+        keepScroll(() => renderInvRecipe()); if (iv && !l.qty){ const q = document.getElementById('rcp-qty-' + R.lines.indexOf(l)); if (q) q.focus(); } } })   /* v313：从 Rechnung 建的：单位直接是 ml，只差填多少 */; break; }
     case 'drk-rc-cq': { rcpKeep(); const S = invS(), R = S.rcp, l = R && R.lines[+el.dataset.i]; if (!l || !l.item_id) break;   // 当场填这件饮料每瓶多少 ml（存进饮料，之后这一行才能按 ml 扣）
       if (!drkCqChk(l.cq, l.cu === 'l' ? 'l' : 'ml')) break;
       await invLock(el, async () => {
