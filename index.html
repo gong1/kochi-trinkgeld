@@ -727,6 +727,10 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .ct-name > span:first-child{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
 .ct-in{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
 .ct-in .input{width:64px;flex:0 0 64px;padding:0 8px;text-align:center}
+.nf-st{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;margin:0 0 8px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-size:16px;color:var(--ink);text-align:left}
+.nf-st.on{border-color:var(--celadon)}.nf-st .ok{color:var(--celadon)}.nf-st .no{color:var(--copper)}
+.nf-art{border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;padding:10px 14px;margin-bottom:8px}.nf-art-h{display:flex;align-items:center;gap:8px}.nf-art-h strong{flex:1;min-width:0;overflow-wrap:anywhere}.nf-art-h .link{min-width:44px;min-height:44px}
+.nf-art-q{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nf-art-q .input{width:92px;margin:0}
 .ct-ed{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-size:18px;color:var(--ink);padding:0}
 .ct-jump button.ct-ord{border-style:dashed;border-color:var(--ink)}
 .ct-put{flex:none;min-height:32px;padding:0 4px;font-size:14px}
@@ -1004,7 +1008,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v319';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v320';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3058,6 +3062,9 @@ Object.assign(I18N.de, {"__v318": 1, "ct_nil": "Keine mehr", "ct_h_spot": "Kurzz
 // v319（数据库 v240）：盘点顺序、在盘点页改位置
 Object.assign(I18N.zh, {"__v319": 1, "ct_bad_gone": "{n}（{c}）：你填的 {v} 没有存上，它已经不在那里了。请到它现在的位置重新填。", "ct_gone_save": "{n} 刚在别的手机上移走了，你填的 {v} 没有存，免得算两遍。页面已换成最新的：到它现在的位置核对一下。", "ct_add_noedit": "{c} 不归你管，不能从那里搬。先点「两个地方都有」，再请那边的主管或老板把它从 {c} 拿掉。", "ct_put": "📍 放到位置", "ct_put_h": "{n} 放在哪里？", "ct_put_noqty": "选房间、货架和层，下次盘点它就排在那里。", "ct_pl_edit": "改这个位置", "ct_mv": "移到…", "ct_mv_h": "{n} 移到哪里？", "ct_mv_qty": "已经填的 {n} 瓶一起搬过去。", "ct_mv_noqty": "还没填数，只搬位置。搬好后到新位置那里填。", "ct_mv_ok": "✓ {n} 现在在 {c}", "ct_mv_ok_q": "✓ {n} 现在在 {c}，那里一共 {q} 瓶", "ct_mv_bad": "这种饮料有一个数还没存上。先在页面上点那个红色的「没存上，点重试」，存好了再改位置。", "ct_take": "拿掉", "ct_take_q": "{n} 不放在 {c} 了？\n\n只是从这个位置拿掉，饮料还在系统里。", "ct_take_ok": "✓ {n} 已从 {c} 拿掉", "ct_add_here": "＋ 加饮料到这里", "ct_add_h": "加到 {c}", "ct_add_btn": "加", "ct_add_noplace": "还没有位置", "ct_add_else": "已经有别的位置", "ct_add_none": "没找到。可能标了「不卖」，或者还没登记：在「物品」里找一下。", "ct_add_hint": "已经在别的位置的，点「加」以后会问你是搬过来，还是两个地方都有。", "ct_add_hint_spot": "抽盘：这里只有这次要数的几种。别的饮料请在「物品」的位置页里加。", "ct_add_where": "现在登记在：{c}。它是搬到 {h} 来了，还是两个地方都有？", "ct_add_mv": "从 {c} 搬过来", "ct_add_mv_q": "从 {c} 搬过来（那里填的 {n} 瓶一起）", "ct_add_both": "两个地方都有", "ct_miss_back2": "← 返回", "ct_unit": "改名字、说明、特点、加层…（{c}）", "ct_pl_done": "好了，接着数", "ct_walk_btn": "↕ 顺序", "ct_walk_h": "盘点顺序 · {s}", "ct_walk_hint": "你怎么走，就怎么排：点 ▲▼，或者点左边的数字直接选第几个。灰色的是房间，整间一起移动。一个货架里从上到下；没有位置的饮料总在最后。这家店的人盘点都用这个顺序。", "ct_walk_pos": "{n}：第几个", "ct_walk_up": "往前", "ct_walk_down": "往后", "ct_walk_n": "{n} 种", "ct_walk_start": "▶ 从这里开始", "ct_walk_end": "■ 到这里结束", "ct_walk_save": "保存顺序", "ct_walk_ok": "✓ 顺序存好了，以后盘点都这样排", "ct_walk_reset": "恢复原来的顺序", "ct_walk_reset_q": "{s} 恢复成原来的顺序？你排的顺序就没有了。", "ct_walk_reset_ok": "✓ 已恢复原来的顺序", "ct_walk_x_q": "顺序改了还没保存，不要了？", "ct_h319": "新：「↕ 顺序」自己排先数哪里；位置右边的「✎」可以把饮料移走、加进来、改货架。已经填的数不会丢。", "ct_h319_ok": "知道了", "err_INV_SAME_PLACE": "它已经在这个位置了。请选别的位置。", "err_INV_COUNT_GONE": "它已经不在这个位置了，可能别的手机刚改过。页面已换成最新的，请再看一下。", "err_INV_COUNT_HAS_QTY": "这里填着数，不能直接拿掉，不然数就没了。东西在别处：点「移到…」；填错了：先把数清空，再拿掉。", "act_inv_walk_save": "盘点：改顺序", "act_inv_count_move": "盘点：饮料搬位置", "act_inv_count_take": "盘点：从位置拿掉"});
 Object.assign(I18N.de, {"__v319": 1, "ct_bad_gone": "{n} ({c}): Deine Zahl {v} wurde nicht gespeichert, das Getränk steht dort nicht mehr. Bitte am neuen Platz noch einmal eintragen.", "ct_gone_save": "{n} wurde gerade auf einem anderen Handy verschoben. Deine Zahl {v} wurde nicht gespeichert, damit nichts doppelt zählt. Die Seite ist jetzt aktuell – bitte am neuen Platz prüfen.", "ct_add_noedit": "Für {c} bist du nicht zuständig, von dort kannst du nichts verschieben. Bitte „Steht an beiden Plätzen“ wählen und die zuständige Leitung oder den Chef bitten, es aus {c} zu entfernen.", "ct_put": "📍 Platz geben", "ct_put_h": "Wo steht {n}?", "ct_put_noqty": "Raum, Regal und Ebene wählen – ab dann steht es beim Zählen dort.", "ct_pl_edit": "Platz bearbeiten", "ct_mv": "Verschieben…", "ct_mv_h": "Wohin mit {n}?", "ct_mv_qty": "Die schon eingetragenen {n} Fl. gehen mit.", "ct_mv_noqty": "Noch keine Zahl eingetragen – es wird nur der Platz geändert. Danach am neuen Platz zählen.", "ct_mv_ok": "✓ {n} steht jetzt in {c}", "ct_mv_ok_q": "✓ {n} steht jetzt in {c}, dort insgesamt {q} Fl.", "ct_mv_bad": "Bei diesem Getränk ist eine Zahl noch nicht gespeichert. Bitte zuerst den roten Hinweis an der Zeile antippen, danach den Platz ändern.", "ct_take": "Entfernen", "ct_take_q": "{n} steht nicht mehr in {c}?\n\nEs wird nur von diesem Platz entfernt, das Getränk bleibt im System.", "ct_take_ok": "✓ {n} aus {c} entfernt", "ct_add_here": "＋ Getränk hierher", "ct_add_h": "Hinzufügen: {c}", "ct_add_btn": "Dazu", "ct_add_noplace": "Noch ohne Platz", "ct_add_else": "Hat schon einen anderen Platz", "ct_add_none": "Nicht gefunden. Vielleicht als „nicht im Verkauf“ markiert oder noch nicht angelegt: bitte unter „Artikel“ nachsehen.", "ct_add_hint": "Steht es schon woanders, wirst du nach „Dazu“ gefragt, ob es umzieht oder an beiden Plätzen steht.", "ct_add_hint_spot": "Kurzzählung: Hier stehen nur die Getränke dieser Zählung. Andere bitte auf der Platz-Seite unter „Artikel“ hinzufügen.", "ct_add_where": "Aktuell eingetragen: {c}. Ist es nach {h} umgezogen oder steht es an beiden Plätzen?", "ct_add_mv": "Von {c} hierher", "ct_add_mv_q": "Von {c} hierher (mit den {n} Fl. von dort)", "ct_add_both": "Steht an beiden Plätzen", "ct_miss_back2": "← Zurück", "ct_unit": "Name, Beschreibung, Merkmale, Ebenen… ({c})", "ct_pl_done": "Fertig, weiterzählen", "ct_walk_btn": "↕ Reihenfolge", "ct_walk_h": "Zähl-Reihenfolge · {s}", "ct_walk_hint": "So sortieren, wie du läufst: ▲▼ antippen oder links direkt die Position wählen. Grau = Raum, wird als Ganzes verschoben. Im Regal von oben nach unten; Getränke ohne Platz kommen immer zuletzt. Gilt für alle, die in dieser Filiale zählen.", "ct_walk_pos": "{n}: Position", "ct_walk_up": "Nach oben", "ct_walk_down": "Nach unten", "ct_walk_n": "{n} Getränke", "ct_walk_start": "▶ Hier anfangen", "ct_walk_end": "■ Hier aufhören", "ct_walk_save": "Reihenfolge speichern", "ct_walk_ok": "✓ Reihenfolge gespeichert, gilt ab jetzt beim Zählen", "ct_walk_reset": "Ursprüngliche Reihenfolge", "ct_walk_reset_q": "{s}: ursprüngliche Reihenfolge wiederherstellen? Deine Sortierung geht verloren.", "ct_walk_reset_ok": "✓ Ursprüngliche Reihenfolge wiederhergestellt", "ct_walk_x_q": "Die Reihenfolge ist noch nicht gespeichert. Verwerfen?", "ct_h319": "Neu: Mit „↕ Reihenfolge“ legst du fest, wo du anfängst; mit „✎“ am Platz kannst du Getränke verschieben, hinzufügen und das Regal ändern. Eingetragene Zahlen bleiben erhalten.", "ct_h319_ok": "Verstanden", "err_INV_SAME_PLACE": "Es steht schon an diesem Platz. Bitte einen anderen wählen.", "err_INV_COUNT_GONE": "Es steht nicht mehr an diesem Platz, vermutlich wurde es gerade auf einem anderen Handy geändert. Die Seite ist jetzt aktuell, bitte noch einmal ansehen.", "err_INV_COUNT_HAS_QTY": "Hier ist eine Zahl eingetragen – beim Entfernen ginge sie verloren. Steht es woanders: „Verschieben…“. Falsch eingetragen: Zahl zuerst löschen, dann entfernen.", "act_inv_walk_save": "Zählung: Reihenfolge geändert", "act_inv_count_move": "Zählung: Getränk verschoben", "act_inv_count_take": "Zählung: aus Platz entfernt"});
+// v320（数据库 v241）：加新物品一次填完、每家供货商的价格、冰箱只数瓶
+Object.assign(I18N.zh, {"__v320": 1, "rc_boss": "新饮料 → 「＋ 新物品」一页填完：两家店各放哪里、收银机上卖哪个、从哪家进货。有主供应商才会进订货单。\nLightspeed 里有新商品 → 「📈 销量和清单 → 待处理」：AI 先写好建议，对的点「✓ 用 AI 的」。不配的话卖了不扣库存；完整度到 95 % 以上，库存的「应有」才准。\n看「需要你决定」：没配的收银商品、饮料周小结。\n两家店都不用了 → 物品卡上「🚫 停用（两家店都不用了）」。", "nf_both": "两家店都有", "nf_only": "只有 {s}", "nf_later": "先不放", "nf_not_yet": "还没选位置 ›", "nf_need_place": "{s}：还没选放在哪里。请选房间 → 货架 → 层，或者点「先不放」；这家店没有它，就在上面改成只有另一家店。", "nf_s4": "④ 收银机上卖的是哪个？", "nf_s4_sub": "这里登记的是仓库里的东西。选好它对应菜单上的哪个商品，卖掉就自动扣库存。一瓶能卖几种的（一杯、一瓶），都加进来。", "nf_art_uses": "卖一份用掉", "nf_art_unit": "单位", "nf_art_x": "去掉 {n}", "nf_u_unit": "瓶", "nf_ml": "1 {u}里有多少 ml？", "nf_aq": "🔍 找菜单上的商品，例如 Sake", "nf_aq_more": "🔍 再加一个商品", "nf_guess": "按名字找的，是不是其中一个？", "nf_art_has": "已经在扣：{x}。要改请去配方页", "nf_art_new": "用「{q}」这个名字", "nf_art_new_sub": "收银机最近没卖过它。名字要和收银机上写的一模一样，以后卖了才扣得到", "nf_none": "菜单上没有，不直接卖", "nf_none_on": "不直接卖：卖东西时不会自动扣它，只靠盘点和报损。", "nf_none_off": "还是选一个", "nf_need_qty": "「{n}」：请填卖一份用掉多少。", "nf_need_ml": "按 ml 扣的，要先填一瓶里有多少 ml。", "nf_s5": "⑤ 从哪家进货？", "nf_s5_sub": "先填平时订货的那家。别家也能买的，存好以后在物品卡里再加，每家的价格分开记。", "nf_sup_pick": "选供应商…", "nf_sup_new": "新供应商的名字", "nf_sup_dunno": "不知道，请老板补", "nf_sup_k": "老板会再确认一次。", "nf_sq": "🔍 在这家的商品里找（名字或货号）", "nf_sq_none": "这家的名单里没找到。点下面「名单里没有」现场填。", "nf_man": "名单里没有，现场填", "nf_man_back": "回到这家的商品名单", "nf_si_has": "已经配给 {x}", "nf_si_x": "换一个", "nf_art_name": "在那家叫什么", "nf_art_no": "货号（没有就空着）", "nf_ou": "怎么订", "nf_single": "单买，按{u}", "nf_uq": "1 {u}有几瓶", "nf_price": "每{u}多少钱（€，不含税）", "nf_price_opt": "不知道就空着，收货时从单子上自动记。", "nf_per": "= 每瓶 {e}", "nf_day": "哪天的价格", "nf_need_sup": "请选从哪家进货。名单里没有的，选「＋ 新供应商…」。", "nf_need_sup_k": "请选从哪家进货；不知道就选「不知道，请老板补」。", "nf_need_snew": "请填新供应商的名字（至少 2 个字）。", "nf_need_art": "请选它在这家供应商叫什么；名单里没有就点「现场填」。", "nf_need_uq": "请填 1 {u}有几瓶。", "src_h": "供应商（每家的价格分开记，每瓶不含税）", "src_h_k": "能在哪几家买", "src_main": "主供应商", "src_min": "最便宜", "src_noprice": "还没有价格", "src_bought": "最近收货 {d} · {n} 次，共 {q} 瓶", "src_hist": "价格记录（{n}）", "src_s_receipt": "收货单", "src_s_invoice": "Rechnung", "src_s_manual": "手动填的", "src_void": "作废", "src_void_q": "把这个价格标成「填错了」？它不再显示，也不参加比较。", "src_void_ok": "已去掉这个价格", "src_price_btn": "记价格", "src_main_btn": "设为主供应商", "src_main_q": "「{n}」以后主要向 {s} 订货？", "src_main_ok": "主供应商改成 {s} 了", "src_end": "拿掉", "src_end_q": "把 {s} 从这件物品拿掉？它名下手填的价格也不再显示。", "src_end_ok": "{s} 已拿掉", "src_add": "＋ 加一家供应商", "src_add_h": "{n}：加一家供应商", "src_add_sub": "只记在哪能买、多少钱。订货照旧向主供应商订。", "src_edit_h": "{s}：记价格", "src_edit_sub": "每次涨价、降价都记一条，旧的价格留着。", "src_saved": "记好了", "buy_card": "打开物品卡 ›", "buy_sup_text": "登记时或送货单上写的：{x}", "buy_sku": "这里列的是仓库里的物品（按瓶算，两家店共用一份），不是收银机上卖的商品，也不是供应商的货号。这里选的是主供应商（订货用）；别家也能买的，点「打开物品卡」再加，每家的价格分开记。", "ct_hint3": "冰箱、冰柜、抽屉里的都是拆开放的，那里只填瓶数。", "err_INV_NEW_PLACE": "还没选放在哪里。请给每家店选好位置。", "err_INV_NEW_MENU": "还没选收银机上卖的是哪个。请找到那个商品点一下；菜单上没有的，点「菜单上没有，不直接卖」。", "err_INV_NEW_SUP": "还没选从哪家进货。请选供应商，没有就现场加。", "err_INV_NEW_ART": "还没填它在供应商那边是什么商品。请从名单里选，或者现场填名字。", "err_INV_NEW_ART_QTY": "「有几瓶」不对。请填大于 0 的数。", "err_INV_NEW_PRICE": "价格不对。请填大于 0 的数，例如 18,90；不知道就空着。", "err_INV_NEW_ART_HAS": "「{x}」已经配着别的库存，这里不能换。请先把它去掉再保存，然后到「配方」里改。", "err_INV_NEW_SI_TAKEN": "这个供应商商品刚刚已经配给「{x}」了。请选别的，或者确认是不是同一件东西。", "err_INV_SRC_KEEP": "这家不能拿掉：它是主供应商，或者从它那里收过货、配着它的商品。", "act_inv_item_new": "物品：新登记（位置、菜单、供应商一起）", "act_inv_item_source_save": "物品：供应商 / 价格", "act_inv_item_source_end": "物品：拿掉一家供应商", "act_inv_item_price_void": "物品：价格标成填错"});
+Object.assign(I18N.de, {"__v320": 1, "rc_boss": "Neues Getränk → „＋ Neuer Artikel“, alles auf einer Seite: Platz in beiden Filialen, Kassenartikel, Lieferant. Nur mit Hauptlieferant kommt es in die Bestellung.\nNeuer Artikel in Lightspeed → „📈 Verkauf & Liste → Offen“: Die KI schlägt die Zuordnung vor, passende mit „✓ KI-Vorschlag übernehmen“ speichern. Ohne Zuordnung wird beim Verkauf kein Bestand abgezogen; erst ab 95 % Abdeckung stimmt der Soll-Bestand.\n„Deine Entscheidung“ ansehen: nicht zugeordnete Kassenartikel, Getränke-Wochenbericht.\nIn beiden Läden nicht mehr gebraucht → „🚫 Deaktivieren (beide Filialen)“.", "nf_both": "In beiden Filialen", "nf_only": "Nur {s}", "nf_later": "Platz später", "nf_not_yet": "Noch kein Platz ›", "nf_need_place": "{s}: Der Platz fehlt. Bitte Raum → Regal → Ebene wählen oder „Noch keinen Platz“; gibt es den Artikel hier nicht, oben auf nur eine Filiale stellen.", "nf_s4": "④ Welcher Kassenartikel ist das?", "nf_s4_sub": "Hier legst du den Lagerartikel an. Wähle, was davon an der Kasse verkauft wird, dann wird der Bestand automatisch abgezogen. Mehrere sind möglich (Glas und Flasche).", "nf_art_uses": "Verbrauch pro Verkauf", "nf_art_unit": "Einheit", "nf_art_x": "{n} entfernen", "nf_u_unit": "Flasche", "nf_ml": "Wie viel ml hat 1 {u}?", "nf_aq": "🔍 Kassenartikel suchen, z. B. Sake", "nf_aq_more": "🔍 Weiteren Kassenartikel suchen", "nf_guess": "Nach dem Namen gesucht. Ist es einer davon?", "nf_art_has": "zieht schon ab: {x}. Änderung unter Rezepte", "nf_art_new": "Den Namen „{q}“ verwenden", "nf_art_new_sub": "Zuletzt nicht verkauft. Der Name muss genau wie in der Kasse sein, sonst wird nichts abgezogen", "nf_none": "Nicht auf der Karte, wird nicht direkt verkauft", "nf_none_on": "Wird nicht direkt verkauft: kein automatischer Abzug, nur Inventur und Schwund.", "nf_none_off": "Doch einen auswählen", "nf_need_qty": "„{n}“: Bitte eintragen, wie viel pro Verkauf verbraucht wird.", "nf_need_ml": "Für den Abzug in ml bitte den Flascheninhalt eintragen.", "nf_s5": "⑤ Bei wem wird es gekauft?", "nf_s5_sub": "Hier den üblichen Lieferanten. Weitere kommen später auf der Artikelkarte dazu; die Preise werden je Lieferant geführt.", "nf_sup_pick": "Lieferant wählen …", "nf_sup_new": "Name des neuen Lieferanten", "nf_sup_dunno": "Weiß ich nicht, der Chef ergänzt es", "nf_sup_k": "Der Chef bestätigt das noch.", "nf_sq": "🔍 In diesem Sortiment suchen (Name oder Art.-Nr.)", "nf_sq_none": "Nicht in der Liste. Unten „Nicht in der Liste“ antippen und eintragen.", "nf_man": "Nicht in der Liste, selbst eintragen", "nf_man_back": "Zurück zur Liste des Lieferanten", "nf_si_has": "schon verknüpft mit {x}", "nf_si_x": "Ändern", "nf_art_name": "Bezeichnung beim Lieferanten", "nf_art_no": "Artikelnummer (falls vorhanden)", "nf_ou": "Bestelleinheit", "nf_single": "Einzeln ({u})", "nf_uq": "Stück pro {u}", "nf_price": "Preis pro {u} (€, netto)", "nf_price_opt": "Unbekannt? Leer lassen, beim Wareneingang wird er automatisch übernommen.", "nf_per": "= {e} pro Fl.", "nf_day": "Preis vom", "nf_need_sup": "Bitte den Lieferanten wählen. Nicht in der Liste: „＋ Neuer Lieferant …“.", "nf_need_sup_k": "Bitte den Lieferanten wählen oder „Weiß ich nicht“.", "nf_need_snew": "Bitte den Namen des neuen Lieferanten eintragen (mind. 2 Zeichen).", "nf_need_art": "Bitte den Artikel des Lieferanten wählen oder selbst eintragen.", "nf_need_uq": "Bitte eintragen, wie viele Flaschen in 1 {u} sind.", "src_h": "Lieferanten (Preise getrennt, pro Flasche netto)", "src_h_k": "Wo es das gibt", "src_main": "Hauptlieferant", "src_min": "Am günstigsten", "src_noprice": "Noch kein Preis", "src_bought": "Letzte Lieferung {d} · {n}×, zusammen {q} Fl.", "src_hist": "Preisverlauf ({n})", "src_s_receipt": "Lieferschein", "src_s_invoice": "Rechnung", "src_s_manual": "von Hand", "src_void": "Verwerfen", "src_void_q": "Diesen Preis als falsch markieren? Er wird nicht mehr angezeigt und nicht verglichen.", "src_void_ok": "Preis entfernt", "src_price_btn": "Preis eintragen", "src_main_btn": "Als Hauptlieferant", "src_main_q": "„{n}“ künftig hauptsächlich bei {s} bestellen?", "src_main_ok": "Hauptlieferant ist jetzt {s}", "src_end": "Entfernen", "src_end_q": "{s} bei diesem Artikel entfernen? Von Hand eingetragene Preise werden dann nicht mehr angezeigt.", "src_end_ok": "{s} entfernt", "src_add": "＋ Weiterer Lieferant", "src_add_h": "{n}: weiterer Lieferant", "src_add_sub": "Nur zum Merken, wo es das gibt und was es kostet. Bestellt wird weiter beim Hauptlieferanten.", "src_edit_h": "{s}: Preis eintragen", "src_edit_sub": "Jede Preisänderung wird ergänzt, alte Preise bleiben erhalten.", "src_saved": "Gespeichert", "buy_card": "Artikelkarte ›", "buy_sup_text": "Angegeben oder auf dem Lieferschein: {x}", "buy_sku": "Das sind Lagerartikel (in Flaschen, für beide Filialen gemeinsam), keine Kassenartikel und keine Artikelnummern der Lieferanten. Hier wählst du den Hauptlieferanten für Bestellungen; weitere ergänzt du auf der Artikelkarte, mit eigenen Preisen.", "ct_hint3": "In Kühlschrank, Tiefkühler und Schublade steht alles einzeln: dort nur Flaschen eintragen.", "err_INV_NEW_PLACE": "Der Platz fehlt. Bitte für jede Filiale einen Platz wählen.", "err_INV_NEW_MENU": "Der Kassenartikel fehlt. Bitte suchen und antippen; steht es nicht auf der Karte, „Nicht auf der Karte“ wählen.", "err_INV_NEW_SUP": "Der Lieferant fehlt. Bitte wählen oder neu anlegen.", "err_INV_NEW_ART": "Der Artikel beim Lieferanten fehlt. Bitte aus der Liste wählen oder den Namen eintragen.", "err_INV_NEW_ART_QTY": "Die Stückzahl stimmt nicht. Bitte eine Zahl größer als 0 eintragen.", "err_INV_NEW_PRICE": "Der Preis stimmt nicht. Bitte eine Zahl größer als 0 eintragen, z. B. 18,90, oder leer lassen.", "err_INV_NEW_ART_HAS": "„{x}“ zieht schon etwas anderes ab. Bitte hier entfernen, speichern und dann unter „Rezepte“ ändern.", "err_INV_NEW_SI_TAKEN": "Dieser Lieferantenartikel gehört schon zu „{x}“. Bitte einen anderen wählen oder prüfen, ob es derselbe Artikel ist.", "err_INV_SRC_KEEP": "Dieser Lieferant kann nicht entfernt werden: Hauptlieferant, bereits beliefert oder Artikel verknüpft.", "act_inv_item_new": "Artikel: neu angelegt (Platz, Karte, Lieferant)", "act_inv_item_source_save": "Artikel: Lieferant / Preis", "act_inv_item_source_end": "Artikel: Lieferant entfernt", "act_inv_item_price_void": "Artikel: Preis als falsch markiert"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3080,7 +3087,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=144'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=145'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -4374,6 +4381,7 @@ const RPC_RO = new Set(('admin_assist_list admin_assist_docs assist_my admin_out
   + 'my_old_tips my_tip_totals my_week onb_check_mine onb_checklist onb_mine onb_sched_info push_status receipt_image receipts_open recon_day recon_home recon_imports recon_overview recon_report_file sched_bon_helpers sched_bon_helpers_at '
   + 'sched_notices sched_pending_changes sched_tip_check sched_week settle_payers settlement sop_gaps sop_item sop_tree task_catalog task_named_list task_roles week_adjustments week_envelopes week_extras week_overview week_receipts').split(' '));
 ['lost_list', 'admin_lost_old'].forEach(f => RPC_RO.add(f));   // v215：失物招领（数据库 v149，stable）
+['inv_item_supply', 'inv_new_opts', 'inv_new_find'].forEach(f => RPC_RO.add(f));   // v320（数据库 v241，stable）
 ['inv_recipe_home', 'inv_recipe_find'].forEach(f => RPC_RO.add(f));   // v220：配方页（数据库 v153，stable）
 ['admin_patrol_ctx', 'admin_patrol_list', 'soldout_today', 'soldout_day', 'soldout_names', 'soldout_history', 'sched_open_times'].forEach(f => RPC_RO.add(f));   // v231（数据库 v159，stable）
 ['gs_my', 'gs_my_asks', 'gs_overview', 'gs_day', 'gs_week'].forEach(f => RPC_RO.add(f));   // v230：Gutschein（数据库 v161，stable）
@@ -15191,7 +15199,7 @@ const RC = {
            { go: () => rcScroll('.tiles'),   // 只带到「盘点」格子，不直接开始盘点（开始盘点会写数据）
              n: () => { const cs = (invS().stock || {}).count_stores || []; return supDueFor(curStore()) || cs.some(st => ((state.invTodo || {}).spot_due || []).includes(st)); } }],   // v278：缺什么这周还没数也亮；v318：这周的抽盘还没做也亮
     klead: [{ go: () => rcFire('kc-go', { store: 'Flingern', tab: 'plan' }), n: () => kcHour() < 10 && curStore() === 'Flingern' }, { go: () => rcFire('ih-all') }, { go: () => rcFire('inv-new') }],
-    boss: [{ go: () => rcFire('ist-sups') }, { go: () => rcFire('drk-todo') }, { go: () => rcScroll('#inv-mid'), n: () => invDecideItems(state.invTodo).length }, { go: () => rcFire('ih-all') }] } },
+    boss: [{ go: () => rcFire('inv-new') }, { go: () => rcFire('drk-todo') }, { go: () => rcScroll('#inv-mid'), n: () => invDecideItems(state.invTodo).length }, { go: () => rcFire('ih-all') }] } },
   bon: { role: () => { const m = state.me || {}; return m.is_admin ? 'boss' : m.is_tip_manager ? 'tip' : ['runner', 'bar'].includes(m.main_role || mainRoleOf(m.id)) ? 'helper' : 'staff'; },
     roles: ['staff', 'helper', 'tip', 'boss'], key: r => 'rc_bon_' + r, title: r => 'rc_t_' + ({ staff: 'service', helper: 'helper', tip: 'tip', boss: 'boss' })[r], L: {
     staff: [{ go: () => rcFire('miss-go'), n: rcMiss }, { go: () => rcFire('bon-guide') }, { go: () => rcFire('miss-go') }, { go: () => rcTab('ledger') }, { go: rcRcGo, n: rcRcpt }],
@@ -15473,9 +15481,9 @@ async function viewInvCard(){
 // v297：「在哪买过」：最近一年的送货单按供应商（数据库 v217 inv_item_bought；进价只有老板）。读到了再补画，读不到不提
 async function icBoughtLoad(X){
   const S = invS(); if (!X || !('supplier' in X) || !X.track_stock || X.merged_into) return;
-  const L = await soft(rpc('inv_item_bought', { ...tok(), p_item: X.id }), null); if (!Array.isArray(L)) return;
+  const L = await soft(rpc('inv_item_supply', { ...tok(), p_item: X.id }), null); if (!L || !Array.isArray(L.rows)) return;   // v320（数据库 v241）：供货商名单 + 每家的价格
   S.bought = { id: X.id, L };
-  if (L.length && invHere('card') && S.card && S.card.id === X.id && !S.icEdit) await keepScroll(renderInvCard);
+  if ((L.rows.length || icBoss()) && invHere('card') && S.card && S.card.id === X.id && !S.icEdit) await keepScroll(renderInvCard);
 }
 function icBoss(){ return !!(state.me && state.me.is_admin) && !state.viewAs; }
 function icH(title, btn, id){ return `<div class="ic-h"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3>${btn || ''}</div>`; }
@@ -15538,8 +15546,7 @@ function icBuyHTML(X){
   const rows = [icRow(t('ic_sup'), name, W && C.supplier ? icBtn('ic-sup', t('ic_edit')) : '')];
   const mix = icSupMix(X); if (mix) rows.push(mix);   // v243
   const none = icSupNone(X); if (none) rows.push(none);   // v245
-  const BG = S.bought && S.bought.id === X.id ? S.bought.L : [];   // v297：在哪买过（一件饮料可以在几家买；订货照样按上面的主供应商）
-  if (BG.length) rows.push(`<div class="small muted" style="margin:8px 0 2px">${esc(t('ic_bought_h'))}</div>${BG.map(b => `<div class="small">· ${esc(t('ic_bought_row', { s: b.supplier || t('ic_bought_nosup'), d: dayLabel(b.last_day), n: b.n, q: drkNum(b.qty) }))}${b.cost_cents != null ? esc(' · ' + t('ic_bought_cost', { e: eur(b.cost_cents) })) : ''}</div>`).join('')}`);
+  if (S.bought && S.bought.id === X.id) rows.push(srcListHTML(X, S.bought.L));   // v320：每家供货商、每家的价格（订货照样按上面的主供货商）
   if ('cost_cents' in X){
     if (E) rows.push(`<div class="field" style="margin:8px 0 4px"><label for="ic-cost">${esc(t('ic_cost'))}</label><input class="input" id="ic-cost" enterkeyhint="done" value="${esc(X.cost_cents != null ? eurInput(X.cost_cents) || '0' : '')}" inputmode="decimal" placeholder="${esc(t('rcc_ex', { v: '6,40' }))}">
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-act="ic-cost-save">${esc(t('inv_save'))}</button><button class="btn ghost" data-act="ic-x">${esc(t('drk_f_cancel'))}</button></div></div>`);
@@ -15822,11 +15829,12 @@ async function invFormOpen(mode, preset){
     unit: X ? X.unit || '' : '', pack_unit: X ? X.pack_unit || '' : '', pack_qty: X && X.pack_qty ? String(+X.pack_qty).replace('.', ',') : '', note: X ? X.note || '' : '',
     pack_qty0: X && X.pack_qty ? String(+X.pack_qty).replace('.', ',') : '', pack_unit0: X ? X.pack_unit || '' : '',   // v233：打开时的箱规格（改了才检查）
     track_stock: X ? !!X.track_stock : false, track_expiry: X ? !!X.track_expiry : false,
-    store: null, area: null, unit_id: null, place: null, back: { view: S.view, id: S.id }, ...(preset || {}) };
+    store: null, area: null, unit_id: null, place: null, req: nfUuid(), sp: {}, np: {}, where: null, menuNone: false, arts: [], sup: nfG0(), back: { view: S.view, id: S.id }, ...(preset || {}) };   // v320：req = 这次登记的号（连点两下只建一件）
   S.view = 'form'; state.tab = 'inv';
   if (!S.home || (mode !== 'edit' && !S.pick)) $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;   // v182：要等服务器，先换成「加载中」
   if (!S.home) S.home = await soft(rpc('inv_home', tok()), null);
   if (mode !== 'edit' && !S.pick) S.pick = await soft(rpc('inv_pick', tok()), []);
+  if (mode === 'new' && !F.inbox && (S.home || {}).sup) S.nfOpts = await soft(rpc('inv_new_opts', tok()), S.nfOpts || null);   // v320
   if (mode !== 'edit' && !F.place){   // 默认：上次用的位置。v183：只认选中的这家店里的（每家店各记各的，和「放位置」页共用）
     const sts = [...new Set((S.pick || []).map(a => a.store))], st = F.store && sts.includes(F.store) ? F.store : sts.includes(curStore()) ? curStore() : sts[0] || curStore();   // 门店标签选的那家店里他一个房间都管不了（只管另一家店的主管 / 库管）：用他管的那家
     const last = LS.get('qpLast:' + st, null), hit = last && invPickFind(last), last0 = LS.get('invLast', null), hit0 = !hit && last0 && invPickFind(last0);
@@ -15993,8 +16001,219 @@ function invPickUnit(F, u){ const sl = u.slots || []; F.unit_id = u.id; F.place 
 // v236：「先不放」只给要盘点、订货的新物品（饮料会出现在「没放位置」里，以后再放）；不是饮料的东西没有位置就哪里都找不到（E27）。
 //   从位置页、待归位来的新物品本来就有位置，不给
 function invNoPlaceOk(F){ return !!(F && F.mode === 'new' && F.track_stock && !F.inbox && !(F.back && F.back.view === 'place') && (invS().home || {}).sup); }
-function invSaveLabel(F){ if (!F || F.mode === 'edit' || (F.noplace && invNoPlaceOk(F))) return t('inv_save'); const c = invPickCode(), r = invPickRoom(F); return c ? t('inv_save_to', { c }) : r ? t('inv_save_to', { c: invName(r) }) : t('inv_save'); }
+function invSaveLabel(F){ if (F && nfOn(F)) return nfSaveLabel(F); if (!F || F.mode === 'edit' || (F.noplace && invNoPlaceOk(F))) return t('inv_save'); const c = invPickCode(), r = invPickRoom(F); return c ? t('inv_save_to', { c }) : r ? t('inv_save_to', { c: invName(r) }) : t('inv_save'); }
 
+// ---------- v320（数据库 v241，老板反馈 ee80e1c0 / 165fa292）：加新物品一页填完：两家店各放哪里、收银机上卖的商品、从哪家进；每家供货商的价格分开记 ----------
+function nfUuid(){ try { if (crypto.randomUUID) return crypto.randomUUID(); } catch(e){} const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; const h = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join('-'); }
+function nfG0(){ return { supplier_id: '', supplier_new: '', si: null, man: false, name: '', art_no: '', order_unit: null, unit_qty: '', price: '', day: '', q: '' }; }
+// 用新的一页填法：新物品、有权限登记、不是从「待归位」来的（那里只问放哪）、读到了名单（数据库还是旧的 → 照旧）
+function nfOn(F){ return !!(F && F.mode === 'new' && !F.inbox && invS().nfOpts); }
+function nfMine(){ return STORES.filter(s => (invS().pick || []).some(a => a.store === s) || ((invS().nfOpts || {}).np || []).includes(s)); }
+function nfStores(F){ const M = nfMine(), w = F.where || (F.track_stock ? 'both' : 'one'); return w === 'both' ? M : M.includes(w) ? [w] : [M.includes(F.store) ? F.store : M[0] || curStore()]; }
+function nfNpOk(F, st){ return !!F.track_stock && ((invS().nfOpts || {}).np || []).includes(st); }
+// 每家店选好的位置：正在选的那家在 F.area / unit_id / place 里（选位置的按钮都用它），另一家存在 F.sp
+function nfSel(F, st){ return st === F.store ? { area: F.area, unit_id: F.unit_id, place: F.place } : F.sp[st] || {}; }
+function nfSwitch(F, st){ if (st === F.store) return; F.sp[F.store] = nfSel(F, F.store); const o = F.sp[st] || {}; Object.assign(F, { store: st, area: o.area || null, unit_id: o.unit_id || null, place: o.place || null, lastUsed: false, aip: null }); }
+function nfFix(F){ const L = nfStores(F); if (!L.includes(F.store)) nfSwitch(F, L[0]); L.forEach(st => { if (F.np[st] && !nfNpOk(F, st)) F.np[st] = false; }); return L; }
+function nfPlaceTxt(F, st){ if (F.np[st]) return t('nf_later'); const o = nfSel(F, st), h = o.place && invPickFind(o.place), a = !o.place && o.area && (invS().pick || []).find(x => x.id === o.area); return h ? (h.s ? h.s.code : h.u.code) : a && !(a.units || []).length ? invName(a) : ''; }
+function nfCodes(F){ return nfStores(F).map(st => F.np[st] ? '' : nfPlaceTxt(F, st)).filter(Boolean).join(' + '); }
+function nfSaveLabel(F){ const L = nfStores(F).map(st => nfPlaceTxt(F, st)); return L.length && L.every(Boolean) && nfCodes(F) ? t('inv_save_to', { c: nfCodes(F) }) : t('inv_save'); }
+function nfPlacesHTML(F){
+  const M = nfMine(), L = nfFix(F), w = L.length > 1 ? 'both' : L[0];
+  const seg = M.length > 1 ? `<div class="seg sm" style="margin-bottom:10px">${['both', ...M].map(k => `<button data-act="nf-where" data-v="${k}" class="${k === w ? 'on' : ''}">${esc(k === 'both' ? t('nf_both') : t('nf_only', { s: k }))}</button>`).join('')}</div>` : '';
+  return seg + L.map(st => { const on = st === F.store, x = nfPlaceTxt(F, st);
+    const h = L.length > 1 ? `<button class="nf-st${on ? ' on' : ''}" data-act="nf-open" data-store="${st}" aria-expanded="${on}"><strong>${esc(st)}</strong><span class="${x ? 'ok' : 'no'}">${esc(x ? '✓ ' + x : t('nf_not_yet'))}</span></button>` : '';
+    if (!on) return h;
+    const np = nfNpOk(F, st);
+    return h + (F.np[st] ? `<div class="infobox">${esc(t('ic_f_noplace_on', { s: st }))} <button class="link" data-act="nf-np" data-store="${st}" style="white-space:normal">${esc(t('ic_f_pick_place'))}</button></div>`
+      : `${invPickerHTML({ ...F, only: st })}${invAipHTML(F)}${np ? `<button class="link" data-act="nf-np" data-store="${st}" style="margin:0 0 10px">${esc(t('ic_f_noplace'))}</button>` : ''}`); }).join('');
+}
+// ④ 收银机上卖的是哪个
+function nfRcp(F){ const r = (invS().nfOpts || {}).rcp || []; return nfStores(F).filter(s => r.includes(s)); }
+function nfMenuHTML(F){
+  if (!nfRcp(F).length) return '';
+  const u = drkUnit(String(F.unit || '').trim()) || t('nf_u_unit'), ml = F.arts.some(a => a.unit === 'ml');
+  const row = (a, i) => `<div class="nf-art"><div class="nf-art-h"><strong>${esc(a.article)}</strong>${a.store ? ' ' + storeTag(a.store) : ''}<button class="link danger" data-act="nf-art-x" data-i="${i}" aria-label="${esc(t('nf_art_x', { n: a.article }))}">✕</button></div>
+      <div class="nf-art-q"><span>${esc(t('nf_art_uses'))}</span><input class="input" inputmode="decimal" data-nf="art-qty" data-i="${i}" value="${esc(a.qty)}" aria-label="${esc(t('nf_art_uses') + ' ' + a.article)}"><select class="input" data-nf="art-unit" data-i="${i}" aria-label="${esc(t('nf_art_unit'))}"><option value="unit"${a.unit === 'unit' ? ' selected' : ''}>${esc(u)}</option><option value="ml"${a.unit === 'ml' ? ' selected' : ''}>ml</option></select></div></div>`;
+  return `<h3>${esc(t('nf_s4'))}</h3><div class="small muted" style="margin-bottom:8px">${esc(t('nf_s4_sub'))}</div>
+    ${F.arts.map(row).join('')}
+    ${ml ? `<div class="field"><label for="nf-ml">${esc(t('nf_ml', { u }))}</label><input class="input" id="nf-ml" inputmode="decimal" data-nf="ml" value="${esc(F.ml || '')}" placeholder="${esc(t('rcc_ex', { v: '700' }))}"></div>` : ''}
+    ${F.menuNone ? `<div class="infobox">${esc(t('nf_none_on'))} <button class="link" data-act="nf-menu-none" style="white-space:normal">${esc(t('nf_none_off'))}</button></div>`
+      : `<input type="search" class="input" id="nf-aq" data-nf="aq" value="${esc(F.aq || '')}" placeholder="${esc(t(F.arts.length ? 'nf_aq_more' : 'nf_aq'))}" aria-label="${esc(t('nf_aq'))}" autocomplete="off" style="margin-bottom:8px"><div id="nf-ares">${nfAresHTML(F)}</div>
+      ${F.arts.length ? '' : `<button class="btn ghost" data-act="nf-menu-none" style="margin:4px 0 10px">${esc(t('nf_none'))}</button>`}`}`;
+}
+function nfAresHTML(F){
+  const R = F.ares, q = String(F.aq || '').trim(); if (!R) return q.length > 1 ? `<div class="small muted">${esc(t('inv_searching'))}</div>` : '';
+  const L = R.list.filter(x => !F.arts.some(a => a.norm === x.norm)), own = q.length > 1 && R.q === q && !R.list.some(x => String(x.article).toLowerCase() === q.toLowerCase());
+  if (!L.length && !own) return '';
+  return `${R.auto && L.length ? `<div class="small muted" style="margin-bottom:4px">${esc(t('nf_guess'))}</div>` : ''}<div class="dp-list" style="max-height:260px;margin-bottom:8px">${L.map(x => { const i = R.list.indexOf(x), busy = nfArtStore(F, x.free) === undefined;
+    return `<${busy ? 'div' : `button data-act="nf-art-add" data-i="${i}"`} class="qp-row"><span class="qp-n"><strong>${esc(x.article)}</strong><small>${esc([x.grp, +x.n ? t('rcp_q_sold', { n: drkNum(x.n) }) : '', busy ? t('nf_art_has', { x: x.uses || '?' }) : ''].filter(Boolean).join(' · '))}</small></span>${busy ? '' : '<span class="muted">＋</span>'}</${busy ? 'div' : 'button'}>`; }).join('')}
+    ${own ? `<button data-act="nf-art-new" class="qp-row"><span class="qp-n"><strong>${esc(t('nf_art_new', { q }))}</strong><small>${esc(t('nf_art_new_sub'))}</small></span><span class="muted">＋</span></button>` : ''}</div>`;
+}
+let nfTimer = null, nfSeq = 0;
+// 两家店一起搜：哪家店已经配了别的东西，那家就不能再选（会把原来的配方换掉）
+async function nfFind(F, q, auto){
+  const seq = ++nfSeq, st = nfRcp(F); q = String(q || '').trim(); if (q.length < 2 || !st.length){ F.ares = null; return nfPaintRes(F); }
+  // 自动找：整个名字没有 → 去掉大小（0,33 l）→ 前两个词 → 第一个词
+  const w = q.replace(/\d+(?:[.,]\d+)?\s*(ml|cl|l|ltr|liter|升)?(?![a-z])/gi, ' ').split(/[^0-9A-Za-zÀ-ÿ\u4e00-\u9fff]+/).filter(x => x.length > 1), Q = auto ? [...new Set([w.join(' '), w.slice(0, 2).join(' '), (w[0] || '').length > 3 ? w[0] : ''])].filter(x => x.length > 1) : [q]; let R = [];
+  for (const x of Q){ R = await soft(rpc('inv_new_find', { ...tok(), p_q: x }), null); if (seq !== nfSeq || invS().form !== F) return; if (!R || R.length) break; }
+  if (!R) return toast(t('err_NETWORK'), true);
+  const ok = o => nfArtStore(F, o.free) !== undefined, list = R.map(o => ({ ...o, uses: (o.uses || []).map(l => invName(l)).join(' + ') })).sort((a, b) => ok(b) - ok(a) || b.n - a.n).slice(0, 20);
+  F.ares = { q, auto: !!auto, list }; nfPaintRes(F);
+}
+function nfPaintRes(F){ const b = document.getElementById('nf-ares'); if (b && invS().form === F) b.innerHTML = nfAresHTML(F); }
+// 表单画好以后：还没搜过 → 用名字先找一次（「可能是这个」）
+function nfAfter(F){ if (F.menuNone || F.arts.length || String(F.aq || '').trim()) return; const n = String(F.name_de || F.name_zh || '').trim(); if (n.length < 2 || F.autoQ === n) return; F.autoQ = n; nfFind(F, n, true); }
+// ⑤ 从哪家进：表单和物品卡的「加一家」共用（G = 正在填的那一份）
+function nfG(){ const S = invS(), d = $('#photoDlg'); return S.srcF && d && d.open && document.getElementById('src-body') ? S.srcF : (S.form || {}).sup || null; }
+function nfSupPaint(){ const S = invS(), d = $('#photoDlg'), b = (S.srcF && d && d.open && document.getElementById('src-body')) || document.getElementById('nf-sup'); if (!b) return; b.innerHTML = b.id === 'src-body' ? srcBodyHTML() : nfSupSecHTML(S.form); }
+function nfSupSecHTML(F){
+  const O = invS().nfOpts || {}, G = F.sup;
+  if (!O.boss) return `<h3>${esc(t('nf_s5'))}</h3><div class="field"><select class="input" data-nf="sup-text" aria-label="${esc(t('nf_s5'))}"><option value="">${esc(t('nf_sup_pick'))}</option>${(O.suppliers || []).map(s => `<option value="${esc(s.name)}"${G.text === s.name ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}<option value="?"${G.text === '?' ? ' selected' : ''}>${esc(t('nf_sup_dunno'))}</option></select><div class="small muted" style="margin-top:4px">${esc(t('nf_sup_k'))}</div></div>`;
+  return `<h3>${esc(t('nf_s5'))}</h3><div class="small muted" style="margin-bottom:8px">${esc(t('nf_s5_sub'))}</div>${nfSupHTML(G, F)}`;
+}
+function nfCat(G){ const s = ((invS().nfOpts || {}).suppliers || []).find(x => x.id === G.supplier_id); return !!(s && s.cat); }
+function nfOU(G, F){ return G.order_unit != null ? G.order_unit : crtUnitOf(F.pack_unit) || (stkNum(F.pack_qty) > 1 ? 'Kiste' : ''); }   // 没动过：照物品自己的箱规格
+function nfUQ(G, F){ return nfOU(G, F) ? (G.unit_qty !== '' ? G.unit_qty : String(F.pack_qty || '')) : '1'; }
+function nfPer(G, F){ const p = drkCents(G.price), q = G.si ? +G.si.unit_qty : stkNum(nfUQ(G, F)); return p > 0 && q > 0 ? Math.round(p / q) : null; }
+function nfPerTxt(G, F){ const c = nfPer(G, F), q = G.si ? +G.si.unit_qty : stkNum(nfUQ(G, F)); return c && q > 1 ? t('nf_per', { e: eur(c) }) : ''; }
+function nfSupHTML(G, F, fixed){
+  const O = invS().nfOpts || {}, has = !!G.supplier_id || G.supplier_id === '__new', cat = nfCat(G), C = cat ? (invS().supCat || {})[G.supplier_id] : null;
+  const sel = fixed ? '' : `<div class="field"><select class="input" data-nf="sup-id" aria-label="${esc(t('nf_s5'))}"><option value="">${esc(t('nf_sup_pick'))}</option>${(O.suppliers || []).filter(s => !(G.not || []).includes(s.id)).map(s => `<option value="${s.id}"${s.id === G.supplier_id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}<option value="__new"${G.supplier_id === '__new' ? ' selected' : ''}>${esc(t('sup_new_opt'))}</option></select></div>
+    ${G.supplier_id === '__new' ? `<div class="field"><label for="nf-snew">${esc(t('nf_sup_new'))}</label><input class="input" id="nf-snew" data-nf="supplier_new" maxlength="60" value="${esc(G.supplier_new)}" autocomplete="off" placeholder="${esc(t('rcc_ex', { v: 'Ueno Gourmet' }))}"></div>` : ''}`;
+  if (!has) return sel;
+  const inp = (k, label, extra) => `<div class="field"><label for="nf-g-${k}">${esc(label)}</label><input class="input" id="nf-g-${k}" data-nf="${k}" value="${esc(G[k])}" autocomplete="off" ${extra || ''}></div>`;
+  const ou = G.si ? G.si.order_unit : nfOU(G, F), price = `${inp('price', t('nf_price', { u: ou ? drkUnit(ou) : drkUnit(String(F.unit || '').trim()) || t('nf_u_unit') }), 'inputmode="decimal" placeholder="' + esc(t('rcc_ex', { v: '18,90' })) + '"')}<div class="small muted" id="nf-per" style="margin:-6px 0 10px">${esc(nfPerTxt(G, F) || t('nf_price_opt'))}</div>${G.dated ? `<div class="field"><label for="nf-g-day">${esc(t('nf_day'))}</label><input type="date" class="input" id="nf-g-day" data-nf="day" value="${esc(G.day)}" max="${bizToday()}"></div>` : ''}`;
+  if (G.si) return sel + `<div class="inv-chosen" style="margin-bottom:10px">✓ ${esc(G.si.name)} <span class="small muted">${esc([G.si.art_no ? '#' + G.si.art_no : '', `${drkUnit(G.si.order_unit)} × ${drkNum(G.si.unit_qty)}`].filter(Boolean).join(' · '))}</span> <button class="link" data-act="nf-si-x">${esc(t('nf_si_x'))}</button></div>` + price;
+  if (cat && !G.man){
+    if (!C) return sel + `<div class="small muted">${esc(t('loading'))}</div>`;
+    return sel + `<input type="search" class="input" id="nf-sq" data-nf="q" value="${esc(G.q)}" placeholder="${esc(t('nf_sq'))}" aria-label="${esc(t('nf_sq'))}" autocomplete="off" style="margin-bottom:8px"><div id="nf-sres">${nfSresHTML(G, F, C)}</div><button class="btn ghost" data-act="nf-man" style="margin:4px 0 10px">${esc(t('nf_man'))}</button>`;
+  }
+  return sel + `${inp('name', t('nf_art_name'), 'maxlength="120" placeholder="' + esc(String(F.name_de || F.name_zh || '').trim()) + '"')}${inp('art_no', t('nf_art_no'), 'maxlength="40"')}
+    <div class="field"><label for="nf-ou">${esc(t('nf_ou'))}</label>${crtSelHTML('id="nf-ou" data-nf="order_unit"', ou).replace(`>${esc(t('crt_unit_none'))}<`, () => `>${esc(t('nf_single', { u: drkUnit(String(F.unit || '').trim()) || t('nf_u_unit') }))}<`)}</div>
+    ${ou ? `<div class="field"><label for="nf-g-unit_qty">${esc(t('nf_uq', { u: drkUnit(ou) }))}</label><input class="input" id="nf-g-unit_qty" data-nf="unit_qty" inputmode="numeric" value="${esc(nfUQ(G, F))}"></div>` : ''}${price}
+    ${cat ? `<button class="link" data-act="nf-man" style="margin:0 0 10px">${esc(t('nf_man_back'))}</button>` : ''}`;
+}
+function nfSresHTML(G, F, C){
+  const n = v => String(v || '').toLowerCase(), ws = n(G.q).split(/\s+/).filter(Boolean), nm = n([F.name_de, F.aliases].join(' ')).split(/[^0-9a-zäöüß]+/).filter(w => w.length > 2);
+  const sc = a => nm.filter(w => n(a.name).includes(w)).length;
+  const L = (C || []).filter(a => ws.every(w => n(a.name + ' ' + (a.art_no || '') + ' ' + (a.name_de || '') + ' ' + (a.name_zh || '')).includes(w))).map(a => ({ a, s: sc(a), t: !!a.item_id && !a.item_off && !G.any })).sort((x, y) => x.t - y.t || y.s - x.s || String(x.a.name).localeCompare(y.a.name));
+  if (!L.length) return `<div class="small muted" style="margin-bottom:8px">${esc(t('nf_sq_none'))}</div>`;
+  return `<div class="dp-list" style="max-height:260px;margin-bottom:8px">${L.slice(0, 40).map(({ a, t: tk }) => `<${tk ? 'div' : `button data-act="nf-si" data-id="${a.id}"`} class="qp-row"><span class="qp-n"><strong>${esc(a.name)}</strong><small>${esc([a.art_no ? '#' + a.art_no : '', `${drkUnit(a.order_unit)} × ${drkNum(a.unit_qty)}`, tk ? t('nf_si_has', { x: invName(a) }) : ''].filter(Boolean).join(' · '))}</small></span>${tk ? '' : '<span class="muted">＋</span>'}</${tk ? 'div' : 'button'}>`).join('')}</div>`;
+}
+async function nfCatLoad(G){ const S = invS(), id = G.supplier_id; S.supCat = S.supCat || {}; if (!nfCat(G) || S.supCat[id]) return; try { const L = await rpc('inv_supplier_items_list', { ...tok(), p_supplier: id }); S.supCat[id] = L.items || []; } catch(e){ toast(errText(e), true); G.man = true; } if (nfG() === G && G.supplier_id === id) nfSupPaint(); }
+// 供货商那一块填好了没有：没有 → 说缺什么
+function nfSupBad(G, F, needName){
+  if (!G.supplier_id) return t('nf_need_sup');
+  if (G.supplier_id === '__new' && String(G.supplier_new).trim().length < 2) return t('nf_need_snew');
+  if (!G.si && nfCat(G) && !G.man) return t('nf_need_art');
+  if (!G.si && needName && !String(G.name || '').trim()) return t('nf_need_art');
+  if (!G.si && nfOU(G, F) && !(stkNum(nfUQ(G, F)) > 0)) return t('nf_need_uq', { u: drkUnit(nfOU(G, F)) });
+  if (String(G.price).trim() !== '' && !(drkCents(G.price) > 0)) return t('err_INV_NEW_PRICE');
+  return '';
+}
+function nfSupData(G, F){
+  const p = drkCents(G.price), o = G.supplier_id === '__new' ? { supplier_new: String(G.supplier_new).trim() } : { supplier_id: G.supplier_id };
+  if (G.si) o.si = G.si.id; else Object.assign(o, { name: String(G.name || '').trim() || String(F.name_de || F.name_zh || '').trim(), art_no: String(G.art_no || '').trim() || null, order_unit: nfOU(G, F) || String(F.unit || '').trim() || 'Flasche', unit_qty: nfOU(G, F) ? stkNum(nfUQ(G, F)) : 1 });
+  if (p > 0) o.price_cents = p; if (G.dated && G.day) o.day = G.day; return o;
+}
+function nfGo(id){ const e = document.getElementById(id); if (e){ const hd = document.querySelector('header'); window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 10)); } }
+// 存之前：照顺序查，缺哪一步就说哪一步、滑过去
+async function nfReady(F){
+  const S = invS(), L = nfFix(F), bad = (m, id) => { toast(m, true); nfGo(id); return false; };
+  for (const st of L){ if (F.np[st]) continue; const o = nfSel(F, st), a = o.area && (S.pick || []).find(x => x.id === o.area);
+    if (!o.place && !(a && !(a.units || []).length)){ nfSwitch(F, st); keepScroll(renderInvForm); return bad(t('nf_need_place', { s: st }), 'inv-picker'); } }
+  if (F.track_stock){
+    if (nfRcp(F).length && !F.menuNone){
+      if (!F.arts.length) return bad(t('err_INV_NEW_MENU'), 'nf-menu');
+      const x = F.arts.find(a => !(stkNum(a.qty) > 0)); if (x) return bad(t('nf_need_qty', { n: x.article }), 'nf-menu');
+      if (F.arts.some(a => a.unit === 'ml') && !(stkNum(F.ml) > 0)) return bad(t('nf_need_ml'), 'nf-menu');
+    }
+    const b = (S.nfOpts || {}).boss ? nfSupBad(F.sup, F) : F.sup.text ? '' : t('nf_need_sup_k'); if (b) return bad(b, 'nf-sup');
+  }
+  for (const st of L){ if (F.np[st] || nfSel(F, st).place) continue;   // 整个房间当一个位置
+    let pl; try { pl = await rpc('inv_area_spot', { ...tok(), p_area: nfSel(F, st).area }); } catch(e){ toast(errText(e), true); S.pick = await soft(rpc('inv_pick', tok()), S.pick); invRepaintPicker(); return false; }
+    S.pick = await soft(rpc('inv_pick', tok()), S.pick); const h = invPickFind(pl), o = { area: nfSel(F, st).area, unit_id: h ? h.u.id : null, place: pl }; if (st === F.store) Object.assign(F, o); else F.sp[st] = o; }
+  return S.form === F;
+}
+function nfData(F, P){
+  const st = nfStores(F), O = invS().nfOpts || {}, ml = F.track_stock && F.arts.some(a => a.unit === 'ml') && !F.menuNone;
+  if (F.track_stock && O.boss && !P.pack_qty){ const G = F.sup, u = crtUnitOf(G.si ? G.si.order_unit : nfOU(G, F)), q = G.si ? +G.si.unit_qty : stkNum(nfUQ(G, F)); if (u && crtQtyOk(q)) P = { ...P, pack_unit: u, pack_qty: String(q) }; }   // 物品的「一箱几瓶」没填：照供应商那边的
+  return { req: F.req, item: P, places: st.map(s => ({ store: s, place: F.np[s] ? null : nfSel(F, s).place })), content_qty: ml ? stkNum(F.ml) : null, content_unit: ml ? 'ml' : null,
+    menu: !F.track_stock ? null : F.menuNone ? { none: true } : { arts: F.arts.map(a => ({ article: a.article, store: a.store, qty: stkNum(a.qty), unit: a.unit, on_menu: a.on_menu })) },
+    sup: !F.track_stock ? null : O.boss ? nfSupData(F.sup, F) : { text: F.sup.text === '?' ? null : F.sup.text } };
+}
+function nfRemember(F){ nfStores(F).forEach(st => { const p = !F.np[st] && nfSel(F, st).place; if (p) LS.set('qpLast:' + st, p); }); }
+// 报错后面带名字的（INV_NEW_ART_HAS:…）
+function nfErr(e){ const m = /^(INV_NEW_ART_HAS|INV_NEW_SI_TAKEN):([\s\S]*)$/.exec(String(e && e.message || '')); return m ? t('err_' + m[1], { x: m[2] }) : errText(e); }
+function nfErrGo(e){ const m = String(e && e.message || ''); if (/^INV_NEW_(MENU|ART_HAS)/.test(m)) nfGo('nf-menu'); else if (/^INV_NEW_(SUP|ART|SI_TAKEN|PRICE)|^INV_SUP/.test(m)){ if (/SI_TAKEN/.test(m)){ const F = invS().form; if (F) F.sup.si = null; invS().supCat = {}; if (F){ nfSupPaint(); nfCatLoad(F.sup); } } nfGo('nf-sup'); } }
+document.addEventListener('input', ev => { const e = ev.target, k = e && e.dataset && e.dataset.nf; if (!k) return; const F = invS().form, G = nfG(), v = e.value;
+  if (k === 'aq'){ if (!F) return; F.aq = v; clearTimeout(nfTimer); if (F.ares){ F.ares = null; nfPaintRes(F); } nfTimer = setTimeout(() => nfFind(F, v), 350); return; }
+  if (k === 'ml'){ if (F) F.ml = v; return; }
+  if (k === 'art-qty'){ if (F && F.arts[+e.dataset.i]) F.arts[+e.dataset.i].qty = v; return; }
+  if (!G || e.tagName === 'SELECT') return; if (k in G) G[k] = v;
+  const X = srcItem(); if (k === 'q'){ const b = document.getElementById('nf-sres'); if (b) b.innerHTML = nfSresHTML(G, X, (invS().supCat || {})[G.supplier_id]); }
+  if (k === 'price' || k === 'unit_qty'){ const b = document.getElementById('nf-per'); if (b) b.textContent = nfPerTxt(G, X) || t('nf_price_opt'); } });
+document.addEventListener('change', ev => { const e = ev.target, k = e && e.dataset && e.dataset.nf; if (!k || e.tagName !== 'SELECT') return; const F = invS().form, G = nfG();
+  if (k === 'art-unit'){ const a = F && F.arts[+e.dataset.i]; if (!a) return; invFormKeep(); a.unit = e.value; if (a.unit === 'ml'){ if (a.qty === '1') a.qty = ''; if (!F.ml) F.ml = buyMl([F.name_de, F.aliases].join(' ')); } const b = document.getElementById('nf-menu'); if (b) b.innerHTML = nfMenuHTML(F); return; }
+  if (!G) return; if (F) invFormKeep();
+  if (k === 'sup-text'){ G.text = e.value; return; }
+  if (k === 'sup-id'){ Object.assign(G, { supplier_id: e.value, si: null, man: false, q: '' }); nfSupPaint(); nfCatLoad(G); if (e.value === '__new') setTimeout(() => { const x = document.getElementById('nf-snew'); if (x) x.focus(); }, 50); return; }
+  if (k === 'order_unit'){ G.order_unit = e.value; nfSupPaint(); } });
+function srcItem(){ const S = invS(), d = $('#photoDlg'); return S.srcF && d && d.open && document.getElementById('src-body') ? S.card || {} : S.form || {}; }
+// ---------- 物品卡：在哪几家能买、每家的价格（老板看价格；库管只看到名字） ----------
+function srcListHTML(X, D){
+  const R = D.rows || [], boss = icBoss(), W = invW(), last = r => (r.prices || [])[0] || null, L = R.filter(last).map(r => last(r).cost_cents), min = L.length > 1 ? Math.min(...L) : null;
+  const row = r => { const P = r.prices || [], p = P[0], o = P[1], d = p && o && o.cost_cents ? Math.round((p.cost_cents - o.cost_cents) / o.cost_cents * 1000) / 10 : 0, a = r.art;
+    return `<div class="item"><div><strong>${esc(r.name || '?')}</strong>${r.main ? ` <span class="tag ok">${esc(t('src_main'))}</span>` : ''}${p && min != null && p.cost_cents === min && Math.max(...L) > min ? ` <span class="tag">${esc(t('src_min'))}</span>` : ''}</div>
+      ${a ? `<div class="small muted">${esc([a.name, a.art_no ? '#' + a.art_no : '', a.order_unit && a.unit_qty > 1 ? `${drkUnit(a.order_unit)} × ${drkNum(a.unit_qty)}` : ''].filter(Boolean).join(' · '))}</div>` : ''}
+      ${p ? `<div>${esc(t('ic_bought_cost', { e: eur(p.cost_cents) }))}${d ? ` <span style="color:var(--${d > 0 ? 'neg' : 'celadon'})">${d > 0 ? '▲' : '▼'} ${esc(String(Math.abs(d)).replace('.', ','))} %</span>` : ''} <span class="small muted">${esc(dayLabel(p.day))}</span></div>` : boss ? `<div class="small muted">${esc(t('src_noprice'))}</div>` : ''}
+      ${r.n ? `<div class="small muted">${esc(t('src_bought', { d: dayLabel(r.last_day), n: r.n, q: drkNum(r.qty) }))}</div>` : ''}
+      ${P.length > 1 || P.some(x => x.id) ? `<details class="fold"><summary>${esc(t('src_hist', { n: P.length }))}</summary><div class="inner small">${P.map((x, i) => { const y = P[i + 1], up = y ? x.cost_cents - y.cost_cents : 0; return `<div>${esc(dayLabel(x.day))} · <strong>${esc(eur(x.cost_cents))}</strong>${up ? ` <span style="color:var(--${up > 0 ? 'neg' : 'celadon'})">${up > 0 ? '▲' : '▼'} ${esc(eur(Math.abs(up)))}</span>` : ''} <span class="muted">${esc(t('src_s_' + x.src))}</span>${x.id && W && boss ? ` <button class="link danger" data-act="src-void" data-id="${x.id}">${esc(t('src_void'))}</button>` : ''}</div>`; }).join('')}</div></details>` : ''}
+      ${W && boss && X.active && r.supplier_id ? `<div class="rc-quick"><button data-act="src-edit" data-sup="${r.supplier_id}">${esc(t('src_price_btn'))}</button>${r.main ? '' : `<button data-act="src-main" data-sup="${r.supplier_id}">${esc(t('src_main_btn'))}</button>`}${r.own ? `<button data-act="src-end" data-sup="${r.supplier_id}">${esc(t('src_end'))}</button>` : ''}</div>` : ''}</div>`; };
+  if (!R.length && !(W && boss)) return '';
+  return `<div class="small muted" style="margin:10px 0 4px">${esc(t(boss ? 'src_h' : 'src_h_k'))}</div>${R.length ? `<div class="list" style="margin-bottom:0">${R.map(row).join('')}</div>` : ''}${W && boss && X.active && X.track_stock ? `<button class="btn ghost" data-act="src-add" style="margin:8px 0">${esc(t('src_add'))}</button>` : ''}`;
+}
+function srcBodyHTML(){ const S = invS(), G = S.srcF, X = S.card || {}; return `${nfSupHTML(G, X, G.fixed)}`; }
+async function srcOpen(sup){
+  const S = invS(), X = S.card; if (!X) return; if (!S.nfOpts){ S.nfOpts = await soft(rpc('inv_new_opts', tok()), null); if (!S.nfOpts) return toast(t('err_NETWORK'), true); }
+  const R = ((S.bought || {}).L || {}).rows || [], r = sup && R.find(x => x.supplier_id === sup), a = r && r.art;
+  S.srcF = Object.assign(nfG0(), { dated: true, day: bizToday(), any: true, not: R.map(x => x.supplier_id).filter(Boolean) }, r ? { supplier_id: sup, fixed: true, man: true, name: a ? a.name || '' : '', art_no: a ? a.art_no || '' : '', order_unit: a ? (a.unit_qty > 1 ? crtUnitOf(a.order_unit) || a.order_unit || 'Kiste' : '') : null, unit_qty: a && a.unit_qty > 1 ? drkNum(a.unit_qty) : '' } : {});
+  const d = $('#photoDlg'); d.innerHTML = `<h2 style="margin-top:0;padding-right:62px">${esc(r ? t('src_edit_h', { s: r.name }) : t('src_add_h', { n: invName(X) }))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t(r ? 'src_edit_sub' : 'src_add_sub'))}</div><div id="src-body"></div>
+    <button class="btn" data-act="src-save" style="margin:6px 0 8px">${esc(t('inv_save'))}</button><button class="link" data-act="photo-close">${esc(t('cancel'))}</button>`;
+  if (!d.open) d.showModal(); document.getElementById('src-body').innerHTML = srcBodyHTML(); if (r) setTimeout(() => { const e = document.getElementById('nf-g-price'); if (e) e.focus(); }, 60);
+}
+async function srcReload(msg){ const S = invS(), d = $('#photoDlg'); S.srcF = null; if (d.open) d.close(); S.buy = null; S.stockAt = 0; S.drinks = null; if (invHere('card')) await keepScroll(viewInvCard); if (msg) toast(msg); }
+async function nfAct(act, el){
+  const S = invS(), F = S.form, G = nfG();
+  if (act === 'buy-card') return invGo('card', el.dataset.id);
+  if (act.startsWith('src-')){ const X = S.card; if (!X) return; const nm = ((((S.bought || {}).L || {}).rows || []).find(r => r.supplier_id === el.dataset.sup) || {}).name || '';
+    if (act === 'src-add') return srcOpen(null);
+    if (act === 'src-edit') return srcOpen(el.dataset.sup);
+    const run = async (q, fn, msg) => { if (q && !confirm(q)) return; el.disabled = true; try { await fn(); } catch(e){ el.disabled = false; toast(nfErr(e), true); return; } await srcReload(msg); };
+    if (act === 'src-save'){ if (!G) return; const b = nfSupBad(G, X, true); if (b) return toast(b, true); if (G.fixed && !(drkCents(G.price) > 0) && String(G.price).trim() !== '') return toast(t('err_INV_NEW_PRICE'), true); return run('', () => rpc('inv_item_source_save', { ...tok(), p_item: X.id, p_data: nfSupData(G, X) }), t('src_saved')); }
+    if (act === 'src-main') return run(t('src_main_q', { s: nm, n: invName(X) }), () => rpc('inv_item_supplier_set', { ...tok(), p_item: X.id, p_supplier: el.dataset.sup, p_text: null }), t('src_main_ok', { s: nm }));
+    if (act === 'src-end') return run(t('src_end_q', { s: nm }), () => rpc('inv_item_source_end', { ...tok(), p_item: X.id, p_supplier: el.dataset.sup }), t('src_end_ok', { s: nm }));
+    if (act === 'src-void') return run(t('src_void_q'), () => rpc('inv_item_price_void', { ...tok(), p_id: +el.dataset.id }), t('src_void_ok'));
+    return; }
+  if (act === 'nf-si'){ const a = G && ((S.supCat || {})[G.supplier_id] || []).find(x => x.id === el.dataset.id); if (!a) return; if (F) invFormKeep(); G.si = a; return nfSupPaint(); }
+  if (act === 'nf-si-x'){ if (!G) return; if (F) invFormKeep(); G.si = null; nfSupPaint(); return nfCatLoad(G); }
+  if (act === 'nf-man'){ if (!G) return; if (F) invFormKeep(); G.man = !G.man; return nfSupPaint(); }
+  if (!F) return; invFormKeep(); const all = () => keepScroll(renderInvForm), menu = () => { const b = document.getElementById('nf-menu'); if (b) b.innerHTML = nfMenuHTML(F); };
+  if (act === 'nf-where'){ F.where = el.dataset.v; if (F.where !== 'both') nfSwitch(F, F.where); F.arts.forEach(a => { a.store = nfArtStore(F, a.free || []); }); F.arts = F.arts.filter(a => a.store !== undefined); F.autoQ = ''; return all(); }
+  if (act === 'nf-open'){ nfSwitch(F, el.dataset.store); return all(); }
+  if (act === 'nf-np'){ const st = el.dataset.store; F.np[st] = !F.np[st]; if (F.np[st]) Object.assign(F, { area: null, unit_id: null, place: null }); return all(); }
+  if (act === 'nf-menu-none'){ F.menuNone = !F.menuNone; if (F.menuNone) F.arts = []; else { F.autoQ = ''; nfAfter(F); } return menu(); }
+  if (act === 'nf-art-x'){ F.arts.splice(+el.dataset.i, 1); return menu(); }
+  if (act === 'nf-art-add' || act === 'nf-art-new'){
+    if (F.arts.length >= 12) return; let x;
+    if (act === 'nf-art-new'){ const q = String(F.aq || '').trim(); if (q.length < 2) return; x = { norm: q.toLowerCase(), article: q, free: (S.nfOpts || {}).rcp || [], grp: null }; } else x = F.ares && F.ares.list[+el.dataset.i];
+    if (!x || F.arts.some(a => a.norm === x.norm)) return;
+    F.arts.push({ norm: x.norm, article: x.article, free: x.free, store: nfArtStore(F, x.free), qty: '1', unit: 'unit', on_menu: !x.grp || rcpDrinkGrp(x.grp) }); F.menuNone = false; F.aq = ''; F.ares = null; return menu();
+  }
+}
+// 配给哪家店：两家店都有、两家都空着 → 共用一份（null）；只有一家 → 那家
+function nfArtStore(F, free){ const L = nfStores(F).filter(s => free.includes(s)); return L.length === STORES.length ? null : L[0]; }
 // ---------- v187：AI 每周饮料小结（数据库 v130 / 文件服务 tasks v33，老板 2026-11-15：只给老板看、先不推送） ----------
 // 每家店最新一周还没看过的小结（物品首页的待办、格子上的数字）
 function wkUnread(){ const W = invS().week; if (!W) return []; const by = {};
@@ -16104,16 +16323,17 @@ function renderInvForm(){
     ${!isNew || F.track_stock ? `${fld('unit', t('inv_f_unit'))}${packF}` : ''}
     ${isNew ? '' : `<div class="field"><label for="invf-note">${esc(t('inv_f_note'))}</label><textarea class="input" id="invf-note" data-invf="note" rows="2" style="height:auto;padding:10px 14px">${esc(F.note)}</textarea></div>
       ${chk('track_expiry', t('inv_f_expiry'))}`}`}
-    ${F.mode === 'edit' ? '' : `<h3>${esc(t(F.mode === 'loc' || F.mode === 'inbox' ? 'inv_s3_loc' : 'inv_s3'))}</h3>${noPl ? `<div class="infobox">${esc(t('ic_f_noplace_on', { s: F.noplaceStore || curStore() }))} <button class="link" data-act="inv-f-noplace" style="white-space:normal">${esc(t('ic_f_pick_place'))}</button></div>`
+    ${nfOn(F) ? `<h3>${esc(t('inv_s3'))}</h3><div id="inv-picker">${nfPlacesHTML(F)}</div>
+      ${F.track_stock ? `<div id="nf-menu">${nfMenuHTML(F)}</div><div id="nf-sup">${nfSupSecHTML(F)}</div>` : ''}` : F.mode === 'edit' ? '' : `<h3>${esc(t(F.mode === 'loc' || F.mode === 'inbox' ? 'inv_s3_loc' : 'inv_s3'))}</h3>${noPl ? `<div class="infobox">${esc(t('ic_f_noplace_on', { s: F.noplaceStore || curStore() }))} <button class="link" data-act="inv-f-noplace" style="white-space:normal">${esc(t('ic_f_pick_place'))}</button></div>`
       : `<div id="inv-picker">${invPickerHTML(F)}</div>${invNoPlaceOk(F) ? `<button class="link" data-act="inv-f-noplace" style="margin:0 0 10px">${esc(t('ic_f_noplace'))}</button>` : ''}${invAipHTML(F)}`}`}
     <div class="rc-bar" style="bottom:${navH}px"><div class="row"><button class="btn" data-act="inv-save"><span id="inv-save-to">${esc(invSaveLabel(F))}</span></button></div></div>`;   // v183：保存固定在屏幕下面，写着放到哪；AI 推荐放在选位置的按钮下面
-  invLoadPhotos();
+  invLoadPhotos(); if (nfOn(F) && F.track_stock) nfAfter(F);
 }
 function invFormKeep(){   // 重画前把输入框里的内容记下
   const F = invS().form; if (!F) return;
   document.querySelectorAll('[data-invf]').forEach(e => { F[e.dataset.invf] = e.type === 'checkbox' ? e.checked : e.value; });
 }
-function invRepaintPicker(){ const b = $('#inv-picker'), F = invS().form; if (b && F) b.innerHTML = invPickerHTML(F); const l = document.getElementById('inv-save-to'); if (l && F) l.textContent = invSaveLabel(F); }
+function invRepaintPicker(){ const b = $('#inv-picker'), F = invS().form; if (b && F) b.innerHTML = nfOn(F) ? nfPlacesHTML(F) : invPickerHTML(F); const l = document.getElementById('inv-save-to'); if (l && F) l.textContent = invSaveLabel(F); }
 // 分类选好后：默认怕潮（没手动改过）、默认储区（还没选储位）
 function invCatChanged(id){
   const S = invS(), F = S.form, k = ((S.home || {}).categories || []).find(x => x.id === id); F.category_id = id;
@@ -16206,9 +16426,10 @@ async function invSave(force, note){
   }
   { const pq = String(F.pack_qty || '').trim();   // v233：箱规格改了才检查：整数 2–500（和数据库 v162 一样）
     if ((F.mode === 'edit' || (F.mode === 'new' && F.track_stock)) && (pq !== (F.pack_qty0 || '') || (F.pack_unit || '') !== (F.pack_unit0 || '')) && pq !== '' && !crtQtyOk(pq)) return toast(t('stk_pack_bad'), true); }
-  const noPl = F.noplace && invNoPlaceOk(F);   // v236：饮料「先不放」
-  if (noPl) P.store = F.noplaceStore || curStore();   // v237（老板决定 3）：先不放的饮料算这家店的，出现在这家店「还没放位置」里
-  if (F.mode !== 'edit' && !F.place && !noPl){
+  const nf = nfOn(F); if (nf && !await nfReady(F)) return;   // v320：两家店的位置、菜单、供货商都要先选好
+  const noPl = nf ? nfStores(F).every(st => F.np[st]) : F.noplace && invNoPlaceOk(F);   // v236：饮料「先不放」
+  if (noPl && !nf) P.store = F.noplaceStore || curStore();   // v237（老板决定 3）：先不放的饮料算这家店的，出现在这家店「还没放位置」里
+  if (!nf && F.mode !== 'edit' && !F.place && !noPl){
     const room = invPickRoom(F); if (!room) return toast(t('inv_need_place'), true);
     try { F.place = await rpc('inv_area_spot', { ...tok(), p_area: room.id }); } catch(e){ toast(errText(e), true); S.pick = await soft(rpc('inv_pick', tok()), S.pick); invRepaintPicker(); return; }
     S.pick = await soft(rpc('inv_pick', tok()), S.pick); const h = invPickFind(F.place); if (h) F.unit_id = h.u.id;
@@ -16221,7 +16442,7 @@ async function invSave(force, note){
     if (same.length){
       const dlg = $('#photoDlg');
       // v237: with 先不放 the dialog says it only opens the item
-      dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_dup_h'))}</h2><div style="margin-bottom:10px">${esc(t(F.noplace && invNoPlaceOk(F) ? 'inv_dup_q_np' : 'inv_dup_q'))}</div>
+      dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_dup_h'))}</h2><div style="margin-bottom:10px">${esc(t(noPl ? 'inv_dup_q_np' : 'inv_dup_q'))}</div>
         <div class="list">${same.map(x => invItemCard(x, 'inv-dup-same')).join('')}</div>
         <button class="btn ghost" data-act="inv-dup-new" style="margin-bottom:8px">${esc(t('inv_dup_new'))}</button><button class="link" data-act="photo-close">${esc(t('inv_cancel'))}</button>`;
       dlg.showModal(); invLoadPhotos(); return;
@@ -16237,13 +16458,14 @@ async function invSave(force, note){
     if (F.mode === 'loc'){ const nl = await rpc('inv_place_item', { ...tok(), p_item: F.id, p_place: F.place, p_main: !!(F.move && F.move.main), p_force: !!force, p_note: note || null });
       if (F.move && nl !== F.move.link){ try { await rpc('inv_unplace', { ...tok(), p_link: F.move.link }); }
         catch(e2){ toast(t('ic_move_half'), true); S.form = null; S.card = null; S.home = null; S.item = null; invGo('card', F.id); return; } } }   // v237：新位置放好了、旧的没拿走：说清楚，打开物品卡   // v236：⇄ 搬到…：新位置放好了再拿走旧的（主位置跟着搬）
+    else if (nf){ const r = await rpc('inv_item_new', { ...tok(), p_data: nfData(F, P), p_force: !!force, p_note: note || null }); id = r.id; S.pair = null; S.buy = null; S.supCat = {}; S.rh = null; S.stockAt = 0; nfRemember(F); }   // v320：一次存完（一个事务）
     else { const r = await rpc('inv_item_save', { ...tok(), p_id: F.id, p_item: P, p_place: F.mode === 'new' && !noPl ? F.place : null, p_main: true, p_force: !!force, p_note: note || null }); id = r.id; }
     if (F.place && !noPl){ LS.set('invLast', F.place); const h = invPickFind(F.place); if (h){ LS.set('invStore', h.a.store); LS.set('qpLast:' + h.a.store, F.place); } }
     if (F.mode === 'new' && F.inbox){   // v94：待归位 → 新物品：记下去向
       try { await invIbHandle('new_item', id, F.place); toast(t('inv_ib_done')); } catch(e){ toast(errText(e), true); }
       S.form = null; S.res = null; S.item = null; invGo('inbox'); return;
     }
-    const placedAt = noPl ? '' : invPickCode();   // v174：先记下编号，下面清掉表单以后就取不到了（以前提示里编号是空的）
+    const placedAt = nf ? nfCodes(F) : noPl ? '' : invPickCode();   // v174：先记下编号，下面清掉表单以后就取不到了（以前提示里编号是空的）
     S.form = null; S.res = null; S.item = null; S.place = null; S.area = null; S.home = null; S.card = null;
     toast(F.move ? t('ic_move_done', { c: placedAt || '' }) : F.mode === 'loc' ? t('inv_placed', { c: placedAt || '' }) : t('inv_saved'));
     if (F.mode === 'new' && P.track_stock && !(F.back && F.back.view === 'place')){   // v236：新饮料（要盘点、订货）：存完直接打开物品卡，上面写「还缺：…」和「＋ 再登记一件」（E28：不是饮料的照旧接着拍下一件）
@@ -16258,7 +16480,7 @@ async function invSave(force, note){
     }
     if (F.back && F.back.view === 'place' && F.mode !== 'edit') invGo('place', F.back.id);
     else { if (F.mode === 'new') S.nav = []; invGo('card', id); }
-  } catch(e){ if (!invConflict(e, n => invSave(true, n))) toast(errText(e), true); }
+  } catch(e){ if (!invConflict(e, n => invSave(true, n))){ toast(nfErr(e), true); if (nf) nfErrGo(e); } }
 }
 
 // v182：位置页 ↔ 物品页的「返回」记住一路怎么走过来的（S.nav 是一摞：搜索结果 / 某一层 / 某件东西），不再每次扔回首页
@@ -17120,7 +17342,8 @@ function buyLineHTML(x, i){
 }
 function buySupHTML(d){
   const a = d.ai, sups = (invS().buy || {}).suppliers || [], note = a ? (state.lang === 'zh' ? a.note_zh || a.note_de : a.note_de || a.note_zh) : '';
-  return `<div class="item"><div><strong>${esc(invName(d) || '?')}</strong>${(d.stores || []).map(s => ' ' + storeTag(s)).join('')}</div>
+  return `<div class="item"><div><strong>${esc(invName(d) || '?')}</strong>${(d.stores || []).map(s => ' ' + storeTag(s)).join('')} <button class="link" data-act="buy-card" data-id="${d.id}">${esc(t('buy_card'))}</button></div>
+    ${d.sup_text ? `<div class="small muted">${esc(t('buy_sup_text', { x: d.sup_text }))}</div>` : ''}
     ${a ? `<div class="pair-ai"><div class="small muted">${esc(t('pair_ai_h'))}</div><strong>${esc(a.supplier_name || t('buy_sup_new', { s: a.new_supplier || '?' }))}</strong>${note ? `<div class="small muted">${esc(note)}</div>` : ''}
       <div class="rc-quick"><button class="main" data-act="buy-sup-use" data-id="${a.id}">${esc(t('pair_use'))}</button><button data-act="buy-rej" data-id="${a.id}">${esc(t('pair_rej'))}</button></div></div>` : ''}
     <select class="input" data-buysup="${d.id}" style="margin-top:6px" aria-label="${esc(t('buy_f_sup'))}"><option value="">${esc(t('buy_sup_pick'))}</option>${sups.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}<option value="__new">${esc(t('sup_new_opt'))}</option></select></div>`;   // v297：下拉里直接加新供应商
@@ -17136,7 +17359,7 @@ function buyBoxHTML(){
     ${nw.length ? `<h4 style="margin:10px 0 4px">${esc(t('buy_new_h', { n: nw.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_new_sub'))}</div><div class="list">${nw.map(o => buyLineHTML(o.x, o.i)).join('')}</div>` : ''}
     ${old.length ? `<h4 style="margin:14px 0 4px">${esc(t('buy_old_h', { n: old.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_old_sub'))}</div><div class="list">${old.map(o => buyLineHTML(o.x, o.i)).join('')}</div>` : ''}
     <h4 style="margin:14px 0 4px">${esc(t('buy_sup_h'))} · <span style="color:${sup.length ? 'var(--copper)' : 'var(--celadon)'}">${esc(t('buy_sup_cov', { a: B.sup_ok, b: B.sup_total }))}</span></h4>
-    ${sup.length ? `<div class="small muted" style="margin-bottom:6px">${esc(t('buy_sup_sub2'))}</div><div class="list">${show.map(buySupHTML).join('')}</div>
+    ${sup.length ? `<div class="small muted" style="margin-bottom:6px">${esc(t('buy_sup_sub2'))}</div><div class="infobox">${esc(t('buy_sku'))}</div><div class="list">${show.map(buySupHTML).join('')}</div>
       ${sup.length > show.length ? `<button class="link" data-act="buy-all" style="margin:6px 0">${esc(t('buy_sup_more', { n: sup.length }))}</button>` : ''}` : idle.length ? '' : `<div class="small muted">${esc(t('buy_sup_none'))}</div>`}
     ${idle.length ? `<h4 style="margin:14px 0 4px">${esc(t('buy_idle_h', { n: idle.length }))}</h4><div class="small muted" style="margin-bottom:6px">${esc(t('buy_idle_sub'))}</div>
       <div class="list">${(S.buyIdleAll ? idle : idle.slice(0, 8)).map(buyIdleHTML).join('')}</div>
@@ -19694,13 +19917,14 @@ async function viewInvCount(){
 }
 function ctRow(x, placeId){
   const ed = invS().count.status === 'open' && stkCanWrite(), key = (placeId || 'x') + ':' + x.id, bad = key in ctBad(), pk = crtPk(x);
-  if (pk) return ctRowBox(x, placeId, ed, key, bad, pk);   // v233：有箱规格 = 两个框「几箱 + 几瓶」，存之前换成瓶
+  const bo = ctBotOnly(placeId);   // v320（老板反馈 c8d5bc6c）：冰箱、冰柜、抽屉里都是拆开放的，只填瓶
+  if (pk && !bo) return ctRowBox(x, placeId, ed, key, bad, pk);   // v233：有箱规格 = 两个框「几箱 + 几瓶」，存之前换成瓶
   // v179：一行名字（右边是 ✓ / 没存上），一行数字框和按钮：¼ ½ ¾、−📦 +📦（一箱）；按钮够大，行不会被挤歪
   return `<div class="ct-row" data-ctrow="${key}" data-item="${x.id}" data-n="${esc((x.name_de || '') + ' ' + (x.name_zh || ''))}" data-filled="${x.qty != null && !bad ? 1 : 0}">
-    <div class="ct-name"><span>${esc(invName(x))}${x.pack_qty ? ` <small class="muted">· ${esc(drkPack(x))}</small>` : ''}</span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}${ed && !placeId && !x.placed && !x.off ? ctPutBtn(x) : ''}</div>
+    <div class="ct-name"><span>${esc(invName(x))}${x.pack_qty && !bo ? ` <small class="muted">· ${esc(drkPack(x))}</small>` : ''}</span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}${ed && !placeId && !x.placed && !x.off ? ctPutBtn(x) : ''}</div>
     <div class="ct-in"><input class="input" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('ct_bottles'))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bad ? esc(ctBad()[key]) : x.qty == null ? '' : esc(drkNum(x.qty))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(t('ct_bottles'))}</span>
       ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
-      ${ed && x.pack_qty ? `<button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="-${x.pack_qty}" title="${esc(t('ct_minus_box'))}" aria-label="${esc(t('ct_minus_box'))}">−📦</button><button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="${x.pack_qty}" title="${esc(t('ct_add_box'))}" aria-label="${esc(t('ct_add_box'))}">+📦</button>` : ed && !crtKeg(x) ? `<button class="ct-f box" data-act="stk-pack-set" data-id="${x.id}" title="${esc(t('stk_pack_set'))}" aria-label="${esc(t('stk_pack_set'))}" style="width:auto;padding:0 8px;font-size:13px;white-space:nowrap">${esc(t('stk_pack_short'))}</button>` : ''}</div></div>`;
+      ${bo ? '' : ed && x.pack_qty ? `<button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="-${x.pack_qty}" title="${esc(t('ct_minus_box'))}" aria-label="${esc(t('ct_minus_box'))}">−📦</button><button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="${x.pack_qty}" title="${esc(t('ct_add_box'))}" aria-label="${esc(t('ct_add_box'))}">+📦</button>` : ed && !crtKeg(x) ? `<button class="ct-f box" data-act="stk-pack-set" data-id="${x.id}" title="${esc(t('stk_pack_set'))}" aria-label="${esc(t('stk_pack_set'))}" style="width:auto;padding:0 8px;font-size:13px;white-space:nowrap">${esc(t('stk_pack_short'))}</button>` : ''}</div></div>`;
 }
 // v233：有箱规格的一行：几箱 [ ] + 几瓶 [ ]（¼ ½ ¾ 改的是散瓶），下面一小行「= 51 瓶」；存的还是瓶（inv_count_set 不变）
 function ctRowBox(x, placeId, ed, key, bad, pk){
@@ -19712,6 +19936,8 @@ function ctRowBox(x, placeId, ed, key, bad, pk){
       ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
       <span class="ct-t" id="ct-t-${esc(key)}">${bv != null && bv >= pk.q ? '= ' + esc(t('stk_l_bottles', { n: drkNum(bv) })) : ''}</span></div></div>`;
 }
+// v320：位置编号里的类型：K 冰箱、T 冰柜、SL 抽屉（B-BAR-K01-C）；存的一直是瓶，别的位置照旧「箱 + 瓶」
+function ctBotOnly(placeId){ const p = placeId ? ctPlace(placeId) : null; return !!p && /^[^-]+-[^-]+-(K|T|SL)\d/.test(String(p.unit_code || p.code || '')); }
 function ctPutBtn(x){ return `<button class="link ct-put" data-act="ct-put" data-id="${esc(x.id)}">${esc(t('ct_put'))}</button>`; }   // v319：还没有位置的饮料：盘点时直接放到一个位置上
 function ctTot(key){ const ki = document.querySelector(`[data-ctk="${key}"]`), s = document.getElementById('ct-t-' + key); if (!ki || !s) return;
   const P = crtPairRead(ki, document.querySelector(`[data-ct="${key}"]`)); s.textContent = P.bad ? '?' : P.q != null ? '= ' + t('stk_l_bottles', { n: drkNum(P.q) }) : ''; }
@@ -19774,7 +20000,7 @@ function renderInvCount(){
   if (old){ $('#main').innerHTML = top0 + ``; return; }   // v318：隔天的不能接着做，只能重新开始；v237：先选「接着做」还是「重新开始」，再显示能填的格子（以前两样一起出来，先填的数算到旧的那次）
   const hint1 = !LS.get('ctHintSeen', false); if (hint1) LS.set('ctHintSeen', true);   // v237：长说明第一次展开，以后收起来
   $('#main').innerHTML = `${top0}
-    <details class="fold" style="margin-bottom:8px"${hint1 ? ' open' : ''}><summary>${esc(t('ct_how'))}</summary><div class="inner small muted">${esc(t('ct_hint'))} ${esc(t('ct_hint2'))}</div></details>
+    <details class="fold" style="margin-bottom:8px"${hint1 ? ' open' : ''}><summary>${esc(t('ct_how'))}</summary><div class="inner small muted">${esc(t('ct_hint'))} ${esc(t('ct_hint3'))} ${esc(t('ct_hint2'))}</div></details>
     ${ed && !LS.get('ctHint319', false) ? `<div class="infobox" id="ct-h319">${esc(t('ct_h319'))} <button class="link" data-act="ct-h319">${esc(t('ct_h319_ok'))}</button></div>` : ''}
     <div class="ct-bar" style="top:${top}px"><div class="ct-top"><div class="ct-prog" id="ct-prog"></div>
         <button data-act="ct-search" class="${S.ctQOn ? 'on' : ''}" aria-label="${esc(t('ct_q'))}">🔍</button><button data-act="ct-only" class="${S.ctOnly ? 'on' : ''}">${esc(t('ct_only'))}</button>${ed ? `<button class="go" data-act="ct-finish">${esc(t('ct_finish_short'))}</button>` : ''}</div>
@@ -25681,6 +25907,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
   'ic-target', 'ic-target-save', 'ic-content', 'ic-content-save', 'ic-cost', 'ic-cost-save', 'ic-cost-use', 'ic-unlink', 'ic-pack', 'ic-rc', 'inv-stop', 'qp-stop', 'drk-off'].forEach(a => VIEW_BLOCK.add(a));   // v236（数据库 v163）：这家店卖不卖、停用、物品卡的「改」   // v206（网页 3/4）：饮料 / 订货
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['ct-go', 'ct-nil', 'ct-ask-ok', 'keg-go', 'keg-undo'].forEach(a => VIEW_BLOCK.add(a));   // v318
+['src-add', 'src-edit', 'src-save', 'src-main', 'src-end', 'src-void', 'nf-art-add', 'nf-art-new'].forEach(a => VIEW_BLOCK.add(a));   // v320
 ['ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
 ['buy-idle-off', 'buy-idle-keep', 'sup-ren', 'dp-new', 'dpn-go'].forEach(a => VIEW_BLOCK.add(a));   // v297
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-c-start', 'sup-c-done', 'sup-c-cancel', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
@@ -30438,6 +30665,8 @@ document.addEventListener('click', async ev => {
       keepScroll(renderInvForm); break; }   // v236：饮料「先不放」/ 又要选位置
     case 'inv-form-cancel': { const S = invS(), b = (S.form || {}).back || { view: 'home' }; S.form = null; invGo(b.view, b.id); break; }
     case 'inv-ai-again': { const F = invS().form; if (F) invAiRead(F); break; }
+    case 'nf-where': case 'nf-open': case 'nf-np': case 'nf-menu-none': case 'nf-art-add': case 'nf-art-new': case 'nf-art-x': case 'nf-si': case 'nf-si-x': case 'nf-man':
+    case 'src-add': case 'src-edit': case 'src-save': case 'src-main': case 'src-end': case 'src-void': case 'buy-card': await nfAct(act, el); break;   // v320
     case 'inv-pick-store': { invFormKeep(); const F = invS().form; if (!F) break; Object.assign(F, { store: el.dataset.store, area: null, unit_id: null, place: null, lastUsed: false }); invRepaintPicker(); break; }
     case 'inv-pick-slot': { const F = invS().form; if (!F) break; F.place = el.dataset.id; F.lastUsed = false; invRepaintPicker(); break; }
     case 'inv-pick-area': { invFormKeep(); const F = invS().form, a = F && (invS().pick || []).find(x => x.id === el.dataset.id); if (!a) break;   // v183：选房间；只有一个货架的直接选上
@@ -30451,6 +30680,10 @@ document.addEventListener('click', async ev => {
     case 'inv-dup-new': { $('#photoDlg').close(); const F = invS().form; if (F){ F.dupChecked = true; await invLock(document.querySelector('#main [data-act="inv-save"]'), () => invSave()); } break; }
     case 'inv-dup-same': {   // 是已有的那一件：只给它加这个位置
       $('#photoDlg').close(); const S = invS(), F = S.form, id = el.dataset.id; if (!F) break;
+      if (nfOn(F)){ const from0 = F.back || { view: 'home' }, L = nfStores(F).filter(st => !F.np[st]).map(st => nfSel(F, st).place).filter(Boolean);   // v320：是已有的那一件：选好的位置（两家店）都给它加上
+        const go3 = async (i, force, note) => { for (; i < L.length; i++){ try { await rpc('inv_place_item', { ...tok(), p_item: id, p_place: L[i], p_main: false, p_force: !!force, p_note: note || null }); force = false; note = null; } catch(e){ const at = i; if (!invConflict(e, n => go3(at, true, n))) toast(errText(e), true); return; } }
+          toast(L.length ? t('inv_placed', { c: nfCodes(F) }) : t('ic_dup_same_open')); S.form = null; S.home = null; S.res = null; S.nav = []; S.card = null; invGo('item', id, { cardFrom: from0 }); };
+        await invLock(document.querySelector('#main [data-act="inv-save"]'), () => go3(0)); break; }
       const from = F.back || { view: 'home' };   // v237：物品卡的「返回」回到登记前的那一页（以前可能是很早以前的一页）
       if (F.noplace && invNoPlaceOk(F) && !F.inbox){ S.form = null; S.res = null; S.nav = []; toast(t('ic_dup_same_open')); invGo('item', id, { cardFrom: from }); break; }   // v237：选了「先不放」：只打开这一件，不放任何位置
       const code = invPickCode(), place = F.place;
