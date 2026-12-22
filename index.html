@@ -977,7 +977,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v311';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v312';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -4970,7 +4970,7 @@ function tmTodoCards(){
   const w = state.weekTodo || {}, env = state.envPend || [], out = [];
   // v206：小费管理员的锁定 / 发放 / 点信封合成一张「待处理（N）」卡，一种一行（以前是三张大卡片）
   if (w.lock) out.push(wtRow(t('wk_lock_todo', { w: isoWeek(w.lock), a: dm(w.lock), b: dm(addDays(w.lock, 6)) }), `data-act="week-open" data-week="${w.lock}" data-focus="wk-lock"`, true));
-  if (w.pay) out.push(wtRow(t('wk_pay_todo', { w: isoWeek(w.pay), n: w.payN }), `data-act="week-open" data-week="${w.pay}" data-focus="wk-dist"`));
+  out.push(...wkPayRows(w));
   if (env.length) out.push(`<div class="trc-l" style="cursor:default"><span>${esc(t('rk_env_tm_n', { n: env.reduce((a, x) => a + (+x.n || 0), 0) }))}</span></div><div class="trc-b"><div class="small muted" style="margin-bottom:6px">${esc(t('rk_env_tm_hint'))}</div>${envPendHTML(env)}</div>`);
   return out;
 }
@@ -4990,7 +4990,7 @@ function refreshTodayBadge(){ const b = document.querySelector('nav [data-tab="t
 async function loadWeekTodo(){
   const m = state.me; if (!(m.is_admin || m.is_tip_manager)){ state.weekTodo = null; return null; }
   const who = state.token;   // v206：回来时换了人就不写
-  const prev = addDays(curWeek(), -7), w = { lock: null, pay: null, payN: 0 };
+  const prev = addDays(curWeek(), -7), w = { lock: null, pay: null, payN: 0, pays: [] };
   const [ov, exp, open, onbL, sopP, nbL, taxN, pyN] = await Promise.all([soft(rpc('week_overview', { ...tok(), p_week_start: prev }), null),
     m.is_admin ? soft(rpc('admin_expense_overview', tok()), null) : null,   // v67
     soft(rpc('receipts_open', tok()), null), m.is_admin ? soft(rpc('admin_onb_list', tok()), null) : null,   // v107：新人带教有新回答
@@ -5006,17 +5006,20 @@ async function loadWeekTodo(){
   if (sopP) w.sop = sopP.length;
   if (nbL){ w.nbDue = (nbL.people || []).filter(p => p.on && p.due_soon); if (state.token === who) state.nbList = nbL; }   // v275
   const o = (open || []).filter(l => !l.done && l.payout_euros !== 0);
-  if (o.length){ w.pay = o.map(l => l.week_start).sort()[0]; w.payN = o.filter(l => l.week_start === w.pay).length; }
+  // v312（老板反馈 2026-12-22）：没发完的每一周都列（以前只列最早的一周，第 50 周没发完时第 51 周看不到）；pay = 最早的一周（周结页先打开它），payN = 所有周合计
+  w.pays = [...new Set(o.map(l => l.week_start))].sort().map(k => ({ week: k, n: o.filter(l => l.week_start === k).length }));
+  if (w.pays.length){ w.pay = w.pays[0].week; w.payN = o.length; }
   if (state.token !== who) return w;
   return state.weekTodo = w;
 }
+function wkPayRows(w){ return (w.pays || []).map(x => wtRow(t('wk_pay_todo', { w: isoWeek(x.week), n: x.n }), `data-act="week-open" data-week="${x.week}" data-focus="wk-dist"`)); }   // v312：一周一行
 // 周结页打开时显示哪一周：最早一个还有事要做的周（没发完的、结束了没锁定的），没有就是本周
 function weekToOpen(w){ const xs = [w && w.pay, w && w.lock].filter(Boolean).sort(); return xs[0] || curWeek(); }
 // v206：老板首页的提醒（垫付要结算、带教有新回答 / 可以考核、SOP 等确认、上周没发完 / 没锁定）合成一张「待处理（N）」卡，一种一行，点一行直接去（以前每种一个大框）
 function weekTodoHTML(){
   const w = state.weekTodo; if (!w) return '';
   const R = (w.lock ? [wtRow(t('wk_lock_todo', { w: isoWeek(w.lock), a: dm(w.lock), b: dm(addDays(w.lock, 6)) }), `data-act="week-open" data-week="${w.lock}" data-focus="wk-lock"`, true)] : [])
-    .concat(w.pay ? [wtRow(t('wk_pay_todo', { w: isoWeek(w.pay), n: w.payN }), `data-act="week-open" data-week="${w.pay}" data-focus="wk-dist"`)] : [])
+    .concat(wkPayRows(w))
     .concat((w.exp || []).map(x => wtRow(t('ex_todo', { n: x.name, x: eur(x.balance_cents) }), `data-act="ex-todo" data-id="${x.staff_id}"`, true)))
     .concat((w.onb || []).map(p => wtRow(t('onb_todo', { n: p.name, k: p.unread }), `data-act="onba-open" data-id="${p.id}"`)))   // v107
     .concat((w.onbReady || []).map(p => wtRow(t('oe_todo', { n: p.name }), `data-act="onba-open" data-id="${p.id}"`)))   // v127
