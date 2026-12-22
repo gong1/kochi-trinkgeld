@@ -1016,7 +1016,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v323';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v324';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3079,6 +3079,8 @@ Object.assign(I18N.de, {"__v321": 1, "ctc_again": "Passt nicht zum Bestand laut 
 // v322：盘点页也列出还没登记饮料的位置
 Object.assign(I18N.zh, {"__v322": 1, "ct_emp_none": "还没登记饮料", "ct_emp_room": "{a}：还没登记饮料的位置", "ct_emp_floor": "地面只放整箱、没拆开的；单瓶放货架上。", "ct_emp_lv": "这几层还没登记饮料，点一层就能加", "ct_emp_fold": "{a}：冰箱、柜子里还没登记饮料的格子", "ct_hint_emp": "货架是空的也会列出来：点「＋ A」这样的按钮，把饮料加到那一层，再填数。"});
 Object.assign(I18N.de, {"__v322": 1, "ct_emp_none": "noch kein Getränk eingetragen", "ct_emp_room": "{a}: Plätze ohne Getränk", "ct_emp_floor": "Auf den Boden nur ganze, ungeöffnete Kisten; einzelne Flaschen ins Regal.", "ct_emp_lv": "diese Ebenen sind noch ohne Getränk – zum Hinzufügen antippen", "ct_emp_fold": "{a}: Fächer in Kühlschränken und Schränken ohne Getränk", "ct_hint_emp": "Auch leere Regale stehen in der Liste: auf „＋ A“ usw. tippen, Getränk dieser Ebene hinzufügen, dann die Zahl eintragen."});
+Object.assign(I18N.zh, {"__v324": 1, "ct_walk_n0": "还没放饮料", "ct_dup_q": "是同一件吗？是的话点它：不新建，也不加位置，回到盘点。", "ct_add_wait": "还没读到它的资料，稍等或重新打开这个窗口", "ct_add_err": "没连上，不知道有没有这件东西。检查一下网络。", "ct_add_again": "再找一次", "ct_new_closed": "物品建好了，但是这次盘点已经结束了（在别的手机上完成或放弃了），这次没有数到它。", "ct_new_ok_st": "「{n}」建好了，放在 {c}。{s} 没有它，这次不用数。", "ct_new_same": "就是已有的这一件：没有新建，也没有放位置。要放到这里，请在货架上点「＋」找到它再点「加」。", "ct_oth": "也在这里（不用数）：{x}", "ct_add_here": "＋ 加东西到这里", "ct_add_ph": "找物品（饮料、用品）…", "ct_add_empty": "直接打名字找，或者新建。", "ct_add_none": "没找到「{q}」。", "ct_add_noct": "不用盘点", "ct_add_here_now": "已经在这里了 ✓", "ct_add_off": "这家店标了「不卖了」：先在物品卡上改回来", "ct_add_spot": "这次抽盘不数它：在「物品」的位置页里加", "ct_add_later": "不在这次盘点的名单上：关掉窗口重新进盘点页再试", "ct_add_half": "「{n}」已经放到 {c}，但是没能从 {o} 拿掉。请在物品卡上把 {o} 拿掉。", "ct_new": "＋ 新建物品，放到 {c}", "ct_new_q": "＋ 新建「{q}」，放到 {c}", "ct_new_ask": "没有这件的话，请主管或库管来新建。", "ct_new_ok": "「{n}」建好了，在 {c}：现在可以填数。", "ct_new_ok_x": "「{n}」建好了，还没放位置：在最下面「别的地方」填数。", "ct_new_ok_spot": "「{n}」建好了。这次抽盘不数它，下次全部盘点时再数。", "ct_new_ok_o": "「{n}」建好了，放在 {c}。这类东西不用盘点，不用填数。"});
+Object.assign(I18N.de, {"__v324": 1, "ct_walk_n0": "noch keine Getränke", "ct_dup_q": "Ist es derselbe Artikel? Dann antippen: Es wird nichts neu angelegt und kein Platz eingetragen, du kommst zurück zur Zählung.", "ct_add_wait": "Daten noch nicht geladen: kurz warten oder das Fenster neu öffnen", "ct_add_err": "Keine Verbindung: Es ist unklar, ob es den Artikel schon gibt. Bitte das Netz prüfen.", "ct_add_again": "Noch einmal suchen", "ct_new_closed": "Der Artikel ist angelegt, aber diese Zählung wurde inzwischen auf einem anderen Handy beendet oder abgebrochen. Er wurde diesmal nicht gezählt.", "ct_new_ok_st": "„{n}“ ist angelegt, Platz {c}. In {s} gibt es ihn nicht, hier also nichts zu zählen.", "ct_new_same": "Diesen Artikel gibt es schon: nichts neu angelegt, kein Platz eingetragen. Soll er hierher, am Regal auf „＋“ tippen, suchen und „Dazu“ wählen.", "ct_oth": "Auch hier (nicht zählen): {x}", "ct_add_here": "＋ Etwas hierher", "ct_add_ph": "Artikel suchen (Getränke, Bedarf)…", "ct_add_empty": "Namen eintippen oder neu anlegen.", "ct_add_none": "„{q}“ nicht gefunden.", "ct_add_noct": "wird nicht gezählt", "ct_add_here_now": "Steht schon hier ✓", "ct_add_off": "In dieser Filiale „nicht im Verkauf“: bitte zuerst auf der Artikelkarte ändern", "ct_add_spot": "Gehört nicht zu dieser Kurzzählung: auf der Platz-Seite unter „Artikel“ hinzufügen", "ct_add_later": "Nicht in der Liste dieser Zählung: Fenster schließen, Zählung neu öffnen und noch einmal versuchen", "ct_add_half": "„{n}“ steht jetzt auf {c}, konnte aber nicht von {o} entfernt werden. Bitte {o} auf der Artikelkarte entfernen.", "ct_new": "＋ Neuer Artikel auf {c}", "ct_new_q": "＋ „{q}“ neu anlegen, Platz {c}", "ct_new_ask": "Gibt es den Artikel noch nicht, bitte die Leitung oder den Lagerverantwortlichen anlegen lassen.", "ct_new_ok": "„{n}“ ist angelegt, Platz {c}: Jetzt die Zahl eintragen.", "ct_new_ok_x": "„{n}“ ist angelegt, noch ohne Platz: Zahl ganz unten bei „Andere Stellen“ eintragen.", "ct_new_ok_spot": "„{n}“ ist angelegt. Bei dieser Kurzzählung wird es nicht gezählt, erst bei der nächsten vollen Zählung.", "ct_new_ok_o": "„{n}“ ist angelegt, Platz {c}. Das wird nicht gezählt, keine Zahl nötig."});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3101,7 +3103,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=148'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=149'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -15998,7 +16000,7 @@ function invCodeCtx(id){
   const S = invS(), G = m[1] === 'invs' ? (S.view === 'aform' && S.sform && !S.sform.id ? S.sform : null) : (S.pkNew && S.pkNew.kind === 'room' ? S.pkNew : null);
   return G ? { G, pre: m[1], f: m[2], st: G.store } : null;
 }
-document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ct-aq'){ const S = invS(), p = ctPlaceE(S.ctPl), b = document.getElementById('ct-al'); if (S.ctAdd && p && b){ S.ctAdd.q = ev.target.value; b.innerHTML = ctAddRows(p, S.ctAdd.q); b.scrollTop = 0; } } });   // v319：加饮料到这里：搜索
+document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ct-aq'){ const S = invS(), p = ctPlaceE(S.ctPl), b = document.getElementById('ct-al'); if (S.ctAdd && p && b){ S.ctAdd.q = ev.target.value; ctAddPaint(); b.scrollTop = 0; ctAddSearch(); } } });   // v319：加饮料到这里：搜索
 document.addEventListener('input', ev => {   // v254：新房间（⚙ 设置 → 房间、选位置时「＋ 新房间」）
   const c = invCodeCtx(ev.target && ev.target.id); if (!c) return;
   const code = document.getElementById(c.pre + '-code'); if (!code) return;
@@ -16456,7 +16458,7 @@ async function invSave(force, note){
     if (same.length){
       const dlg = $('#photoDlg');
       // v237: with 先不放 the dialog says it only opens the item
-      dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_dup_h'))}</h2><div style="margin-bottom:10px">${esc(t(noPl ? 'inv_dup_q_np' : 'inv_dup_q'))}</div>
+      dlg.innerHTML = `<h2 style="margin-top:0">${esc(t('inv_dup_h'))}</h2><div style="margin-bottom:10px">${esc(t(noPl ? (((invS().form || {}).back || {}).view === 'count' ? 'ct_dup_q' : 'inv_dup_q_np') : 'inv_dup_q'))}</div>
         <div class="list">${same.map(x => invItemCard(x, 'inv-dup-same')).join('')}</div>
         <button class="btn ghost" data-act="inv-dup-new" style="margin-bottom:8px">${esc(t('inv_dup_new'))}</button><button class="link" data-act="photo-close">${esc(t('inv_cancel'))}</button>`;
       dlg.showModal(); invLoadPhotos(); return;
@@ -16480,6 +16482,9 @@ async function invSave(force, note){
       S.form = null; S.res = null; S.item = null; invGo('inbox'); return;
     }
     const placedAt = nf ? nfCodes(F) : noPl ? '' : invPickCode();   // v174：先记下编号，下面清掉表单以后就取不到了（以前提示里编号是空的）
+    if (F.mode === 'new' && F.back && F.back.view === 'count'){   // v324：从盘点页来的：回到那个位置
+      const at = ctFormAt(F, nf), h = at && invPickFind(at), n = (state.lang === 'de' ? P.name_de || P.name_zh : P.name_zh || P.name_de) || '';
+      return ctNewDone(F.back, at, t(!P.track_stock ? 'ct_new_ok_o' : nf && !nfStores(F).includes(F.back.store) ? 'ct_new_ok_st' : F.back.spot ? 'ct_new_ok_spot' : at ? 'ct_new_ok' : 'ct_new_ok_x', { n, c: h ? (h.s || h.u).code : placedAt, s: F.back.store })); }
     S.form = null; S.res = null; S.item = null; S.place = null; S.area = null; S.home = null; S.card = null;
     toast(F.move ? t('ic_move_done', { c: placedAt || '' }) : F.mode === 'loc' ? t('inv_placed', { c: placedAt || '' }) : t('inv_saved'));
     if (F.mode === 'new' && P.track_stock && !(F.back && F.back.view === 'place')){   // v236：新饮料（要盘点、订货）：存完直接打开物品卡，上面写「还缺：…」和「＋ 再登记一件」（E28：不是饮料的照旧接着拍下一件）
@@ -19923,7 +19928,7 @@ async function viewInvCount(){
   if (S.form && S.form.mode === 'ctmove' && !$('#photoDlg').open) S.form = null;   // v319：没做完的「移到…」不留着
   S.count = C; renderInvCount(); ctEmpLoad(); if (S.ctAt !== C.id) ctAskLoad(null);   // v318
   if (gone.length) toast(gone.join('\n'), true);
-  if (S.ctGo){ const g = S.ctGo; S.ctGo = null; S.ctAt = C.id; ctJumpTo(document.querySelector(`.ct-place[data-ctp="${g}"]`)); }   // v319：从「改货架」回来：回到刚才那个位置
+  if (S.ctGo){ const g = S.ctGo; S.ctGo = null; S.ctAt = C.id; ctJumpTo(ctPlEl(g)); }   // v319：从「改货架」回来：回到刚才那个位置
   if (S.ctAt !== C.id){ S.ctAt = C.id;   // v179：刚进来（或接着做）：滑到第一个还没填完的位置
     const old = C.status === 'open' && stkCanWrite() && C.day && C.day < bizToday() && S.ctOldOk !== C.id;   // 黄色提示在：先让人看到
     if (!old && ctFilled(C).size) ctJumpTo(document.querySelector('.ct-place:not(.ct-done)')); }
@@ -19999,6 +20004,8 @@ function ctRefresh(){
     b.classList.toggle('ct-hide', !b.querySelector('[data-ctadd]') && (only || !!q) && rows.length > 0 && rows.every(r => r.classList.contains('ct-hide'))); });
   ctEmpHide();
 }
+// v324：一个位置在页面上的哪里：有饮料的 = 那张卡片；还没有饮料的 = 空货架那张（收着的先打开）
+function ctPlEl(id){ const c = document.querySelector(`#main .ct-place[data-ctp="${id}"]`); if (c) return c; const b = document.querySelector(`#main [data-act="ct-emp"][data-id="${id}"]`), e = b && b.closest('.ct-ec'); if (e && e.tagName === 'DETAILS') e.open = true; return e || null; }
 function ctJumpTo(el){ if (!el) return; const hd = document.querySelector('header'), bar = document.querySelector('.ct-bar'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -((hd ? hd.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8)); }
 function renderInvCount(){
   const S = invS(), C = S.count; if (!C) return;
@@ -20050,22 +20057,36 @@ function ctEmpAreas(){
 }
 function ctPlaceE(id){ const p = ctPlace(id); if (p || !ctEmpOn()) return p; for (const a of ctEmpAreas()) for (const u of a.units){ const q = u.free.find(x => x.id === id); if (q) return q; } return null; }
 function ctEmpBtns(u){ return `${u.floor ? `<div class="small" style="margin-top:6px">${esc(t('ct_emp_floor'))}</div>` : ''}<div class="ct-eb">${u.free.map(p => { const w = !p.pos ? '' : p.pos.grid || p.pos.rows < 2 || (p.pos.row > 1 && p.pos.row < p.pos.rows) ? '' : invPosText(p.pos);
-  return `<button data-act="ct-emp" data-id="${esc(p.id)}" aria-label="${esc(t('ct_add_h', { c: p.code }))}"${p.pos ? '' : ' class="w"'}>${p.pos ? `＋ ${esc(p.pos.slot)}${w ? ` <small>${esc(w)}</small>` : ''}` : esc(t('ct_add_here'))}</button>`; }).join('')}</div>`; }
+  return `<button data-act="ct-emp" data-id="${esc(p.id)}" aria-label="${esc(t('ct_add_h', { c: p.code }))}"${p.pos ? '' : ' class="w"'}>${p.pos ? `＋ ${esc(p.pos.slot)}${w ? ` <small>${esc(w)}</small>` : ''}` : esc(t('ct_add_here'))}</button>`; }).join('')}</div>${u.free.map(p => ctOthLine(p.code, p.pos ? p.pos.slot : '')).join('')}`; }
+// v324（老板反馈 ee9fd33f）：不用盘点的东西（厕纸、清洁用品……）也能从盘点页放到货架上；货架上写一行名字，免得看起来还是空的。名单 = 物品表，最多用 1 分钟
+async function ctOthLoad(store){
+  const S = invS(), O = S.ctOth; if (O && O.store === store && Date.now() - O.t < 60000) return;
+  const get = f => soft(rpc('inv_item_list', { ...tok(), p_store: store, p_filter: f, p_q: '' }), null), [R, K] = await Promise.all([get('all'), get('drinks')]); if (!R || !K) return;
+  const by = {}, info = {}; (R.items || []).forEach(x => { if (!x.drink) (x.places || []).forEach(z => { (by[z.code] = by[z.code] || []).push({ id: x.id, name_zh: x.name_zh, name_de: x.name_de }); }); });
+  (K.items || []).forEach(x => { info[x.id] = { drink: true, off: !!x.off_here }; });   // 饮料单独读：物品表最多给 300 件
+  S.ctOth = { store, t: Date.now(), by, info };
+}
+function ctOthOf(code){ const S = invS(), O = S.ctOth; return O && S.count && O.store === S.count.store ? O.by[code] || [] : []; }
+function ctOthLine(code, slot){ const L = ctOthOf(code); return L.length ? `<div class="small muted ct-emp ct-oth" style="margin-top:6px">${slot ? `<strong>${esc(slot)}</strong> · ` : ''}${esc(t('ct_oth', { x: L.slice(0, 6).map(x => invName(x)).join(state.lang === 'de' ? ', ' : '、') + (L.length > 6 ? ' … (' + L.length + ')' : '') }))}</div>` : ''; }
 function ctEmpPaint(){
   const m = $('#main'); if (!m) return; m.querySelectorAll('.ct-emp').forEach(e => e.remove());
   const S = invS(), C = S.count, jump = m.querySelector('.ct-jump'), x = m.querySelector('div[data-cta="x"]'); if (!jump || !x || !ctEmpOn()) return;
   const el = html => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+  (C.places || []).forEach(p => { const h = ctOthLine(p.code, ''), c = h && m.querySelector(`.ct-place[data-ctp="${p.id}"]`); if (c) c.append(el(h)); });   // v324
   const name = (a, u) => `${invName(a)} · ${invName(u) || u.code}`;
-  const seen = [...new Set((C.places || []).map(ctArea))], own = Object.values(S.ctOwn || {}).filter(o => o.store === C.store), so = k => (own.find(o => o.code === k) || {}).sort, by = (a, b) => a.sort - b.sort || (a.code < b.code ? -1 : 1);
+  const seen = [...new Set((C.places || []).map(ctArea))], own = Object.values(S.ctOwn || {}).filter(o => o.store === C.store), so = k => (own.find(o => o.code === k) || {}).sort, W = S.ctWk && S.ctWk.store === C.store ? S.ctWk : null;
+  const ar = {}, ur = {}; ((W || {}).areas || []).forEach((a, i) => { if (W.set) ar[a.code] = i; a.units.forEach((u, j) => { ur[u.id] = j; }); }); const rk = (m, k) => k in m ? m[k] : 1e6;   // v324：排过顺序的照顺序，没排过的在后面
+  const by = (a, b) => rk(ar, a.code) - rk(ar, b.code) || a.sort - b.sort || (a.code < b.code ? -1 : 1);
   const plain = seen.every((k, i) => !i || by({ code: seen[i - 1], sort: so(seen[i - 1]) }, { code: k, sort: so(k) }) < 0);   // 没有自己排过顺序：空房间排在放进第一种以后会在的地方，页面不跳；排过的（或保存过顺序的）：放进第一种以后排在最后
   ctEmpAreas().sort(by).forEach(a => {
     const cards = [...m.querySelectorAll(`.ct-place[data-cta="${a.code}"]`)]; let last = cards[cards.length - 1];
     const next = a.has ? null : plain && seen.find(k => by(a, { code: k, sort: so(k) }) < 0), before = (next && m.querySelector(`.ct-place[data-cta="${next}"]`)) || x;
     const put = (e, after) => { if (after) after.after(e); else before.before(e); return e; };
     if (!a.has) (jump.querySelector(`[data-a="${next || 'x'}"]`)).before(el(`<button class="ct-emp" data-act="ct-jump" data-a="${esc(a.code)}">${esc(invName(a))}</button>`));
-    a.units.filter(u => u.open).forEach(u => {
+    a.units.filter(u => u.open).sort((p, q) => rk(ur, p.id) - rk(ur, q.id)).forEach(u => {
       const e = el(`<div class="sheet ct-emp ct-ec" data-cta="${esc(a.code)}" style="margin-bottom:10px"><strong>${esc(name(a, u))}</strong><div class="small muted">${esc(u.code)} · ${esc(t(u.holds ? 'ct_emp_none' : 'ct_emp_lv'))}</div>${ctEmpBtns(u)}</div>`);
-      const mine = cards.filter(c => (ctPlace(c.dataset.ctp) || {}).unit_id === u.id); if (mine.length) { const after = mine[mine.length - 1]; after.after(e); if (after === last) last = e; } else last = put(e, last); });
+      const mine = cards.filter(c => (ctPlace(c.dataset.ctp) || {}).unit_id === u.id); if (mine.length) { const after = mine[mine.length - 1]; after.after(e); if (after === last) last = e; return; }
+      const nx = cards.find(c => rk(ur, (ctPlace(c.dataset.ctp) || {}).unit_id) > rk(ur, u.id)); if (nx) nx.before(e); else last = put(e, last); });
     const fold = a.units.filter(u => !u.open), n = fold.reduce((s, u) => s + u.free.length, 0);
     if (n) put(el(`<details class="fold ct-emp ct-ec" data-cta="${esc(a.code)}" data-ctemp="${esc(a.id)}"${(S.ctEmpOpen || {})[a.id] ? ' open' : ''}><summary>${esc(t(a.shared ? 'ct_emp_room' : 'ct_emp_fold', { a: invName(a) }))} <span class="muted">${n}</span></summary><div class="inner">${fold.map(u => `<div class="ct-eu"><strong>${esc(invName(u) || u.code)}</strong> <span class="small muted">${esc(u.code)}</span>${ctEmpBtns(u)}</div>`).join('')}</div></details>`), last);
   });
@@ -20077,12 +20098,18 @@ document.addEventListener('toggle', ev => { const d = ev.target, k = d.dataset &
 // 位置名单和「这个房间归谁」：盘点先显示，读到了再补上（正看着的那一行不动，正在打的数不受影响）。读不到就和以前一样，不报错
 async function ctEmpLoad(){
   const S = invS(), C = S.count; if (!ctEmpOn()) return;
-  const now = Date.now(), old = JSON.stringify([S.pick, S.ctOwn]);
-  const take = h => { if (h) S.ctOwn = Object.fromEntries((h.areas || []).map(a => [a.id, { owner: a.owner, food: a.food_ok !== false, sort: a.sort, store: a.store, code: a.code }])); };
+  const now = Date.now(), sig = () => JSON.stringify([S.pick, S.ctOwn, (S.ctOth || {}).by, (S.ctWk || {}).areas]), old = sig(), oth = ctOthLoad(C.store);   // v324：不用数的东西
+  const take = h => { if (h) S.ctSup = !!h.sup; if (h) S.ctOwn = Object.fromEntries((h.areas || []).map(a => [a.id, { owner: a.owner, food: a.food_ok !== false, sort: a.sort, store: a.store, code: a.code }])); };
+  const walk = async () => { const W = await soft(rpc('inv_walk', { ...tok(), p_store: C.store }), null); if (W) S.ctWk = W; };   // v324：空货架也照「↕ 顺序」排
   if (!S.pick || !S.pick.length || !S.ctOwn || !(now - S.ctPickAt < 60000)){   // 别的手机刚建的货架、刚改的房间归属也要看得到
-    const [k, h] = await Promise.all([soft(rpc('inv_pick', tok()), null), soft(rpc('inv_home', tok()), null)]); if (k){ S.pick = k; S.ctPickAt = now; } take(h); }
+    const [k, h] = await Promise.all([soft(rpc('inv_pick', tok()), null), soft(rpc('inv_home', tok()), null), walk()]); if (k){ S.pick = k; S.ctPickAt = now; } take(h); }
+  else if (!S.ctWk || S.ctWk.store !== C.store) await walk();
   if ((S.pick || []).some(a => a.store === C.store && !(S.ctOwn || {})[a.id])) take(await soft(rpc('inv_home', tok()), null));
-  if (!invHere('count') || !S.count || S.count.id !== C.id || (old === JSON.stringify([S.pick, S.ctOwn]) && $('#main .ct-emp'))) return;
+  const stop = () => !invHere('count') || !S.count || S.count.id !== C.id; if (stop()) return;
+  ctEmpKeep(old, sig); const mid = sig(); await oth; if (!stop()) ctEmpKeep(mid, sig);
+}
+function ctEmpKeep(old, sig){   // 重画空货架，正在看的那一行不动
+  if (!invHere('count') || !invS().count || (old === sig() && $('#main .ct-emp'))) return;
   const bar = $('#main .ct-bar'), y0 = bar ? bar.getBoundingClientRect().bottom : 0, a = ctFocused() ? document.activeElement : [...document.querySelectorAll('#main .ct-place')].find(e => e.getBoundingClientRect().bottom > y0 && e.offsetHeight);
   const y = a && (window.scrollY > 0 || ctFocused()) ? a.getBoundingClientRect().top : null; ctEmpPaint(); if (y != null) window.scrollBy(0, a.getBoundingClientRect().top - y);
 }
@@ -20157,10 +20184,10 @@ async function ctMvGo(force, note){
 }
 // 搬好 / 拿掉 / 加好以后：关窗口、读最新的；从 ✎ 来的再打开那个位置，接着改下一种
 async function ctMvDone(F, msg){
-  const S = invS(), d = $('#photoDlg'), back = F && F.pl !== undefined ? F.pl : F ? F.from : null, fresh = back && !ctPlace(back); S.form = null; S.home = null; S.place = null; S.area = null; S.item = null; S.card = null; ilS().data = null;   // 别的页面（位置页、物品卡、物品表）下次重新读
+  const S = invS(), d = $('#photoDlg'), back = F && F.pl !== undefined ? F.pl : F ? F.from : null, fresh = back && !ctPlace(back); S.form = null; S.home = null; S.place = null; S.area = null; S.item = null; S.card = null; ilS().data = null; if (S.ctOth) S.ctOth.t = 0;   // 别的页面（位置页、物品卡、物品表）下次重新读
   if (F && F.item && S.count) delete ((S.ctShow || {})[S.count.id] || {})[F.item];
   if (d.open) d.close(); await ctReload();
-  if (fresh && invHere('count') && !d.open) ctJumpTo(document.querySelector(`.ct-place[data-ctp="${back}"]`));   // v322：空位置刚放进第一种：窗口关掉以后就在它那里，直接填数
+  if (fresh && invHere('count') && !d.open) ctJumpTo(ctPlEl(back));   // v322：空位置刚放进第一种：窗口关掉以后就在它那里，直接填数
   if (back && invHere('count') && !d.open){ S.ctPl = back; if (ctPlace(back)) ctPlDraw(); }
   toast(msg);   // 最后才说：先说的会被重新打开的窗口挡住
 }
@@ -20180,31 +20207,87 @@ function ctAddList(p){
     .sort((a, b) => (a.at.length > 0) - (b.at.length > 0) || invName(a).localeCompare(invName(b)));
 }
 function ctAddGone(p){ const C = invS().count; if (p) return false; if (C && invHere('count')) ctPlFail({ message: C.status === 'open' ? 'INV_PLACE_OFF' : 'INV_COUNT_DONE' }); return true; }   // v322：窗口开着的时候位置没了（别的手机停用了）：说出来，换成最新的页面
-async function ctAddOpen(id){ if (!await ctFlush()) return; const S = invS(); if (id) S.ctPl = id; S.ctAdd = { q: '', pick: null }; ctAddDraw(); }
+async function ctAddOpen(id){ if (!await ctFlush()) return; const S = invS(); if (id) S.ctPl = id; const A = S.ctAdd = { q: '', pick: null }; ctAddDraw();
+  await Promise.all([ctOthLoad(S.count.store), S.ctSup == null ? soft(rpc('inv_home', tok()), null).then(h => { if (h) S.ctSup = !!h.sup; }) : null]); if (S.ctAdd === A) ctAddPaint(); }
+// v324：不在盘点名单上的（不用盘点的用品、按别名找到的饮料）问数据库；停下 0,35 秒才问
+let ctAddTimer = null;
+function ctAddSearch(){
+  const S = invS(), A = S.ctAdd, q = String((A || {}).q || '').trim(); clearTimeout(ctAddTimer); if (!A) return;
+  if (!q || A.rq === q) return;
+  ctAddTimer = setTimeout(async () => { const R = await soft(rpc('inv_search', { ...tok(), p_q: q, p_log: false }), null);
+    if (invS().ctAdd !== A || String(A.q || '').trim() !== q) return; if (!R){ A.err = q; ctAddPaint(); return; }   // 没连上 ≠ 没找到：不请他新建，给「再试一次」
+    A.err = null; A.rq = q; A.res = R.items || []; ctAddPaint(); if (!S.ctOth) ctOthLoad(S.count.store).then(() => { if (invS().ctAdd === A) ctAddPaint(); }); }, 350);
+}
+function ctAddPaint(){ const S = invS(), p = S.ctAdd && !S.ctAdd.pick && S.count && ctPlaceE(S.ctPl), b = document.getElementById('ct-al'), n = document.getElementById('ct-an'); if (!p || !b || !n) return; b.innerHTML = ctAddRows(p, S.ctAdd.q); n.innerHTML = ctAddNewHTML(p, S.ctAdd.q); }
+function ctAddFind(p, id){   // 盘点名单上的；没有就是搜出来的别的物品（oth）
+  const S = invS(), x = ctAddList(p).find(i => i.id === id); if (x) return x;
+  const o = ((S.ctAdd || {}).res || []).find(i => i.id === id); return o ? { ...o, oth: true, at: (o.locs || []).filter(l => l.store === S.count.store && l.place !== p.id).map(l => ({ id: l.place, link: l.link, main: l.main, code: l.code, edit: l.can_edit, qty: null })) } : null;
+}
+function ctAddNewHTML(p, q){
+  const S = invS(), nm = String(q || '').trim(); if (state.viewAs || (nm && S.ctAdd.rq !== nm)) return '';   // 找完了才请他新建
+  if (!S.ctSup) return nm ? `<div class="small muted" style="margin-bottom:8px">${esc(t('ct_new_ask'))}</div>` : '';
+  return `<button class="btn ghost" data-act="ct-new" style="height:auto;min-height:50px;padding:8px 14px;margin-bottom:8px;white-space:normal">${esc(nm ? t('ct_new_q', { q: nm.length > 30 ? nm.slice(0, 30) + '…' : nm, c: p.code }) : t('ct_new', { c: p.code }))}</button>`;
+}
+// 新建：打开「新物品」那一页，名字、位置先填好；存好 / 取消都回到盘点页的这个位置
+async function ctNewOpen(){
+  const S = invS(), p = ctPlaceE(S.ctPl), A = S.ctAdd; if (!A || ctAddGone(p) || !await ctFlush()) return;
+  const C = S.count, nm = String(A.q || '').trim().slice(0, 80), d = $('#photoDlg'), nBad = Object.keys(ctBad()).length, loose = ctAddList(p).filter(x => !x.placed && !x.at.length).map(x => x.id); if (d.open) d.close();
+  if (nBad) return toast(t('ct_unsaved', { n: nBad }), true);   // 有数没存上：先存好再离开盘点页 S.ctAdd = null; S.count = null;
+  await invFormOpen('new', { store: C.store, place: p.id, back: { view: 'count', place: p.id, store: C.store, spot: C.kind === 'spot', count: C.id, loose }, ...(!nm ? {} : /[\u4e00-\u9fff]/.test(nm) ? { name_zh: nm } : { name_de: nm }) });
+}
+function ctFormAt(F, nf){ const b = F.back; return nf ? (nfStores(F).includes(b.store) && !F.np[b.store] ? nfSel(F, b.store).place || null : null) : F.place || null; }   // 这家店放在哪（没放 = 空）
+// 「是已有的那一件」：还没有位置的饮料，「别的地方」填过的数一起过来（和点「加」一样），不然同一批会数两遍
+async function ctDupPlace(b, id, place, force, note){
+  if (b.view === 'count' && (b.loose || []).includes(id) && (invS().pick || []).some(a => a.store === b.store && (a.units || []).some(u => u.id === place || (u.slots || []).some(s => s.id === place)))){
+    try { return await rpc('inv_count_move', { ...tok(), p_id: b.count, p_item: id, p_from: null, p_to: place, p_force: !!force, p_note: note || null }); }
+    catch(e){ if (!/INV_COUNT_DONE/.test(String(e && e.message || ''))) throw e; } }   // 盘点刚结束：只放位置
+  return rpc('inv_place_item', { ...tok(), p_item: id, p_place: place, p_main: false, p_force: !!force, p_note: note || null });
+}
+async function ctNewDone(b, at, msg, item){
+  const S = invS(); S.form = null; S.res = null; S.item = null; S.place = null; S.area = null; S.home = null; S.card = null; S.nav = []; S.cardNew = false; ilS().data = null; if (S.ctOth) S.ctOth.t = 0;
+  S.count = null; S.ctGo = at || b.place; S.ctQ = ''; S.ctQOn = false; S.ctOnly = false; invTodoLoad().then(refreshInvBadge); invGo('count');   // 正在搜别的饮料：清掉，不然新的那一行看不到
+  for (let i = 0; i < 40 && !S.count && invHere('count'); i++) await new Promise(r => setTimeout(r, 100));   // 等盘点读好：填到一半别的手机可能已经完成了
+  if (S.count && S.count.status === 'open') ctAskLoad(null);   // 多了一个还没填的位置：旧的框收掉
+  toast(S.count && S.count.status !== 'open' ? t('ct_new_closed') : msg);
+}
 function ctAddDraw(){
   const S = invS(), p = ctPlaceE(S.ctPl), A = S.ctAdd; if (!A || ctAddGone(p)) return;
-  const x = A.pick && ctAddList(p).find(i => i.id === A.pick);
+  const x = A.pick && ctAddFind(p, A.pick);
   if (x) return ctDlg(`<h2 style="margin-top:0">${esc(invName(x))}</h2><div style="margin-bottom:12px;line-height:1.45">${esc(t('ct_add_where', { c: x.at.map(a => a.code).join(', '), h: p.code }))}</div>
     ${x.at.filter(a => a.edit).map(a => `<button class="btn" data-act="ct-add-mv" data-id="${esc(x.id)}" data-from="${esc(a.id)}" style="height:auto;min-height:50px;padding:8px 14px;margin-bottom:8px;white-space:normal">${esc(t(a.qty != null ? 'ct_add_mv_q' : 'ct_add_mv', { c: a.code, n: a.qty != null ? drkNum(a.qty) : '' }))}</button>`).join('')}
     ${x.at.some(a => !a.edit) ? `<div class="small" style="color:var(--copper);margin-bottom:8px">${esc(t('ct_add_noedit', { c: x.at.filter(a => !a.edit).map(a => a.code).join(', ') }))}</div>` : ''}
     <button class="btn ghost" data-act="ct-add-both" data-id="${esc(x.id)}" style="margin-bottom:8px">${esc(t('ct_add_both'))}</button><button class="link tap" data-act="ct-add-x">${esc(t('ct_miss_back2'))}</button>`);
   ctDlg(`<h2 style="margin-top:0">${esc(t('ct_add_h', { c: p.code }))}</h2>
-    <input type="search" class="input" id="ct-aq" placeholder="${esc(t('ct_q'))}" value="${esc(A.q)}" autocomplete="off" style="margin-bottom:8px">
+    <input type="search" class="input" id="ct-aq" placeholder="${esc(t('ct_add_ph'))}" value="${esc(A.q)}" autocomplete="off" style="margin-bottom:8px">
     <div class="ct-dl" id="ct-al">${ctAddRows(p, A.q)}</div>
+    <div id="ct-an">${ctAddNewHTML(p, A.q)}</div>
     <div class="small muted" style="margin-bottom:10px">${esc(t(S.count.kind === 'spot' ? 'ct_add_hint_spot' : 'ct_add_hint'))}</div>
     <button class="link tap" data-act="${p.emp ? 'ct-miss-back' : 'ct-pl-back'}">${esc(t('ct_miss_back2'))}</button>`);   // v322：从空位置来的，「返回」= 回到盘点页
 }
 function ctAddRows(p, q){
-  q = String(q || '').trim().toLowerCase(); const L = ctAddList(p).filter(x => !q || `${x.name_de || ''} ${x.name_zh || ''}`.toLowerCase().includes(q));
-  return L.length ? L.map(x => `<div class="ct-dr"><span>${esc(invName(x))}<br><small class="muted">${esc(x.at.length ? x.at.map(a => a.code).join(', ') : x.placed ? t('ct_add_else') : t('ct_add_noplace'))}</small></span><button data-act="ct-add-go" data-id="${esc(x.id)}">${esc(t('ct_add_btn'))}</button></div>`).join('') : `<div class="empty">${esc(t('ct_add_none'))}</div>`;
+  const S = invS(), A = S.ctAdd || {}, raw = String(q || '').trim(); q = raw.toLowerCase();
+  const all = ctAddList(p), L = all.filter(x => !q || `${x.name_de || ''} ${x.name_zh || ''}`.toLowerCase().includes(q)), O = S.ctOth && S.ctOth.store === S.count.store ? S.ctOth.info : null, info = O || {};
+  const row = (x, sub, btn) => `<div class="ct-dr"><span>${esc(invName(x))}<br><small class="muted">${esc(sub)}</small></span>${btn ? `<button data-act="ct-add-go" data-id="${esc(x.id)}">${esc(t('ct_add_btn'))}</button>` : ''}</div>`;
+  const mine = x => row(x, x.at.length ? x.at.map(a => a.code).join(', ') : x.placed ? t('ct_add_else') : t('ct_add_noplace'), true);
+  const more = !q || A.rq !== raw ? [] : (A.res || []).filter(x => !L.some(y => y.id === x.id)).slice(0, 12).map(x => {   // v324
+    const y = all.find(z => z.id === x.id), k = info[x.id] || {}; if (y) return mine(y);   // 按别名找到的、这次要数的
+    if ((x.locs || []).some(l => l.place === p.id)) return row(x, t('ct_add_here_now'), false);
+    if (k.drink) return row(x, t(k.off ? 'ct_add_off' : S.count.kind === 'spot' ? 'ct_add_spot' : 'ct_add_later'), false);
+    if (!O) return row(x, t('ct_add_wait'), false);   // 还不知道它要不要盘点
+    const at = (x.locs || []).filter(l => l.store === S.count.store).map(l => l.code); return row(x, t('ct_add_noct') + (at.length ? ' · ' + at.join(', ') : ''), true); });
+  if (q && A.err === raw) return L.map(mine).join('') + `<div class="empty negc">${esc(t('ct_add_err'))}<br><button class="link" data-act="ct-add-again">${esc(t('ct_add_again'))}</button></div>`;
+  return L.map(mine).concat(more).join('') || `<div class="empty">${esc(!q ? t('ct_add_empty') : A.rq === raw ? t('ct_add_none', { q: raw }) : t('inv_searching'))}</div>`;
 }
 async function ctAddGo(id, from){   // from：undefined = 看情况；null = 两个地方都有；编号 = 从那里搬过来
-  const S = invS(), C = S.count, p = ctPlaceE(S.ctPl), x = p && ctAddList(p).find(i => i.id === id); if (ctAddGone(p) || !C || !x || !await ctFlush(id)) return;
+  const S = invS(), C = S.count, p = ctPlaceE(S.ctPl), x = p && ctAddFind(p, id); if (ctAddGone(p) || !C || !x || !await ctFlush(id)) return;
   if (from === undefined && x.at.length){ S.ctAdd.pick = id; return ctAddDraw(); }
   const run = async (force, note) => {
     try {
       let r = null;
-      if (from || !x.placed) r = await rpc('inv_count_move', { ...tok(), p_id: C.id, p_item: id, p_from: from || null, p_to: p.id, p_force: !!force, p_note: note || null });   // 没有位置的：「别的地方」填过的数一起过来
+      if (x.oth){   // v324：不用盘点的东西：只放位置；搬过来 = 新位置放好了再拿走旧的
+        const o = from && x.at.find(a => a.id === from); await rpc('inv_place_item', { ...tok(), p_item: id, p_place: p.id, p_main: !!(o && o.main), p_force: !!force, p_note: note || null });
+        if (o){ try { await rpc('inv_unplace', { ...tok(), p_link: o.link }); } catch(e2){ await ctMvDone({ pl: p.id, item: id }, t('ct_add_half', { n: invName(x), c: p.code, o: o.code })); return; } }
+      } else if (from || !x.placed) r = await rpc('inv_count_move', { ...tok(), p_id: C.id, p_item: id, p_from: from || null, p_to: p.id, p_force: !!force, p_note: note || null });   // 没有位置的：「别的地方」填过的数一起过来
       else await rpc('inv_place_item', { ...tok(), p_item: id, p_place: p.id, p_main: false, p_force: !!force, p_note: note || null });
       ctMvDone({ pl: p.id, item: id }, t(r && r.moved != null ? 'ct_mv_ok_q' : 'ct_mv_ok', { n: invName(x), c: p.code, q: r && r.qty != null ? drkNum(r.qty) : '' }));
     } catch(e){ const d = $('#photoDlg'); if (String(e && e.message || '').startsWith('INV_CONFLICT:') && d.open) d.close(); if (invConflict(e, n => run(true, n))) ctConflictBack(p.emp ? 'ct-add' : 'ct-pl-back'); else ctPlFail(e); } };
@@ -20235,7 +20318,7 @@ function ctWalkDraw(keep){
   const row = (kind, i, j, n, name, cls, mark) => { const d = `data-a="${i}"${j == null ? '' : ` data-u="${j}"`}`, k = j == null ? i : j;
     return `<div class="wk-r${cls}"><select data-wk="1" ${d} aria-label="${esc(t('ct_walk_pos', { n: name.t }))}">${Array.from({ length: n }, (_, z) => `<option value="${z}"${z === k ? ' selected' : ''}>${z + 1}</option>`).join('')}</select><span>${mark}${name.h}</span><button data-act="ct-wk" data-d="-1" ${d}${k ? '' : ' disabled'} aria-label="${esc(t('ct_walk_up') + ' ' + name.t)}">▲</button><button data-act="ct-wk" data-d="1" ${d}${k < n - 1 ? '' : ' disabled'} aria-label="${esc(t('ct_walk_down') + ' ' + name.t)}">▼</button></div>`; };
   ctDlg(`<h2 style="margin-top:0">${esc(t('ct_walk_h', { s: W.store }))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t('ct_walk_hint'))}</div>
-    ${A.map((a, i) => `<div class="wk-a">${row('a', i, null, A.length, { t: invName(a), h: esc(invName(a)) }, ' h', '')}${a.units.map((u, j) => row('u', i, j, a.units.length, { t: invName(u) || u.code, h: `${esc(invName(u) || u.code)} <small class="muted">${esc(u.code)} · ${esc(t('ct_walk_n', { n: u.n }))}</small>` }, '',
+    ${A.map((a, i) => `<div class="wk-a">${row('a', i, null, A.length, { t: invName(a), h: esc(invName(a)) }, ' h', '')}${a.units.map((u, j) => row('u', i, j, a.units.length, { t: invName(u) || u.code, h: `${esc(invName(u) || u.code)} <small class="muted">${esc(u.code)} · ${esc(u.n ? t('ct_walk_n', { n: u.n }) : t('ct_walk_n0'))}</small>` }, '',
       i === 0 && j === 0 ? `<span class="wk-e">${esc(t('ct_walk_start'))}</span>` : i === last && j === a.units.length - 1 ? `<span class="wk-e">${esc(t('ct_walk_end'))}</span>` : '')).join('')}</div>`).join('')}
     ${W.set ? `<button class="link tap" data-act="ct-walk-reset">${esc(t('ct_walk_reset'))}</button>` : ''}
     <div class="wk-foot"><button class="btn" data-act="ct-walk-save">${esc(t('ct_walk_save'))}</button><button class="link tap" data-act="ct-walk-x">${esc(t('cancel'))}</button></div>`, keep);
@@ -20246,11 +20329,11 @@ async function ctWalkSave(btn, reset){
   btn.disabled = true;
   try { await rpc('inv_walk_save', { ...tok(), p_store: W.store, p_areas: reset ? [] : W.areas.map(a => a.id), p_units: reset ? [] : W.areas.flatMap(a => a.units.map(u => u.id)) }); }
   catch(e){ btn.disabled = false; toast(errText(e), true); return; }
-  S.ctWalk = null; const d = $('#photoDlg'); if (d.open) d.close(); toast(t(reset ? 'ct_walk_reset_ok' : 'ct_walk_ok')); if (invHere('count')){ await viewInvCount(); ctAskLoad(null); window.scrollTo(0, 0); }
+  S.ctWalk = null; S.ctWk = null; const d = $('#photoDlg'); if (d.open) d.close(); toast(t(reset ? 'ct_walk_reset_ok' : 'ct_walk_ok')); if (invHere('count')){ await viewInvCount(); ctAskLoad(null); window.scrollTo(0, 0); }
 }
 // v321（数据库 v242，老板 2026-12-22）：和账对不上当场核对。规则只在数据库里（inv_count_check）；每存一个数问一次这种饮料，进页面和点「完成」时问全部。
 //   第一步只请他再数一遍（数据库这时不给「应有」，免得照着填）；再数过还对不上才给账、问原因。报损和调货直接在框里登记，登记完「应有」跟着变
-function ctAskMap(){ const S = invS(); if (!S.ctAsk || S.ctAsk.id !== S.countId) S.ctAsk = { id: S.countId, m: {}, at: {}, sub: {}, shown: {}, again: {}, busy: {}, pend: {}, final: false, seq: {}, all: 0 }; return S.ctAsk; }
+function ctAskMap(){ const S = invS(); if (!S.ctAsk || S.ctAsk.id !== S.countId) S.ctAsk = { id: S.countId, m: {}, at: {}, sub: {}, shown: {}, again: {}, busy: {}, pend: {}, fin: {}, final: false, seq: {}, all: 0 }; return S.ctAsk; }
 function ctAskOpen(){ return Object.values(ctAskMap().m).filter(a => a.stage !== 'ok'); }
 function ctAskOther(){ return STORES.find(s => s !== (invS().count || {}).store) || ''; }
 function ctAskN(v){ return drkNum(Math.round(Math.abs(+v) * 10) / 10); }
@@ -20276,10 +20359,12 @@ function ctAskHTML(a, dlg){
 }
 async function ctAskLoad(item){
   const S = invS(), C = S.count; if (!C || C.status !== 'open') return null;
-  const M = ctAskMap(), n = item ? (M.seq[item] = (M.seq[item] || 0) + 1) : ++M.all, L = await soft(rpc('inv_count_check', { ...tok(), p_id: C.id, p_item: item || null, p_final: M.final }), null);
+  const M = ctAskMap(), n = item ? (M.seq[item] = (M.seq[item] || 0) + 1) : ++M.all, fin = M.final, L = await soft(rpc('inv_count_check', { ...tok(), p_id: C.id, p_item: item || null, p_final: fin || !!(item && M.fin[item]) }), null);
   if (!L || invS().ctAsk !== M || (item ? M.seq[item] !== n : M.all !== n)) return null;
   const was = { ...M.m }; if (item) delete M.m[item]; else M.m = {};
-  L.forEach(a => { const o = was[a.item]; if (o && (o.t !== a.t || o.e !== a.e)) delete M.sub[a.item]; M.m[a.item] = a; }); ctAskPaint(); return L;   // 数或应有变了：打开着的「几瓶？」不留旧的数
+  L.forEach(a => { const o = was[a.item]; if (o && (o.t !== a.t || o.e !== a.e)) delete M.sub[a.item]; M.m[a.item] = a; if (fin && !item) M.fin[a.item] = true; });
+  if (!item && !fin) Object.keys(M.fin).forEach(k => { if (!M.m[k]){ if (was[k]) M.m[k] = was[k]; ctAskLoad(k); } });   // v324：点「完成」时问过的，有的地方没填也接着问
+  ctAskPaint(); return L;   // 数或应有变了：打开着的「几瓶？」不留旧的数
 }
 // 存好一个数以后。刚请他再数一遍、他把数改了 = 已经再数过：还对不上就直接给账，不再问第二次「请再数一遍」
 async function ctAskAfter(item, key, had){   // had = 这一格原来就有数（在别的地方第一次填数不算「再数过」）
@@ -26059,7 +26144,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['ct-go', 'ct-nil', 'ct-ask-ok', 'ctc-why', 'ctc-book', 'ctc-rc', 'keg-go', 'keg-undo'].forEach(a => VIEW_BLOCK.add(a));   // v318
 ['src-add', 'src-edit', 'src-save', 'src-main', 'src-end', 'src-void', 'nf-art-add', 'nf-art-new'].forEach(a => VIEW_BLOCK.add(a));   // v320
-['ct-emp', 'ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
+['ct-emp', 'ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-new', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
 ['buy-idle-off', 'buy-idle-keep', 'sup-ren', 'dp-new', 'dpn-go'].forEach(a => VIEW_BLOCK.add(a));   // v297
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-c-start', 'sup-c-done', 'sup-c-cancel', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['mrb-go'].forEach(a => VIEW_BLOCK.add(a));   // 一次判几条：查看模式只能看（按钮本来就不显示，这里兜底）
@@ -30458,6 +30543,8 @@ document.addEventListener('click', async ev => {
     case 'ct-mv-go': await invLock(el, () => ctMvGo()); break;
     case 'ct-take': await invLock(el, () => ctTake(el)); break;
     case 'ct-add': await ctAddOpen(); break;
+    case 'ct-add-again': { const A = invS().ctAdd; if (A){ A.err = null; ctAddPaint(); ctAddSearch(); } break; }   // v324
+    case 'ct-new': await invLock(el, () => ctNewOpen()); break;   // v324
     case 'ct-add-x': { const A = invS().ctAdd; if (A){ A.pick = null; ctAddDraw(); } break; }
     case 'ct-add-go': await invLock(el, () => ctAddGo(el.dataset.id)); break;
     case 'ct-add-mv': await invLock(el, () => ctAddGo(el.dataset.id, el.dataset.from)); break;
@@ -30820,7 +30907,7 @@ document.addEventListener('click', async ev => {
     case 'inv-f-noplace': { invFormKeep(); const F = invS().form; if (!F) break; F.noplace = !F.noplace;
       if (F.noplace){ F.noplaceStore = curStore(); F.place = null; F.area = null; F.unit_id = null; }   // v237：记下是哪家店的页；看不见的位置选择不留着
       keepScroll(renderInvForm); break; }   // v236：饮料「先不放」/ 又要选位置
-    case 'inv-form-cancel': { const S = invS(), b = (S.form || {}).back || { view: 'home' }; S.form = null; invGo(b.view, b.id); break; }
+    case 'inv-form-cancel': { const S = invS(), b = (S.form || {}).back || { view: 'home' }; S.form = null; if (b.view === 'count' && b.place) S.ctGo = b.place; invGo(b.view, b.id); break; }
     case 'inv-ai-again': { const F = invS().form; if (F) invAiRead(F); break; }
     case 'nf-where': case 'nf-open': case 'nf-np': case 'nf-menu-none': case 'nf-art-add': case 'nf-art-new': case 'nf-art-x': case 'nf-si': case 'nf-si-x': case 'nf-man':
     case 'src-add': case 'src-edit': case 'src-save': case 'src-main': case 'src-end': case 'src-void': case 'buy-card': await nfAct(act, el); break;   // v320
@@ -30838,7 +30925,8 @@ document.addEventListener('click', async ev => {
     case 'inv-dup-same': {   // 是已有的那一件：只给它加这个位置
       $('#photoDlg').close(); const S = invS(), F = S.form, id = el.dataset.id; if (!F) break;
       if (nfOn(F)){ const from0 = F.back || { view: 'home' }, L = nfStores(F).filter(st => !F.np[st]).map(st => nfSel(F, st).place).filter(Boolean);   // v320：是已有的那一件：选好的位置（两家店）都给它加上
-        const go3 = async (i, force, note) => { for (; i < L.length; i++){ try { await rpc('inv_place_item', { ...tok(), p_item: id, p_place: L[i], p_main: false, p_force: !!force, p_note: note || null }); force = false; note = null; } catch(e){ const at = i; if (!invConflict(e, n => go3(at, true, n))) toast(errText(e), true); return; } }
+        const go3 = async (i, force, note) => { for (; i < L.length; i++){ try { await ctDupPlace(from0, id, L[i], force, note); force = false; note = null; } catch(e){ const at = i; if (!invConflict(e, n => go3(at, true, n))) toast(errText(e), true); return; } }
+          if (from0.view === 'count') return ctNewDone(from0, ctFormAt(F, true), t(L.length ? 'inv_placed' : 'ct_new_same', { c: nfCodes(F) }));   // v324
           toast(L.length ? t('inv_placed', { c: nfCodes(F) }) : t('ic_dup_same_open')); S.form = null; S.home = null; S.res = null; S.nav = []; S.card = null; invGo('item', id, { cardFrom: from0 }); };
         await invLock(document.querySelector('#main [data-act="inv-save"]'), () => go3(0)); break; }
       const from = F.back || { view: 'home' };   // v237：物品卡的「返回」回到登记前的那一页（以前可能是很早以前的一页）
@@ -30850,8 +30938,8 @@ document.addEventListener('click', async ev => {
         await invLock(document.querySelector('#main [data-act="inv-save"]'), () => go2()); break;
       }
       const go = async (force, note) => {
-        try { await rpc('inv_place_item', { ...tok(), p_item: id, p_place: place, p_main: false, p_force: !!force, p_note: note || null });
-          LS.set('invLast', place); toast(t('inv_placed', { c: code })); S.form = null; S.home = null; S.res = null; S.nav = []; invGo('item', id, { cardFrom: from }); }
+        try { await ctDupPlace(from, id, place, force, note);
+          LS.set('invLast', place); if (from.view === 'count') return ctNewDone(from, place, t('inv_placed', { c: code })); toast(t('inv_placed', { c: code })); S.form = null; S.home = null; S.res = null; S.nav = []; invGo('item', id, { cardFrom: from }); }
         catch(e){ if (!invConflict(e, n => go(true, n))) toast(errText(e), true); }
       };
       await invLock(document.querySelector('#main [data-act="inv-save"]'), () => go()); break;
