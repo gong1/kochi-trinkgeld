@@ -724,9 +724,29 @@ div.inv-noph.big{width:100%;height:120px;font-size:34px;border-radius:var(--r-m)
 .ct-row{padding:9px 0;border-top:1px solid var(--line)}
 .ct-row:first-of-type{border-top:0}
 .ct-name{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;line-height:1.3}
-.ct-name > span:first-child{flex:1;min-width:0}
+.ct-name > span:first-child{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
 .ct-in{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
 .ct-in .input{width:64px;flex:0 0 64px;padding:0 8px;text-align:center}
+.ct-ed{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-size:18px;color:var(--ink);padding:0}
+.ct-jump button.ct-ord{border-style:dashed;border-color:var(--ink)}
+.ct-put{flex:none;min-height:32px;padding:0 4px;font-size:14px}
+.ct-dl{max-height:46vh;overflow:auto;margin:0 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ct-dr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 0;border-top:1px solid var(--line)}
+.ct-dr:first-child{border-top:0}
+.ct-dr > span:first-child{flex:1 1 140px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.ct-dr button,.wk-r button{flex:none;min-height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-weight:600;font-size:14px;color:var(--ink)}
+.ct-db{display:flex;gap:8px;margin-left:auto}
+.ct-dr button.no{color:var(--neg)}
+.wk-a{border:1.5px solid var(--line);border-radius:var(--r-s);margin-bottom:10px;overflow:hidden}
+.wk-r{display:flex;align-items:center;gap:6px;padding:7px 8px;border-top:1px solid var(--line)}
+.wk-r.h{border-top:0;background:var(--paper);font-weight:700}
+.wk-r > span{flex:1;min-width:0;line-height:1.25;font-size:15px;overflow-wrap:anywhere}
+.wk-r select{flex:none;width:54px;height:42px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-weight:700;font-size:16px;text-align:center;color:var(--ink);padding:0 2px}
+.wk-r button{width:42px;padding:0;font-size:16px}
+.wk-r button:disabled{opacity:.3}
+.wk-e{font-size:12px;font-weight:700;color:var(--celadon-deep);display:block}
+.wk-foot{position:sticky;bottom:-20px;display:flex;gap:10px;align-items:center;background:#fff;border-top:1px solid var(--line);margin:8px -20px -20px;padding:10px 20px 16px}
+.wk-foot .btn{flex:1;margin:0} .wk-foot .link{flex:none}
 .ct-f{flex:none;width:38px;height:44px;border:1.5px solid var(--line);border-radius:var(--r-s);background:#fff;font-weight:700;font-size:16px;padding:0;color:var(--ink)}
 .ct-f.box{width:44px;font-size:13px;font-weight:600;white-space:nowrap}
 .ct-in .input.ct-k{width:50px;flex:0 0 50px}
@@ -984,7 +1004,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v318';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v319';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return new Date(Date.now() + 24 * 3600e3).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
 
@@ -3035,6 +3055,9 @@ Object.assign(I18N.zh, {"__v317": 1, "py_year": "{y} 年（{n} 笔 · {x}）"});
 Object.assign(I18N.de, {"__v317": 1, "py_year": "{y} ({n} · {x})"});
 Object.assign(I18N.zh, {"__v318": 1, "ct_nil": "没有了", "ct_h_spot": "抽盘 · {s}", "ct_spot_info": "这次只数这 {n} 种，几分钟就好。每一种都填；真的没有了，点「没有了」。", "ct_pick_h": "盘点 · {s}", "ct_pick_spot": "🎯 抽盘（约 10 种）", "ct_pick_spot_h": "每周一次，系统挑最需要数的", "ct_pick_full": "📋 全部盘点", "ct_pick_full_h": "整家店每一种都数", "ct_pick_x": "取消", "ct_spot_resume": "已经有一次没做完的盘点，先把它做完。", "ct_ask_many": "{t} 瓶？平时一周只卖约 {w} 瓶。是不是把箱和瓶弄混了？", "ct_ask_many0": "{t} 瓶？最近四周一瓶都没卖。是不是把箱和瓶弄混了？", "ct_ask_high": "比系统算的多 {d} 瓶（应有约 {e}）。是不是数了两遍，或者把箱当成瓶？", "ct_ask_low": "比系统算的少 {d} 瓶（应有约 {e}）。是不是还有别的地方没数？", "ct_ask_ok": "数对了", "ct_ask_fix": "改一下", "ct_ask_h": "这几个数看着不对，请先回答", "ct_ask_first": "先回答上面的问题", "ct_part_h": "有的地方没填（那里按没有算）", "ct_open_spot": "{s} 抽盘进行中（{b} 开始的）›", "ct_spot_due": "{s}：这周的抽盘还没做（约 10 种，几分钟）›", "lv_spot": "抽盘", "lv_never": "还没数过：{x}", "lv_odd_t": "数的时候问过「是不是弄错了」，没有回答", "kg_tile": "换桶了", "kg_h": "🍺 换桶了 · {s}", "kg_hint": "新桶接上的时候点一下。系统用它算一桶实际打了几杯。", "kg_done": "记下了：换了一桶 {n}", "kg_dup": "刚才已经记过了，不用再点", "kg_undo": "撤销", "kg_undone": "已撤销", "kg_log": "最近换的", "kg_none": "还没有记录", "kg_close": "关闭", "err_INV_COUNT_OLD": "这次盘点里有以前哪天填的数，不能和今天的一起算。请点「放弃，重新开始」，今天一次数完。", "err_INV_COUNT_CHANGED": "这个数刚刚被改过了。请看一眼现在的数，再点一次「数对了」。", "err_INV_SPOT_NONE": "最近四周没有卖过能抽盘的饮料，挑不出来。请用「全部盘点」。", "err_INV_KEG_NOT_ALLOWED": "今天在水吧的人、前厅主管或库管才能记换桶。请让他们点。", "err_INV_KEG_LATE": "超过 24 小时，不能撤销了。请告诉老板。", "err_INV_ITEM_OFF_KEG": "这种桶装啤酒现在不卖了，请刷新页面。"});
 Object.assign(I18N.de, {"__v318": 1, "ct_nil": "Keine mehr", "ct_h_spot": "Kurzzählung · {s}", "ct_spot_info": "Heute nur diese {n} Getränke zählen, dauert wenige Minuten. Bitte alle ausfüllen; ist nichts mehr da, „Keine mehr“ tippen.", "ct_pick_h": "Inventur · {s}", "ct_pick_spot": "🎯 Kurzzählung (ca. 10)", "ct_pick_spot_h": "Einmal pro Woche; das System wählt aus", "ct_pick_full": "📋 Komplette Inventur", "ct_pick_full_h": "Alle Getränke im Restaurant zählen", "ct_pick_x": "Abbrechen", "ct_spot_resume": "Es gibt noch eine offene Inventur – bitte zuerst fertig machen.", "ct_ask_many": "{t} Flaschen? Pro Woche werden nur ca. {w} verkauft. Kisten und Flaschen verwechselt?", "ct_ask_many0": "{t} Flaschen? In den letzten vier Wochen wurde keine verkauft. Kisten und Flaschen verwechselt?", "ct_ask_high": "{d} mehr als berechnet (Soll ca. {e}). Doppelt gezählt oder Kisten als Flaschen eingetragen?", "ct_ask_low": "{d} weniger als berechnet (Soll ca. {e}). Steht noch etwas an einem anderen Platz?", "ct_ask_ok": "Zahl stimmt", "ct_ask_fix": "Ändern", "ct_ask_h": "Diese Zahlen sehen falsch aus – bitte zuerst beantworten", "ct_ask_first": "Bitte zuerst die Fragen oben beantworten", "ct_part_h": "Nicht an allen Plätzen ausgefüllt (dort zählt es als leer)", "ct_open_spot": "Kurzzählung {s} läuft (von {b} begonnen) ›", "ct_spot_due": "{s}: Kurzzählung dieser Woche fehlt noch (ca. 10 Getränke, wenige Minuten) ›", "lv_spot": "Kurzzählung", "lv_never": "Noch nie gezählt: {x}", "lv_odd_t": "Beim Zählen wurde nachgefragt, aber nicht geantwortet", "kg_tile": "Fass gewechselt", "kg_h": "🍺 Fass gewechselt · {s}", "kg_hint": "Bitte antippen, sobald das neue Fass angeschlossen ist. Damit wird berechnet, wie viele Gläser ein Fass wirklich ergibt.", "kg_done": "Notiert: neues Fass {n}", "kg_dup": "Wurde gerade schon notiert", "kg_undo": "Rückgängig", "kg_undone": "Rückgängig gemacht", "kg_log": "Zuletzt gewechselt", "kg_none": "Noch kein Eintrag", "kg_close": "Schließen", "err_INV_COUNT_OLD": "In dieser Inventur stehen Zahlen von einem früheren Tag; sie dürfen nicht mit heute gemischt werden. Bitte „Verwerfen, neu beginnen“ tippen und heute alles auf einmal zählen.", "err_INV_COUNT_CHANGED": "Diese Zahl wurde gerade geändert. Bitte die aktuelle Zahl prüfen und noch einmal „Zahl stimmt“ tippen.", "err_INV_SPOT_NONE": "In den letzten vier Wochen wurde kein passendes Getränk verkauft. Bitte „Komplette Inventur“ nehmen.", "err_INV_KEG_NOT_ALLOWED": "Nur wer heute an der Bar ist, die Serviceleitung oder die Lagerverantwortlichen können einen Fasswechsel notieren. Bitte dort Bescheid sagen.", "err_INV_KEG_LATE": "Nach 24 Stunden kann das nicht mehr rückgängig gemacht werden. Bitte dem Chef sagen.", "err_INV_ITEM_OFF_KEG": "Dieses Fassbier wird nicht mehr verkauft, bitte Seite neu laden."});
+// v319（数据库 v240）：盘点顺序、在盘点页改位置
+Object.assign(I18N.zh, {"__v319": 1, "ct_bad_gone": "{n}（{c}）：你填的 {v} 没有存上，它已经不在那里了。请到它现在的位置重新填。", "ct_gone_save": "{n} 刚在别的手机上移走了，你填的 {v} 没有存，免得算两遍。页面已换成最新的：到它现在的位置核对一下。", "ct_add_noedit": "{c} 不归你管，不能从那里搬。先点「两个地方都有」，再请那边的主管或老板把它从 {c} 拿掉。", "ct_put": "📍 放到位置", "ct_put_h": "{n} 放在哪里？", "ct_put_noqty": "选房间、货架和层，下次盘点它就排在那里。", "ct_pl_edit": "改这个位置", "ct_mv": "移到…", "ct_mv_h": "{n} 移到哪里？", "ct_mv_qty": "已经填的 {n} 瓶一起搬过去。", "ct_mv_noqty": "还没填数，只搬位置。搬好后到新位置那里填。", "ct_mv_ok": "✓ {n} 现在在 {c}", "ct_mv_ok_q": "✓ {n} 现在在 {c}，那里一共 {q} 瓶", "ct_mv_bad": "这种饮料有一个数还没存上。先在页面上点那个红色的「没存上，点重试」，存好了再改位置。", "ct_take": "拿掉", "ct_take_q": "{n} 不放在 {c} 了？\n\n只是从这个位置拿掉，饮料还在系统里。", "ct_take_ok": "✓ {n} 已从 {c} 拿掉", "ct_add_here": "＋ 加饮料到这里", "ct_add_h": "加到 {c}", "ct_add_btn": "加", "ct_add_noplace": "还没有位置", "ct_add_else": "已经有别的位置", "ct_add_none": "没找到。可能标了「不卖」，或者还没登记：在「物品」里找一下。", "ct_add_hint": "已经在别的位置的，点「加」以后会问你是搬过来，还是两个地方都有。", "ct_add_hint_spot": "抽盘：这里只有这次要数的几种。别的饮料请在「物品」的位置页里加。", "ct_add_where": "现在登记在：{c}。它是搬到 {h} 来了，还是两个地方都有？", "ct_add_mv": "从 {c} 搬过来", "ct_add_mv_q": "从 {c} 搬过来（那里填的 {n} 瓶一起）", "ct_add_both": "两个地方都有", "ct_miss_back2": "← 返回", "ct_unit": "改名字、说明、特点、加层…（{c}）", "ct_pl_done": "好了，接着数", "ct_walk_btn": "↕ 顺序", "ct_walk_h": "盘点顺序 · {s}", "ct_walk_hint": "你怎么走，就怎么排：点 ▲▼，或者点左边的数字直接选第几个。灰色的是房间，整间一起移动。一个货架里从上到下；没有位置的饮料总在最后。这家店的人盘点都用这个顺序。", "ct_walk_pos": "{n}：第几个", "ct_walk_up": "往前", "ct_walk_down": "往后", "ct_walk_n": "{n} 种", "ct_walk_start": "▶ 从这里开始", "ct_walk_end": "■ 到这里结束", "ct_walk_save": "保存顺序", "ct_walk_ok": "✓ 顺序存好了，以后盘点都这样排", "ct_walk_reset": "恢复原来的顺序", "ct_walk_reset_q": "{s} 恢复成原来的顺序？你排的顺序就没有了。", "ct_walk_reset_ok": "✓ 已恢复原来的顺序", "ct_walk_x_q": "顺序改了还没保存，不要了？", "ct_h319": "新：「↕ 顺序」自己排先数哪里；位置右边的「✎」可以把饮料移走、加进来、改货架。已经填的数不会丢。", "ct_h319_ok": "知道了", "err_INV_SAME_PLACE": "它已经在这个位置了。请选别的位置。", "err_INV_COUNT_GONE": "它已经不在这个位置了，可能别的手机刚改过。页面已换成最新的，请再看一下。", "err_INV_COUNT_HAS_QTY": "这里填着数，不能直接拿掉，不然数就没了。东西在别处：点「移到…」；填错了：先把数清空，再拿掉。", "act_inv_walk_save": "盘点：改顺序", "act_inv_count_move": "盘点：饮料搬位置", "act_inv_count_take": "盘点：从位置拿掉"});
+Object.assign(I18N.de, {"__v319": 1, "ct_bad_gone": "{n} ({c}): Deine Zahl {v} wurde nicht gespeichert, das Getränk steht dort nicht mehr. Bitte am neuen Platz noch einmal eintragen.", "ct_gone_save": "{n} wurde gerade auf einem anderen Handy verschoben. Deine Zahl {v} wurde nicht gespeichert, damit nichts doppelt zählt. Die Seite ist jetzt aktuell – bitte am neuen Platz prüfen.", "ct_add_noedit": "Für {c} bist du nicht zuständig, von dort kannst du nichts verschieben. Bitte „Steht an beiden Plätzen“ wählen und die zuständige Leitung oder den Chef bitten, es aus {c} zu entfernen.", "ct_put": "📍 Platz geben", "ct_put_h": "Wo steht {n}?", "ct_put_noqty": "Raum, Regal und Ebene wählen – ab dann steht es beim Zählen dort.", "ct_pl_edit": "Platz bearbeiten", "ct_mv": "Verschieben…", "ct_mv_h": "Wohin mit {n}?", "ct_mv_qty": "Die schon eingetragenen {n} Fl. gehen mit.", "ct_mv_noqty": "Noch keine Zahl eingetragen – es wird nur der Platz geändert. Danach am neuen Platz zählen.", "ct_mv_ok": "✓ {n} steht jetzt in {c}", "ct_mv_ok_q": "✓ {n} steht jetzt in {c}, dort insgesamt {q} Fl.", "ct_mv_bad": "Bei diesem Getränk ist eine Zahl noch nicht gespeichert. Bitte zuerst den roten Hinweis an der Zeile antippen, danach den Platz ändern.", "ct_take": "Entfernen", "ct_take_q": "{n} steht nicht mehr in {c}?\n\nEs wird nur von diesem Platz entfernt, das Getränk bleibt im System.", "ct_take_ok": "✓ {n} aus {c} entfernt", "ct_add_here": "＋ Getränk hierher", "ct_add_h": "Hinzufügen: {c}", "ct_add_btn": "Dazu", "ct_add_noplace": "Noch ohne Platz", "ct_add_else": "Hat schon einen anderen Platz", "ct_add_none": "Nicht gefunden. Vielleicht als „nicht im Verkauf“ markiert oder noch nicht angelegt: bitte unter „Artikel“ nachsehen.", "ct_add_hint": "Steht es schon woanders, wirst du nach „Dazu“ gefragt, ob es umzieht oder an beiden Plätzen steht.", "ct_add_hint_spot": "Kurzzählung: Hier stehen nur die Getränke dieser Zählung. Andere bitte auf der Platz-Seite unter „Artikel“ hinzufügen.", "ct_add_where": "Aktuell eingetragen: {c}. Ist es nach {h} umgezogen oder steht es an beiden Plätzen?", "ct_add_mv": "Von {c} hierher", "ct_add_mv_q": "Von {c} hierher (mit den {n} Fl. von dort)", "ct_add_both": "Steht an beiden Plätzen", "ct_miss_back2": "← Zurück", "ct_unit": "Name, Beschreibung, Merkmale, Ebenen… ({c})", "ct_pl_done": "Fertig, weiterzählen", "ct_walk_btn": "↕ Reihenfolge", "ct_walk_h": "Zähl-Reihenfolge · {s}", "ct_walk_hint": "So sortieren, wie du läufst: ▲▼ antippen oder links direkt die Position wählen. Grau = Raum, wird als Ganzes verschoben. Im Regal von oben nach unten; Getränke ohne Platz kommen immer zuletzt. Gilt für alle, die in dieser Filiale zählen.", "ct_walk_pos": "{n}: Position", "ct_walk_up": "Nach oben", "ct_walk_down": "Nach unten", "ct_walk_n": "{n} Getränke", "ct_walk_start": "▶ Hier anfangen", "ct_walk_end": "■ Hier aufhören", "ct_walk_save": "Reihenfolge speichern", "ct_walk_ok": "✓ Reihenfolge gespeichert, gilt ab jetzt beim Zählen", "ct_walk_reset": "Ursprüngliche Reihenfolge", "ct_walk_reset_q": "{s}: ursprüngliche Reihenfolge wiederherstellen? Deine Sortierung geht verloren.", "ct_walk_reset_ok": "✓ Ursprüngliche Reihenfolge wiederhergestellt", "ct_walk_x_q": "Die Reihenfolge ist noch nicht gespeichert. Verwerfen?", "ct_h319": "Neu: Mit „↕ Reihenfolge“ legst du fest, wo du anfängst; mit „✎“ am Platz kannst du Getränke verschieben, hinzufügen und das Regal ändern. Eingetragene Zahlen bleiben erhalten.", "ct_h319_ok": "Verstanden", "err_INV_SAME_PLACE": "Es steht schon an diesem Platz. Bitte einen anderen wählen.", "err_INV_COUNT_GONE": "Es steht nicht mehr an diesem Platz, vermutlich wurde es gerade auf einem anderen Handy geändert. Die Seite ist jetzt aktuell, bitte noch einmal ansehen.", "err_INV_COUNT_HAS_QTY": "Hier ist eine Zahl eingetragen – beim Entfernen ginge sie verloren. Steht es woanders: „Verschieben…“. Falsch eingetragen: Zahl zuerst löschen, dann entfernen.", "act_inv_walk_save": "Zählung: Reihenfolge geändert", "act_inv_count_move": "Zählung: Getränk verschoben", "act_inv_count_take": "Zählung: aus Platz entfernt"});
 // ============ 工具 ============
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -3057,7 +3080,7 @@ function t(k, vars){ const EN = state.en && window.KOCHI_EN; let s = EN && EN[k]
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=143'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=144'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -15836,7 +15859,7 @@ function invAiLine(F){
 }
 // v183：选位置和「放位置」页一样用一排按钮（房间 → 货架 → 层），不再是下拉框；门店先用门店标签上选中的那家
 function invPickerHTML(F){
-  const P = invS().pick || [];
+  const P = (invS().pick || []).filter(a => !F.only || a.store === F.only);   // v319：盘点时只能搬到这家店的位置
   if (!P.length) return `<div class="empty">${esc(t('inv_f_noplace'))}</div>${pkRoomOk(curStore()) ? `<div class="chips" style="margin-bottom:8px">${pkNewBtn('room', curStore())}</div>` : ''}`;   // v243
   const stores = [...new Set(P.map(a => a.store))], st = F.store && stores.includes(F.store) ? F.store : stores.includes(curStore()) ? curStore() : stores[0];
   const areas = P.filter(a => a.store === st), A = areas.find(a => a.id === F.area), U = A && (A.units || []).find(u => u.id === F.unit_id);
@@ -15876,8 +15899,8 @@ function pkNewOpen(kind, st, areaId){
       <div class="small muted" style="margin-bottom:8px">${esc(t('pk_unit_hint'))}</div>`;
   }
   dlg.innerHTML = `${body}<div id="pkn-err" class="small" role="alert" style="color:var(--copper);margin:0 0 8px"></div>
-    <button class="btn" data-act="pk-new-save" style="margin:4px 0 8px">${esc(t('inv_save'))}</button><button class="link" data-act="photo-close">${esc(t('cancel'))}</button>`;
-  dlg.showModal();
+    <button class="btn" data-act="pk-new-save" style="margin:4px 0 8px">${esc(t('inv_save'))}</button><button class="link" data-act="${S.view === 'count' ? 'ct-mv-back' : 'photo-close'}">${esc(t('cancel'))}</button>`;
+  if (!dlg.open) dlg.showModal();   // v319：盘点页的「移到…」里点「＋ 新货架」时窗口已经开着
 }
 async function pkNewSave(el){
   const S = invS(), N = S.pkNew; if (!N || el.disabled) return;
@@ -15917,6 +15940,8 @@ async function pkNewSave(el){
     if (a) Object.assign(F, { store: a.store, area: a.id, unit_id: null, place: null, lastUsed: false });
     if (u) invPickUnit(F, u);
     invRepaintPicker(); }
+  else if (N.from === 'count' && S.view === 'count' && S.form && S.form.mode === 'ctmove'){ const F = S.form;   // v319：建好就选上，回到「移到…」
+    if (a) Object.assign(F, { store: a.store, area: a.id, unit_id: null, place: null }); if (u) invPickUnit(F, u); ctMvDraw(); toast(t(a ? (u ? 'pk_unit_ok' : N.kind === 'room' ? 'pk_room_ok' : 'pk_made') : 'pk_made')); }
   else if (N.from === 'qplace' && S.view === 'qplace' && state.tab === 'inv'){ const Q = qpS();
     if (a) Object.assign(Q, { area: a.id, unit_id: null, place: null, hereOpen: false, open: true, auto: false });
     if (u){ Q.unit_id = u.id; qpUnitSet(u); }
@@ -15951,6 +15976,7 @@ function invCodeCtx(id){
   const S = invS(), G = m[1] === 'invs' ? (S.view === 'aform' && S.sform && !S.sform.id ? S.sform : null) : (S.pkNew && S.pkNew.kind === 'room' ? S.pkNew : null);
   return G ? { G, pre: m[1], f: m[2], st: G.store } : null;
 }
+document.addEventListener('input', ev => { if (ev.target && ev.target.id === 'ct-aq'){ const S = invS(), p = ctPlace(S.ctPl), b = document.getElementById('ct-al'); if (S.ctAdd && p && b){ S.ctAdd.q = ev.target.value; b.innerHTML = ctAddRows(p, S.ctAdd.q); b.scrollTop = 0; } } });   // v319：加饮料到这里：搜索
 document.addEventListener('input', ev => {   // v254：新房间（⚙ 设置 → 房间、选位置时「＋ 新房间」）
   const c = invCodeCtx(ev.target && ev.target.id); if (!c) return;
   const code = document.getElementById(c.pre + '-code'); if (!code) return;
@@ -16364,7 +16390,7 @@ async function invUnitSave(){
     await rpc('inv_place_save', { ...tok(), p_id: U.id, p_data: d });
     await invTrSave('place', U.id);   // v100：特点
     S.pick = null;
-    const back = U.back; S.uform = null; S.place = null; S.area = null; toast(t('inv_saved')); invGo(back.view === 'area' ? 'area' : 'place', back.view === 'area' ? back.id : U.id);
+    const back = U.back; S.uform = null; S.place = null; S.area = null; toast(t('inv_saved')); invGo(back.view === 'area' || back.view === 'count' ? back.view : 'place', back.view === 'area' ? back.id : back.view === 'count' ? null : U.id);   // v319：从盘点页来的回盘点页
   } catch(e){ toast(errText(e), true); }
 }
 
@@ -19647,7 +19673,7 @@ async function ctStart(store, kind){
 async function viewInvCount(){
   const S = invS();
   if (!S.count) $('#main').innerHTML = `<div class="loading">${esc(t('loading'))}</div>`;
-  let C; try { C = await rpc('inv_count', { ...tok(), p_id: S.countId }); } catch(e){ if (!invHere('count')) return; if (S.count) toast(errText(e), true); else $('#main').innerHTML = `<button class="link" data-act="ct-back">${esc(ctBackLbl())}</button>${retryHTML(errText(e))}`; return; }
+  let C, gone = []; try { C = await ctFetch(); } catch(e){ if (!invHere('count')) return; if (S.count) toast(errText(e), true); else $('#main').innerHTML = `<button class="link" data-act="ct-back">${esc(ctBackLbl())}</button>${retryHTML(errText(e))}`; return; }
   if (state.tab !== 'inv' || S.view !== 'count') return;
   { const bad = ctBad();   // v177
     if (C.status !== 'open') Object.keys(bad).forEach(k => { ctLostAdd(C, k, bad[k]); delete bad[k]; });   // v254：盘点已经结束：没存上的数再也存不进去，挪到黄框里
@@ -19655,8 +19681,13 @@ async function viewInvCount(){
       const rows = pl === 'x' ? (C.others || []) : (((C.places || []).find(p => p.id === pl) || {}).items || []);
       if (rows.some(x => x.id === it)) return;
       const r = pl === 'x' ? (C.rest || []).find(x => x.id === it) : null;
-      if (r){ C.rest = C.rest.filter(x => x.id !== it); (C.others = C.others || []).push({ ...r, qty: null }); } else delete bad[k]; }); }
+      if (r){ C.rest = C.rest.filter(x => x.id !== it); (C.others = C.others || []).push({ ...r, qty: null }); }
+      else { const o = pl === 'x' ? null : ctPlace(pl), x0 = [...((o && o.items) || []), ...((S.count || {}).others || [])].find(x => x.id === it); if (String(bad[k]).trim() !== '') gone.push(t('ct_bad_gone', { n: x0 ? invName(x0) : '?', c: o ? o.code : t('ct_others'), v: bad[k] })); delete bad[k]; } });   // v319：没存上的数，那一格已经没了：说出来，不悄悄丢掉
+    const show = (S.ctShow || {})[C.id] || {}; (C.rest || []).filter(x => show[x.id]).forEach(x => { C.rest = C.rest.filter(y => y.id !== x.id); (C.others = C.others || []).push({ ...x, qty: null }); }); }   // v319：手动加到「别的地方」、还没填数的行，重新读以后留着
+  if (S.form && S.form.mode === 'ctmove' && !$('#photoDlg').open) S.form = null;   // v319：没做完的「移到…」不留着
   S.count = C; renderInvCount(); if (S.ctAt !== C.id) ctAskLoad(null);   // v318
+  if (gone.length) toast(gone.join('\n'), true);
+  if (S.ctGo){ const g = S.ctGo; S.ctGo = null; S.ctAt = C.id; ctJumpTo(document.querySelector(`.ct-place[data-ctp="${g}"]`)); }   // v319：从「改货架」回来：回到刚才那个位置
   if (S.ctAt !== C.id){ S.ctAt = C.id;   // v179：刚进来（或接着做）：滑到第一个还没填完的位置
     const old = C.status === 'open' && stkCanWrite() && C.day && C.day < bizToday() && S.ctOldOk !== C.id;   // 黄色提示在：先让人看到
     if (!old && ctFilled(C).size) ctJumpTo(document.querySelector('.ct-place:not(.ct-done)')); }
@@ -19666,8 +19697,8 @@ function ctRow(x, placeId){
   if (pk) return ctRowBox(x, placeId, ed, key, bad, pk);   // v233：有箱规格 = 两个框「几箱 + 几瓶」，存之前换成瓶
   // v179：一行名字（右边是 ✓ / 没存上），一行数字框和按钮：¼ ½ ¾、−📦 +📦（一箱）；按钮够大，行不会被挤歪
   return `<div class="ct-row" data-ctrow="${key}" data-item="${x.id}" data-n="${esc((x.name_de || '') + ' ' + (x.name_zh || ''))}" data-filled="${x.qty != null && !bad ? 1 : 0}">
-    <div class="ct-name"><span>${esc(invName(x))}${x.pack_qty ? ` <small class="muted">· ${esc(drkPack(x))}</small>` : ''}</span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}</div>
-    <div class="ct-in"><input class="input" inputmode="decimal" enterkeyhint="next" placeholder="${esc(t('ct_bottles'))}" aria-label="${esc(invName(x))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bad ? esc(ctBad()[key]) : x.qty == null ? '' : esc(drkNum(x.qty))}" ${ed ? '' : 'disabled'}>
+    <div class="ct-name"><span>${esc(invName(x))}${x.pack_qty ? ` <small class="muted">· ${esc(drkPack(x))}</small>` : ''}</span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}${ed && !placeId && !x.placed && !x.off ? ctPutBtn(x) : ''}</div>
+    <div class="ct-in"><input class="input" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('ct_bottles'))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bad ? esc(ctBad()[key]) : x.qty == null ? '' : esc(drkNum(x.qty))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(t('ct_bottles'))}</span>
       ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
       ${ed && x.pack_qty ? `<button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="-${x.pack_qty}" title="${esc(t('ct_minus_box'))}" aria-label="${esc(t('ct_minus_box'))}">−📦</button><button class="ct-f box" data-act="ct-box" data-key="${key}" data-n="${x.pack_qty}" title="${esc(t('ct_add_box'))}" aria-label="${esc(t('ct_add_box'))}">+📦</button>` : ed && !crtKeg(x) ? `<button class="ct-f box" data-act="stk-pack-set" data-id="${x.id}" title="${esc(t('stk_pack_set'))}" aria-label="${esc(t('stk_pack_set'))}" style="width:auto;padding:0 8px;font-size:13px;white-space:nowrap">${esc(t('stk_pack_short'))}</button>` : ''}</div></div>`;
 }
@@ -19675,12 +19706,13 @@ function ctRow(x, placeId){
 function ctRowBox(x, placeId, ed, key, bad, pk){
   const bv = bad ? stkNum(ctBad()[key]) : x.qty == null ? null : +x.qty, w = bv == null ? '' : Math.floor(bv / pk.q + 1e-9), r = bv == null ? '' : Math.round((bv - w * pk.q) * 1000) / 1000;
   return `<div class="ct-row" data-ctrow="${key}" data-item="${x.id}" data-n="${esc((x.name_de || '') + ' ' + (x.name_zh || ''))}" data-filled="${x.qty != null && !bad ? 1 : 0}">
-    <div class="ct-name"><span>${esc(invName(x))} <small class="muted">· ${esc(drkPack(x))}</small></span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}</div>
+    <div class="ct-name"><span>${esc(invName(x))} <small class="muted">· ${esc(drkPack(x))}</small></span><span class="ct-ok${bad || ctLostHas(key) ? ' bad' : ''}" id="ct-ok-${esc(key)}">${ctBadMark(key)}</span>${ed ? `<button class="link ct-nil" data-act="ct-nil" data-key="${esc(key)}">${esc(t('ct_nil'))}</button>` : ''}${ed && !placeId && !x.placed && !x.off ? ctPutBtn(x) : ''}</div>
     <div class="ct-in"><input class="input ct-k" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('crt_n_crates'))}" data-ctk="${key}" data-pq="${pk.q}" value="${bv == null ? '' : esc(String(w))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(drkUnit(pk.u))}</span><span class="ct-u">+</span>
       <input class="input ct-b" inputmode="decimal" enterkeyhint="next" aria-label="${esc(invName(x) + ' · ' + t('ct_bottles'))}" data-ct="${key}" data-place="${placeId || ''}" data-item="${x.id}" value="${bv == null ? '' : esc(drkNum(r))}" ${ed ? '' : 'disabled'}><span class="ct-u">${esc(t('ct_bottles'))}</span>
       ${ed ? [['¼', 0.25], ['½', 0.5], ['¾', 0.75]].map(([l, f]) => `<button class="ct-f" data-act="ct-frac" data-key="${key}" data-f="${f}" title="${esc(t('ct_frac_t'))}" aria-label="${esc(t('ct_frac_t'))} ${l}">${l}</button>`).join('') : ''}
       <span class="ct-t" id="ct-t-${esc(key)}">${bv != null && bv >= pk.q ? '= ' + esc(t('stk_l_bottles', { n: drkNum(bv) })) : ''}</span></div></div>`;
 }
+function ctPutBtn(x){ return `<button class="link ct-put" data-act="ct-put" data-id="${esc(x.id)}">${esc(t('ct_put'))}</button>`; }   // v319：还没有位置的饮料：盘点时直接放到一个位置上
 function ctTot(key){ const ki = document.querySelector(`[data-ctk="${key}"]`), s = document.getElementById('ct-t-' + key); if (!ki || !s) return;
   const P = crtPairRead(ki, document.querySelector(`[data-ct="${key}"]`)); s.textContent = P.bad ? '?' : P.q != null ? '= ' + t('stk_l_bottles', { n: drkNum(P.q) }) : ''; }
 // v177：没存上的数记在这里（key → 输入框里的字），行上显示红色的「没存上」，重画页面也不丢
@@ -19743,17 +19775,178 @@ function renderInvCount(){
   const hint1 = !LS.get('ctHintSeen', false); if (hint1) LS.set('ctHintSeen', true);   // v237：长说明第一次展开，以后收起来
   $('#main').innerHTML = `${top0}
     <details class="fold" style="margin-bottom:8px"${hint1 ? ' open' : ''}><summary>${esc(t('ct_how'))}</summary><div class="inner small muted">${esc(t('ct_hint'))} ${esc(t('ct_hint2'))}</div></details>
+    ${ed && !LS.get('ctHint319', false) ? `<div class="infobox" id="ct-h319">${esc(t('ct_h319'))} <button class="link" data-act="ct-h319">${esc(t('ct_h319_ok'))}</button></div>` : ''}
     <div class="ct-bar" style="top:${top}px"><div class="ct-top"><div class="ct-prog" id="ct-prog"></div>
         <button data-act="ct-search" class="${S.ctQOn ? 'on' : ''}" aria-label="${esc(t('ct_q'))}">🔍</button><button data-act="ct-only" class="${S.ctOnly ? 'on' : ''}">${esc(t('ct_only'))}</button>${ed ? `<button class="go" data-act="ct-finish">${esc(t('ct_finish_short'))}</button>` : ''}</div>
       ${S.ctQOn ? `<input type="search" class="input" id="ct-q" placeholder="${esc(t('ct_q'))}" value="${esc(S.ctQ || '')}" autocomplete="off" style="margin-top:6px">` : ''}
-      <div class="ct-jump">${areas.map(a => `<button data-act="ct-jump" data-a="${esc(a.k)}">${esc(a.name)}</button>`).join('')}<button data-act="ct-jump" data-a="x">${esc(t('ct_x'))}</button></div></div>
-    ${(C.places || []).length ? (C.places || []).map(p => `<div class="sheet ct-place" data-cta="${esc(ctArea(p))}" style="margin-bottom:10px"><div class="inv-row" style="align-items:center">${invImg(p.photo_t, 'sm')}<div class="inv-txt">
-        <strong>${esc(invName(p, 'area'))} · ${esc(invName(p, 'unit'))}</strong> <span class="ct-tick">✓</span><div class="small muted">${esc(p.code)}${p.pos ? ' · ' + esc(invPosText(p.pos)) : ''}</div></div></div>
+      <div class="ct-jump">${ed && (C.places || []).length > 1 ? `<button class="ct-ord" data-act="ct-walk">${esc(t('ct_walk_btn'))}</button>` : ''}${areas.map(a => `<button data-act="ct-jump" data-a="${esc(a.k)}">${esc(a.name)}</button>`).join('')}<button data-act="ct-jump" data-a="x">${esc(t('ct_x'))}</button></div></div>
+    ${(C.places || []).length ? (C.places || []).map(p => `<div class="sheet ct-place" data-cta="${esc(ctArea(p))}" data-ctp="${esc(p.id)}" style="margin-bottom:10px"><div class="inv-row" style="align-items:center">${invImg(p.photo_t, 'sm')}<div class="inv-txt">
+        <strong>${esc(invName(p, 'area'))} · ${esc(invName(p, 'unit'))}</strong> <span class="ct-tick">✓</span><div class="small muted">${esc(p.code)}${p.pos ? ' · ' + esc(invPosText(p.pos)) : ''}</div></div>${ed && p.edit ? `<button class="ct-ed" data-act="ct-pl" data-id="${esc(p.id)}" aria-label="${esc(t('ct_pl_edit') + ' ' + p.code)}" title="${esc(t('ct_pl_edit'))}">✎</button>` : ''}</div>
         ${(p.items || []).map(x => ctRow(x, p.id)).join('')}</div>`).join('') : C.kind === 'spot' ? '' : `<div class="small" style="color:var(--copper);margin-bottom:10px">${esc(t('ct_place_none'))}</div>`}
     <div data-cta="x"><h3>${esc(t('ct_others'))}</h3><div class="small muted">${esc(t('ct_others_hint'))}</div><div class="sheet ct-place" style="margin-bottom:10px">${others.map(x => ctRow(x, null)).join('')}
       ${ed && (more.length || (C.rest || []).length) ? `<select class="input" data-ctadd="1" aria-label="${esc(t('ct_add_more'))}" style="margin-top:8px"><option value="">${esc(t('ct_add_more'))}</option>${more.length ? `<optgroup label="${esc(t('ct_add_g1'))}">${more.map(x => `<option value="${x.id}">${esc(invName(x))}</option>`).join('')}</optgroup>` : ''}${(C.rest || []).length ? `<optgroup label="${esc(t('ct_add_g2'))}">${C.rest.map(x => `<option value="${x.id}">${esc(invName(x))}${x.off ? ' · ' + esc(t('il_f_off')) : ''}</option>`).join('')}</optgroup>` : ''}</select>` : ''}</div></div>
     ${ed ? `<button class="btn" data-act="ct-finish">${esc(t('ct_finish'))}</button><button class="link danger tap" data-act="ct-cancel" style="margin-top:12px">${esc(t('ct_cancel'))}</button>` : ''}`;
   invLoadPhotos(); ctRefresh(); ctAskPaint();
+}
+// ---------- v319（数据库 v240，老板反馈 59f2a30a）：盘点页自己定顺序、直接改位置 ----------
+// 改位置以前：正在打的数先存完；这种饮料有没存上的数就先不动它（搬走以后那一格没了，数会丢）
+async function ctFlush(item){
+  const a = document.activeElement; if (a && a.dataset && (a.dataset.ct || a.dataset.ctk)) a.blur();
+  await new Promise(r => setTimeout(r, 0)); await Promise.all(Object.values(invS().ctChain || {}));
+  if (item && Object.keys(ctBad()).some(k => k.slice(k.indexOf(':') + 1) === item)){ toast(t('ct_mv_bad'), true); return false; }
+  return invHere('count') && !!invS().count;
+}
+async function ctReload(){ await keepScroll(viewInvCount); ctAskLoad(null); }
+function ctFocused(){ const a = document.activeElement; return !!(a && a.dataset && (a.dataset.ct || a.dataset.ctk)); }
+function ctSeqSum(){ return Object.values(invS().ctSeq || {}).reduce((a, b) => a + b, 0); }
+// 读盘点：正在打的、正在存的先存完；读的时候又存了别的数，读到的就是旧的 → 再读一次（不然刚填的数会显示成空的）
+async function ctFetch(){
+  const S = invS();
+  for (let i = 0; ; i++){
+    if (S.count && S.count.id === S.countId) await ctFlush();
+    const n = ctSeqSum(), id = S.countId, C = await rpc('inv_count', { ...tok(), p_id: id });
+    if (i >= 3 || !invHere('count') || (n === ctSeqSum() && !(S.count && ctFocused()))) return C;
+  }
+}
+function ctPlace(id){ return ((invS().count || {}).places || []).find(p => p.id === id) || null; }
+function ctPlName(p){ return `${invName(p, 'area')} · ${invName(p, 'unit')}${p.pos ? ' · ' + invPosText(p.pos) : ''}`; }
+function ctDlg(html, keep){ const d = $('#photoDlg'), y = keep ? d.scrollTop : 0, o = d.querySelector('.ct-dl'), y2 = keep && o ? o.scrollTop : 0; d.innerHTML = html; const h = d.querySelector('h2'); if (h) h.style.paddingRight = '62px'; if (!d.open) d.showModal(); d.scrollTop = y; const n = d.querySelector('.ct-dl'); if (n) n.scrollTop = y2; }
+// 操作失败：盘点已经结束 / 别的手机先搬走了 → 关掉窗口，把页面换成最新的
+function ctPlFail(e){ const m = String(e && e.message || ''), say = () => toast(errText(e), true);
+  if (['INV_COUNT_DONE', 'INV_COUNT_GONE', 'NOT_FOUND', 'INV_ITEM_OFF', 'INV_PLACE_OFF'].includes(m)){ const S = invS(), d = $('#photoDlg'); if (S.form && S.form.mode === 'ctmove') S.form = null; if (d.open) d.close(); if (m === 'INV_PLACE_OFF') S.pick = null; if (invHere('count')) ctReload().then(say, say); else say(); } else say(); }
+// 放不得的提醒里「换一个」：回到刚才的窗口，不是关掉重来
+function ctConflictBack(act){ const b = document.querySelector('#photoDlg [data-act="photo-close"]'); if (b) b.dataset.act = act; }
+// ✎：这个位置上有什么、加饮料、拍照、改货架
+async function ctPlOpen(id){ if (!await ctFlush()) return; invS().ctPl = id; ctPlDraw(); }
+function ctPlDraw(keep){
+  const S = invS(), C = S.count, p = ctPlace(S.ctPl); if (!C || C.status !== 'open'){ const d = $('#photoDlg'); if (d.open) d.close(); return; }
+  if (!p){ const d = $('#photoDlg'); if (d.open) d.close(); return; }   // 最后一种也搬走了：盘点页上没有这个位置了
+  ctDlg(`<h2 style="margin-top:0">${esc(ctPlName(p))}</h2><div class="small muted num" data-ctplv="${esc(p.id)}" style="margin:-6px 0 8px">${esc(p.code)}</div>
+    <div class="ct-dl">${(p.items || []).map(x => `<div class="ct-dr"><span>${esc(invName(x))}${x.qty != null ? ` <small class="muted">· ${esc(t('stk_l_bottles', { n: drkNum(x.qty) }))}</small>` : ''}</span><span class="ct-db"><button data-act="ct-mv" data-id="${esc(x.id)}" data-from="${esc(p.id)}">${esc(t('ct_mv'))}</button><button class="no" data-act="ct-take" data-id="${esc(x.id)}" data-from="${esc(p.id)}">${esc(t('ct_take'))}</button></span></div>`).join('')}</div>
+    <button class="btn ghost" data-act="ct-add" style="margin-bottom:8px">${esc(t('ct_add_here'))}</button>
+    <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;margin:0 0 8px">${esc(t(p.photo_t ? 'inv_photo_retake' : 'inv_photo_take'))}<input type="file" accept="image/*" capture="environment" data-invphoto="ctplace" hidden></label>
+    <button class="btn ghost" data-act="ct-unit" data-id="${esc(p.unit_id)}" style="height:auto;min-height:50px;padding:8px 14px;margin-bottom:8px;white-space:normal">${esc(t('ct_unit', { c: p.unit_code || p.code }))}</button>
+    <button class="btn" data-act="ct-miss-back">${esc(t('ct_pl_done'))}</button>`, keep);
+}
+// 移到…：选房间 → 货架 → 层（和「放位置」同一排按钮），已经填的数一起搬
+async function ctMvOpen(item, from){
+  if (!await ctFlush(item)) return;
+  const S = invS(), C = S.count, p = from ? ctPlace(from) : null, x = (p ? p.items : [...(C.others || []), ...(C.rest || [])]).find(i => i.id === item); if (!x) return;
+  if (!S.pick){ const k = await soft(rpc('inv_pick', tok()), null); if (!k) return toast(t('err_NETWORK'), true); S.pick = k; if (!invHere('count')) return; }
+  if (!S.home) soft(rpc('inv_home', tok()), null).then(h => { if (h && !S.home) S.home = h; if (S.form && S.form.mode === 'ctmove') invRepaintPicker(); });   // 「＋ 新房间」要看他能不能建
+  const a = p && S.pick.find(z => z.store === C.store && z.code === ctArea(p));
+  S.form = { mode: 'ctmove', only: C.store, store: C.store, area: a ? a.id : null, unit_id: null, place: null, item, from: from || null, x };
+  ctMvDraw();
+}
+function ctMvDraw(){
+  const F = invS().form; if (!F || F.mode !== 'ctmove') return;
+  ctDlg(`<h2 style="margin-top:0">${esc(t(F.from ? 'ct_mv_h' : 'ct_put_h', { n: invName(F.x) }))}</h2>
+    <div class="small muted" style="margin-bottom:8px">${esc(F.x.qty != null ? t('ct_mv_qty', { n: drkNum(F.x.qty) }) : t(F.from ? 'ct_mv_noqty' : 'ct_put_noqty'))}</div>
+    <div id="inv-picker">${invPickerHTML(F)}</div>
+    <button class="btn" data-act="ct-mv-go" style="margin:6px 0 8px"><span id="inv-save-to">${esc(invSaveLabel(F))}</span></button>
+    <button class="link tap" data-act="ct-mv-x">${esc(t('cancel'))}</button>`);
+}
+async function ctMvGo(force, note){
+  const S = invS(), C = S.count, F = S.form; if (!C || !F || F.mode !== 'ctmove') return;
+  if (!F.place){ const room = invPickRoom(F); if (!room) return toast(t('inv_need_place'), true);
+    try { F.place = await rpc('inv_area_spot', { ...tok(), p_area: room.id }); } catch(e){ return toast(errText(e), true); }
+    S.pick = await soft(rpc('inv_pick', tok()), S.pick); const h = invPickFind(F.place); if (h) F.unit_id = h.u.id; }
+  const code = invPickCode(); let r;
+  try { r = await rpc('inv_count_move', { ...tok(), p_id: C.id, p_item: F.item, p_from: F.from, p_to: F.place, p_force: !!force, p_note: note || null }); }
+  catch(e){ const d = $('#photoDlg'); if (String(e && e.message || '').startsWith('INV_CONFLICT:') && d.open) d.close();
+    if (invConflict(e, n => ctMvGo(true, n))) ctConflictBack('ct-mv-back'); else ctPlFail(e); return; }
+  ctMvDone(F, t(r && r.moved != null ? 'ct_mv_ok_q' : 'ct_mv_ok', { n: invName(F.x), c: code, q: r && r.qty != null ? drkNum(r.qty) : '' }));
+}
+// 搬好 / 拿掉 / 加好以后：关窗口、读最新的；从 ✎ 来的再打开那个位置，接着改下一种
+async function ctMvDone(F, msg){
+  const S = invS(), d = $('#photoDlg'), back = F && F.pl !== undefined ? F.pl : F ? F.from : null; S.form = null; S.home = null; S.place = null; S.area = null; S.item = null; S.card = null; ilS().data = null;   // 别的页面（位置页、物品卡、物品表）下次重新读
+  if (F && F.item && S.count) delete ((S.ctShow || {})[S.count.id] || {})[F.item];
+  if (d.open) d.close(); await ctReload();
+  if (back && invHere('count') && !d.open){ S.ctPl = back; if (ctPlace(back)) ctPlDraw(); }
+  toast(msg);   // 最后才说：先说的会被重新打开的窗口挡住
+}
+async function ctTake(btn){
+  const S = invS(), C = S.count, id = btn.dataset.id, from = btn.dataset.from, p = ctPlace(from), x = p && (p.items || []).find(i => i.id === id); if (!C || !x || !await ctFlush(id)) return;
+  if (+x.qty > 0) return toast(t('err_INV_COUNT_HAS_QTY'), true);
+  if (!confirm(t('ct_take_q', { n: invName(x), c: p.code }))) return;
+  try { await rpc('inv_count_take', { ...tok(), p_id: C.id, p_item: id, p_place: from }); } catch(e){ return ctPlFail(e); }
+  ctMvDone({ pl: from, item: id }, t('ct_take_ok', { n: invName(x), c: p.code }));
+}
+// ＋ 加饮料到这里：名单 = 这次盘点里的饮料（没有位置的排前面）；已经在别处的，问是搬过来还是两个地方都有
+function ctAddList(p){
+  const C = invS().count, here = new Set((p.items || []).map(x => x.id)), at = {};
+  (C.places || []).forEach(z => (z.items || []).forEach(x => { (at[x.id] = at[x.id] || []).push({ id: z.id, code: z.code, edit: z.edit, qty: x.qty }); }));
+  const seen = new Set();
+  return [...(C.others || []), ...(C.rest || [])].filter(x => !here.has(x.id) && !x.off && !seen.has(x.id) && seen.add(x.id)).map(x => ({ ...x, at: at[x.id] || [] }))
+    .sort((a, b) => (a.at.length > 0) - (b.at.length > 0) || invName(a).localeCompare(invName(b)));
+}
+async function ctAddOpen(){ if (!await ctFlush()) return; const S = invS(); S.ctAdd = { q: '', pick: null }; ctAddDraw(); }
+function ctAddDraw(){
+  const S = invS(), p = ctPlace(S.ctPl), A = S.ctAdd; if (!p || !A) return;
+  const x = A.pick && ctAddList(p).find(i => i.id === A.pick);
+  if (x) return ctDlg(`<h2 style="margin-top:0">${esc(invName(x))}</h2><div style="margin-bottom:12px;line-height:1.45">${esc(t('ct_add_where', { c: x.at.map(a => a.code).join(', '), h: p.code }))}</div>
+    ${x.at.filter(a => a.edit).map(a => `<button class="btn" data-act="ct-add-mv" data-id="${esc(x.id)}" data-from="${esc(a.id)}" style="height:auto;min-height:50px;padding:8px 14px;margin-bottom:8px;white-space:normal">${esc(t(a.qty != null ? 'ct_add_mv_q' : 'ct_add_mv', { c: a.code, n: a.qty != null ? drkNum(a.qty) : '' }))}</button>`).join('')}
+    ${x.at.some(a => !a.edit) ? `<div class="small" style="color:var(--copper);margin-bottom:8px">${esc(t('ct_add_noedit', { c: x.at.filter(a => !a.edit).map(a => a.code).join(', ') }))}</div>` : ''}
+    <button class="btn ghost" data-act="ct-add-both" data-id="${esc(x.id)}" style="margin-bottom:8px">${esc(t('ct_add_both'))}</button><button class="link tap" data-act="ct-add-x">${esc(t('ct_miss_back2'))}</button>`);
+  ctDlg(`<h2 style="margin-top:0">${esc(t('ct_add_h', { c: p.code }))}</h2>
+    <input type="search" class="input" id="ct-aq" placeholder="${esc(t('ct_q'))}" value="${esc(A.q)}" autocomplete="off" style="margin-bottom:8px">
+    <div class="ct-dl" id="ct-al">${ctAddRows(p, A.q)}</div>
+    <div class="small muted" style="margin-bottom:10px">${esc(t(S.count.kind === 'spot' ? 'ct_add_hint_spot' : 'ct_add_hint'))}</div>
+    <button class="link tap" data-act="ct-pl-back">${esc(t('ct_miss_back2'))}</button>`);
+}
+function ctAddRows(p, q){
+  q = String(q || '').trim().toLowerCase(); const L = ctAddList(p).filter(x => !q || `${x.name_de || ''} ${x.name_zh || ''}`.toLowerCase().includes(q));
+  return L.length ? L.map(x => `<div class="ct-dr"><span>${esc(invName(x))}<br><small class="muted">${esc(x.at.length ? x.at.map(a => a.code).join(', ') : x.placed ? t('ct_add_else') : t('ct_add_noplace'))}</small></span><button data-act="ct-add-go" data-id="${esc(x.id)}">${esc(t('ct_add_btn'))}</button></div>`).join('') : `<div class="empty">${esc(t('ct_add_none'))}</div>`;
+}
+async function ctAddGo(id, from){   // from：undefined = 看情况；null = 两个地方都有；编号 = 从那里搬过来
+  const S = invS(), C = S.count, p = ctPlace(S.ctPl), x = p && ctAddList(p).find(i => i.id === id); if (!C || !x || !await ctFlush(id)) return;
+  if (from === undefined && x.at.length){ S.ctAdd.pick = id; return ctAddDraw(); }
+  const run = async (force, note) => {
+    try {
+      let r = null;
+      if (from || !x.placed) r = await rpc('inv_count_move', { ...tok(), p_id: C.id, p_item: id, p_from: from || null, p_to: p.id, p_force: !!force, p_note: note || null });   // 没有位置的：「别的地方」填过的数一起过来
+      else await rpc('inv_place_item', { ...tok(), p_item: id, p_place: p.id, p_main: false, p_force: !!force, p_note: note || null });
+      ctMvDone({ pl: p.id, item: id }, t(r && r.moved != null ? 'ct_mv_ok_q' : 'ct_mv_ok', { n: invName(x), c: p.code, q: r && r.qty != null ? drkNum(r.qty) : '' }));
+    } catch(e){ const d = $('#photoDlg'); if (String(e && e.message || '').startsWith('INV_CONFLICT:') && d.open) d.close(); if (invConflict(e, n => run(true, n))) ctConflictBack('ct-pl-back'); else ctPlFail(e); } };
+  await run(false, null);
+}
+async function ctPlPhoto(file){
+  const S = invS(), p = ctPlace(S.ctPl); if (!p) return;
+  let prep; try { prep = await invPrep(file); } catch(e){ toast(t('err_GENERIC'), true); return; }
+  toast(t('inv_uploading'));
+  try { const up = await invUpload('p', prep); await rpc('inv_place_photo', { ...tok(), p_place: p.id, p_photo: up.photo, p_photo_t: up.photo_t });
+    toast(t('inv_photo_saved')); S.home = null; S.area = null; S.place = null; if (!invHere('count')) return;
+    const q = ctPlace(p.id); if (q) q.photo_t = up.photo_t;   // 只换这张照片，不重画整页：他可能已经接着数了
+    const im = document.querySelector(`.ct-place[data-ctp="${p.id}"] .inv-ph`); if (im){ im.outerHTML = invImg(up.photo_t, 'sm'); invLoadPhotos(); }
+    if (q && $('#photoDlg').open && document.querySelector(`#photoDlg [data-ctplv="${p.id}"]`)) ctPlDraw(true); }   // 窗口还是这个位置的才重画（可能已经打开「顺序」了）
+  catch(e){ toast(errText(e), true); }
+}
+// 改货架名字、说明、特点、加层、停用：用原来的那一页，存完 / 取消回到盘点页的这个位置
+async function ctUnit(id){ if (!await ctFlush()) return; const S = invS(), at = S.ctPl, d = $('#photoDlg'); if (d.open) d.close(); await invUnitOpen(id); if (S.view === 'unit' && S.uform){ S.uform.back = { view: 'count' }; S.ctGo = at; S.count = null; } }
+// ↕ 顺序：房间一间一间地走，货架在自己的房间里排；第一个 = 开始，最后一个 = 结束
+async function ctWalkOpen(){
+  if (!await ctFlush()) return;
+  const S = invS(), C = S.count, W = await soft(rpc('inv_walk', { ...tok(), p_store: C.store }), null); if (!invHere('count') || !S.count) return;
+  if (!W) return toast(t('err_NETWORK'), true);
+  S.ctWalk = { store: C.store, areas: W.areas || [], set: W.set, dirty: false }; ctWalkDraw();
+}
+function ctWalkDraw(keep){
+  const W = invS().ctWalk; if (!W) return; const A = W.areas, last = A.length - 1;
+  const row = (kind, i, j, n, name, cls, mark) => { const d = `data-a="${i}"${j == null ? '' : ` data-u="${j}"`}`, k = j == null ? i : j;
+    return `<div class="wk-r${cls}"><select data-wk="1" ${d} aria-label="${esc(t('ct_walk_pos', { n: name.t }))}">${Array.from({ length: n }, (_, z) => `<option value="${z}"${z === k ? ' selected' : ''}>${z + 1}</option>`).join('')}</select><span>${mark}${name.h}</span><button data-act="ct-wk" data-d="-1" ${d}${k ? '' : ' disabled'} aria-label="${esc(t('ct_walk_up') + ' ' + name.t)}">▲</button><button data-act="ct-wk" data-d="1" ${d}${k < n - 1 ? '' : ' disabled'} aria-label="${esc(t('ct_walk_down') + ' ' + name.t)}">▼</button></div>`; };
+  ctDlg(`<h2 style="margin-top:0">${esc(t('ct_walk_h', { s: W.store }))}</h2><div class="small muted" style="margin-bottom:10px">${esc(t('ct_walk_hint'))}</div>
+    ${A.map((a, i) => `<div class="wk-a">${row('a', i, null, A.length, { t: invName(a), h: esc(invName(a)) }, ' h', '')}${a.units.map((u, j) => row('u', i, j, a.units.length, { t: invName(u) || u.code, h: `${esc(invName(u) || u.code)} <small class="muted">${esc(u.code)} · ${esc(t('ct_walk_n', { n: u.n }))}</small>` }, '',
+      i === 0 && j === 0 ? `<span class="wk-e">${esc(t('ct_walk_start'))}</span>` : i === last && j === a.units.length - 1 ? `<span class="wk-e">${esc(t('ct_walk_end'))}</span>` : '')).join('')}</div>`).join('')}
+    ${W.set ? `<button class="link tap" data-act="ct-walk-reset">${esc(t('ct_walk_reset'))}</button>` : ''}
+    <div class="wk-foot"><button class="btn" data-act="ct-walk-save">${esc(t('ct_walk_save'))}</button><button class="link tap" data-act="ct-walk-x">${esc(t('cancel'))}</button></div>`, keep);
+}
+function ctWalkMove(a, u, to){ const W = invS().ctWalk; if (!W) return; const L = u == null ? W.areas : (W.areas[a] || {}).units, k = u == null ? a : u; if (!L || to < 0 || to >= L.length || to === k) return; L.splice(to, 0, L.splice(k, 1)[0]); W.dirty = true; ctWalkDraw(true); }
+async function ctWalkSave(btn, reset){
+  const S = invS(), W = S.ctWalk; if (!W || btn.disabled) return; if (reset && !confirm(t('ct_walk_reset_q', { s: W.store }))) return;
+  btn.disabled = true;
+  try { await rpc('inv_walk_save', { ...tok(), p_store: W.store, p_areas: reset ? [] : W.areas.map(a => a.id), p_units: reset ? [] : W.areas.flatMap(a => a.units.map(u => u.id)) }); }
+  catch(e){ btn.disabled = false; toast(errText(e), true); return; }
+  S.ctWalk = null; const d = $('#photoDlg'); if (d.open) d.close(); toast(t(reset ? 'ct_walk_reset_ok' : 'ct_walk_ok')); if (invHere('count')){ await viewInvCount(); ctAskLoad(null); window.scrollTo(0, 0); }
 }
 // v318（数据库 v239）：离谱的数当场问。规则只在数据库里（inv_count_ask）；每存一个数问一次这种饮料，进页面和点「完成」时问全部
 function ctAskMap(){ const S = invS(); if (!S.ctAsk || S.ctAsk.id !== S.countId) S.ctAsk = { id: S.countId, m: {}, at: {}, seq: {}, all: 0 }; return S.ctAsk; }
@@ -19788,16 +19981,20 @@ async function ctSave(inp){
   const seq = S.ctSeq = S.ctSeq || {}, n = seq[key] = (seq[key] || 0) + 1;   // v177：同一个数连着改几次，只认最后一次的结果
   mark('…');
   const run = async () => {
-    try { await rpc('inv_count_set', { ...tok(), p_id: C.id, p_place: inp.dataset.place || null, p_item: inp.dataset.item, p_qty: q });
-      const C2 = invS().count && invS().count.id === C.id ? invS().count : C;   // 保存期间页面重读过：数记到现在的那份数据里
+    try { const C2 = invS().count && invS().count.id === C.id ? invS().count : C;   // 保存期间页面重读过：数记到现在的那份数据里
       const tgt = inp.dataset.place ? ((C2.places || []).find(p => p.id === inp.dataset.place) || {}).items || [] : C2.others || [];
-      const x = tgt.find(i => i.id === inp.dataset.item); if (x) x.qty = q;
+      const x = tgt.find(i => i.id === inp.dataset.item);
+      await rpc('inv_count_set', { ...tok(), p_id: C.id, p_place: inp.dataset.place || null, p_item: inp.dataset.item, p_qty: q, p_was: x && x.qty != null ? x.qty : null });   // v319：p_was = 页面上原来的数；别的手机刚把它搬走了就不收（不然算两遍）
+      if (x) x.qty = q; { const C3 = invS().count; if (C3 && C3 !== C2 && C3.id === C.id){ const x3 = (inp.dataset.place ? ((C3.places || []).find(p => p.id === inp.dataset.place) || {}).items || [] : C3.others || []).find(i => i.id === inp.dataset.item); if (x3) x3.qty = q; } }
       if (seq[key] === n){ delete bad[key]; mark(`<span title="${esc(t('ct_saved'))}">✓</span>`); ctAskMap().at[inp.dataset.item] = key; ctAskLoad(inp.dataset.item); } }   // v318：数离谱就当场问
     catch(e){ if (seq[key] === n){
       if (String(e && e.message) === 'INV_COUNT_DONE'){   // v254：盘点已经结束：不给重试（重试也存不进去），这个数记到上面的黄框里；别的没存上的也挪过去
         delete bad[key]; ctLostAdd(C, key, q == null ? v : drkNum(q)); Object.keys(bad).forEach(k => { ctLostAdd(C, k, bad[k]); delete bad[k]; }); mark(ctBadMark(key));
         if (!S.ctClosedSaid || S.ctClosedSaid !== C.id){ S.ctClosedSaid = C.id; toast(t('ct_closed_toast'), true); }
         setTimeout(() => { if (invHere('count')) viewInvCount(); }, 1200); }   // v206：页面刷新成已完成（格子不能再填）
+      else if (String(e && e.message) === 'INV_COUNT_GONE'){   // v319：别的手机刚把它移走了：不重试，页面换成最新的，把他填的数说出来
+        delete bad[key]; mark(''); const nm = (document.querySelector(`[data-ctrow="${key}"] .ct-name span`) || {}).textContent || '';
+        setTimeout(async () => { if (invHere('count')) await ctReload(); toast(t('ct_gone_save', { n: nm.trim(), v: q == null ? v : drkNum(q) }), true); }, 0); }
       else { bad[key] = v; mark(ctBadMark(key)); toast(errText(e), true); } } }
     if (seq[key] === n){ const row = document.querySelector('[data-ctrow="' + key + '"]'); if (row){ row.dataset.filled = v !== '' && !(key in bad) ? '1' : '0'; row.dataset.keep = '1'; } ctRefresh(); }   // v179：进度、✓、「只看没填的」跟着变
     const el = document.querySelector('[data-ct="' + key + '"]');   // 保存期间页面重画过：把刚才填的数放回现在页面上的那一格
@@ -25484,6 +25681,7 @@ DRK_W.forEach(a => VIEW_BLOCK.add(a));
   'ic-target', 'ic-target-save', 'ic-content', 'ic-content-save', 'ic-cost', 'ic-cost-save', 'ic-cost-use', 'ic-unlink', 'ic-pack', 'ic-rc', 'inv-stop', 'qp-stop', 'drk-off'].forEach(a => VIEW_BLOCK.add(a));   // v236（数据库 v163）：这家店卖不卖、停用、物品卡的「改」   // v206（网页 3/4）：饮料 / 订货
 ['ic-sup-to', 'ic-si-off', 'ord-si-for', 'pk-room-new', 'pk-unit-new', 'pk-new-save', 'ord-add', 'oa-go', 'ord-late-q'].forEach(a => VIEW_BLOCK.add(a));   // v243：物品卡改主供应商、选位置时建房间 / 货架、订货单加东西
 ['ct-go', 'ct-nil', 'ct-ask-ok', 'keg-go', 'keg-undo'].forEach(a => VIEW_BLOCK.add(a));   // v318
+['ct-pl', 'ct-put', 'ct-mv', 'ct-mv-go', 'ct-take', 'ct-add', 'ct-add-go', 'ct-add-mv', 'ct-add-both', 'ct-unit', 'ct-walk', 'ct-walk-save', 'ct-walk-reset'].forEach(a => VIEW_BLOCK.add(a));   // v319
 ['buy-idle-off', 'buy-idle-keep', 'sup-ren', 'dp-new', 'dpn-go'].forEach(a => VIEW_BLOCK.add(a));   // v297
 ['sup-pick', 'sup-send', 'sup-also', 'sup-mark', 'sup-c-start', 'sup-c-done', 'sup-c-cancel', 'sup-i-new', 'sup-i-edit', 'sup-i-save', 'sup-i-toggle', 'kc-zero', 'kc-zero-rest', 'kc-finish', 'kc-made-save', 'kc-plan-save', 'kc-plan-copy', 'kc-item-new', 'kc-item-edit', 'kc-item-save', 'kc-item-toggle', 'task-check', 'task-override', 'task-answer', 'tk-res-send', 'tk-res-rm', 'tk-res-again', 'tf-save', 'staff-move', 'staff-save', 'rate-save', 'req-approve', 'req-reject', 'review-save', 'pinreq-reset', 'pinreq-dismiss', 'ls-confirm', 'ls-unbind', 'fb-status', 'sd-set-save', 'sd-week-gen', 'plan-ai', 'plan-ai-undo', 'pe-swap'].forEach(a => VIEW_BLOCK.add(a));   // v206（网页 4/4）：任务、管理的写入
 ['mrb-go'].forEach(a => VIEW_BLOCK.add(a));   // 一次判几条：查看模式只能看（按钮本来就不显示，这里兜底）
@@ -29867,6 +30065,26 @@ document.addEventListener('click', async ev => {
     case 'ct-go': { const dlg = $('#photoDlg'); if (dlg.open) dlg.close(); ctStart(el.dataset.store, el.dataset.kind); break; }
     case 'ct-nil': { const inp = document.querySelector(`[data-ct="${el.dataset.key}"]`); if (inp){ crtPairPut(document.querySelector(`[data-ctk="${el.dataset.key}"]`), inp, 0); ctTot(el.dataset.key); ctSave(inp); } break; }
     case 'ct-ask-ok': ctAskOk(el); break;
+    case 'ct-h319': { LS.set('ctHint319', true); const h = document.getElementById('ct-h319'); if (h) h.remove(); break; }   // v319（下面都是）
+    case 'ct-pl': await ctPlOpen(el.dataset.id); break;
+    case 'ct-pl-back': ctPlDraw(); break;
+    case 'ct-mv': await ctMvOpen(el.dataset.id, el.dataset.from); break;
+    case 'ct-put': await ctMvOpen(el.dataset.id, null); break;
+    case 'ct-mv-back': ctMvDraw(); break;
+    case 'ct-mv-x': { const S = invS(), F = S.form; S.form = null; if (F && F.from){ S.ctPl = F.from; ctPlDraw(); } else { const d = $('#photoDlg'); if (d.open) d.close(); } break; }
+    case 'ct-mv-go': await invLock(el, () => ctMvGo()); break;
+    case 'ct-take': await invLock(el, () => ctTake(el)); break;
+    case 'ct-add': await ctAddOpen(); break;
+    case 'ct-add-x': { const A = invS().ctAdd; if (A){ A.pick = null; ctAddDraw(); } break; }
+    case 'ct-add-go': await invLock(el, () => ctAddGo(el.dataset.id)); break;
+    case 'ct-add-mv': await invLock(el, () => ctAddGo(el.dataset.id, el.dataset.from)); break;
+    case 'ct-add-both': await invLock(el, () => ctAddGo(el.dataset.id, null)); break;
+    case 'ct-unit': await ctUnit(el.dataset.id); break;
+    case 'ct-walk': await ctWalkOpen(); break;
+    case 'ct-wk': { const a = +el.dataset.a, u = el.dataset.u == null ? null : +el.dataset.u; ctWalkMove(a, u, (u == null ? a : u) + (+el.dataset.d)); break; }
+    case 'ct-walk-save': await ctWalkSave(el, false); break;
+    case 'ct-walk-reset': await ctWalkSave(el, true); break;
+    case 'ct-walk-x': { const S = invS(); if (S.ctWalk && S.ctWalk.dirty && !confirm(t('ct_walk_x_q'))) break; S.ctWalk = null; const d = $('#photoDlg'); if (d.open) d.close(); break; }
     case 'keg-open': kegOpen(el.dataset.store); break;
     case 'keg-go': kegGo(el); break;
     case 'keg-undo': kegUndo(el); break;
@@ -30397,14 +30615,14 @@ document.addEventListener('click', async ev => {
       invUnitKeep(); const S = invS(), U = S.uform; if (!U) break;
       await invLock(el, async () => {
         try { const n = await rpc('inv_place_add_slots', { ...tok(), p_unit: U.id, p_count: parseInt(U.add, 10) || 0, p_cols: (U.place.slots || []).length ? null : (parseInt(U.cols, 10) || null) });
-          S.pick = null; toast(t('inv_u_added', { n })); S.home = null; S.area = null; S.uform = null; S.place = null; invGo('place', U.id); }
+          S.pick = null; toast(t('inv_u_added', { n })); S.home = null; S.area = null; S.uform = null; S.place = null; if ((U.back || {}).view === 'count') invGo('count'); else invGo('place', U.id); }
         catch(e){ toast(errText(e), true); }
       });
       break;
     }
     case 'inv-unit-off': case 'inv-unit-on': {
       const S = invS(), U = S.uform, on = act === 'inv-unit-on'; if (!U || (!on && !confirm(t('inv_u_off_q', { c: U.place.code })))) break;
-      try { await rpc('inv_place_active', { ...tok(), p_id: U.id, p_active: on }); S.pick = null; S.home = null; S.area = null; S.uform = null; S.place = null; if (!on) S.nav = []; toast(t('inv_saved')); invGo(on ? 'place' : 'area', on ? U.id : U.area.id); }
+      try { await rpc('inv_place_active', { ...tok(), p_id: U.id, p_active: on }); S.pick = null; S.home = null; S.area = null; S.uform = null; S.place = null; if (!on) S.nav = []; toast(t('inv_saved')); if ((U.back || {}).view === 'count') invGo('count'); else invGo(on ? 'place' : 'area', on ? U.id : U.area.id); }
       catch(e){ toast(errText(e), true); }
       break;
     }
@@ -30619,8 +30837,9 @@ document.addEventListener('change', async ev => {
   if (ev.target.dataset && ev.target.dataset.ordlink){ const id = ev.target.dataset.ordlink, item = ev.target.value; if (!item) return;
     try { await rpc('inv_supplier_item_link', { ...tok(), p_id: id, p_item: item }); } catch(e){ toast(errText(e), true); return; }
     toast(t('ord_linked')); await keepScroll(() => ordReload()); return; }
+  if (ev.target.dataset && ev.target.dataset.wk){ const u = ev.target.dataset.u; ctWalkMove(+ev.target.dataset.a, u == null ? null : +u, +ev.target.value); return; }   // v319：盘点顺序：直接选第几个
   if (ev.target.dataset && ev.target.dataset.ctadd){ const C = invS().count, id = ev.target.value, x = C && (C.rest || []).find(r => r.id === id);   // v168：盘点时加一件这家店平时没有的饮料
-    if (x){ C.rest = C.rest.filter(r => r.id !== id); (C.others = C.others || []).push({ ...x, qty: null }); await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ctk="x:${id}"],[data-ct="x:${id}"]`); if (inp) inp.focus(); return; }
+    if (x){ const S = invS(); (S.ctShow = S.ctShow || {})[C.id] = { ...((S.ctShow || {})[C.id] || {}), [id]: true }; C.rest = C.rest.filter(r => r.id !== id); (C.others = C.others || []).push({ ...x, qty: null }); await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ctk="x:${id}"],[data-ct="x:${id}"]`); if (inp) inp.focus(); return; }
     if (C && id && (C.others || []).some(r => r.id === id)){   // v179：有固定位置的饮料也放在别处了：在「别的地方」加一行
       const S = invS(); (S.ctShow = S.ctShow || {})[C.id] = { ...((S.ctShow || {})[C.id] || {}), [id]: true };
       await keepScroll(() => renderInvCount()); const inp = document.querySelector(`[data-ct="x:${id}"]`); if (inp) inp.focus(); }
@@ -30662,7 +30881,7 @@ document.addEventListener('change', async ev => {
   if (ev.target.dataset && ev.target.dataset.invphoto && ev.target.files && ev.target.files[0]){   // v91：物品 / 储位照片
     const f = ev.target.files[0], k = ev.target.dataset.invphoto; ev.target.value = '';
     if (k === 'fix'){ icFxPhoto(f); return; }   // v283：物品卡「🔧 坏了 / 找不到」的照片
-    if (k === 'item') invPhotoChosen(f); else if (k === 'inbox') invIbPhoto(f); else if (k === 'receipt') stkRcPhoto(f); else if (k === 'receipt-new') stkRcShoot(f); else if (k === 'shelf') shelfPhoto(f); else invPlacePhoto(f);   // v143：拍一层认饮料   // v94：待归位照片；v142：送货单
+    if (k === 'item') invPhotoChosen(f); else if (k === 'inbox') invIbPhoto(f); else if (k === 'receipt') stkRcPhoto(f); else if (k === 'receipt-new') stkRcShoot(f); else if (k === 'shelf') shelfPhoto(f); else if (k === 'ctplace') ctPlPhoto(f); else invPlacePhoto(f);   // v143：拍一层认饮料   // v94：待归位照片；v142：送货单
     return;
   }
   if (ev.target.dataset && ev.target.dataset.ct){ ctSave(ev.target); return; }   // v143：盘点的数，改完就存
