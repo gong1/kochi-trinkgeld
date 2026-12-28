@@ -1135,7 +1135,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v330';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v331';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return fmtDateTime(new Date(Date.now() + 24 * 3600e3).toISOString()); }   // v329：跟着界面的语言写
 
@@ -29032,7 +29032,7 @@ const vacBox = (e, area) => { const A = vacAll(e); if (!A.length) return '';
   if (!L.length && !mix.length) return `<div class="infobox" id="vac-box" style="margin:10px 0">${esc(t('vac_full'))}</div>`;
   return `<div class="warnbox" id="vac-box" style="margin:10px 0">${L.length ? `<div>${esc(t('vac_box', { l: vacRows(L, area) }))}</div>` : ''}${nt ? line(t('vac_note', { x: nt })) : ''}${mix.length ? line(t('vac_mix', { r: mix.map(r => t('grp_' + r)).join(' + ') })) : ''}${L.length === A.length ? `<button type="button" class="btn ghost" data-act="vac-ok" data-area="${area}" style="margin-top:8px;width:auto;max-width:100%;min-height:44px;padding:0 16px;font-size:15px">${esc(t(L.length > 1 ? 'vac_no_n' : 'vac_no', { n: L.length }))}</button>` : L.length ? line(t('vac_rest')) : ''}</div>`; };
 // 厨房补空位：新加进这一段的人先用他补的空位的时间（补了几个：最早开始到最晚结束；前场在 seOpen 里填好了）。每点一下重新算，和点的先后没关系。
-// 自己本来就有时间的、手改过的（auto = 'x'，见 keKeep）、本来就在这一段还做着原来岗位的人：不动
+// 自己有时间的（手改过的也是，见 keKeep）、定下来的（auto = 'x'：手改回默认时间的、点「不用补人」那一刻窗口里的）、本来就在这一段还做着原来岗位的人：不动。'x' 整个点掉就忘了，再点上重新算
 function keVacTime(e){
   const P = e.parts[e.part], A = P.auto || (P.auto = {}), S = (e.vac || []).flatMap(vacParts).filter(q => q.part === e.part), was = (r, id) => ((e.had[e.part] || {})[r] || []).includes(id);
   new Set([...KROLES.flatMap(r => keSel(P, r)), ...Object.keys(A)]).forEach(id => {
@@ -29053,7 +29053,7 @@ async function vacOk(el){
   const l = vacRows(vacLeft(e, el.dataset.area), el.dataset.area); if (!confirm(t('vac_no_q', { l }))) return; el.disabled = true;
   try { await rpc('sched_vac_ok', { ...tok(), p_date: e.date, p_store: e.store, p_slot: e.slot || 'day' }); } catch(x){ el.disabled = false; toast(errText(x), true); return; }
   e.vac = []; toast(t('vac_no_ok', { l }));
-  if (K) keKeep();
+  if (K){ keKeep(); Object.values(e.parts).forEach(P => Object.keys(P.auto || {}).forEach(id => { P.auto[id] = 'x'; })); }   // v331：没有空位可以算了：刚换进来的人的时间定下来，不再重新算
   const flat = m => JSON.stringify([...m].map(([id, S]) => id + ':' + [...S].sort().join()).sort()), same = flat(vacMap(e, el.dataset.area, true)) === flat(vacMap(e, el.dataset.area)) && e.t0 === vacTimes(e, el.dataset.area);
   if ((K ? state.kEd : state.slotEd) === e && $('#shiftDlg').open){ const b = $('#vac-box'); if (same){ $('#shiftDlg').close(); state.slotEd = null; state.kEd = null; } else if (b) b.remove(); }
   planReload();
@@ -29405,13 +29405,15 @@ function keOpen(p){
   state.kEd = { ...p, parts, avail, old, vac: vacAt(d, p.date, p.store, 'day'), t0: vacTimes({ parts, avail }, 'kitchen'), part: avail.includes(p.part) ? p.part : avail[0] || 'dinner', extra: stfExtra(cur, s => (isKRole(s.main_role) || (s.skills || []).some(isKRole)) && stfCanPlan(s, p.date)),   // v329 员工
     had: Object.fromEntries(avail.map(pt => [pt, Object.fromEntries(KROLES.map(r => [r, parts[pt].sel[r].slice()]))])) }; keRender(); plDlgShow();
 }
-// 把这一段输入框里的时间记下来（和默认时间一样就不算改过）
+// 把这一段输入框里的时间记下来。v331：排好的时间不会自己变——没动过的不管；手改的 = 这个人自己的时间，一直留着；
+//   手改回默认时间 = 没有自己的时间，窗口里有空位时记 auto = 'x'（= 定下来，见 keVacTime）：再点别人也不跳成空位的时间
 function keKeep(){
-  const e = state.kEd; if (!e) return; const P = e.parts[e.part]; if (!P) return; const T = kPartTimes(state.plan, e.date, e.store, e.part);
+  const e = state.kEd; if (!e) return; const P = e.parts[e.part]; if (!P) return; const T = kPartTimes(state.plan, e.date, e.store, e.part), A = P.auto || (P.auto = {});
   document.querySelectorAll('.ke-ts').forEach(a => { const id = a.dataset.id, b = document.querySelector(`.ke-te[data-id="${id}"]`); if (!b) return;
-    if ((P.auto || {})[id] && P.auto[id] !== a.value + b.value) P.auto[id] = 'x';   // v330：空位的时间手改过了
+    const cur = P.times[id]; if (cur && cur.start === a.value && cur.end === b.value) return;
     const def = kDefTime(T, keRolesOf(P, id)) || {};
-    if (a.value === def.start && b.value === def.end) delete P.times[id]; else P.times[id] = { start: a.value, end: b.value }; });
+    if (a.value !== def.start || b.value !== def.end){ P.times[id] = { start: a.value, end: b.value }; delete A[id]; }
+    else if (cur){ delete P.times[id]; delete A[id]; if ((e.vac || []).length) A[id] = 'x'; } });
 }
 function keRender(){
   const e = state.kEd, d = stfDay(state.plan, e.date), P = e.parts[e.part], T = kPartTimes(d, e.date, e.store, e.part) || {};
