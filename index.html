@@ -1143,7 +1143,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v338';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v339';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return fmtDateTime(new Date(Date.now() + 24 * 3600e3).toISOString()); }   // v329：跟着界面的语言写
 
@@ -3277,6 +3277,8 @@ Object.assign(I18N.de, {"__v336": 1, "off_hint": "Konto deaktiviert: {n}. Für T
 // v330：排班：停用的账号不再出现（空位、以前的班）
 Object.assign(I18N.zh, {"__v334": 1, "rxp_more": "＋ 放不下？还放在别处", "rxp_edit": "＋ 再加一处 / 拿掉", "rxp_first": "＋ 选一个固定位置", "rxp_h": "{n} 还放在哪里？", "rxp_now": "现在登记的位置：", "rxp_hint": "加上以后，盘点时也会问这个位置。那里用完了，在这里或者盘点页点「拿掉」。", "rxp_ok": "✓ {n} 也放在 {c}", "rxp_note": "同事写的：{x}", "rxp_note_ph": "还放在哪、放了几箱（例：办公室酒水仓库 6 箱）"});
 Object.assign(I18N.de, {"__v334": 1, "rxp_more": "＋ Kein Platz mehr? Steht auch woanders", "rxp_edit": "＋ Weiterer Platz / entfernen", "rxp_first": "＋ Festen Platz wählen", "rxp_h": "Wo steht {n} noch?", "rxp_now": "Bisher eingetragene Plätze:", "rxp_hint": "Danach fragt auch die Inventur nach diesem Platz. Ist dort nichts mehr, hier oder in der Inventur auf „Entfernen“ tippen.", "rxp_ok": "✓ {n} steht auch in {c}", "rxp_note": "Notiz: {x}", "rxp_note_ph": "Wo noch und wie viel? (z. B. Getränkelager im Büro, 6 Kartons)"});
+Object.assign(I18N.zh, {"__v339": 1, "mg_who": "{n}{w}也改了这个班：{l}。", "mg_now": "刚刚", "mg_at": "{t} ", "mg_any": "", "mg_me": "你自己（另一部手机或另一个窗口）", "mg_some": "有人", "mg_add": "加了 {n}（{v}）", "mg_del": "去掉了 {n}（{v}）", "mg_r": "{n}的岗位 {a} → {b}", "mg_t": "{n}的时间 {a} → {b}", "mg_n": "{n}的备注改成{b}", "mg_n0": "{n}的备注去掉了", "mg_more": "还有 {n} 处", "mg_keep2": "你们两个人的改动都在。", "mg_keep": "所有改动都在。", "mg_both": "现在有 {n} 个{r}（{l}），多了就去掉一个。", "mg_hit": "你的这个改动没存上（先存的算）：{l}。", "mg_m_sw": "{a} 换成 {b}", "mg_m_lap": "{x}（和另一段的时间重叠）", "mg_next": "下面是现在的样子。还要改，就在这里再改一次。", "mg_rest": "你别的改动都存好了。", "mg_gone": "{n} 现在不在这个班了。要再改：关掉这里，在排班表里点现在的人。", "mg_stale": "没读到最新的样子（网络）。请关掉这里，有网以后点「{b}」，再打开这个班。", "mg_ok": "知道了", "err_SCHED_BASE_BAD": "这个窗口和现在的排班对不上，没有存。请关掉窗口，再打开一次重新改。"});   // v339：两个人同时改同一个班
+Object.assign(I18N.de, {"__v339": 1, "mg_who": "{w} von {n} geändert: {l}.", "mg_now": "Gerade eben auch", "mg_at": "{t} auch", "mg_any": "Auch", "mg_me": "dir selbst (anderes Handy oder anderes Fenster)", "mg_some": "jemand anderem", "mg_add": "{n} hinzugefügt ({v})", "mg_del": "{n} entfernt ({v})", "mg_r": "{n}: Rolle {a} → {b}", "mg_t": "{n}: Zeit {a} → {b}", "mg_n": "{n}: Notiz jetzt {b}", "mg_n0": "{n}: Notiz gelöscht", "mg_more": "und {n} weitere", "mg_keep2": "Beide Änderungen sind gespeichert.", "mg_keep": "Alle Änderungen sind gespeichert.", "mg_both": "Jetzt {n} × {r} ({l}) – falls zu viel, eine Person entfernen.", "mg_hit": "Von dir nicht gespeichert (wer zuerst speichert, gilt): {l}.", "mg_m_sw": "{a} → {b}", "mg_m_lap": "{x} (überschneidet sich mit dem anderen Teil)", "mg_next": "Unten steht der aktuelle Stand. Willst du es trotzdem ändern, dann hier noch einmal.", "mg_rest": "Deine anderen Änderungen sind gespeichert.", "mg_gone": "{n} ist nicht mehr in dieser Schicht. Zum Ändern dieses Fenster schließen und im Plan die jetzige Person antippen.", "mg_stale": "Der aktuelle Stand konnte nicht geladen werden (Netz). Bitte dieses Fenster schließen, mit Netz „{b}“ antippen und die Schicht neu öffnen.", "mg_ok": "Verstanden", "err_SCHED_BASE_BAD": "Dieses Fenster passt nicht zum aktuellen Dienstplan, es wurde nichts gespeichert. Bitte schließen, neu öffnen und noch einmal ändern."});
 Object.assign(I18N.zh, {"__v330": 1, "vac_chip": "空位", "sn_vac": "空位：{r} {d}", "sn_vac_s": "有人的账号停用了，比原来少人", "sn_q_vac": "还有空位没补人（{n} 条）：{l}", "vac_box": "空位：{l}。有人的账号停用了，比原来少人，请在下面选人补上。", "vac_full": "✓ 选好了，点「保存」。", "vac_rest": "剩下的不用补：先点「保存」，再点剩下的空位。", "vac_mix": "{r} 空了几个，时间不一样，这里一次只能填一个时间：先补一个、保存，再补下一个。", "vac_no": "不用补人", "vac_no_n": "这 {n} 个都不用补", "vac_no_ok": "去掉了，不用补：{l}", "vac_no_q": "{l}：不补人了？\n\n排班里不再写「空位」。以后想补，点「编辑」选人就行。", "vac_note": "备注：{x}", "vac_def": "不用另外找人的话，点上面黄框里的按钮。", "was_h": "已停用的人以前的班（{n} 人 · {k} 个）", "was_p": "排班表里不写名字，只留在这里：查工时、对账时用。", "was_only": "当时排的人已停用，见最下面。", "was_o": "当时排的人已停用", "was_sub": "已停用 · 上过这个班", "was_back": "已停用 · 点一下放回", "was_rm_q": "把 {n} 从这个班去掉？\n\n账号已停用，去掉以后加不回来，这个班的工时也没有了。", "ai_vac": "✨ AI 只排整个班都没人的；空位请自己补（点上面的红字）。", "act_shift_vac_ok": "排班：空位不用补"});
 Object.assign(I18N.de, {"__v330": 1, "vac_chip": "offen", "sn_vac": "Offen: {r}, {d}", "sn_vac_s": "Konto deaktiviert, es fehlt jemand", "sn_q_vac": "Frei geworden und noch offen ({n}): {l}", "vac_box": "Offen: {l}. Ein Konto wurde deaktiviert, seitdem fehlt hier jemand – bitte unten jemanden auswählen.", "vac_full": "✓ Ausgewählt – bitte speichern.", "vac_rest": "Soll der Rest offen bleiben: erst speichern, dann den offenen Platz noch einmal antippen.", "vac_mix": "{r}: mehrere offene Plätze mit verschiedenen Zeiten. Hier geht nur eine Zeit auf einmal – bitte einen besetzen, speichern, dann den nächsten.", "vac_no": "Nicht neu besetzen", "vac_no_n": "Alle {n} nicht neu besetzen", "vac_no_ok": "Erledigt, nicht mehr offen: {l}", "vac_no_q": "{l}: nicht neu besetzen?\n\nIm Dienstplan steht dann nicht mehr „offen“. Soll später doch jemand kommen: auf „Bearbeiten“ tippen.", "vac_note": "Notiz: {x}", "vac_def": "Soll niemand dazukommen: Knopf oben im gelben Feld.", "was_h": "Frühere Schichten deaktivierter Konten (Personen: {n}, Schichten: {k})", "was_p": "Im Dienstplan stehen die Namen nicht mehr, nur noch hier: für Stunden und Kontrolle.", "was_only": "Damals eingeplant, inzwischen deaktiviert: siehe ganz unten.", "was_o": "Konto inzwischen deaktiviert", "was_sub": "inaktiv · hat hier gearbeitet", "was_back": "inaktiv · antippen = wieder rein", "was_rm_q": "{n} aus dieser Schicht nehmen?\n\nDas Konto ist deaktiviert: Danach lässt sich die Person nicht mehr eintragen, und die Stunden dieser Schicht fehlen.", "ai_vac": "✨ Die KI plant nur ganz leere Schichten. Offene Plätze bitte selbst besetzen (oben auf die rote Zeile tippen).", "act_shift_vac_ok": "Dienstplan: offener Platz bleibt frei"});
 Object.assign(I18N.zh, {"__CERTS": 1, "dw_exp": "{d} 过期了", "dw_rej": "被退回：{r}", "dw_rej0": "被退回，请重新交", "dw_miss": "还没交，请在 {d} 前交", "dw_miss_late": "还没交，期限 {d} 已经过了", "doc_st_soon": "快到期", "doc_soon_box": "{d} 到期，还有 {n} 天。请提前重做（网上免费，约 30–60 分钟），在下面交新的。旧的到那天都有效。", "doc_old": "旧的到 {d} 还有效", "doc_tk_soon": "🪪 {k} {d} 到期，请重做", "doc_tk_soon_sub0": "今天是最后一天。现在就能交新的。", "doc_soon_box0": "今天是最后一天有效（{d}）。请今天就重做（网上免费，约 30–60 分钟），在下面交新的。", "doc_tk_soon_sub": "还有 {n} 天。现在就能交新的，旧的到那天都有效。", "dg_h_exp": "你的 {k} 证书过期了", "dg_h_rej": "你的 {k} 证书被退回了", "dg_h_miss": "你还没交 {k} 证书", "dg_h_n": "你还缺 {n} 份卫生证件", "dg_d_exp": "有效期到 {d}。每年要重做一次：网上免费，约 30–60 分钟。", "dg_b_exp": "做完点「现在去交」，拍照或选 PDF 上传。交了这一页就不出现了（等老板确认时也照常用 App）。", "dg_d_miss": "期限 {d} 已经过了。", "da_dl": "期限 {d}", "da_dl_late": "期限 {d} 已经过了", "da_nodate_h": "没有日期，App 就不会提醒重做", "da_nodate_t": "HACCP 每年要重做一次。请看证书上的日期，填在这里。", "da_nodate_save": "保存日期，确认", "da_nodate_ok": "证书上没有日期，照样确认", "da_nodate_warn": "没有日期：到期不会提醒重做", "da_date_add": "填证书日期", "da_date_edit": "改证书日期", "da_ai_none": "AI 还没读过，请自己看名字和日期。", "da_ai_go": "让 AI 看一下", "da_ai_fail": "AI 没读出来，请自己看名字和日期。", "da_date_req": "证书日期", "da_date_need": "请先选证书上的日期。证书上真的没有日期，就点下面另一个按钮。", "da_ok_file": "已确认，还要放进文件夹", "da_ok_go": "去放", "da_nd_h": "HACCP 证书没有日期（{n}）", "da_nd_s": "没有日期就不会提醒重做。点名字，再点 HACCP，补上日期。", "pa_instr_wait": "Unterweisung {d} 已发，还没确认", "pa_instr_wait_s": "Unterweisung 没确认", "pa_instr_need_w": "本人确认了才算，App 每 3 天提醒一次", "pa_instr_g_wait": "已发，还没确认（{n}）", "pa_instr_g_none": "还没有（{n}）", "pa_instr_g_exp": "过期了（{n}）", "pa_instr_g_soon": "快到期（{n}）", "pa_sign_instr": "这是 Unterweisung：签了就算做过，一年有效", "pa_px_h": "居留 / 工作许可过期了（{n}）", "pa_px_t": "先问清楚，再排班：有没有新的，或者延期证明（Fiktionsbescheinigung）。App 每 3 天提醒你和本人，不会自动挡排班。", "pa_px_add": "放新的", "pa_px_ok": "已经处理", "pa_px_ok_q": "{n} 的居留 / 工作许可已经处理了？30 天内不再提醒你和本人。到时候还没放新的，会再提醒。", "pa_px_done": "好了，30 天内不再提醒 {n} 的居留", "pa_px_quiet": "点过「已经处理」，{d} 再提醒", "pa_px_tag": "居留过期", "pa_al_over": "{c} {d} 过期了", "pa_al_cert": "HACCP 证书 {d} 到期", "pa_al_cert_s": "App 会提醒本人重做", "stm_r_permit": "居留 / 工作许可过期了", "pa_ot_h": "这是谁的文件？", "pa_ot_t": "文件上的名字是「{h}」，你现在要放进 {n} 的档案。", "pa_ot_see": "存好以后 {n} 在自己的手机上马上看得到。", "pa_ot_to": "放进 {n} 的档案", "pa_ot_keep": "就放 {n} 这里", "pa_ot_done": "放进 {n} 的档案了", "pa_ot_done_tax": "已放进 {n} 的档案，也放进了「交给税务师」清单", "pa_unvoid": "恢复", "pa_unvoid_q": "恢复这份文件？本人又看得到它。", "pa_unvoid_q0": "恢复这份文件？（只有你看得到）", "pf_ai_person_of": "AI 还读到了基本资料（{f}），是「{n}」的：是这个人的才勾", "pa_per_h": "{n} 的基本资料也看一下", "pa_per_t": "这几项是从刚作废的文件里读来的：{f}。是别人的就点下面：先帮你清空，你填对的，再保存。", "pa_per_tax": "改好以后，「要交给税务师的」里可能多一条「姓名和地址变了」，点 ✓ 就行。", "pa_per_clr": "从作废的文件里读来的几项已经清空，请填对的，再保存。", "pa_bulk_left": "还剩 {x} / {n} 份", "pa_bulk_all": "✓ {n} 份都处理好了", "pa_bulk_no": "不要了：{f}", "pa_bulk_wrong": "存错人了", "pa_bulk_wrong_q": "把「{f}」从 {n} 的档案里拿出来，重新选人？{n} 就看不到这份了。", "pa_bulk_wrong_t": "拿出来了，请重新选是谁的", "pa_bulk_per": "{f} 也存进了 {n} 的基本资料，请点这里去改"});
@@ -3327,7 +3329,7 @@ function oneV(x){ return typeof x !== 'string' || !x.includes('1 ') ? x : x.repl
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=162'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=163'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -29212,7 +29214,7 @@ function planDays(d){ return [...new Set(d.slots.map(x => x.date))]; }
 function planFix(d){
   if (!d || !d.is_sched || !Array.isArray(d.vac)) return d;
   const dead = x => x.off === 'off', V = d.vac.concat(d.shifts.filter(dead).map(x => ({ date: x.date, store: x.store, slot: x.slot, roles: rolesOf(x), parts: x.parts || [], start: x.start, end: x.end })));
-  return { ...d, gone: d.shifts.filter(x => dead(x) || x.was).map(x => x.staff_id), shifts: d.shifts.filter(x => !dead(x)), vac: V.map(v => v.slot === 'day' ? { ...v, parts: vacParts(v).filter(q => kPartTimes(d, v.date, v.store, q.part)) } : v)
+  return { ...d, dead: d.shifts.filter(dead), gone: d.shifts.filter(x => dead(x) || x.was).map(x => x.staff_id), shifts: d.shifts.filter(x => !dead(x)), vac: V.map(v => v.slot === 'day' ? { ...v, parts: vacParts(v).filter(q => kPartTimes(d, v.date, v.store, q.part)) } : v)
     .filter(v => v.slot === 'day' ? v.parts.length : d.slots.some(x => x.date === v.date && x.store === v.store && x.slot === v.slot)) };   // 那天没有这个班（厨房：这一段）了：不用补
 }
 const vacAt = (d, date, store, slot) => (d.vac || []).filter(v => v.date === date && v.store === store && v.slot === slot);
@@ -29606,7 +29608,7 @@ function keOpen(p){
     else { old = true; avail.forEach(pt => { if (parts[pt].sel[x.role]) parts[pt].sel[x.role].push(x.staff_id); }); }   // 以前的「全天」班：先放进每一段
   });
   avail.forEach(pt => { const P = parts[pt]; if (KROLES.some(r => P.sel[r].length)) KDEF.forEach(r => { P.touched[r] = true; }); });   // v106：已经排了人的段不默认
-  state.kEd = { ...p, parts, avail, old, vac: vacAt(d, p.date, p.store, 'day'), t0: vacTimes({ parts, avail }, 'kitchen'), part: avail.includes(p.part) ? p.part : avail[0] || 'dinner', extra: stfExtra(cur, s => (isKRole(s.main_role) || (s.skills || []).some(isKRole)) && stfCanPlan(s, p.date)),   // v329 员工
+  state.kEd = { ...p, ...mgNew(d, { ...p, slot: 'day' }), parts, avail, old, vac: vacAt(d, p.date, p.store, 'day'), t0: vacTimes({ parts, avail }, 'kitchen'), part: avail.includes(p.part) ? p.part : avail[0] || 'dinner', extra: stfExtra(cur, s => (isKRole(s.main_role) || (s.skills || []).some(isKRole)) && stfCanPlan(s, p.date)),   // v329 员工
     had: Object.fromEntries(avail.map(pt => [pt, Object.fromEntries(KROLES.map(r => [r, parts[pt].sel[r].slice()]))])) }; keRender(); plDlgShow();
 }
 // 把这一段输入框里的时间记下来。v331：排好的时间不会自己变——没动过的不管；手改的 = 这个人自己的时间，一直留着；
@@ -29643,16 +29645,67 @@ function keRender(){
       <input class="input num ke-ts" type="time" data-id="${s.id}" value="${esc(tm.start)}" aria-label="${esc(s.name + ' ' + t('sd_start'))}"><span>–</span>
       <input class="input num ke-te" type="time" data-id="${s.id}" value="${esc(tm.end)}" aria-label="${esc(s.name + ' ' + t('sd_end'))}"></div>`; }).join('');
   const cnt = pt => new Set(KROLES.flatMap(r => keSel(e.parts[pt], r)).filter(id => !stfExOut(e, id))).size;
-  $('#shiftDlg').innerHTML = `<h2 style="margin-top:0;padding-right:72px">${esc(dayLabel(e.date))}${storeTag(e.store)} <span style="white-space:nowrap">${esc(t('ke_title'))}${ibtn()}</span></h2><div class="hint" hidden>${esc(t('ke_hint2'))}</div>
-    ${e.old ? `<div class="infobox" style="margin:8px 0">${esc(t('ke_old_day'))}</div>` : ''}${vacBox(e, 'kitchen')}
+  $('#shiftDlg').innerHTML = `<h2 data-win="${e.win}" style="margin-top:0;padding-right:72px">${esc(dayLabel(e.date))}${storeTag(e.store)} <span style="white-space:nowrap">${esc(t('ke_title'))}${ibtn()}</span></h2><div class="hint" hidden>${esc(t('ke_hint2'))}</div>
+    ${e.mg || ''}${e.old ? `<div class="infobox" style="margin:8px 0">${esc(t('ke_old_day'))}</div>` : ''}${vacBox(e, 'kitchen')}
     <div class="seg sm" style="margin:10px 0 4px">${e.avail.map(pt => `<button type="button" data-act="ke-part" data-k="${pt}" class="${e.part === pt ? 'on' : ''}">${esc(slotLabel(pt) + pzB(cnt(pt)))}</button>`).join('')}</div>
     ${KROLES.map(col).join('')}
     ${rows ? `<h3 style="margin:16px 0 4px">${esc(t('ke_people'))}</h3><div>${rows}</div>` : ''}
     ${plAway(all.filter(away).map(s => [elsewhere(s.id) ? t('ke_elsewhere', { s: elsewhere(s.id).store }) : t('ke_front_busy', { sl: slotLabel(e.part) }), s.name]))}${plFoot('ke-save')}`;
 }
 
+// ============ v339（老板 2026-12-30「照这个做」，数据库 v254）：两个人同时改同一个班，两边的改动都留着 ============
+// 以前存的是窗口里的整张名单：别人刚加的人不在里面，一存就没了，没有提示。现在把「打开窗口时的样子」（base）一起发过去，数据库只改这个窗口动过的（规矩见 v254_two_leads.sql）。回来的多了：
+//   others = 别人在这中间改了什么（都留着，多说一句）；both = 两个人都给同一个岗位加了人；hits = 两个人改了同一个人，我的哪一样没存上（窗口留着，换成最新的样子，黄框写清楚）
+// win = 这次打开的窗口的编号：回答在路上丢了、再点一次「保存」，数据库认得出是自己刚才存的。数据库还没升级（或者回滚了）：照以前的办法存（old）
+const mgAll = d => ({ ...d, shifts: d.shifts.concat(d.dead || []) });
+const mgNew = (d, x, id) => ({ win: nfUuid(), base: Object.fromEntries(mgAll(d).shifts.filter(s => s.date === x.date && s.store === x.store && s.slot === x.slot && (!id || s.staff_id === id))
+  .flatMap(s => ((s.parts || []).length ? s.parts : [{ part: s.slot === 'day' ? 'old' : s.slot, roles: rolesOf(s), start: s.start, end: s.end }]).map(q => [s.staff_id + '|' + q.part, { r: q.roles, s: q.start, e: q.end, n: s.note || '' }]))) });
+const mgSend = (fn, a, old) => rpc(fn, a).catch(e => { if (!fnGone(e)) throw e; return old(); });
+// 等回答的时候他可能已经关了这个窗口、打开了别的（下一个班、通知）：还是这个窗口才动它。标题上记着编号（data-win）
+const mgOn = w => { const d = $('#shiftDlg'); return d.open && !!d.querySelector(`[data-win="${w.win}"]`); };
+const mgClose = w => { if (mgOn(w)){ $('#shiftDlg').close(); state.slotEd = state.kEd = state.shiftEdit = state.kpe = null; } };
+const mgMs = s => Math.min(20000, Math.max(8000, s.length * 110)), mgToast = (s, err) => { toast(s, err, mgMs(s)); const n = document.querySelector('.toast'); if (n) n.style.pointerEvents = 'auto'; };   // 长的一句：点一下就关
+const mgR = v => [...ROLES, ...KROLES].filter(r => ((v || {}).r || []).includes(r)).map(r => t('grp_' + r)).join(' + '), mgPart = (x, K) => K ? slotLabel(x.part === 'old' ? 'day' : x.part) : '';
+// 别人对这个人做了什么（打开时 → 现在），一样一句。K = 厨房（写哪一段）
+function mgWhat(x, K){
+  const a = x.was, b = x.now, p = mgPart(x, K), n = p ? x.name + pzB(p) : x.name + (zhL() ? ' ' : ''), v = (y, h) => [p, mgR(y), h ? y.s + '–' + y.e : ''].filter(Boolean).join(' ');
+  if (!a || !b) return a ? [t('mg_del', { n: x.name, v: v(a) })] : b ? [t('mg_add', { n: x.name, v: v(b, x.f !== 'oth') })] : [];
+  return [mgR(a) !== mgR(b) && t('mg_r', { n, a: mgR(a), b: mgR(b) }), (a.s !== b.s || a.e !== b.e) && t('mg_t', { n, a: a.s + '–' + a.e, b: b.s + '–' + b.e }), (a.n || '') !== (b.n || '') && (b.n ? t('mg_n', { n, b: pzQ(b.n.length > 40 ? b.n.slice(0, 40) + '…' : b.n) }) : t('mg_n0', { n }))].filter(Boolean);
+}
+// 「Li 刚刚也改了这个班：加了 Jonas（服务）；Tim 的时间 17:00–23:00 → 15:30–23:00。」一个人一句；一句里最多写 max 处
+function mgWho(L, K, max){
+  const G = new Map(); L.forEach(x => { const W = mgWhat(x, K); if (!W.length) return; const k = JSON.stringify(x.by), g = G.get(k) || { by: x.by, at: '', W: [] }; g.W.push(...W); if (x.at > g.at) g.at = x.at; G.set(k, g); });
+  return [...G.values()].map(({ by, at, W }) => t('mg_who', { n: by.length ? by.map(y => y.me ? t('mg_me') : y.name).join(sepA()) + (zhL() && !by[by.length - 1].me ? ' ' : '') : t('mg_some'),
+    w: !at ? t('mg_any') : Date.now() - new Date(at) < 6e5 ? t('mg_now') : t('mg_at', { t: fmtDateTime(at) }), l: (W.length > max ? [...W.slice(0, max), t('mg_more', { n: W.length - max })] : W).join(sepB()) }));
+}
+const mgBoth = (r, K) => (r.both || []).map(x => { const g = t('grp_' + x.role); return t('mg_both', { n: x.n, r: (zhL() && /^\w/.test(g) ? ' ' : '') + g, l: (K ? slotLabel(x.part) + pzC() : '') + x.names.join(sepA()) }); });
+// 存好了：没有别人改过 = msg（和以前一样）；别人也改了 = 后面多说一句。回来的这句话交给 showNtf（note）：通知窗口、「都通知到了」会盖掉提示，所以写在那里面
+function mgSay(r, K, msg, err){
+  const o = r.others || []; if (!o.length){ if (msg) toast(msg, err); return ''; }
+  const by = new Set(o.map(x => JSON.stringify(x.by))), one = by.size === 1 && o[0].by.length === 1 && !o[0].by[0].me, s = [(msg || t('saved')).replace(/[。.]\s*$/, '') + (zhL() ? '。' : '.'), ...mgWho(o, K, 4), t(one ? 'mg_keep2' : 'mg_keep'), ...mgBoth(r, K)].join(zhL() ? '' : ' ');
+  mgToast(s, err); return s;
+}
+// 我的哪几样没存上：和别人那句一样的写法（打开时 → 我要的）
+const mgMine = (L, K) => L.flatMap(x => {
+  const a = x.was, w = x.want && { ...a, ...x.want }, F = k => x.f !== 'mod' || x.d.includes(k);
+  const W = mgWhat({ ...x, f: 'add', now: !a || !w ? w : { ...a, ...(F('r') && { r: w.r }), ...(F('t') && { s: w.s, e: w.e }), ...(F('n') && { n: w.n }) } }, K);
+  return x.f === 'lap' ? W.map(y => t('mg_m_lap', { x: y })) : W; });
+// 有一样没存上（hits）：窗口不关。先重新读这一周，再照现在的样子重开（open），最上面黄框写清楚。
+// 等的时候自己关了窗口：用红色提示说（这句话也回给 showNtf）。没读到（断网），或者这个人已经不在这个班：只写清楚，原来的窗口不留（里面还是旧的样子）
+async function mgStay(r, K, e, o){
+  const dlg = $('#shiftDlg'), saved = ['added', 'removed', 'changed'].some(k => (r[k] || []).length) || JSON.stringify(r.was) !== JSON.stringify(r.now);
+  const O = r.others.filter(x => !r.hits.some(h => h.staff_id === x.staff_id && h.part === x.part));   // 同一个人只写一遍（一样没存上、另一样留着）
+  const L = z => [...mgWho([...r.hits, ...O], K, 8), t('mg_hit', { l: o.mine || mgMine(r.hits, K).join(sepB()) }), ...(o.also || []), ...mgBoth(r, K), z + (saved ? (zhL() ? '' : ' ') + t('mg_rest') : '')].filter(Boolean);
+  const box = z => `<div class="warnbox" id="mg-box" role="alert" style="margin:10px 0">${L(z).map((x, i) => `<div${i ? ' style="margin-top:4px"' : ''}>${nbT(x)}</div>`).join('')}</div>`;
+  document.querySelectorAll('.toast:not(.err)').forEach(n => n.remove());   // 上一次的「已保存」别留着
+  await planReload(); for (let i = 0; i < 200 && state.planOld && state.planBusy; i++) await new Promise(z => setTimeout(z, 50));
+  if (!mgOn(e)){ const s = L('').join(zhL() ? '' : ' '); toast(s, true, 4000 + mgMs(s)); return s; }
+  if (!state.planOld && o.open(box(t('mg_next')))) return;
+  state.slotEd = state.kEd = state.shiftEdit = state.kpe = null;
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(o.name)}</h2>${box(state.planOld ? t('mg_stale', { b: t('retry_btn') }) : o.gone || '')}<button class="btn" type="button" data-act="sd-close">${esc(t('mg_ok'))}</button>`; plDlgShow();
+}
 // 厨房也点名字就能换人（以前要打开整天的窗口，午班、晚班各点两下再保存）。默认两段一起换
-function kpeOpen(x, part){ const ps = (x.parts || []).map(q => q.part); if (!ps.length) return; state.kpe = { x, ps, tap: part || '', part: ps.length > 1 ? 'all' : part || ps[0] }; kpeRender(); plDlgShow(); }
+function kpeOpen(x, part, o){ const ps = (x.parts || []).map(q => q.part); if (!ps.length) return; state.kpe = { x, ps, d: state.plan, ...mgNew(state.plan, x), tap: part || '', part: ps.length > 1 ? 'all' : ps[0], ...o }; kpeRender(); plDlgShow(); }
 const kpeParts = () => { const K = state.kpe || {}; return K.part === 'all' ? K.ps : [K.part]; };
 function kpeRender(){
   const { x, ps, part } = state.kpe, d = state.plan, P = kpeParts(), qs = x.parts.filter(q => P.includes(q.part)), roles = [...new Set(qs.flatMap(q => q.roles))];
@@ -29661,8 +29714,8 @@ function kpeRender(){
   const here = s => { const y = d.shifts.find(v => v.slot === 'day' && v.staff_id === s.id && v.date === x.date && v.store === x.store); return y ? [...new Set(y.parts.filter(q => P.includes(q.part)).flatMap(q => q.roles))] : []; };
   const no = s => +P.some(pt => planNo(d, s.id, x.date, pt)), fit = s => roles.includes(s.main_role) ? 2 : (s.skills || []).some(r => roles.includes(r)) ? 1 : 0;
   const L = d.staff.filter(s => s.id !== x.staff_id && (isKRole(s.main_role) || (s.skills || []).some(isKRole)) && !busy(s.id) && !(s.na || []).includes(x.date)).sort((a, b) => (no(a) - no(b)) || (!!here(a).length - !!here(b).length) || (fit(b) - fit(a)) || a.name.localeCompare(b.name));
-  $('#shiftDlg').innerHTML = `<h2 style="margin-top:0">${esc(x.name)}</h2>
-    <div class="small muted" style="margin-bottom:10px">${esc(dayLabel(x.date))}${storeTag(x.store)} ${x.parts.map(q => esc(slotLabel(q.part) + ' ' + q.start + '–' + q.end + ' ' + q.roles.map(r => t('grp_' + r)).join(' + '))).join(' · ')}</div>
+  $('#shiftDlg').innerHTML = `<h2 data-win="${state.kpe.win}" style="margin-top:0">${esc(x.name)}</h2>
+    <div class="small muted" style="margin-bottom:10px">${esc(dayLabel(x.date))}${storeTag(x.store)} ${x.parts.map(q => esc(slotLabel(q.part) + ' ' + q.start + '–' + q.end + ' ' + q.roles.map(r => t('grp_' + r)).join(' + '))).join(' · ')}</div>${state.kpe.mg || ''}
     <h3 style="margin:0 0 4px">${esc(t('ai_swap_h'))}</h3><div class="small muted" style="margin-bottom:8px">${esc(t('kpe_hint'))}</div>
     ${ps.length > 1 ? `<div class="seg sm" style="margin:0 0 8px">${['all', ...ps].map(k => `<button type="button" data-act="kpe-part" data-k="${k}" class="${part === k ? 'on' : ''}">${esc(k === 'all' ? t('kpe_both') : slotLabel(k))}</button>`).join('')}</div>` : ''}
     ${L.length ? `<div class="sdchips">${L.map(s => `<button type="button" class="sdchip pkchip ${no(s) ? 'no' : ''}" data-act="kpe-to" data-id="${s.id}">${esc(s.name)}<small>${esc(no(s) ? t('pk_no') : here(s).length ? t('kpe_dual', { r: here(s).map(r => t('grp_' + r)).join(' + ') }) : t('grp_' + s.main_role))}</small></button>`).join('')}</div>` : `<div class="infobox">${esc(t('kpe_nobody'))}</div>`}
@@ -29677,17 +29730,21 @@ function kBody(d, x, P, to){
     const T = body[q.part].times, o = T[id]; T[id] = o ? { start: o.start < q.start ? o.start : q.start, end: kEndKey(o.start, o.end) > kEndKey(q.start, q.end) ? o.end : q.end } : { start: q.start, end: q.end }; }));   // 已经在这一段的人兼岗：时间取最早到最晚
   return body;
 }
-// 存厨房一天的班；今天、明天的马上通知本人（v102：按营业日）
-async function kSave(e, body, el, msg){
-  el.disabled = true;
+// 存厨房一天的班；今天、明天的马上通知本人（v102：按营业日）。N = 点单个名字的窗口：K = state.kpe，mine = 我要做的（没存上时写），old = 数据库还没升级时怎么存
+async function kSave(e, body, el, msg, N){
+  let note = ''; el.disabled = true;
   try {
-    const r = await rpc('ksched_set_parts', { ...tok(), p_date: e.date, p_store: e.store, p_parts: body });   // v84
-    $('#shiftDlg').close(); state.kEd = null; state.kpe = null;
-    toast(r.skipped.length ? r.skipped.map(x => x.reason === 'front' ? t('ke_skip_front', { n: x.name, sl: slotLabel(x.part) }) : t('pk_skipped', { n: x.name, s: x.store })).join(' ') : msg || t('saved'), !!r.skipped.length);
+    const a = { ...tok(), p_date: e.date, p_store: e.store, p_parts: body }, w = N ? N.K : e;   // v84
+    const r = await mgSend('ksched_save_day', { ...a, p_base: w.base, p_win: w.win, p_all: !!N }, N ? N.old : () => rpc('ksched_set_parts', a)), hit = (r.hits || []).length;   // v339
+    const sk = r.skipped.map(x => x.reason === 'front' ? t('ke_skip_front', { n: x.name, sl: slotLabel(x.part) }) : t('pk_skipped', { n: x.name, s: x.store }));
+    if (!hit){ mgClose(w); note = mgSay(r, true, sk.length ? sk.join(' ') : msg || t('saved'), !!sk.length); }
     if (r.published && e.date >= bizToday() && e.date <= addDays(bizToday(), 1)){
       const L = [...r.added, ...r.changed, ...r.removed].map(x => ({ id: x.staff_id, name: x.name, msg: ntfShortMsg({ name: x.name, kind: 'change' }, isoWeek(e.date)) })).filter(wasNo(e));   // v330
-      if (L.length) notifyNow(e.date, e.store, 'day', L.map(x => x.id)).then(r => showNtf(L.map(x => { const p = r.people.find(q => q.staff_id === x.id); return p ? { ...x, msg: ntfBatchMsg(p) } : x; }), { fail: !r.ok })); }   // 写清哪天、几点（4b2）
-    planReload();
+      if (L.length) notifyNow(e.date, e.store, 'day', L.map(x => x.id)).then(r => showNtf(L.map(x => { const p = r.people.find(q => q.staff_id === x.id); return p ? { ...x, msg: ntfBatchMsg(p) } : x; }), { fail: !r.ok, note })); }   // 写清哪天、几点（4b2）
+    if (!hit) return void planReload();
+    const row = () => state.plan.shifts.find(y => y.slot === 'day' && y.date === e.date && y.store === e.store && y.staff_id === e.staff_id);
+    note = await mgStay(r, true, w, N ? { mine: N.mine, name: e.name, gone: t('mg_gone', { n: e.name }), open: mg => { const y = row(); if (y) kpeOpen(y, w.tap, { mg, ...((y.parts || []).some(q => q.part === w.part) && y.parts.length > 1 ? { part: w.part } : {}) }); return !!y && state.kpe && state.kpe.mg === mg; } }
+      : { also: sk, name: dayLabel(e.date) + ' ' + e.store + ' ' + t('area_kitchen'), open: mg => { if (!KPARTS.some(pt => kPartTimes(state.plan, e.date, e.store, pt))) return false; keOpen({ date: e.date, store: e.store, part: e.part, mg }); return true; } });
   } catch(err){ toast(errText(err), true); el.disabled = false; }
 }
 // 一个窗口排完一个班次：服务 / Runner / 吧台 三栏
@@ -29697,7 +29754,7 @@ function seOpen(p){
   const times = {}; ROLES.forEach(r => { times[r] = { ...((p.times || {})[r] || { start: p.start, end: p.end }) }; });   // v75：每栏（岗位）自己的时间
   $('#shiftDlg').innerHTML = '';   // v329：上一个班的时间框还留在关掉的窗口里：先清空，不然 seRender 会把它们当成这个班改过的时间
   const vac = vacAt(d, p.date, p.store, p.slot); ROLES.forEach(r => { const v = vac.find(x => (x.roles || []).includes(r)); if (v) times[r] = { start: v.start, end: v.end }; });   // v330：补空位的人用空位的时间（和黄框写的一样），要改在框里改
-  state.slotEd = { ...p, sel, showAll: false, times, vac, t0: JSON.stringify(ROLES.map(r => [times[r].start, times[r].end])), extra: stfExtra(cur, s => !isKRole(s.main_role) && stfCanPlan(s, p.date)), had: Object.fromEntries(ROLES.map(r => [r, sel[r].slice()])) }; seRender(); plDlgShow();
+  state.slotEd = { ...p, ...mgNew(d, p), sel, showAll: false, times, vac, t0: JSON.stringify(ROLES.map(r => [times[r].start, times[r].end])), extra: stfExtra(cur, s => !isKRole(s.main_role) && stfCanPlan(s, p.date)), had: Object.fromEntries(ROLES.map(r => [r, sel[r].slice()])) }; seRender(); plDlgShow();
 }
 function seRolesOf(id){ const e = state.slotEd; return ROLES.filter(r => e.sel[r].includes(id)); }
 // v106：只排了一个服务员、Runner 和吧台都没人 → 按「一人三岗」规则他也做 Runner、吧台：两栏里标「默认」，只是显示，不存
@@ -29730,8 +29787,8 @@ function seRender(){
       ${stfExChips(e, e.had[r], e.sel[r], r, 'se-toggle')}${grp(t('pk_main', { r: t('grp_' + r) }), main)}${grp(t('pk_skill', { r: t('grp_' + r) }), skill)}
       ${other.length ? `<details class="fold" style="margin-top:8px" ${other.some(s => e.sel[r].includes(s.id)) ? 'open' : ''}><summary>${esc(t('pk_other', { n: other.length }))}</summary><div class="inner"><div class="sdchips">${other.map(chip).join('')}</div></div></details>` : ''}`;
   };
-  $('#shiftDlg').innerHTML = `<h2 style="margin-top:0;padding-right:72px">${esc(dayLabel(e.date))}${storeTag(e.store)} <span style="white-space:nowrap">${esc(slotLabel(e.slot))}${ibtn()}</span></h2><div class="hint" hidden>${esc(t('se_hint'))}<br>${esc(t('pk_time_hint'))}</div>
-    ${vacBox(e, 'front')}${ROLES.map(col).join('')}
+  $('#shiftDlg').innerHTML = `<h2 data-win="${e.win}" style="margin-top:0;padding-right:72px">${esc(dayLabel(e.date))}${storeTag(e.store)} <span style="white-space:nowrap">${esc(slotLabel(e.slot))}${ibtn()}</span></h2><div class="hint" hidden>${esc(t('se_hint'))}<br>${esc(t('pk_time_hint'))}</div>
+    ${e.mg || ''}${vacBox(e, 'front')}${ROLES.map(col).join('')}
     ${hidden && !e.showAll ? `<button class="link" type="button" style="margin-top:10px" data-act="se-all">${esc(t('pk_all', { n: hidden }))}</button>` : ''}
     ${plAway(pool.filter(s => elsewhere(s.id) && !picked(s.id)).map(s => { const x = elsewhere(s.id); return [x.kitchen ? t('pk_kitchen', { sl: slotLabel(e.slot) }) : t('pk_elsewhere', { s: x.store }), s.name]; }))}
     <div class="sheet" style="margin-top:14px" id="se-sum"></div>${plFoot('se-save')}`;
@@ -29756,11 +29813,11 @@ function seRefresh(){
     + (e.sel.service.length && e.sel.runner.length && !e.sel.bar.length ? `<div class="small" style="margin-top:4px;color:var(--copper)">${esc(t('se_bar_q'))}</div>` : '');   // v106：有 Runner、没排吧台 → 照规则要定谁兼吧台（10-10）
 }
 // 点某人的名字：改时间 / 备注，去掉某个岗位
-function peOpen(x){ state.shiftEdit = { ...x }; peRender(); plDlgShow(); }
+function peOpen(x){ state.shiftEdit = { ...x, ...mgNew(state.plan, x, x.staff_id) }; peRender(); plDlgShow(); }
 function peRender(){
   const se = state.shiftEdit, rs = rolesOf(se);
-  $('#shiftDlg').innerHTML = `<h2 style="margin-top:0">${esc(se.name)}</h2>
-    <div class="small muted" style="margin-bottom:10px">${esc(dayLabel(se.date))}${storeTag(se.store)} ${esc(slotLabel(se.slot))} · ${esc(rs.map(k => t('grp_' + k)).join(' + '))}</div>
+  $('#shiftDlg').innerHTML = `<h2 data-win="${se.win}" style="margin-top:0">${esc(se.name)}</h2>
+    <div class="small muted" style="margin-bottom:10px">${esc(dayLabel(se.date))}${storeTag(se.store)} ${esc(slotLabel(se.slot))} · ${esc(rs.map(k => t('grp_' + k)).join(' + '))}</div>${se.mg || ''}
     <div class="row">
       <div class="field" style="flex:1"><label for="sd-start">${esc(t('sd_start'))}</label><input class="input num" type="time" id="sd-start" value="${esc(se.start)}"></div>
       <div class="field" style="flex:1"><label for="sd-end">${esc(t('sd_end'))}</label><input class="input num" type="time" id="sd-end" value="${esc(se.end)}"></div>
@@ -29771,6 +29828,20 @@ function peRender(){
     ${peSwapHTML(se)}
     <div class="acts" style="margin-top:14px;display:flex;gap:12px 20px;flex-wrap:wrap">${rs.map(k => `<button class="link danger" type="button" data-act="pe-rm" data-role="${k}">${esc(t('pe_remove', { r: t('grp_' + k) }))}</button>`).join('')}
       ${rs.length > 1 ? `<button class="link danger" type="button" data-act="sd-del">${esc(t('pe_del_all'))}</button>` : ''}</div>`;
+}
+// v339：点单个名字的保存。id = 要的那个人（空 = 去掉；换人 = 另一个人），v = 要的岗位、时间、备注；old = 数据库还没升级时怎么存
+async function peSave(el, id, v, old, msg, sw){
+  const se = state.shiftEdit, want = id ? { [id + '|' + se.slot]: v } : {}; let note = ''; el.disabled = true;   // v206：防连点
+  try {
+    const r = await mgSend('sched_save_person', { ...tok(), p_date: se.date, p_store: se.store, p_slot: se.slot, p_base: se.base, p_want: want, p_win: se.win }, () => old().then(() => ({ was: se.base, now: want }))), hit = (r.hits || []).length;
+    if (!hit){ mgClose(se); note = mgSay(r, false, msg); }
+    const A = r.was || {}, B = r.now || {}, ks = [...new Set([...Object.keys(A), ...Object.keys(B)])], ch = ks.find(k => A[k] && B[k] && JSON.stringify(A[k]) !== JSON.stringify(B[k]));   // 通知本人：照存以前、存以后的样子
+    const U = (m, k) => { if (!k) return null; const R = ROLES.filter(x => m[k].r.includes(x)), i = k.split('|')[0]; return { date: se.date, store: se.store, slot: se.slot, staff_id: i, role: R[0], roles: R, start: m[k].s, end: m[k].e, ...(i === se.staff_id ? { name: se.name } : {}) }; };
+    openNotify(U(A, ch || ks.find(k => !B[k])), U(B, ch || ks.find(k => !A[k])), () => note, r.published);
+    if (!hit) return void planReload();
+    note = await mgStay(r, false, se, { mine: sw && t('mg_m_sw', sw), name: se.name, gone: t('mg_gone', { n: se.name }), open: mg => { const y = state.plan.shifts.find(x => x.date === se.date && x.store === se.store && x.slot === se.slot && x.staff_id === se.staff_id); if (y) peOpen({ ...y, mg }); return !!y; } });
+  } catch(e){ toast(errText(e), true); el.disabled = false;
+    if (sw && /KITCHEN_BUSY/.test(String(e.message))){ mgClose(se); planReload(); } }   // v226：他刚被排进厨房：重新读排班，换人名单才准
 }
 // v219：改时间——常用的时间一点就填（这个班的默认时间、各岗位的时间、早 / 晚一小时）
 const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), mh = v => +v.slice(0, 2) * 60 + +v.slice(3, 5);
@@ -30019,11 +30090,11 @@ function ntfPeople(r, fail){ const kw = isoWeek(state.planWeek), one = lang => I
 function noticeText(n){ return t(n.kind === 'publish' ? 'nt_pub' : 'nt_change', { w: isoWeek(n.week_start || state.planWeek || today()), list: ntfItemsText(state.lang, n.items) }); }
 function ntfBatchMsg(p){ return ntfBatchText('de', p) + '\n\n' + ntfBatchText('zh', p); }
 // before：改之前的班（新增时为空）；after：改之后的班（删除时为空）
-function openNotify(before0, after0){
+function openNotify(before0, after0, note = () => '', pub = (state.plan || {}).published){   // v339：pub = 数据库说的（这一周可能刚刚被别人发布了，我的页面还不知道）
   // 没发布、过去的日子（补录）不用通知；后天及以后的改动等「重新发布」时统一通知（v25）
   // v226：原来的班和改后的班分开看（以前只看原来的：把后天以后的班挪到明天，明天的新班谁都不通知）
   const inWin = x => !!x && x.date >= bizToday() && x.date <= addDays(bizToday(), 1);   // v102：按营业日
-  if (!state.plan || !state.plan.published) return;
+  if (!state.plan || !pub) return;
   const before = inWin(before0) ? before0 : null, after = inWin(after0) ? after0 : null;
   if (!before && !after) return;
   // v206（plan-7）：同一个人、时间 / 岗位 / 日子 / 门店都没变（只改了备注）：不通知（以前 roles 比不上，每次都弹「班有改动」、让员工确认没变的班）
@@ -30037,7 +30108,7 @@ function openNotify(before0, after0){
   const L = [], put = (kind, x) => { const name = x.name || staffName(x.staff_id); L.push({ id: x.staff_id, name, msg: ntfMsg(kind, { ...x, name }) }); };
   if (before && after && before.staff_id === after.staff_id) put('change', { ...after, name: staffName(after.staff_id) || before.name });
   else { if (before) put('remove', before); if (after) put('add', { ...after, name: staffName(after.staff_id) }); }
-  Promise.all(J.filter(Boolean)).then(r => showNtf(L, { fail: r.some(x => !x.ok) }));
+  Promise.all(J.filter(Boolean)).then(r => showNtf(L, { fail: r.some(x => !x.ok), note: note() }));
 }
 // 今天、明天的改动：在 App 里给本人发确认通知（v26；之前的版本没有这个函数，不影响 WhatsApp）
 // 手机推送发出去了没有：没成功再试一次；8 秒没回音也当没发出去（多告诉一次没关系，没告诉才误事）
@@ -30061,14 +30132,15 @@ function showNtf(L, o = {}){
   o.who = o.who || ntfTk(); if (o.who !== ntfTk()) return;   // 在等上一个窗口关掉的时候换了人
   L = (L || []).filter(x => x && x.id && state.me && x.id !== state.me.id); if (!L.length) return;
   const push = state.pushMap || {}, off = o.fail ? L : L.filter(x => !push[x.id]), all = [...new Set(L.map(x => x.name))], dlg = $('#shiftDlg');
-  if (!off.length) return toast(t('ntf_all', { p: nmList(all) }));
+  if (!off.length){ const s = (o.note ? o.note + (zhL() ? '' : ' ') : '') + t('ntf_all', { p: nmList(all) }); return o.note ? mgToast(s) : toast(s); }   // v339：note = 「别人刚刚也改了这个班」
   if (dlg.open) return void dlg.addEventListener('close', () => setTimeout(() => showNtf(L, o), 0), { once: true });   // 已经在改下一个班：关了那个窗口再说，不盖掉填到一半的
   state.ntfMsgs = off.map(x => x.msg).concat(o.group || []); state.planTap = null;   // v330：还在等的那一下不算了，不然关了这个窗口又跳出来一个
   const b = (m, i) => `<a class="btn" style="flex:none;width:auto;height:44px;padding:0 14px;font-size:15px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">${esc(t('ntf_wa'))}</a>
     <button class="btn ghost" type="button" style="flex:none;width:auto;height:44px;padding:0 12px;font-size:15px" data-act="ntf-copy" data-i="${i}">${esc(t('ntf_copy'))}</button>`;
   const rows = `<div class="list">${off.map((x, i) => `<div class="item"><div class="row" style="align-items:center;gap:8px"><strong style="flex:1;min-width:0">${esc(x.name)}</strong>${b(x.msg, i)}</div></div>`).join('')}</div>`;
   const head = `<strong>${esc(t('ntf_off', { n: off.length }))}</strong>`;
-  dlg.innerHTML = `<h2 style="margin-top:0">${esc(o.fail ? t('ntf_fail_t', { n: off.length }) : t('ntf_ok', { n: all.length }))}</h2>
+  if (o.note) document.querySelectorAll('.toast').forEach(n => { if (n.textContent === o.note) n.remove(); });   // v339：同一句话写在窗口里了
+  dlg.innerHTML = `<h2 style="margin-top:0">${esc(o.fail ? t('ntf_fail_t', { n: off.length }) : t('ntf_ok', { n: all.length }))}</h2>${o.note ? `<div class="infobox" style="margin:0 0 12px">${nbT(o.note)}</div>` : ''}
     ${o.fail ? '' : `<div class="small muted" style="margin-bottom:12px">${esc(t('ntf_ok_s'))}</div>`}
     ${o.group ? `<div style="margin-bottom:8px"><strong>${esc(t('ntf_grp'))}</strong></div><div class="row" style="gap:8px;margin-bottom:12px">${b(o.group, off.length)}</div><details class="fold"><summary>${o.fail ? `<strong>${esc(t('ntf_each', { n: off.length }))}</strong>` : `${head} ${esc(nmList(off.map(x => x.name)))}`}</summary><div class="inner">${rows}</div></details>`
       : (o.fail ? '' : `<div style="margin-bottom:8px">${head}</div>`) + rows}
@@ -34067,11 +34139,10 @@ document.addEventListener('click', async ev => {
     case 'kpe-to': case 'kpe-rm': {
       const K = state.kpe, to = act === 'kpe-to' ? (state.plan.staff || []).find(s => s.id === el.dataset.id) : null, P = kpeParts(); if (!K || K.busy || el.disabled || state.viewAs || (act === 'kpe-to' && !to)) break;
       if (to ? P.some(pt => planNo(state.plan, to.id, K.x.date, pt)) && !confirm(t('ai_swap_no_q', { n: to.name })) : !confirm(t('kpe_rm_q', { n: K.x.name, p: slotsText(P) }))) break;
-      // v329：存的是这家店一整天 → 先读最新的：别人刚改过的不盖掉（页面可能开了很久）
-      K.busy = el.disabled = true; let D, X; try { D = await rpc('sched_week', { ...tok(), p_week_start: mondayOf(K.x.date) }); } catch(e){ toast(errText(e), true); K.busy = el.disabled = false; break; }
-      if (state.kpe !== K) break;
-      X = D.shifts.find(y => y.id === K.x.id); if (!X || JSON.stringify(X.parts) !== JSON.stringify(K.x.parts)){ $('#shiftDlg').close(); state.kpe = null; toast(t('wl_changed'), true); planReload(); break; }
-      await kSave(X, kBody(D, X, P, to && to.id), el, to ? t('ai_swapped', { a: K.x.name, b: to.name }) : null); K.busy = false; break; }
+      K.busy = true;   // v339：数据库只改这个人；老数据库（v254 以前）照 v329 的办法：先读最新的，别人刚改过这个人就不存
+      await kSave(K.x, kBody(mgAll(K.d), K.x, P, to && to.id), el, to ? t('ai_swapped', { a: K.x.name, b: to.name }) : null, { K, mine: to ? t('mg_m_sw', { a: K.x.name + (P.length < K.ps.length ? pzB(slotsText(P)) : ''), b: to.name }) : t('mg_del', { n: K.x.name, v: slotsText(P) }), old: async () => {
+        const D = await rpc('sched_week', { ...tok(), p_week_start: mondayOf(K.x.date) }), X = D.shifts.find(y => y.id === K.x.id); if (!X || JSON.stringify(X.parts) !== JSON.stringify(K.x.parts)){ planReload(); throw new Error('SCHED_BASE_BAD'); }
+        return rpc('ksched_set_parts', { ...tok(), p_date: X.date, p_store: X.store, p_parts: kBody(D, X, P, to && to.id) }); } }); K.busy = false; break; }
     case 'plan-publish':
       if (el.disabled) break;
       { const g = planGaps(state.plan, null, plNobody); if (!stfAsk((g.o ? t('pl_pub_open', g) + '\n\n' : '') + (g.m ? t('pl_pub_gap', g) + '\n\n' : '') + (g.k ? t('pl_pub_decide', g) + '\n\n' : '') + plWarnQ(plWarn(state.plan, 'front')) + plShutQ(state.plan) + t('publish_confirm'), false)) break; }   // v231：没人开门前到   // v68；v72：没定谁兼吧台
@@ -34188,16 +34259,18 @@ document.addEventListener('click', async ev => {
       if (!wasAsk(e, id => !ROLES.some(r => e.sel[r].includes(id)))) break;   // v330
       el.disabled = true;
       try {   // v75：每栏自己的时间（数据库 v49）
-        const r = await rpc('sched_set_slot_roles', { ...tok(), p_date: e.date, p_store: e.store, p_slot: e.slot,
-          p_service: e.sel.service, p_runner: e.sel.runner, p_bar: e.sel.bar, p_times: e.times });
-        $('#shiftDlg').close(); state.slotEd = null;
-        toast(r.skipped.length ? r.skipped.map(x => t('pk_skipped', { n: x.name, s: x.store === 'kitchen' ? t('area_kitchen') : x.store })).join(' ') : t('saved'), !!r.skipped.length);
+        const a = { ...tok(), p_date: e.date, p_store: e.store, p_slot: e.slot, p_service: e.sel.service, p_runner: e.sel.runner, p_bar: e.sel.bar, p_times: e.times };
+        const r = await mgSend('sched_save_slot', { ...a, p_base: e.base, p_win: e.win }, () => rpc('sched_set_slot_roles', a)), hit = (r.hits || []).length; let note = '';   // v339
+        const sk = r.skipped.map(x => t('pk_skipped', { n: x.name, s: x.store === 'kitchen' ? t('area_kitchen') : x.store }));
+        if (!hit){ mgClose(e); note = mgSay(r, false, sk.length ? sk.join(' ') : t('saved'), !!sk.length); }
         // 已发布的周、今天或以后：给被改动的人生成通知
-        if (state.plan.published && e.date >= bizToday() && e.date <= addDays(bizToday(), 1)){   // 今天、明天的班立即通知（v102：按营业日）
+        if ((r.published ?? state.plan.published) && e.date >= bizToday() && e.date <= addDays(bizToday(), 1)){   // 今天、明天的班立即通知（v102：按营业日）
           const base = { date: e.date, store: e.store, slot: e.slot }, L = [['add', r.added], ['change', r.changed], ['remove', r.removed]].flatMap(([k, X]) => X.map(x => ({ id: x.staff_id, name: x.name, msg: ntfMsg(k, { ...base, ...x, role: x.roles[0] }) }))).filter(wasNo(e));   // v330
-          if (L.length) notifyNow(e.date, e.store, e.slot, L.map(x => x.id)).then(r => showNtf(L, { fail: !r.ok }));
+          if (L.length) notifyNow(e.date, e.store, e.slot, L.map(x => x.id)).then(r => showNtf(L, { fail: !r.ok, note }));
         }
-        planReload();
+        if (!hit) planReload();
+        else note = await mgStay(r, false, e, { also: sk, name: dayLabel(e.date) + ' ' + e.store + ' ' + slotLabel(e.slot), open: mg => { const x = state.plan.slots.find(y => y.date === e.date && y.store === e.store && y.slot === e.slot);
+          if (x) seOpen({ date: x.date, store: x.store, slot: x.slot, start: x.start, end: x.end, times: x.times, mg }); return !!x; } });   // v339
       } catch(e){ toast(errText(e), true); el.disabled = false; }
       break;
     }
@@ -34226,26 +34299,14 @@ document.addEventListener('click', async ev => {
       shiftDlgKeep(); const se = state.shiftEdit, to = (state.plan.staff || []).find(s => s.id === el.dataset.id); if (!se || !to) break;
       if (planNo(state.plan, to.id, se.date, se.slot) && !confirm(t('ai_swap_no_q', { n: to.name }))) break;
       if (!se.start || !se.end || se.end <= se.start) return toast(t('err_INVALID_TIME'), true);
-      el.disabled = true;
-      const b0 = state.plan.shifts.find(x => x.id === se.id), before = b0 ? { ...b0 } : null;
-      try { await rpc('sched_assign', { ...tok(), p_id: se.id, p_date: se.date, p_store: se.store, p_slot: se.slot, p_staff_id: to.id,
-              p_role: se.role, p_start: se.start, p_end: se.end, p_note: se.note || null });
-        $('#shiftDlg').close(); state.shiftEdit = null; toast(t('ai_swapped', { a: se.name, b: to.name }));
-        openNotify(before, { date: se.date, store: se.store, slot: se.slot, staff_id: to.id, role: se.role, start: se.start, end: se.end });
-        planReload(); }
-      catch(e){ toast(errText(e), true); el.disabled = false;
-        if (/KITCHEN_BUSY/.test(String(e.message))){ $('#shiftDlg').close(); state.shiftEdit = null; planReload(); } }   // v226：他刚被排进厨房：重新读排班，换人名单才准
+      await peSave(el, to.id, { r: rolesOf(se), s: se.start, e: se.end, n: se.note || '' }, () => rpc('sched_assign', { ...tok(), p_id: se.id, p_date: se.date, p_store: se.store, p_slot: se.slot, p_staff_id: to.id, p_role: se.role, p_start: se.start, p_end: se.end, p_note: se.note || null }),
+        t('ai_swapped', { a: se.name, b: to.name }), { a: se.name, b: to.name });   // v339
       break; }
     case 'pe-rm': {
       const se = state.shiftEdit, r = el.dataset.role;
       if (el.disabled || !confirm(t('pe_remove_confirm', { n: se.name, r: t('grp_' + r) }))) break;
-      el.disabled = true;   // v206：防连点
-      try {
-        const res = await rpc('sched_remove_role', { ...tok(), p_id: se.id, p_role: r });
-        $('#shiftDlg').close(); state.shiftEdit = null;
-        openNotify({ ...se }, res.deleted ? null : { ...se, role: res.roles[0], roles: res.roles });
-        planReload();
-      } catch(e){ el.disabled = false; toast(errText(e), true); }
+      const b = se.base[se.staff_id + '|' + se.slot], R = b.r.filter(x => x !== r);   // v339：只去掉这个岗位；时间、备注框里改了没存的不算
+      await peSave(el, R.length ? se.staff_id : null, { ...b, r: R }, () => rpc('sched_remove_role', { ...tok(), p_id: se.id, p_role: r }));
       break;
     }
     case 'ntf-copy': {
@@ -34257,24 +34318,13 @@ document.addEventListener('click', async ev => {
       shiftDlgKeep(); const se = state.shiftEdit;
       if (!se.staff_id) return toast(t('sd_staff') + '?', true);
       if (!se.start || !se.end || se.end <= se.start) return toast(t('err_INVALID_TIME'), true);
-      el.disabled = true;
-      const b0 = se.id ? state.plan.shifts.find(x => x.id === se.id) : null, before = b0 ? { ...b0 } : null;
-      try { await rpc('sched_assign', { ...tok(), p_id: se.id, p_date: se.date, p_store: se.store, p_slot: se.slot, p_staff_id: se.staff_id,
-              p_role: se.role, p_start: se.start, p_end: se.end, p_note: se.note || null });
-        $('#shiftDlg').close(); state.shiftEdit = null; toast(t('saved'));
-        openNotify(before, { date: se.date, store: se.store, slot: se.slot, staff_id: se.staff_id, role: se.role, start: se.start, end: se.end });
-        planReload(); }
-      catch(e){ toast(errText(e), true); el.disabled = false; }
+      await peSave(el, se.staff_id, { r: rolesOf(se), s: se.start, e: se.end, n: se.note || '' }, () => rpc('sched_assign', { ...tok(), p_id: se.id, p_date: se.date, p_store: se.store, p_slot: se.slot, p_staff_id: se.staff_id,
+        p_role: se.role, p_start: se.start, p_end: se.end, p_note: se.note || null }), t('saved'));   // v339
       break;
     }
     case 'sd-del': {
       const se = state.shiftEdit; if (el.disabled || !confirm(t('shift_del_confirm'))) break;
-      el.disabled = true;   // v206：防连点
-      const before = state.plan.shifts.find(x => x.id === se.id);
-      try { await rpc('sched_remove', { ...tok(), p_id: se.id }); $('#shiftDlg').close(); state.shiftEdit = null;
-        if (before) openNotify({ ...before }, null);
-        planReload(); }
-      catch(e){ el.disabled = false; toast(errText(e), true); }
+      await peSave(el, null, null, () => rpc('sched_remove', { ...tok(), p_id: se.id }));   // v339
       break;
     }
     case 'photos': {
