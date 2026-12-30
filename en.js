@@ -1960,5 +1960,14 @@ window.KOCHI_EN={"kstt_late": "If it ends after midnight, just enter it that way
   "tk_notice_pub": "Schedule week {w} is out – please confirm",
   "kc_org_w_sum": "{n} left, throw away:",
   "dw_by": " · please hand in a new one by {t}",
-  "kc_org_dump_n": "Yes, these {n} are from yesterday"
+  "kc_org_dump_n": "Yes, these {n} are from yesterday",
+  "rxp_more": "＋ No room? Also stored elsewhere",
+  "rxp_edit": "＋ Another place / remove",
+  "rxp_first": "＋ Choose a fixed place",
+  "rxp_h": "Where else is {n}?",
+  "rxp_now": "Places registered now:",
+  "rxp_hint": "The stock count will then ask about this place too. When it is empty there, tap “Remove” here or on the count page.",
+  "rxp_ok": "✓ {n} is also at {c}",
+  "rxp_note": "Note: {x}",
+  "rxp_note_ph": "Where else and how many? (e.g. drinks store in the office, 6 boxes)"
 };
