@@ -1160,7 +1160,7 @@ const VAPID_PUBLIC = 'BCx4byt_jRKcXPpXOufVaTxwPdCTtz0p7F_gI3gKw-DdVB0V2MP3FUnfUl
 const SUPABASE_KEY = 'sb_publishable_mpZXW-LZt_EdqGqbQfB82w_ySrUvCaC';
 const STORES = ['Flingern', 'Bismarck'];
 const EXP_DUE_CENTS = 10000;   // v203：垫付累计欠款满 100 € 提醒老板结算、员工报账（老板 2026-11-20；v67–v202 是 20 €）
-const WEB_VER = 'v342';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
+const WEB_VER = 'v343';   // v163：操作记录里写的网页版本（每次上线改成新的版本号）
 // v291：888888 在 24 小时内有效 → 截止显示日期 + 时间（例 16.12., 14:30）
 function pinTempUntil() { return fmtDateTime(new Date(Date.now() + 24 * 3600e3).toISOString()); }   // v329：跟着界面的语言写
 
@@ -3289,6 +3289,9 @@ Object.assign(I18N.zh, {"__R_SERV": 1, "tdl_g_hot": "先做：快到期或已经
 Object.assign(I18N.de, {"__R_SERV": 1, "tdl_g_hot": "Zuerst: bald fällig oder überfällig", "oe_empty": "Die Checkliste ist noch leer, es gibt nichts zu prüfen: zuerst oben unter „Einarbeitungs-Checkliste“ die nötigen SOPs hinzufügen, dann prüfen.", "stf_i_keep": "Zuständig für: {x}. Das entfällt danach; gibt es dort sonst niemanden, bitte im Konto einer anderen Person ankreuzen.", "pf_addr_first": "Bisher steht hier noch keine Adresse von dir, sie wird nur gespeichert. Bist du gerade umgezogen, sag es bitte auch dem Chef."});
 Object.assign(I18N.zh, {"__v329stf": 1, "stf_off_h": "停用 {n}", "stf_off_p": "点「停用」马上生效，这个人不能再登录。以前的数据全部保留，随时可以重新启用。", "stf_off_go": "停用", "stf_none": "以后没有班了，也没有没做完的任务。", "stf_shifts": "还有 {n} 个班（{d}）", "stf_alone": "其中 {k} 个班没有别人做这个岗位，要再排人。", "stf_alone1": "没有别人", "stf_clear": "把这些班空出来", "stf_clear_h": "停用以后，这些班自动空出来，排班里写「空位」。App 不会通知主管，请告诉主管补人。以后重新启用，班也不会回来。", "stf_which": "看是哪几天", "stf_tasks": "还有 {n} 个任务", "stf_to": "交给谁", "stf_to0": "先不动", "stf_i_lead": "是任务负责人（{x}）：停用后没有负责人了，请到「管理 → 任务」换人。", "stf_i_mentor": "还在带 {x}：请在「新人带教」换一位带教的人。", "stf_i_onb": "自己的带教还在进行：请在「新人带教」结束。", "stf_i_tips": "还有 {n} 周的小费没签收：先让本人在自己手机上签；停用以后要在你手机上「当面签」，或者传纸质收据。", "stf_i_tips0": "最后的小费还没锁定：现在停用，本人以后不能在自己手机上签收，要在你手机上「当面签」，或者你传纸质收据。", "stf_i_exp": "垫付还有 {x} 没结清。", "stf_off_done": "{n} 已停用", "stf_d_shifts": "空出 {n} 个班", "stf_d_tasks": "{n} 个任务交给 {x}", "stf_off_dirty": "表上有改动还没保存。现在停用，这些改动不会保存。继续吗？", "stf_leave_q": "有改动还没保存。不保存就离开吗？", "stf_lv_shifts": "{d} 以后还有 {n} 个班", "stf_lv_h": "不勾：班留着，排班里标红，算没有人。", "stf_lv_none": "{d} 以后没有班了", "stf_lv_bad": "没读到以后还有没有班。可以先保存日期：有班的话，排班里会标红。", "stf_gone": "最后一天（{d}）已经过了，账号还开着：本人还能登录。又回来上班的话，请先改离职日期，不然排不了班。", "stf_left_row": "最后一天 {d} 已过：停用", "stf_can": "会{r}", "stf_sales": "看销售", "stf_exp": "记垫付", "stf_nosched": "不在排班里", "stf_pin_req": "忘了 PIN，在等重置（{t}）", "stf_pin_lock": "PIN 输错太多次，锁到 {t}", "stf_pin_tmp": "888888 到 {t} 有效，本人还没登录", "stf_pin_none": "还没改成自己的 PIN", "stf_pin_exp": "888888 过期了，本人还没登录：请再点「重置 PIN」", "stf_add": "＋ 添加员工", "stf_until": "做到 {d}", "stf_tag_left": "已离职", "stf_tag_na": "这天不能排", "stf_tag_role": "换了岗位", "stf_sub": "{x} · 点一下去掉", "stf_part": "没读到：{x}（网络），下面的标签可能不全。", "stf_pub": "有 {n} 个班排的人这天不能排（{x}），请先换人。", "err_STAFF_LEFT": "这一天不能排这个人，请选别的人。原因老板在这个人的档案里看得到。", "err_STAFF_TASK_TO": "任务不能交给这个人（停用了，或者是办公室 / 共用账户）。请换一个人。", "act_staff_off": "停用员工", "act_staff_clear": "离职：空出以后的班", "stf_k_wait": "正在看…", "stf_k_ok": "可以改：点最下面的「保存」。", "stf_k_h": "现在还不能改成办公室，先处理：", "stf_k_shifts": "以后还有 {n} 个班：{d}", "stf_k_plan": "去排班", "stf_k_last": "最近一次上班 {d}：最早 {f} 能改。", "stf_k_last0": "最近一次上班 {d}。", "stf_k_week": "从第 {w} 周（{d}）起的小费还没锁定，要先锁定。", "stf_k_2d": "最近两天的任务还没结完：过了两天再改。", "stf_k_tasks": "还有 {n} 个任务：{x}（在「任务」里停用或取消）", "stf_k_rights": "还有权限：{x}。先选回「店里员工」，在下面把勾去掉、保存，再来改。", "cd_tx_by": "AI 翻译 · 看原文", "cd_tx_wait": "正在翻译…", "cd_tx_bad": "还没有翻译。看不懂的话，先问老板或主管，再点「知道了」。", "cd_tx_bad2": "还没有翻译。", "cd_reply_once": "只能写一次，发出后不能改。老板和这家店的主管会看到。", "stf_cd_h": "新的说明（{n}）", "stf_cd_row": "员工对行为记录写了说明", "stf_cd_sup": "你记的行为记录，本人写了说明（{n}）", "stf_cd_go": "看一下", "stf_n_h": "新来的，还要做 {n} 件", "stf_n_pin": "告诉本人：用 888888 登录，{t} 前有效", "stf_n_pin_x": "888888 过期了：再重置一次", "stf_n_cert": "§43 / HACCP 证件：本人在 App 里交，或者你传", "stf_n_cert_w": "§43 / HACCP 证件交了：等你确认", "stf_n_instr": "Unterweisung：做一次，签字的单子放进档案", "stf_n_fb": "发 Personalfragebogen", "stf_n_fb_w": "Personalfragebogen 发了，等本人填", "stf_n_fb_s": "Personalfragebogen 交了：等你看和签字", "stf_n_shift": "排第一个班", "stf_n_shift1": "第一个班", "stf_n_onb": "开始带教"});
 Object.assign(I18N.de, {"__v329stf": 1, "stf_off_h": "{n} deaktivieren", "stf_off_p": "Gilt sofort nach „Deaktivieren“: keine Anmeldung mehr. Alle bisherigen Daten bleiben, jederzeit wieder aktivierbar.", "stf_off_go": "Deaktivieren", "stf_none": "Keine weiteren Schichten, keine offenen Aufgaben.", "stf_shifts": "Noch {n} Schichten ({d})", "stf_alone": "In {k} davon macht sonst niemand diese Funktion – bitte neu besetzen.", "stf_alone1": "niemand sonst", "stf_clear": "Diese Schichten freimachen", "stf_clear_h": "Mit dem Deaktivieren werden diese Schichten frei, im Dienstplan steht dort „offen“. Die App meldet das der Leitung nicht – bitte Bescheid geben. Beim Reaktivieren kommen sie nicht zurück.", "stf_which": "Welche Tage?", "stf_tasks": "Noch {n} Aufgaben", "stf_to": "Übergeben an", "stf_to0": "erst mal so lassen", "stf_i_lead": "Zuständig für Aufgaben ({x}): danach ist niemand zuständig, bitte unter „Verwaltung → Aufgaben“ neu wählen.", "stf_i_mentor": "Arbeitet noch {x} ein: bitte unter „Einarbeitung“ eine andere Person wählen.", "stf_i_onb": "Die eigene Einarbeitung läuft noch: bitte unter „Einarbeitung“ beenden.", "stf_i_tips": "Trinkgeld aus {n} Wochen ist noch nicht quittiert: am besten vorher auf dem eigenen Handy quittieren lassen. Danach geht es nur noch auf deinem („Vor Ort quittieren“) oder mit Papierquittung.", "stf_i_tips0": "Das letzte Trinkgeld ist noch nicht abgeschlossen: danach geht das Quittieren nur noch auf deinem Handy („Vor Ort quittieren“) oder mit Papierquittung.", "stf_i_exp": "Auslagen: noch {x} offen.", "stf_off_done": "{n} ist deaktiviert", "stf_d_shifts": "{n} Schichten frei", "stf_d_tasks": "{n} Aufgaben an {x}", "stf_off_dirty": "Im Formular sind Änderungen noch nicht gespeichert. Beim Deaktivieren gehen sie verloren. Weiter?", "stf_leave_q": "Änderungen sind noch nicht gespeichert. Ohne Speichern verlassen?", "stf_lv_shifts": "Nach dem {d} noch {n} Schichten", "stf_lv_h": "Ohne Haken bleiben sie stehen, rot im Dienstplan, und zählen als unbesetzt.", "stf_lv_none": "Nach dem {d} keine Schichten mehr", "stf_lv_bad": "Spätere Schichten konnten nicht gelesen werden. Das Datum kann schon gespeichert werden: Schichten danach stehen dann rot im Dienstplan.", "stf_gone": "Der letzte Arbeitstag ({d}) ist vorbei, das Konto ist noch aktiv: Anmelden geht noch. Wieder da? Dann das Austrittsdatum ändern, sonst ist keine Schicht planbar.", "stf_left_row": "Letzter Tag {d} vorbei: Konto deaktivieren", "stf_can": "kann {r}", "stf_sales": "Verkaufsdaten", "stf_exp": "Auslagen", "stf_nosched": "nicht im Dienstplan", "stf_pin_req": "PIN vergessen, wartet auf Zurücksetzen ({t})", "stf_pin_lock": "Zu viele falsche PINs, gesperrt bis {t}", "stf_pin_tmp": "888888 gilt bis {t}, noch nicht angemeldet", "stf_pin_none": "noch keine eigene PIN gesetzt", "stf_pin_exp": "888888 ist abgelaufen, noch nicht angemeldet: bitte erneut „PIN zurücksetzen“", "stf_add": "＋ Neue Person", "stf_until": "bis {d}", "stf_tag_left": "ausgeschieden", "stf_tag_na": "hier nicht planbar", "stf_tag_role": "andere Funktion", "stf_sub": "{x} · antippen = raus", "stf_part": "Nicht geladen: {x} (Netzwerk) – die Markierungen unten sind evtl. unvollständig.", "stf_pub": "In {n} Schichten stehen Personen, die an dem Tag nicht planbar sind ({x}). Bitte vorher ersetzen.", "err_STAFF_LEFT": "Diese Person ist an diesem Tag nicht planbar, bitte jemand anderen wählen. Den Grund sieht der Chef in der Personalakte.", "err_STAFF_TASK_TO": "Diese Person kann die Aufgaben nicht übernehmen (deaktiviert, Büro oder gemeinsames Konto). Bitte jemand anderen wählen.", "act_staff_off": "Konto deaktiviert", "act_staff_clear": "Austritt: Schichten freigemacht", "stf_k_wait": "Wird geprüft …", "stf_k_ok": "Umstellen ist möglich: unten auf „Speichern“ tippen.", "stf_k_h": "Noch nicht auf Büro umstellbar. Bitte zuerst:", "stf_k_shifts": "Noch {n} Schichten: {d}", "stf_k_plan": "zum Dienstplan", "stf_k_last": "Letzte Schicht {d}: frühestens ab {f} möglich.", "stf_k_last0": "Letzte Schicht {d}.", "stf_k_week": "Trinkgeld ab KW {w} ({d}) ist noch nicht abgeschlossen, das muss zuerst passieren.", "stf_k_2d": "Aufgaben der letzten 2 Tage sind noch offen: bitte 2 Tage warten.", "stf_k_tasks": "Noch {n} Aufgaben: {x} (unter „Aufgaben“ deaktivieren oder beenden)", "stf_k_rights": "Noch Rechte: {x}. Erst zurück auf „Restaurant-Team“, unten die Haken entfernen und speichern, dann umstellen.", "cd_tx_by": "KI-Übersetzung · Original ansehen", "cd_tx_wait": "Wird übersetzt …", "cd_tx_bad": "Noch nicht übersetzt. Wenn du es nicht verstehst, frag bitte erst den Chef oder die Bereichsleitung und tippe dann „Verstanden“.", "cd_tx_bad2": "Noch nicht übersetzt.", "cd_reply_once": "Nur einmal möglich, danach nicht mehr änderbar. Der Chef und die Leitung dieser Filiale sehen es.", "stf_cd_h": "Neue Antworten ({n})", "stf_cd_row": "Antwort auf eine Verhaltensnotiz", "stf_cd_sup": "Antwort auf deine Verhaltensnotiz ({n})", "stf_cd_go": "Ansehen", "stf_n_h": "Neu hier – noch {n} offen", "stf_n_pin": "Bescheid sagen: mit 888888 anmelden, gilt bis {t}", "stf_n_pin_x": "888888 ist abgelaufen: noch einmal zurücksetzen", "stf_n_cert": "§43 / HACCP: die Person reicht es in der App ein, oder du lädst es hoch", "stf_n_cert_w": "§43 / HACCP eingereicht: bitte bestätigen", "stf_n_instr": "Unterweisung machen, unterschriebenes Blatt ablegen", "stf_n_fb": "Personalfragebogen senden", "stf_n_fb_w": "Personalfragebogen gesendet, noch nicht ausgefüllt", "stf_n_fb_s": "Personalfragebogen abgegeben: bitte ansehen und unterschreiben", "stf_n_shift": "Erste Schicht planen", "stf_n_shift1": "erste Schicht", "stf_n_onb": "Einarbeitung starten"});
+// v343：「改」的页面里也能停用任务（老板 2027-01-02）
+Object.assign(I18N.zh, {"__v343": 1, "tfx_off": "停用这个任务", "tfx_unsaved": "刚才改的还没保存，停用以后不会存进去。", "tfx_was": "这个任务已经停用了。要重新启用：「任务」页 →「重复的」→「已停用」。", "tfx_tag": "✓ 任务已停用"});
+Object.assign(I18N.de, {"__v343": 1, "tfx_off": "Diese Aufgabe deaktivieren", "tfx_unsaved": "Deine Änderungen von eben sind noch nicht gespeichert und gehen dabei verloren.", "tfx_was": "Diese Aufgabe ist schon deaktiviert. Wieder aktivieren: Seite „Aufgaben“ → „Wiederkehrend“ → „Deaktiviert“.", "tfx_tag": "✓ Aufgabe deaktiviert"});
 // v338：小费「当面签」（数据库 v256）
 Object.assign(I18N.zh, {"__v338": 1, "ons_btn": "当面签", "rs_onsite": "当面签收 {t}", "ons_back": "请把手机还给 {n}。", "ons_end": "完成", "ons_resolve_q": "{n} 这周提过「金额不对」：{c}\n当面签收已经存好。要同时把这条疑问标为已处理吗？", "ons_resolution": "当面签收 / Vor Ort quittiert", "act_receipt_onsite": "小费当面签收", "err_RECEIPT_CHANGED": "这份收据刚刚变了（金额或发放人），没有存。请点「取消」，再点一次「当面签」，看过新的再签。"});
 Object.assign(I18N.de, {"__v338": 1, "ons_btn": "Vor Ort quittieren", "rs_onsite": "Vor Ort quittiert {t}", "ons_back": "Bitte das Handy an {n} zurückgeben.", "ons_end": "Fertig", "ons_resolve_q": "{n} hat diese Woche „Betrag falsch“ gemeldet: {c}\nDie Quittung vor Ort ist gespeichert. Diese Frage gleich als erledigt markieren?", "ons_resolution": "Vor Ort quittiert / 当面签收", "act_receipt_onsite": "Trinkgeld vor Ort quittiert", "err_RECEIPT_CHANGED": "Diese Quittung hat sich gerade geändert (Betrag oder wer ausgezahlt hat) und wurde nicht gespeichert. Bitte „Abbrechen“ tippen, noch einmal „Vor Ort quittieren“ öffnen und neu unterschreiben."});
@@ -3350,7 +3353,7 @@ function oneV(x){ return typeof x !== 'string' || !x.includes('1 ') ? x : x.repl
 
 let enLoading = null;
 function loadEn(){ if (window.KOCHI_EN) return Promise.resolve();
-  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=166'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
+  return enLoading || (enLoading = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'en.js?v=167'; x.onload = ok; x.onerror = () => { enLoading = null; no(new Error('Failed to fetch')); }; document.head.appendChild(x); })); }
 // v160（tasks v31）：写进系统的内容（任务、公告、SOP、留言）选英文时由 AI 翻译：先显示德语，翻好换成英文；结果存在这台手机上，数据库不存
 const EN_TX = (() => { try { return JSON.parse(localStorage.getItem('en_tx') || '{}') || {}; } catch(e){ return {}; } })();
 const enQ = new Set(); let enTimer = null, enBusy = false, enWaitUntil = 0;
@@ -8450,6 +8453,10 @@ function tsrLeadActs(def, day){
 // v329：每天 / 每周的任务点开也能「改」「停用」（条件和「清单」里一样：能改的、还在用的）
 // v329：老板让 AI 不再看照片的任务：点开能改回
 const tcAiBtn = x => (x.ai_off || []).length ? `<button class="link" data-act="ai-off" data-off="0" data-ids="${x.ai_off.map(esc).join(',')}">${esc(t('ai_on'))}</button>` : '';
+const tfDaily = def => def && ((state.tfCat || {}).daily || []).find(y => y.def_id === def);
+// v343：改任务的卡片和表单最下面的「停用这个任务」（条件和清单里的「停用」一样）
+function tfOffBtn(def, dis){ const x = tfDaily(def);
+  return x && x.active && x.can_edit && nmCan() ? `<button type="button" class="btn ghost danger" data-act="tf-off" data-def="${def}" style="margin-top:24px"${dis ? ' disabled' : ''}>${esc(t('tfx_off'))}</button>` : ''; }
 function tcActs(def){ const x = def && ((state.tfCat || {}).daily || []).find(y => y.def_id === def);
   return x && x.active && x.can_edit && nmCan() ? `<button class="link" data-act="tf-edit" data-def="${def}">${esc(t('to_edit'))}</button><button class="link danger" data-act="tc-on" data-def="${def}" data-on="0">${esc(t('tc_disable'))}</button>${tcAiBtn(x)}` : ''; }
 // 看板和主管的区域：红的（没做 / 没人 / 开门了还没做 / 逾期）在最上面，做完的在最下面
@@ -9105,7 +9112,7 @@ function tfFormHTML(){
       ${Q('who', 'tfq_who', who)}
       ${Q('when', 'tfq_when', when + sub + `<div id="tf-off">${tfOffHTML(e)}</div>` + timing + byT)}
       ${Q('how', 'tfq_how', how)}
-      ${more}
+      ${more}${e.id ? tfOffBtn(e.id, e.busy) : ''}
     </div></div>
     <div class="tfo-f"><div class="tfs${sum ? '' : ' none'}" id="tf-sum">${esc(sum || t('tf_sum_none'))}</div>
       ${dupL.length ? `<div class="warnbox" id="tf-dup" role="alert" style="margin-bottom:8px"><b>${esc(t('tf_dup_t'))}</b>${dupL.map(x => `<div style="margin-top:4px">${esc(tfDupLine(x))}</div>`).join('')}
@@ -9765,6 +9772,7 @@ function tcpBHTML(){
     + (S.err ? `<div class="tcp-err" role="alert">${esc(S.err)}</div>` : '')
     + (S.cards.length ? S.cards.map(tcpCardHTML).join('') : `<div class="empty">${esc(t('tcp_none'))}</div>`)
     + (S.ctx && S.ctx.truncated ? `<div class="small muted">${esc(t('tcp_trunc'))}</div>` : '')
+    + (S.pinDef && !S.turn && S.cards.length === 1 && S.cards[0].local === 'edit' ? tfOffBtn(S.pinDef, busy || S.saving) : '')
     + `</div></div><div class="tfo-f"><div class="tcp-fw">`
     + (edit || roOnly ? '' : sayRow('tcp-again', t('tcp_again_ph'), 'tcp-again'))
     + `<button type="button" class="btn" data-act="tcp-save"${sv.dis || busy ? ' disabled' : ''}>${esc(sv.txt)}</button>`
@@ -28962,8 +28970,9 @@ function maByTask(a){ const T = {};
 function maHomeHTML(){
   const L = (state.missAlerts || []).slice().sort((a, b) => +b.pts - +a.pts); if (!L.length) return '';
   const ro = !!state.viewAs, T = maTasks(L), O = state.trOpen || {};
-  const task = x => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div><strong>${esc(x.nm)}</strong>${x.store ? ' ' + storeTag(x.store) : ''}</div><div class="small"><span class="negc">${esc(t('ma_days', { n: x.n }))}</span> · ${esc(x.p.map(q => q.name).join(soSep()))}</div>
-      ${ro ? '' : `<div class="btn2" style="margin:8px 0 0">${nmCan() ? `<button class="btn ghost" data-act="tf-edit" data-def="${x.def}">${esc(t('ma_fix'))}</button>` : ''}${x.p.slice(0, 2).map(q => `<button class="btn ghost" data-act="miss-msg" data-def="${x.def}" data-day="${q.day}" data-id="${q.id}" data-name="${esc(q.name)}" data-store="${esc(x.store || '')}" data-task="${esc(x.nm)}">${esc(t('ma_msg', { n: q.name }))}</button>`).join('')}</div>`}</div>`;
+  const off = x => (tfDaily(x.def) || {}).active === false;   // v343：已经停用的任务：写「已停用」，不再叫你改
+  const task = x => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div><strong>${esc(x.nm)}</strong>${x.store ? ' ' + storeTag(x.store) : ''}</div><div class="small"><span class="negc">${esc(t('ma_days', { n: x.n }))}</span> · ${esc(x.p.map(q => q.name).join(soSep()))}</div>${off(x) ? `<div class="small pos">${esc(t('tfx_tag'))}</div>` : ''}
+      ${ro ? '' : `<div class="btn2" style="margin:8px 0 0">${off(x) ? '' : nmCan() ? `<button class="btn ghost" data-act="tf-edit" data-def="${x.def}">${esc(t('ma_fix'))}</button>` : ''}${x.p.slice(0, 2).map(q => `<button class="btn ghost" data-act="miss-msg" data-def="${x.def}" data-day="${q.day}" data-id="${q.id}" data-name="${esc(q.name)}" data-store="${esc(x.store || '')}" data-task="${esc(x.nm)}">${esc(t('ma_msg', { n: q.name }))}</button>`).join('')}</div>`}</div>`;
   const who = a => { const k = 'ma_' + a.id, B = maByTask(a), sum = B.slice(0, 2).map(x => x.nm + (x.days.length > 1 ? ' ×' + x.days.length : '')).join(soSep()) + (B.length > 2 ? ' …' : '');
     return `<button type="button" class="trc-l" data-act="tr-tog" data-k="${k}" aria-expanded="${!!O[k]}"><span style="min-width:0">${esc(a.name)} <span class="negc">${esc(t('wr_pts', { n: maNum(a.pts) }))}</span><small>${esc(sum)}</small></span><span aria-hidden="true" data-trc="${k}">${O[k] ? '▾' : '›'}</span></button>
       <div class="trc-b" data-trb="${k}"${O[k] ? '' : ' hidden'}>${B.map(x => `<div class="small" style="margin-bottom:4px">${esc(x.nm + (x.store ? ' · ' + x.store : '') + (zhL() ? '：' : ': ') + x.days.map(d => dm(d)).join(soSep()) + (x.w < x.days.length - 0.01 ? ' · ' + t('ma_w', { w: maNum(x.w) }) : ''))}</div>`).join('')}
@@ -31331,7 +31340,7 @@ const dowOn = (x, date) => { const L = dowsOf(x); return !L || (x.dows_from && d
 
 // 查看模式（老板以员工视角看）：这些都会写数据，点了直接说只读
 ['pt-open', 'pt-go', 'pt-save', 'pt-chk-save', 'bf-save', 'stt-save', 'stt-del', 'so-set', 'so-back', 'so-keep', 'so-dis', 'so-dis-all', 'so-confirm', 'so-add', 'so-pick', 'tf-ref-mean', 'tf-ref-when', 'tf-ask-on', 'tf-ask-off', 'wr-newtask', 'tk-ask-edit', 'tf-dup-go'].forEach(a => VIEW_BLOCK.add(a));   // v231（数据库 v159）
-['tcp-send', 'tcp-again', 'tcp-save', 'tcp-undo', 'tcp-sop-link', 'tcp-photo', 'tcp-pdf', 'tcp-file-x', 'tcp-pick', 'tcp-qopt', 'tcp-as-new', 'tcp-copy', 'tcp-hint-edit', 'tcp-form', 'tcp-form1', 'tcp-oldform', 'tcp-tick'].forEach(a => VIEW_BLOCK.add(a));   // v262：说一句话建任务（查看模式：会写数据的都挡）
+['tf-off', 'tcp-send', 'tcp-again', 'tcp-save', 'tcp-undo', 'tcp-sop-link', 'tcp-photo', 'tcp-pdf', 'tcp-file-x', 'tcp-pick', 'tcp-qopt', 'tcp-as-new', 'tcp-copy', 'tcp-hint-edit', 'tcp-form', 'tcp-form1', 'tcp-oldform', 'tcp-tick'].forEach(a => VIEW_BLOCK.add(a));   // v262：说一句话建任务（查看模式：会写数据的都挡）
 
 // ============ 事件 ============
 document.addEventListener('click', async ev => {
@@ -31640,6 +31649,7 @@ document.addEventListener('click', async ev => {
       if (!nmCan()) break;
       if (!state.tfCat) await tfLoad();
       const x = tfFind(el.dataset.def); if (!x) break;
+      if ((tfDaily(x.def_id) || {}).active === false){ toast(t('tfx_was'), false, 8000); if ($('#ma-home')) maRedraw(); break; }   // v343
       if (tfSys(x)){ await tfEditForm(x.def_id); break; }   // v329：少一页「AI 改不了」
       tcpOpen({ mode: 'B', cards: [tcpLocal(x.def_id, 'edit')], pinDef: x.def_id, src: 'edit' }); break;
     }
@@ -31865,6 +31875,19 @@ document.addEventListener('click', async ev => {
     }
     case 'tc-f': { const F = state.tcF = state.tcF || {}, k = el.dataset.k; F[k] = F[k] === el.dataset.v ? '' : el.dataset.v;   // v329：清单上面的小按钮（再点一下 = 全部）
       document.querySelectorAll('[data-act="tc-f"]').forEach(b => { const on = F[b.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); const b = $('#tc-list'); if (b) tcFilter(b); break; }
+    case 'tf-off': {   // v343：改任务的卡片 / 表单里的「停用这个任务」：停用、关掉这一页、回到刚才的地方
+      const x = tfDaily(el.dataset.def), S = state.tcp, e = S ? null : state.tfEdit; if (!x || (S ? S.busy || S.saving : !e || e.busy)) break;
+      const dirty = S && (!!tcpOkBtn() || S.cards.some(c => c.tick && !tcpSame(c)));
+      if (!confirm(t('tc_disable_q', { n: toName(x) }) + (dirty ? '\n\n' + t('tfx_unsaved') : ''))) break;
+      if (S){ S.saving = true; S.err = ''; tcpRender(); } else { e.busy = true; el.disabled = true; }
+      try { await rpc('task_set_active', { ...tok(), p_id: x.def_id, p_active: false }); toast(t('tc_disabled'));
+        if (S && state.tcp === S){ S.applied = {}; await tcpClose(); }   // 关掉时重读清单、重画
+        else { if (e && state.tfEdit === e) state.tfEdit = null; await Promise.all([nmLoad(), tfLoad(), loadTasks()]); keepScroll(render); } }
+      catch(err){ const m = errText(err);
+        if (S && state.tcp === S){ S.saving = false; S.err = m; tcpRender(); const er = document.querySelector('#tcpO .tcp-err'); if (er) er.scrollIntoView({ block: 'center' }); }
+        else { if (e) e.busy = false; el.disabled = false; toast(m, true); } }
+      break;
+    }
     case 'tc-on': {
       const x = tfFind(el.dataset.def), on = el.dataset.on === '1'; if (!x) break;
       if (!on && !confirm(t('tc_disable_q', { n: toName(x) }))) break; el.disabled = true;
@@ -31881,6 +31904,7 @@ document.addEventListener('click', async ev => {
     case 'tr-tog': { const k = el.dataset.k, O = state.trOpen = state.trOpen || {}; O[k] = !O[k];
       const b = document.querySelector(`[data-trb="${k}"]`), c = document.querySelector(`[data-trc="${k}"]`);
       if (b) b.hidden = !O[k]; if (c) c.textContent = O[k] ? '▾' : '›'; el.setAttribute('aria-expanded', String(!!O[k]));
+      if (O[k] && k === 'ma' && !state.viewAs && nmCan() && !state.tfCat) tfLoad().then(() => { if (state.tfCat && $('#ma-home')) maRedraw(); });   // v343：要知道哪些任务已经停用了
       if (O[k] && k === 'arv') setTimeout(aiRevImgs, 0); break; }
     case 'tp-tab': state.tpTab = el.dataset.k; keepScroll(viewTaskPage); break;
     case 'tp-go': state.taskFrom = state.tab; state.tab = 'more'; state.taskPage = true; state.tfEdit = null; state.sop = null; state.taRec = null; state.libView = null; state.docPage = false; state.cdPage = null;
